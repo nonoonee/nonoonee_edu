@@ -61,19 +61,62 @@
       animation: popBubble 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* 클릭 가능한 영단어 토큰 스타일 */
+    /* 의미 뭉터기(청크) 그룹 스타일 */
+    .chunk-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 10px 4px 7px;
+      margin: 3px 2px;
+      border-radius: 14px;
+      background-color: #ffffff;
+      border: 1.5px solid #d1fae5;
+      box-shadow: 0 1px 2px rgba(16, 185, 129, 0.06);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .chunk-group:hover {
+      border-color: #34d399;
+      background-color: #ecfdf5;
+    }
+    .chunk-group.chunk-active {
+      border-color: #f59e0b;
+      background-color: #fffbeb;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.18);
+    }
+    .chunk-badge-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      line-height: 1;
+      padding: 3px 5px;
+      margin-right: 3px;
+      border-radius: 8px;
+      background-color: #fef3c7;
+      color: #b45309;
+      font-weight: 800;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+      user-select: none;
+    }
+    .chunk-group:hover .chunk-badge-btn {
+      background-color: #fde68a;
+      transform: scale(1.06);
+    }
+
+    /* 클릭 가능한 개별 영단어 토큰 스타일 */
     .clickable-word {
       display: inline-block;
       padding: 1px 4px;
-      margin: 0 -1px;
       border-radius: 7px;
       cursor: pointer;
       border-bottom: 1.5px dashed rgba(16, 185, 129, 0.45);
-      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
     .clickable-word:hover {
-      background-color: #d1fae5;
-      color: #065f46;
+      background-color: #a7f3d0;
+      color: #064e3b;
       border-bottom-color: #059669;
     }
     .clickable-word.word-active {
@@ -126,21 +169,22 @@
 <body class="antialiased selection:bg-emerald-500 selection:text-white">
 
   <!-- ============================================================ -->
-  <!-- 단어 클릭 말풍선 팝오버 (문맥 뜻 + 발음 듣기 버튼)           -->
+  <!-- 통합 말풍선 팝오버 (뭉터기 직독직해 / 개별 단어 뜻 / 전체해석) -->
   <!-- ============================================================ -->
   <div
     id="wordBubblePopover"
-    class="fixed z-50 hidden w-72 max-w-[90vw] bg-slate-900 text-white rounded-2xl shadow-2xl border border-slate-700/90 p-4 word-popover-anim"
+    class="fixed z-50 hidden w-80 max-w-[92vw] bg-slate-900 text-white rounded-2xl shadow-2xl border border-slate-700/90 p-4 word-popover-anim"
     role="dialog"
-    aria-label="단어 뜻 말풍선"
+    aria-label="직독직해 및 단어 말풍선"
   >
     <div id="wordBubbleArrow" class="w-3 h-3 bg-slate-900 border-slate-700/90 rotate-45 absolute"></div>
 
     <div class="relative z-10 space-y-2.5">
       <div class="flex items-start justify-between gap-2">
-        <div class="min-w-0">
+        <div class="min-w-0 flex-1">
+          <span id="wbTypeBadge" class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-1">🧩 뭉터기 직독직해</span>
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="wbWordText" class="text-lg font-extrabold text-emerald-400 tracking-tight">word</span>
+            <span id="wbWordText" class="text-sm sm:text-base font-extrabold text-emerald-300 leading-snug word-keep">chunk</span>
             <span id="wbPronText" class="text-xs font-bold text-slate-400"></span>
           </div>
         </div>
@@ -154,9 +198,9 @@
         </button>
       </div>
 
-      <div id="wbBodyArea" class="bg-slate-800/90 rounded-xl px-3 py-2.5 text-xs sm:text-sm leading-snug">
-        <div id="wbMeaningText" class="font-extrabold text-white">뜻 불러오는 중...</div>
-        <div id="wbNoteText" class="text-[11px] text-slate-300 mt-1 hidden"></div>
+      <div id="wbBodyArea" class="bg-slate-800/95 rounded-xl px-3.5 py-2.5 text-sm leading-relaxed border border-slate-700/70">
+        <div id="wbMeaningText" class="font-extrabold text-amber-200 word-keep">뜻 불러오는 중...</div>
+        <div id="wbNoteText" class="text-xs text-slate-300 mt-1.5 pt-1.5 border-t border-slate-700/80 hidden word-keep"></div>
       </div>
 
       <div class="flex items-center gap-2 pt-0.5">
@@ -248,7 +292,7 @@
     </div>
 
     <div class="px-5 py-3.5 border-t border-slate-100 text-center text-[11px] font-bold text-slate-400 bg-slate-50/60">
-      <span class="app-version-label">v1.3.1</span> | Nonene Sulsulsul Reading
+      <span class="app-version-label">v1.4.0</span> | Nonene Sulsulsul Reading
     </div>
   </aside>
 
@@ -274,7 +318,7 @@
           <img src="/images/sulsulsul_icon.png" alt="술술술 리딩 아이콘" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto app-icon shadow-lg shadow-emerald-500/15 mb-4 object-contain">
           <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight">술술술 리딩 시작하기</h1>
           <p class="text-xs sm:text-sm text-slate-500 mt-1.5 word-keep">
-            같은 책은 다른 날 읽어도 하나로 자동 통합되고, 문장 속 단어를 클릭하면 뜻과 발음 말풍선이 바로 열려요!
+            의미 뭉터기를 누르면 직독직해 말풍선이, 단어를 누르면 단어 뜻 말풍선이 바로 열려요!
           </p>
         </div>
 
@@ -285,7 +329,7 @@
           </div>
 
           <div>
-            <label class="block text-xs font-extrabold text-slate-600 mb-1.5">🔑 구글 Gemini API 키 <span class="font-normal text-slate-400">(끊어읽기·단어 말풍선용)</span></label>
+            <label class="block text-xs font-extrabold text-slate-600 mb-1.5">🔑 구글 Gemini API 키 <span class="font-normal text-slate-400">(뭉터기 직독직해·단어 말풍선용)</span></label>
             <input type="password" id="apiKeyInput" placeholder="AIzaSy... 키를 입력하세요" class="w-full px-4 py-3.5 rounded-2xl border-2 border-emerald-100 focus:border-emerald-400 bg-emerald-50/20 text-sm outline-none transition-all">
           </div>
 
@@ -310,7 +354,7 @@
       </div>
 
       <footer class="pt-5 pb-1 text-center text-xs font-bold text-slate-400 shrink-0">
-        <span class="app-version-label">v1.3.1</span> | 노느니 술술술 리딩 (AI Reading Coach)
+        <span class="app-version-label">v1.4.0</span> | 노느니 술술술 리딩 (AI Reading Coach)
       </footer>
     </section>
 
@@ -333,7 +377,7 @@
             <img src="/images/sulsulsul_icon.png" alt="로고" class="w-9 h-9 app-icon shadow-2xs object-contain group-hover:scale-105 transition-transform">
             <div class="min-w-0">
               <h1 class="text-sm sm:text-base font-extrabold text-slate-800 leading-tight truncate">노느니 술술술 리딩</h1>
-              <p class="text-[11px] text-emerald-600 font-bold hidden md:block">문장 속 영단어를 클릭하면 말풍선 뜻과 발음을 바로 들을 수 있어요</p>
+              <p class="text-[11px] text-emerald-600 font-bold hidden md:block">💬 뭉터기를 누르면 직독직해 말풍선 · 단어를 누르면 단어 뜻 말풍선!</p>
             </div>
           </a>
         </div>
@@ -379,7 +423,7 @@
           <div id="studiedBooksList" class="flex-1 overflow-y-auto custom-scroll p-3 space-y-2.5"></div>
 
           <div class="px-4 py-2.5 border-t border-slate-100 text-center text-[11px] font-bold text-slate-400 bg-slate-50/50 lg:rounded-b-3xl">
-            <span class="app-version-label">v1.3.1</span> | 술술술 리딩
+            <span class="app-version-label">v1.4.0</span> | 술술술 리딩
           </div>
         </aside>
 
@@ -488,15 +532,15 @@
                   <ol class="space-y-3.5 text-xs sm:text-sm text-emerald-50 leading-relaxed word-keep">
                     <li class="flex items-start gap-3">
                       <span class="w-6 h-6 rounded-full bg-white/20 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
-                      <div><strong class="text-white">같은 책은 언제 읽어도 하나로 통합:</strong> 오늘 10쪽을 읽고 내일 15쪽을 읽어도 왼쪽 책장의 한 권 안에 모든 기록이 합쳐져요.</div>
+                      <div><strong class="text-white">뭉터기 직독직해 말풍선:</strong> 나뉜 뭉터기의 <code>💬</code> 버튼이나 박스를 누르면 해당 뭉터기 바로 위에 직독직해 뜻과 발음 말풍선이 딱 떠올라요!</div>
                     </li>
                     <li class="flex items-start gap-3">
                       <span class="w-6 h-6 rounded-full bg-white/20 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-                      <div><strong class="text-white">문장 속 영단어 클릭 말풍선:</strong> 분석 카드에 뜬 아무 단어나 콕 누르면 말풍선에 문맥 속 뜻과 <code>🔊 발음 듣기</code> 버튼이 바로 떠요!</div>
+                      <div><strong class="text-white">개별 영단어 말풍선:</strong> 뭉터기 안의 개별 영단어를 콕 누르면 그 단어만의 문맥 뜻과 발음 듣기 말풍선도 바로 볼 수 있어요.</div>
                     </li>
                     <li class="flex items-start gap-3">
                       <span class="w-6 h-6 rounded-full bg-white/20 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
-                      <div><strong class="text-white">끊어 읽기 &amp; 숨김형 직독직해:</strong> 중복 카드 없이 한 장의 카드 안에서 의미 덩어리(<code>/</code>)와 직독직해를 깔끔하게 확인해요.</div>
+                      <div><strong class="text-white">같은 책은 언제 읽어도 하나로 통합:</strong> 다른 날 읽어도 책 제목이 같으면 왼쪽 목록 한 권에 모든 기록이 합쳐져요.</div>
                     </li>
                   </ol>
                 </div>
@@ -505,7 +549,7 @@
             </div>
 
             <footer class="pt-3 pb-1 text-center text-[11px] font-bold text-slate-400 lg:hidden shrink-0">
-              <span class="app-version-label">v1.3.1</span> | 노느니 술술술 리딩
+              <span class="app-version-label">v1.4.0</span> | 노느니 술술술 리딩
             </footer>
           </div>
 
@@ -556,7 +600,7 @@
 
             <div id="bookPartsTabBar" class="hidden mb-2.5 flex items-center gap-1.5 overflow-x-auto custom-scroll pb-1 shrink-0"></div>
 
-            <!-- 리딩 카드 스트림 (중복 원문 카드 없이 깔끔한 단일 분석 카드 리스트) -->
+            <!-- 리딩 카드 스트림 -->
             <div id="readingFeed" class="flex-1 overflow-y-auto custom-scroll bg-slate-200/55 rounded-3xl p-3.5 sm:p-5 space-y-4 shadow-inner"></div>
 
             <!-- 하단 마이크 & 텍스트 입력 패널 -->
@@ -594,7 +638,7 @@
             </div>
 
             <div class="lg:hidden text-center text-[10px] font-bold text-slate-400 pt-1">
-              <span class="app-version-label">v1.3.1</span> | 노느니 술술술 리딩
+              <span class="app-version-label">v1.4.0</span> | 노느니 술술술 리딩
             </div>
           </div>
 
@@ -620,7 +664,7 @@
       <div id="noteListFull" class="flex-1 overflow-y-auto custom-scroll bg-emerald-50/60 border border-emerald-100 rounded-3xl p-4 sm:p-6 space-y-4"></div>
 
       <footer class="pt-3 text-center text-xs font-bold text-slate-400 shrink-0">
-        <span class="app-version-label">v1.3.1</span> | 노느니 술술술 리딩
+        <span class="app-version-label">v1.4.0</span> | 노느니 술술술 리딩
       </footer>
     </section>
 
@@ -628,7 +672,7 @@
 
   <!-- 메인 스크립트 -->
   <script>
-    const APP_VERSION = 'v1.3.1 (Single Unified Card)';
+    const APP_VERSION = 'v1.4.0 (Chunk Speech-Bubble Mode)';
 
     const KEY_GEMINI = 'nonene_sul_gemini_key';
     const KEY_OPENAI = 'nonene_sul_openai_key';
@@ -671,7 +715,9 @@
     let mediaRecorder = null;
     let audioChunks = [];
     let isRecording = false;
-    let activeWordEl = null;
+
+    // 현재 열린 말풍선의 기준 엘리먼트 (단어 또는 뭉터기 또는 전체해석 버튼)
+    let activeAnchorEl = null;
 
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     const audioCtx = AudioContextClass ? new AudioContextClass() : null;
@@ -685,7 +731,6 @@
         .replace(/'/g, '&#39;');
     }
 
-    // 같은 책 제목이면 날짜나 작가 유무와 상관없이 무조건 하나의 ID로 통합
     function makeBookId(title) {
       const normalized = String(title || '자유 영어 독서')
         .toLowerCase()
@@ -713,7 +758,7 @@
     }
 
     // ============================================================
-    // 단어 클릭 말풍선 (Word Bubble Popover) & 캐시 시스템
+    // 말풍선 팝오버 (1. 뭉터기 직독직해 / 2. 개별 영단어 뜻 / 3. 전체 해석)
     // ============================================================
     function loadWordCache() {
       try {
@@ -731,9 +776,25 @@
       } catch (_) {}
     }
 
-    function buildClickableSentenceHtml(sentenceText, contextSentence, vocabTips) {
-      const raw = String(sentenceText || '');
-      const cleanCtx = String(contextSentence || raw).replace(/\s*\/\s*/g, ' ').trim();
+    function renderWordsInsideText(textStr, cleanCtx) {
+      const tokens = String(textStr || '').split(/([A-Za-z]+(?:'[A-Za-z]+)?)/g);
+      return tokens.map(function (tok) {
+        if (!tok) return '';
+        if (/^[A-Za-z]+(?:'[A-Za-z]+)?$/.test(tok)) {
+          return (
+            '<span class="clickable-word" data-word="' + escapeHtml(tok) + '" data-context="' + escapeHtml(cleanCtx) + '">' +
+              escapeHtml(tok) +
+            '</span>'
+          );
+        }
+        return escapeHtml(tok);
+      }).join('');
+    }
+
+    // 영어 문장을 의미 뭉터기(청크 박스) + 내부 클릭 가능 단어로 동시 렌더링
+    function buildInteractiveChunksHtml(chunkedEnText, chunkedKoText, contextSentence, naturalKoText, vocabTips) {
+      const rawEn = String(chunkedEnText || '');
+      const cleanCtx = String(contextSentence || rawEn).replace(/\s*\/\s*/g, ' ').trim();
 
       if (Array.isArray(vocabTips)) {
         vocabTips.forEach(function (v) {
@@ -751,21 +812,30 @@
         });
       }
 
-      const tokens = raw.split(/(\s*\/\s*|[A-Za-z]+(?:'[A-Za-z]+)?)/g);
-      return tokens.map(function (tok) {
-        if (!tok) return '';
-        if (/^\s*\/\s*$/.test(tok)) {
-          return ' <span class="text-emerald-500 font-black mx-1 select-none">/</span> ';
-        }
-        if (/^[A-Za-z]+(?:'[A-Za-z]+)?$/.test(tok)) {
-          return (
-            '<span class="clickable-word" data-word="' + escapeHtml(tok) + '" data-context="' + escapeHtml(cleanCtx) + '">' +
-              escapeHtml(tok) +
-            '</span>'
-          );
-        }
-        return escapeHtml(tok);
-      }).join('');
+      const enChunks = rawEn.split(/\s*\/\s*/).map(function (s) { return s.trim(); }).filter(Boolean);
+      const koChunks = String(chunkedKoText || '').split(/\s*\/\s*/).map(function (s) { return s.trim(); }).filter(Boolean);
+
+      if (enChunks.length === 0) {
+        return renderWordsInsideText(rawEn, cleanCtx);
+      }
+
+      return enChunks.map(function (enPart, idx) {
+        const koPart = koChunks[idx] || (enChunks.length === 1 ? (naturalKoText || '') : '');
+        const totalCnt = enChunks.length;
+        const stepLabel = totalCnt > 1 ? ((idx + 1) + '/' + totalCnt) : '';
+
+        return (
+          '<span class="chunk-group" ' +
+            'data-chunk-en="' + escapeHtml(enPart) + '" ' +
+            'data-chunk-ko="' + escapeHtml(koPart) + '" ' +
+            'data-chunk-step="' + escapeHtml(stepLabel) + '" ' +
+            'data-full-en="' + escapeHtml(cleanCtx) + '" ' +
+            'data-natural-ko="' + escapeHtml(naturalKoText || '') + '">' +
+            '<span class="chunk-badge-btn" title="이 뭉터기 직독직해 말풍선 보기">💬</span>' +
+            '<span>' + renderWordsInsideText(enPart, cleanCtx) + '</span>' +
+          '</span>'
+        );
+      }).join('<span class="text-emerald-400 font-black mx-0.5 select-none">/</span>');
     }
 
     function positionWordBubble(targetEl) {
@@ -774,8 +844,8 @@
       if (!popover || !targetEl) return;
 
       const rect = targetEl.getBoundingClientRect();
-      const popWidth = popover.offsetWidth || 288;
-      const popHeight = popover.offsetHeight || 165;
+      const popWidth = popover.offsetWidth || 310;
+      const popHeight = popover.offsetHeight || 170;
       const margin = 10;
 
       let showBelow = false;
@@ -791,8 +861,8 @@
       popover.style.top = Math.round(top) + 'px';
       popover.style.left = Math.round(left) + 'px';
 
-      const wordCenter = rect.left + (rect.width / 2);
-      const arrowLeft = Math.max(18, Math.min(wordCenter - left - 6, popWidth - 26));
+      const anchorCenter = rect.left + (rect.width / 2);
+      const arrowLeft = Math.max(18, Math.min(anchorCenter - left - 6, popWidth - 26));
       arrow.style.left = Math.round(arrowLeft) + 'px';
 
       if (showBelow) {
@@ -809,27 +879,32 @@
     function hideWordBubble() {
       const popover = document.getElementById('wordBubblePopover');
       if (popover) popover.classList.add('hidden');
-      if (activeWordEl) {
-        activeWordEl.classList.remove('word-active');
-        activeWordEl = null;
+      if (activeAnchorEl) {
+        activeAnchorEl.classList.remove('word-active', 'chunk-active');
+        activeAnchorEl = null;
       }
     }
 
-    async function openWordBubbleForElement(wordEl) {
-      const word = wordEl.getAttribute('data-word') || '';
-      const contextSentence = wordEl.getAttribute('data-context') || word;
-      if (!word) return;
+    // 1) 의미 뭉터기(청크) 클릭 시 해당 뭉터기 직독직해 말풍선 띄우기
+    async function openChunkBubbleForElement(chunkEl) {
+      const chunkEn = chunkEl.getAttribute('data-chunk-en') || '';
+      const chunkKo = chunkEl.getAttribute('data-chunk-ko') || '';
+      const chunkStep = chunkEl.getAttribute('data-chunk-step') || '';
+      const fullEn = chunkEl.getAttribute('data-full-en') || chunkEn;
+      const naturalKo = chunkEl.getAttribute('data-natural-ko') || '';
+      if (!chunkEn) return;
 
-      if (activeWordEl === wordEl && !document.getElementById('wordBubblePopover').classList.contains('hidden')) {
+      const popover = document.getElementById('wordBubblePopover');
+      if (activeAnchorEl === chunkEl && !popover.classList.contains('hidden')) {
         hideWordBubble();
         return;
       }
 
-      if (activeWordEl) activeWordEl.classList.remove('word-active');
-      activeWordEl = wordEl;
-      activeWordEl.classList.add('word-active');
+      if (activeAnchorEl) activeAnchorEl.classList.remove('word-active', 'chunk-active');
+      activeAnchorEl = chunkEl;
+      chunkEl.classList.add('chunk-active');
 
-      const popover = document.getElementById('wordBubblePopover');
+      const wbBadge = document.getElementById('wbTypeBadge');
       const wbWord = document.getElementById('wbWordText');
       const wbPron = document.getElementById('wbPronText');
       const wbMeaning = document.getElementById('wbMeaningText');
@@ -837,11 +912,141 @@
       const btnNormal = document.getElementById('wbSpeakNormalBtn');
       const btnSlow = document.getElementById('wbSpeakSlowBtn');
 
+      wbBadge.className = 'inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-1';
+      wbBadge.innerText = '🧩 뭉터기 직독직해' + (chunkStep ? ' (' + chunkStep + ')' : '');
+      wbWord.innerText = chunkEn;
+      wbPron.innerText = '';
+      wbNote.classList.add('hidden');
+      wbNote.innerText = '';
+
+      btnNormal.innerHTML = '<span>🔊 이 뭉터기 듣기</span>';
+      btnNormal.onclick = function (e) {
+        e.stopPropagation();
+        replayText(chunkEn, 0.9);
+      };
+      btnSlow.onclick = function (e) {
+        e.stopPropagation();
+        replayText(chunkEn, 0.62);
+      };
+
+      popover.classList.remove('hidden');
+
+      if (chunkKo) {
+        wbMeaning.innerText = chunkKo;
+        if (naturalKo) {
+          wbNote.innerText = '✨ 전체 문장: ' + naturalKo;
+          wbNote.classList.remove('hidden');
+        }
+        positionWordBubble(chunkEl);
+        return;
+      }
+
+      // 이전 기록 등에서 직독직해 조각이 비어 있는 경우 AI로 즉시 보충
+      wbMeaning.innerHTML = '<span class="inline-flex items-center gap-2 text-slate-300"><span class="spinner" style="width:14px;height:14px;border-width:2px;"></span><span>뭉터기 뜻 해석 중...</span></span>';
+      positionWordBubble(chunkEl);
+
+      try {
+        const prompt = `전체 영어 문장: "${fullEn}"
+선택한 영어 뭉터기: "${chunkEn}"
+전체 문장 안에서 위 영어 뭉터기 부분에 해당하는 자연스러운 직독직해 한국어 뜻만 딱 한 줄로 짧게 답해줘. (따옴표나 부가 설명 금지)`;
+        const response = await fetch(getModelUrl(), {
+          method: 'POST',
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await response.json();
+        const koResult = extractGeminiText(data).trim();
+        if (koResult) {
+          chunkEl.setAttribute('data-chunk-ko', koResult);
+        }
+        if (activeAnchorEl === chunkEl) {
+          wbMeaning.innerText = koResult || naturalKo || '해석을 불러오지 못했어요.';
+          if (naturalKo) {
+            wbNote.innerText = '✨ 전체 문장: ' + naturalKo;
+            wbNote.classList.remove('hidden');
+          }
+          positionWordBubble(chunkEl);
+        }
+      } catch (_) {
+        if (activeAnchorEl === chunkEl) {
+          wbMeaning.innerText = naturalKo || '해석을 불러오지 못했어요.';
+          positionWordBubble(chunkEl);
+        }
+      }
+    }
+
+    // 2) 전체 문장 자연스러운 해석 버튼 클릭 시 말풍선으로 띄우기
+    function openFullSentenceBubble(btnEl, fullSentenceEn, chunkedKo, naturalKo) {
+      const popover = document.getElementById('wordBubblePopover');
+      if (activeAnchorEl === btnEl && !popover.classList.contains('hidden')) {
+        hideWordBubble();
+        return;
+      }
+
+      if (activeAnchorEl) activeAnchorEl.classList.remove('word-active', 'chunk-active');
+      activeAnchorEl = btnEl;
+
+      const wbBadge = document.getElementById('wbTypeBadge');
+      const wbWord = document.getElementById('wbWordText');
+      const wbPron = document.getElementById('wbPronText');
+      const wbMeaning = document.getElementById('wbMeaningText');
+      const wbNote = document.getElementById('wbNoteText');
+      const btnNormal = document.getElementById('wbSpeakNormalBtn');
+      const btnSlow = document.getElementById('wbSpeakSlowBtn');
+
+      wbBadge.className = 'inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-teal-500/25 text-teal-200 border border-teal-400/30 mb-1';
+      wbBadge.innerText = '✨ 전체 직독직해 & 우리말 뜻';
+      wbWord.innerText = chunkedKo || fullSentenceEn;
+      wbPron.innerText = '';
+      wbMeaning.innerText = naturalKo || chunkedKo || '해석 정보가 없습니다.';
+      wbNote.classList.add('hidden');
+      wbNote.innerText = '';
+
+      btnNormal.innerHTML = '<span>🔊 전체 문장 듣기</span>';
+      btnNormal.onclick = function (e) {
+        e.stopPropagation();
+        replayText(fullSentenceEn, 0.92);
+      };
+      btnSlow.onclick = function (e) {
+        e.stopPropagation();
+        replayText(fullSentenceEn, 0.65);
+      };
+
+      popover.classList.remove('hidden');
+      positionWordBubble(btnEl);
+    }
+
+    // 3) 개별 영단어 클릭 시 단어 문맥 뜻 말풍선 띄우기
+    async function openWordBubbleForElement(wordEl) {
+      const word = wordEl.getAttribute('data-word') || '';
+      const contextSentence = wordEl.getAttribute('data-context') || word;
+      if (!word) return;
+
+      const popover = document.getElementById('wordBubblePopover');
+      if (activeAnchorEl === wordEl && !popover.classList.contains('hidden')) {
+        hideWordBubble();
+        return;
+      }
+
+      if (activeAnchorEl) activeAnchorEl.classList.remove('word-active', 'chunk-active');
+      activeAnchorEl = wordEl;
+      wordEl.classList.add('word-active');
+
+      const wbBadge = document.getElementById('wbTypeBadge');
+      const wbWord = document.getElementById('wbWordText');
+      const wbPron = document.getElementById('wbPronText');
+      const wbMeaning = document.getElementById('wbMeaningText');
+      const wbNote = document.getElementById('wbNoteText');
+      const btnNormal = document.getElementById('wbSpeakNormalBtn');
+      const btnSlow = document.getElementById('wbSpeakSlowBtn');
+
+      wbBadge.className = 'inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mb-1';
+      wbBadge.innerText = '📘 단어 문맥 사전';
       wbWord.innerText = word;
       wbPron.innerText = '';
       wbNote.classList.add('hidden');
       wbNote.innerText = '';
 
+      btnNormal.innerHTML = '<span>🔊 단어 발음</span>';
       btnNormal.onclick = function (e) {
         e.stopPropagation();
         replayText(word, 0.9);
@@ -901,7 +1106,7 @@
         saveWordToCache(specificKey, wordData);
         saveWordToCache(generalKey, wordData);
 
-        if (activeWordEl === wordEl) {
+        if (activeAnchorEl === wordEl) {
           wbPron.innerText = pron;
           wbMeaning.innerText = meaning;
           if (note) {
@@ -911,7 +1116,7 @@
           positionWordBubble(wordEl);
         }
       } catch (err) {
-        if (activeWordEl === wordEl) {
+        if (activeAnchorEl === wordEl) {
           wbMeaning.innerText = '뜻을 불러오지 못했어요. 발음 듣기는 바로 가능해요!';
           positionWordBubble(wordEl);
         }
@@ -1379,7 +1584,6 @@
       });
     }
 
-    // 중복되는 노란색 원문 카드 없이 AI 코칭 카드 1장씩만 깔끔하게 렌더링
     function renderFeedForCurrentPart() {
       hideWordBubble();
       if (window.speechSynthesis) window.speechSynthesis.cancel();
@@ -1523,6 +1727,7 @@
       const micBtn = document.getElementById('micBtn');
       micBtn.addEventListener('click', toggleRecording);
 
+      // 클릭 이벤트 위임: 1순위 개별 영단어 클릭 -> 단어 말풍선 / 2순위 뭉터기(💬 또는 박스 여백) 클릭 -> 뭉터기 직독직해 말풍선
       document.addEventListener('click', function (e) {
         const wordSpan = e.target.closest('.clickable-word');
         if (wordSpan) {
@@ -1531,6 +1736,20 @@
           openWordBubbleForElement(wordSpan);
           return;
         }
+
+        const chunkSpan = e.target.closest('.chunk-group');
+        if (chunkSpan) {
+          e.preventDefault();
+          e.stopPropagation();
+          openChunkBubbleForElement(chunkSpan);
+          return;
+        }
+
+        const fullBubbleBtn = e.target.closest('.btn-full-ko-bubble');
+        if (fullBubbleBtn) {
+          return;
+        }
+
         const insidePopover = e.target.closest('#wordBubblePopover');
         if (!insidePopover) {
           hideWordBubble();
@@ -1771,8 +1990,8 @@
       card.className = 'bg-white rounded-2xl p-5 shadow-xs border-t-4 border-emerald-400 animate-slide-down';
 
       const subMsg = existingCount > 0
-        ? '이 책에서 공부한 <strong>' + existingCount + '개의 문장 기록</strong>이 불러와졌어! <strong>문장 속 모르는 영단어를 콕 누르면 말풍선으로 뜻과 발음</strong>을 바로 볼 수 있고, 아래 마이크로 새 문장도 이어서 읽을 수 있어.'
-        : '지금 공부할 부분은 <strong>' + escapeHtml(formatBookMetaLine(currentBookMeta)) + '</strong>이야! 막히는 문장을 아래 <strong>🎤 마이크</strong>를 누르고 읽어줘. 분석된 문장 속 단어를 클릭하면 뜻·발음 말풍선도 열린단다!';
+        ? '이 책에서 공부한 <strong>' + existingCount + '개의 문장 기록</strong>이 불러와졌어! 각 뭉터기의 <strong>💬 버튼을 누르면 직독직해 말풍선</strong>이 뜨고, <strong>개별 단어를 누르면 단어 뜻 말풍선</strong>이 열린단다.'
+        : '지금 공부할 부분은 <strong>' + escapeHtml(formatBookMetaLine(currentBookMeta)) + '</strong>이야! 아래 <strong>🎤 마이크</strong>로 문장을 읽으면 의미 뭉터기마다 <strong>💬 직독직해 말풍선</strong>이 만들어져!';
 
       card.innerHTML =
         '<div class="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-emerald-600 mb-1.5">' +
@@ -1966,7 +2185,6 @@
       };
     }
 
-    // 전송 시 영어 문장은 중복 원문 버블을 만들지 않고 로딩 후 단일 분석 카드로 바로 전환
     async function submitReadingText() {
       if (CURRENT_HEARTS <= 0) return;
       hideWordBubble();
@@ -1988,7 +2206,6 @@
       const feed = document.getElementById('readingFeed');
       const isQuestion = isKoreanQuestionInput(userText);
 
-      // 한글 질문일 때만 '내 질문' 카드를 표시
       if (isQuestion) {
         const qCard = document.createElement('div');
         qCard.className = 'bg-amber-50/90 border-t-4 border-amber-400 rounded-2xl p-4 sm:p-5 shadow-xs animate-slide-down';
@@ -2008,7 +2225,7 @@
       loadingCard.innerHTML =
         '<span class="spinner shrink-0"></span>' +
         '<div class="min-w-0">' +
-          '<div>AI 리딩 코치가 문장을 분석하고 있어요...</div>' +
+          '<div>AI 리딩 코치가 의미 뭉터기를 나누고 있어요...</div>' +
           (!isQuestion ? '<div class="text-xs text-slate-400 font-medium truncate mt-0.5">"' + escapeHtml(userText) + '"</div>' : '') +
         '</div>';
       feed.appendChild(loadingCard);
@@ -2032,14 +2249,14 @@ ${sentence}
 
 아래 태그 양식을 정확히 지켜서 출력해 줘. (다른 인사말 없이 태그만 출력)
 - 만약 음성인식 발음 오차로 문맥상 어색한 단어가 적혔다면(책 제목·작가·챕터 배경 참고) [CORRECTED]에 원래 문장을 복원하고 [PRON_TIP]에 친절한 한국어 1문장으로 알려줘. 어색한 곳이 없으면 [CORRECTED]에 원문을 그대로 적고 [PRON_TIP]에는 없음 이라고만 적어줘.
-- [CHUNK_EN]에는 학생이 영어 어순 그대로 끊어 읽기 좋게 의미 덩어리마다 / 슬래시를 넣어줘.
-- [CHUNK_KO]에는 위 슬래시(/) 순서와 똑같이 1:1로 대응하는 한국어 직독직해를 적어줘.
+- [CHUNK_EN]에는 학생이 영어 어순 그대로 끊어 읽기 좋게 의미 뭉터리마다 / 슬래시를 넣어줘.
+- [CHUNK_KO]에는 반드시 위 [CHUNK_EN]의 슬래시(/) 개수와 정확히 똑같은 개수로 1:1 대응하는 한국어 직독직해 뭉터기를 적어줘! (뭉터기를 누르면 말풍선으로 각 조각 뜻이 뜰 거야)
 - [VOCAB] 아래에는 이 문장의 핵심 영단어·숙어·다의어를 2~5개 골라 '단어 | 문맥 속 뜻 | 쉬운 설명' 형식으로 한 줄에 하나씩 적어줘.
 
 [CORRECTED]: 자연스러운 영어 문장
 [PRON_TIP]: 없음
 [CHUNK_EN]: Meaning chunk 1 / meaning chunk 2 / meaning chunk 3.
-[CHUNK_KO]: 의미 덩어리 1 / 의미 덩어리 2 / 의미 덩어리 3
+[CHUNK_KO]: 의미 뭉터기 1 / 의미 뭉터기 2 / 의미 뭉터기 3
 [NATURAL_KO]: 문장 전체의 자연스러운 우리말 해석
 [GRAMMAR]: 이 문장을 이해할 때 가장 도움이 되는 구문·어순 팁 한국어 1~2문장
 [VOCAB]:
@@ -2074,14 +2291,16 @@ ${sentence}
       feed.scrollTop = feed.scrollHeight;
     }
 
-    // 단일 통합 카드 (상단에 날짜·챕터·페이지 메타 배지 포함)
+    // 아래로 박스가 열리는 대신, 각 의미 뭉터기와 전체 해석 모두 말풍선 팝오버로 띄우는 카드
     function renderReadingCoachCard(originalInput, info, skipAutoSpeak, metaBadgeText) {
       const feed = document.getElementById('readingFeed');
       const targetSentence = info.correctedSentence || originalInput;
       const chunkedEn = info.chunkedEn || targetSentence;
+      const chunkedKo = info.chunkedKo || '';
+      const naturalKo = info.naturalKo || '';
       const vList = Array.isArray(info.vocabTips) ? info.vocabTips : [];
 
-      const clickableChunkHtml = buildClickableSentenceHtml(chunkedEn, targetSentence, vList);
+      const interactiveChunksHtml = buildInteractiveChunksHtml(chunkedEn, chunkedKo, targetSentence, naturalKo, vList);
       const badgeLabel = metaBadgeText || formatPartLabel(currentBookMeta.chapter, currentBookMeta.page);
 
       const card = document.createElement('div');
@@ -2119,26 +2338,22 @@ ${sentence}
       card.innerHTML =
         '<div class="flex flex-wrap items-center justify-between gap-1.5">' +
           '<div class="flex items-center gap-2">' +
-            '<span class="text-xs font-extrabold text-emerald-700">📖 읽은 문장 &amp; 끊어 읽기</span>' +
+            '<span class="text-xs font-extrabold text-emerald-700">📖 끊어 읽기 뭉터기</span>' +
             '<span class="text-[11px] font-bold text-slate-400">' + escapeHtml(badgeLabel) + '</span>' +
           '</div>' +
-          '<span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">👆 단어 클릭 시 뜻·발음 말풍선</span>' +
+          '<span class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200/80 px-2.5 py-0.5 rounded-full">💬 뭉터기 클릭=직독직해 말풍선 · 단어 클릭=단어 말풍선</span>' +
         '</div>' +
         pronBannerHtml +
-        '<div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-lg sm:text-xl font-extrabold text-slate-800 leading-loose word-keep">' +
-          clickableChunkHtml +
+        '<div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 text-base sm:text-xl font-extrabold text-slate-800 leading-relaxed flex flex-wrap items-center">' +
+          interactiveChunksHtml +
         '</div>' +
-        '<div class="flex flex-wrap items-center justify-between gap-2 pt-1">' +
+        '<div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">' +
           '<div class="flex flex-wrap items-center gap-2">' +
-            '<button type="button" class="btn-listen px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-extrabold transition-colors flex items-center gap-1.5">🔊 <span>문장 듣기</span></button>' +
-            '<button type="button" class="btn-turtle px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-extrabold transition-colors flex items-center gap-1.5">🐢 <span>느리게 듣기</span></button>' +
-            '<button type="button" class="btn-toggle-ko px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-extrabold transition-colors flex items-center gap-1.5">👁️ <span>직독직해 보기</span></button>' +
+            '<button type="button" class="btn-listen px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-extrabold transition-colors flex items-center gap-1.5">🔊 <span>전체 듣기</span></button>' +
+            '<button type="button" class="btn-turtle px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-extrabold transition-colors flex items-center gap-1.5">🐢 <span>느리게</span></button>' +
+            '<button type="button" class="btn-full-ko-bubble px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs sm:text-sm font-extrabold transition-colors flex items-center gap-1.5">💬 <span>전체 해석 말풍선</span></button>' +
           '</div>' +
           '<button type="button" class="btn-toggle-tips px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-extrabold shadow-xs transition-colors flex items-center gap-1.5">💡 <span>단어·구문 팁' + (vList.length ? ' (' + vList.length + ')' : '') + '</span></button>' +
-        '</div>' +
-        '<div class="ko-box hidden bg-amber-50/70 border border-dashed border-amber-300 rounded-2xl p-4 space-y-2 text-sm animate-slide-down">' +
-          (info.chunkedKo ? '<div><span class="text-xs font-extrabold text-amber-700 block mb-0.5">🧩 어순 그대로 직독직해</span><p class="font-bold text-slate-800 leading-relaxed">' + escapeHtml(info.chunkedKo) + '</p></div>' : '') +
-          '<div class="' + (info.chunkedKo ? 'pt-2 border-t border-amber-200/70' : '') + '"><span class="text-xs font-extrabold text-slate-500 block mb-0.5">✨ 자연스러운 해석</span><p class="text-slate-700 leading-relaxed">' + escapeHtml(info.naturalKo || '') + '</p></div>' +
         '</div>' +
         '<div class="tips-box hidden bg-emerald-50/60 border border-dashed border-emerald-300 rounded-2xl p-4 space-y-3 animate-slide-down">' +
           (info.grammarPoint ? '<div class="text-xs sm:text-sm text-slate-700 bg-white p-3 rounded-xl border border-emerald-100"><strong>📌 구문 포인트:</strong> ' + escapeHtml(info.grammarPoint) + '</div>' : '') +
@@ -2152,6 +2367,12 @@ ${sentence}
         replayText(targetSentence, 0.65);
       };
 
+      const fullBubbleBtn = card.querySelector('.btn-full-ko-bubble');
+      fullBubbleBtn.onclick = function (e) {
+        e.stopPropagation();
+        openFullSentenceBubble(fullBubbleBtn, targetSentence, chunkedKo, naturalKo);
+      };
+
       card.querySelectorAll('.vocab-mini-tts').forEach(function (b) {
         b.onclick = function (e) {
           e.stopPropagation();
@@ -2159,17 +2380,10 @@ ${sentence}
         };
       });
 
-      const koBtn = card.querySelector('.btn-toggle-ko');
-      const koBox = card.querySelector('.ko-box');
-      koBtn.onclick = function () {
-        const isHidden = koBox.classList.toggle('hidden');
-        koBtn.innerHTML = isHidden ? '👁️ <span>직독직해 보기</span>' : '🙈 <span>직독직해 숨기기</span>';
-        feed.scrollTop = feed.scrollHeight;
-      };
-
       const tipsBtn = card.querySelector('.btn-toggle-tips');
       const tipsBox = card.querySelector('.tips-box');
       tipsBtn.onclick = function () {
+        hideWordBubble();
         const isHidden = tipsBox.classList.toggle('hidden');
         tipsBtn.innerHTML = isHidden
           ? '💡 <span>단어·구문 팁' + (vList.length ? ' (' + vList.length + ')' : '') + '</span>'
@@ -2269,6 +2483,7 @@ ${contextLine}학생의 질문: "${questionText}"
         bookMeta: Object.assign({}, currentBookMeta),
         sentence: sentence,
         chunkedEn: info.chunkedEn || sentence,
+        chunkedKo: info.chunkedKo || '',
         naturalKo: info.naturalKo || '',
         vocabSummary: vocabSummary
       });
@@ -2307,15 +2522,16 @@ ${contextLine}학생의 질문: "${questionText}"
 
           (allNotes[date] || []).forEach(function (note) {
             const card = document.createElement('div');
-            card.className = 'bg-white p-4 rounded-xl border-l-4 border-emerald-400 shadow-2xs space-y-1.5';
+            card.className = 'bg-white p-4 rounded-xl border-l-4 border-emerald-400 shadow-2xs space-y-2';
             const rawSent = note.chunkedEn || note.sentence;
             card.innerHTML =
               '<div class="flex items-center justify-between gap-2">' +
                 '<span class="text-[11px] font-bold text-slate-400 truncate">📖 ' + escapeHtml(note.book || '영어 독서') + '</span>' +
                 '<button type="button" class="note-tts text-xs font-bold text-emerald-600 hover:underline shrink-0">🔊 듣기</button>' +
               '</div>' +
-              '<div class="text-sm font-extrabold text-slate-800 leading-relaxed">' + buildClickableSentenceHtml(rawSent, note.sentence, []) + '</div>' +
-              '<div class="text-xs text-slate-600">' + escapeHtml(note.naturalKo) + '</div>' +
+              '<div class="text-sm font-extrabold text-slate-800 leading-relaxed flex flex-wrap items-center">' +
+                buildInteractiveChunksHtml(rawSent, note.chunkedKo || '', note.sentence, note.naturalKo || '', []) +
+              '</div>' +
               (note.vocabSummary ? '<div class="text-xs font-bold text-emerald-700 pt-1">💡 ' + escapeHtml(note.vocabSummary) + '</div>' : '');
 
             card.querySelector('.note-tts').onclick = function () {
