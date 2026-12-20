@@ -14,7 +14,7 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 
   <style>
     html, body {
@@ -30,6 +30,12 @@
 
     .app-icon {
       border-radius: 22.5%;
+    }
+
+    /* 영문 문장 전용 가독성 클래스 */
+    .en-reading-font {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.01em;
     }
 
     /* 마이크 녹음 파동 애니메이션 */
@@ -75,28 +81,39 @@
       border-top-color: #f59e0b !important;
     }
 
+    /* 중복 문장 감지 시 기존 카드 반짝임 하이라이트 효과 */
+    @keyframes duplicateFlash {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); transform: scale(1); background-color: #ecfdf5; }
+      35% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.28); transform: scale(1.012); background-color: #d1fae5; }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); transform: scale(1); background-color: #ffffff; }
+    }
+    .coach-card-duplicate-flash {
+      animation: duplicateFlash 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+      border-top-color: #10b981 !important;
+    }
+
     /* 의미 뭉터기(청크) 클릭 버튼 스타일 */
     .chunk-group {
       display: inline-flex;
       align-items: center;
-      padding: 5px 11px;
-      margin: 3px 2px;
+      padding: 6px 13px;
+      margin: 4px 3px;
       border-radius: 14px;
       background-color: #ffffff;
-      border: 1.5px solid #d1fae5;
-      box-shadow: 0 1px 2px rgba(16, 185, 129, 0.06);
+      border: 1.5px solid #cdeee0;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
       cursor: pointer;
       transition: all 0.16s ease;
     }
     .chunk-group:hover {
-      border-color: #34d399;
+      border-color: #10b981;
       background-color: #ecfdf5;
       transform: translateY(-1px);
     }
     .chunk-group.chunk-active {
       border-color: #f59e0b;
       background-color: #fffbeb;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.18);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
     }
 
     /* 왼손 모드 지원 */
@@ -143,6 +160,18 @@
 <body class="antialiased selection:bg-emerald-500 selection:text-white">
 
   <!-- ============================================================ -->
+  <!-- 상단 플로팅 토스트 알림 (중복 문장 안내 등)                  -->
+  <!-- ============================================================ -->
+  <div
+    id="appToastBanner"
+    class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white text-xs sm:text-sm font-bold shadow-xl border border-emerald-400/40 flex items-center gap-2 animate-slide-down pointer-events-none"
+    role="status"
+  >
+    <span id="appToastIcon">♻️</span>
+    <span id="appToastText" class="word-keep">이미 공부한 문장이에요!</span>
+  </div>
+
+  <!-- ============================================================ -->
   <!-- 뭉터기 직독직해 & 전체해석 전용 말풍선 팝오버                 -->
   <!-- ============================================================ -->
   <div
@@ -156,8 +185,8 @@
     <div class="relative z-10 space-y-2.5">
       <div class="flex items-start justify-between gap-2">
         <div class="min-w-0 flex-1">
-          <span id="cbTypeBadge" class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-1">🧩 뭉터기 직독직해</span>
-          <div id="cbChunkEnText" class="text-sm sm:text-base font-extrabold text-emerald-300 leading-snug word-keep">chunk</div>
+          <span id="cbTypeBadge" class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-1">🧩 뭉터기 직독직해</span>
+          <div id="cbChunkEnText" class="en-reading-font text-base sm:text-lg font-extrabold text-emerald-300 leading-snug word-keep">chunk</div>
         </div>
         <button
           type="button"
@@ -169,9 +198,9 @@
         </button>
       </div>
 
-      <div class="bg-slate-800/95 rounded-xl px-3.5 py-2.5 text-sm leading-relaxed border border-slate-700/70">
-        <div id="cbMeaningText" class="font-extrabold text-amber-200 word-keep">뜻 불러오는 중...</div>
-        <div id="cbFullNoteText" class="text-xs text-slate-300 mt-1.5 pt-1.5 border-t border-slate-700/80 hidden word-keep"></div>
+      <div class="bg-slate-800/95 rounded-xl px-3.5 py-3 text-sm sm:text-[15px] leading-relaxed border border-slate-700/70">
+        <div id="cbMeaningText" class="font-bold text-amber-200 word-keep">뜻 불러오는 중...</div>
+        <div id="cbFullNoteText" class="text-xs font-normal text-slate-300 mt-2 pt-2 border-t border-slate-700/80 hidden word-keep"></div>
       </div>
 
       <div class="flex items-center gap-2 pt-0.5">
@@ -185,7 +214,7 @@
         <button
           type="button"
           id="cbSpeakSlowBtn"
-          class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 font-extrabold text-xs flex items-center justify-center gap-1 transition-colors"
+          class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 font-bold text-xs flex items-center justify-center gap-1 transition-colors"
           title="느리게 발음 듣기"
         >
           <span>🐢 느리게</span>
@@ -204,8 +233,8 @@
         <div class="flex items-center gap-3">
           <img src="/images/sulsulsul_icon.png" alt="술술술 리딩" class="w-11 h-11 app-icon bg-white/15 object-contain p-0.5 shadow-md">
           <div>
-            <h2 class="text-lg font-extrabold leading-tight">술술술 리딩 설정</h2>
-            <p class="text-xs text-emerald-100">목소리·마이크·노트 관리</p>
+            <h2 class="text-lg font-black tracking-tight leading-tight">술술술 리딩 설정</h2>
+            <p class="text-[11px] font-medium text-emerald-100 mt-0.5">목소리·마이크·노트 관리</p>
           </div>
         </div>
         <button onclick="closeMenu()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-sm font-bold">✕</button>
@@ -217,26 +246,26 @@
 
     <div class="p-5 flex-1 overflow-y-auto custom-scroll space-y-6">
       <div class="border-b border-slate-100 pb-5">
-        <div class="text-xs font-extrabold text-slate-400 uppercase mb-2">👤 내 프로필 (이름)</div>
+        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">👤 내 프로필 (이름)</div>
         <input type="text" id="menuProfileName" placeholder="영어 이름 입력" onblur="saveProfileName()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-100 focus:border-emerald-400 bg-emerald-50/30 text-sm font-bold outline-none transition-all">
       </div>
 
       <!-- 음성 인식 엔진(일반 vs 고급) 선택 -->
       <div class="border-b border-slate-100 pb-5">
-        <div class="text-xs font-extrabold text-slate-400 uppercase mb-2">🎙️ 음성 인식 마이크 모드</div>
+        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">🎙️ 음성 인식 마이크 모드</div>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" id="drawerSttBrowser" onclick="selectSttMode('browser')" class="py-2.5 px-2.5 rounded-xl text-xs font-bold border-2 transition-all text-center">
-            ⚡ 일반 (무료)<br><span class="text-[10px] font-medium opacity-75">브라우저 기본</span>
+            ⚡ 일반 (무료)<br><span class="text-[10px] font-normal opacity-75">브라우저 기본</span>
           </button>
           <button type="button" id="drawerSttWhisper" onclick="selectSttMode('whisper')" class="py-2.5 px-2.5 rounded-xl text-xs font-bold border-2 transition-all text-center">
-            🎯 고급 (AI)<br><span class="text-[10px] font-medium opacity-75">OpenAI 정밀</span>
+            🎯 고급 (AI)<br><span class="text-[10px] font-normal opacity-75">OpenAI 정밀</span>
           </button>
         </div>
-        <p id="drawerSttHelpText" class="text-[11px] text-slate-500 mt-2 leading-snug word-keep"></p>
+        <p id="drawerSttHelpText" class="text-[11px] font-normal text-slate-500 mt-2 leading-snug word-keep"></p>
       </div>
 
       <div class="border-b border-slate-100 pb-5">
-        <div class="text-xs font-extrabold text-slate-400 uppercase mb-2.5">🖐️ 마이크 버튼 위치</div>
+        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5">🖐️ 마이크 버튼 위치</div>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" id="btnHandLeft" onclick="selectHandMode('left')" class="hand-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 transition-all">✋ 왼손 (좌측)</button>
           <button type="button" id="btnHandRight" onclick="selectHandMode('right')" class="hand-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 transition-all">🤚 오른손 (우측)</button>
@@ -244,7 +273,7 @@
       </div>
 
       <div class="border-b border-slate-100 pb-5">
-        <div class="text-xs font-extrabold text-slate-400 uppercase mb-2.5">🗣️ 원어민 발음 목소리</div>
+        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5">🗣️ 원어민 발음 목소리</div>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" data-voice="female" onclick="selectVoice('female', this)" class="voice-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 transition-all">👩 성인 여자</button>
           <button type="button" data-voice="male" onclick="selectVoice('male', this)" class="voice-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 transition-all">👨 성인 남자</button>
@@ -254,30 +283,30 @@
       </div>
 
       <div class="border-b border-slate-100 pb-5">
-        <div class="text-xs font-extrabold text-slate-400 uppercase mb-2.5">📚 전체 독서 기록</div>
-        <button type="button" onclick="openNoteSection()" class="w-full py-3 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-extrabold text-sm flex items-center justify-between transition-colors mb-2.5">
+        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5">📚 전체 독서 기록</div>
+        <button type="button" onclick="openNoteSection()" class="w-full py-3 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm flex items-center justify-between transition-colors mb-2.5">
           <span>📝 일자별 전체 리딩 노트</span>
           <span>→</span>
         </button>
-        <div class="flex items-center justify-between bg-slate-100 px-4 py-3 rounded-xl text-xs font-bold">
+        <div class="flex items-center justify-between bg-slate-100 px-4 py-3 rounded-xl text-xs font-medium">
           <span class="text-slate-600">오늘 남은 리딩 하트 ❤️</span>
           <span id="drawerHeartStatus" class="text-emerald-700 font-extrabold">30 / 30</span>
         </div>
       </div>
 
       <div>
-        <div class="text-xs font-extrabold text-slate-400 uppercase mb-2.5">⚙️ 시스템 설정</div>
-        <button type="button" onclick="openApiSetupForEdit()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs text-left mb-2 transition-colors">
+        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5">⚙️ 시스템 설정</div>
+        <button type="button" onclick="openApiSetupForEdit()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs text-left mb-2 transition-colors">
           🔑 API 키 / 이용권 변경하기
         </button>
-        <button type="button" onclick="resetSulData()" class="w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs text-left transition-colors">
+        <button type="button" onclick="resetSulData()" class="w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-medium text-xs text-left transition-colors">
           ⚠️ 술술술 리딩 기록 초기화
         </button>
       </div>
     </div>
 
-    <div class="px-5 py-3.5 border-t border-slate-100 text-center text-[11px] font-bold text-slate-400 bg-slate-50/60">
-      <span class="app-version-label">v1.7.0</span> | Nonene Sulsulsul Reading
+    <div class="px-5 py-3.5 border-t border-slate-100 text-center text-[11px] font-medium text-slate-400 bg-slate-50/60">
+      <span class="app-version-label">v1.7.3</span> | Nonene Sulsulsul Reading
     </div>
   </aside>
 
@@ -296,43 +325,43 @@
           <a href="/" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-full transition-colors">
             ← 노느니에듀테크 홈
           </a>
-          <span class="text-xs font-bold text-slate-400">초기 1회 설정</span>
+          <span class="text-[11px] font-medium text-slate-400">초기 1회 설정</span>
         </div>
 
         <div class="text-center mb-7">
           <img src="/images/sulsulsul_icon.png" alt="술술술 리딩 아이콘" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto app-icon shadow-lg shadow-emerald-500/15 mb-4 object-contain">
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight">술술술 리딩 시작하기</h1>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1.5 word-keep">
+          <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">노느니 술술술 리딩</h1>
+          <p class="text-xs sm:text-sm font-normal text-slate-500 mt-2 word-keep leading-relaxed">
             무료 브라우저 마이크(일반)와 OpenAI 정밀 마이크(고급)를 자유롭게 전환하며 영어책을 읽어보세요!
           </p>
         </div>
 
         <div class="space-y-4">
           <div>
-            <label class="block text-xs font-extrabold text-slate-600 mb-1.5">👤 학생 이름 (영어 또는 한글)</label>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">👤 학생 이름 (영어 또는 한글)</label>
             <input type="text" id="studentNameInput" placeholder="예: Alex 또는 지민" class="w-full px-4 py-3.5 rounded-2xl border-2 border-emerald-100 focus:border-emerald-400 bg-emerald-50/20 text-sm font-bold outline-none transition-all">
           </div>
 
           <div>
-            <label class="block text-xs font-extrabold text-slate-600 mb-1.5">🔑 구글 Gemini API 키 <span class="font-normal text-slate-400">(필수 · 뭉터기 직독직해용)</span></label>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">🔑 구글 Gemini API 키 <span class="font-normal text-slate-400">(필수 · 뭉터기 직독직해용)</span></label>
             <input type="password" id="apiKeyInput" placeholder="AIzaSy... 키를 입력하세요" class="w-full px-4 py-3.5 rounded-2xl border-2 border-emerald-100 focus:border-emerald-400 bg-emerald-50/20 text-sm outline-none transition-all">
           </div>
 
           <div>
-            <label class="block text-xs font-extrabold text-slate-600 mb-1.5">🎯 OpenAI API 키 <span class="font-normal text-slate-400">(선택 · 고급 AI 마이크용 / 비워두면 무료 마이크 사용)</span></label>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">🎯 OpenAI API 키 <span class="font-normal text-slate-400">(선택 · 고급 AI 마이크용 / 비워두면 무료 마이크 사용)</span></label>
             <input type="password" id="openAiKeyInput" placeholder="sk-... (없어도 무료 브라우저 마이크로 음성 인식 가능!)" class="w-full px-4 py-3.5 rounded-2xl border-2 border-emerald-100 focus:border-emerald-400 bg-emerald-50/20 text-sm outline-none transition-all">
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-extrabold text-slate-600 mb-1.5">🎙️ 기본 마이크 모드</label>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">🎙️ 기본 마이크 모드</label>
               <select id="step0SttModeSelect" class="w-full px-3.5 py-3.5 rounded-2xl border-2 border-emerald-100 focus:border-emerald-400 bg-emerald-50/20 text-xs sm:text-sm font-bold outline-none transition-all">
                 <option value="browser">⚡ 일반 (브라우저 무료 STT)</option>
                 <option value="whisper">🎯 고급 (OpenAI 정밀 STT)</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-extrabold text-slate-600 mb-1.5">💳 하루 리딩 하트</label>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">💳 하루 리딩 하트</label>
               <select id="planSelect" class="w-full px-3.5 py-3.5 rounded-2xl border-2 border-emerald-100 focus:border-emerald-400 bg-emerald-50/20 text-xs sm:text-sm font-bold outline-none transition-all">
                 <option value="30">베이직 (하루 30문장)</option>
                 <option value="60">스탠다드 (하루 60문장)</option>
@@ -347,8 +376,8 @@
         </div>
       </div>
 
-      <footer class="pt-5 pb-1 text-center text-xs font-bold text-slate-400 shrink-0">
-        <span class="app-version-label">v1.7.0</span> | 노느니 술술술 리딩 (AI Reading Coach)
+      <footer class="pt-5 pb-1 text-center text-[11px] font-medium text-slate-400 shrink-0">
+        <span class="app-version-label">v1.7.3</span> | 노느니 술술술 리딩 (AI Reading Coach)
       </footer>
     </section>
 
@@ -358,27 +387,24 @@
     <section id="workspaceSection" class="hidden flex-1 overflow-hidden flex-col py-2.5 sm:py-4">
 
       <!-- 상단 공통 헤더 -->
-      <header class="flex items-center justify-between pb-3 mb-3 border-b border-emerald-100/90 shrink-0 gap-2">
-        <div class="flex items-center gap-2 min-w-0">
-          <button type="button" onclick="openMenu()" class="w-10 h-10 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-100 flex items-center justify-center text-lg shrink-0 shadow-2xs" title="목소리 및 시스템 설정">☰</button>
+      <header class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-emerald-100 shrink-0 gap-2">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <button type="button" onclick="openMenu()" class="w-10 h-10 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200/80 flex items-center justify-center text-lg text-slate-700 shrink-0 shadow-2xs transition-colors" title="목소리 및 시스템 설정">☰</button>
 
-          <button type="button" onclick="openBookSidebar()" class="lg:hidden px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs shrink-0">
-            <span>📚 내 책장</span>
+          <button type="button" onclick="openBookSidebar()" class="lg:hidden px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs shrink-0">
+            <span>📚 책장</span>
             <span id="mobileBookCountBadge" class="px-1.5 py-0.2 rounded-full bg-white/20 text-[10px]">0</span>
           </button>
 
-          <a href="/" title="노느니에듀테크 메인 홈페이지" class="hidden sm:flex items-center gap-2.5 ml-1 group">
-            <img src="/images/sulsulsul_icon.png" alt="로고" class="w-9 h-9 app-icon shadow-2xs object-contain group-hover:scale-105 transition-transform">
-            <div class="min-w-0">
-              <h1 class="text-sm sm:text-base font-extrabold text-slate-800 leading-tight truncate">노느니 술술술 리딩</h1>
-              <p class="text-[11px] text-emerald-600 font-bold hidden md:block">뭉터기 클릭=직독직해 말풍선 · [⚡일반 무료 / 🎯고급 AI] 듀얼 마이크 지원!</p>
-            </div>
+          <a href="/" title="노느니에듀테크 메인 홈페이지" class="flex items-center gap-2.5 sm:gap-3 ml-0.5 sm:ml-1 group min-w-0">
+            <img src="/images/sulsulsul_icon.png" alt="로고" class="w-9 h-9 sm:w-11 sm:h-11 app-icon shadow-sm object-contain shrink-0 group-hover:scale-105 transition-transform">
+            <h1 class="text-lg sm:text-2xl font-black text-slate-900 tracking-tight truncate">노느니 술술술 리딩</h1>
           </a>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
-          <span id="heartStatus" class="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-extrabold">❤️ 30 / 30</span>
-          <button type="button" onclick="openNoteSection()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold transition-colors flex items-center gap-1">
+          <span id="heartStatus" class="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200/80 text-rose-600 text-xs font-bold">❤️ 30 / 30</span>
+          <button type="button" onclick="openNoteSection()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 text-slate-700 hover:text-emerald-800 text-xs font-bold transition-colors flex items-center gap-1 shadow-2xs">
             <span>📝</span>
             <span class="hidden sm:inline">전체 노트</span>
           </button>
@@ -395,12 +421,12 @@
           id="bookLibrarySidebar"
           class="fixed lg:static top-0 left-0 z-40 lg:z-auto h-full w-76 sm:w-80 lg:w-76 xl:w-80 max-w-[86vw] bg-white rounded-none lg:rounded-3xl border-r lg:border border-emerald-100 shadow-2xl lg:shadow-sm flex flex-col shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-300"
         >
-          <div class="p-4 border-b border-emerald-100/80 flex flex-col gap-3">
+          <div class="p-4 border-b border-slate-100 flex flex-col gap-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="text-base">📚</span>
-                <h2 class="text-sm font-extrabold text-slate-800">공부했던 책 목록</h2>
-                <span id="sidebarBookCount" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">0권</span>
+                <h2 class="text-[15px] font-extrabold text-slate-900 tracking-tight">공부했던 책 목록</h2>
+                <span id="sidebarBookCount" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-[11px] font-bold">0권</span>
               </div>
               <button type="button" onclick="closeBookSidebar()" class="lg:hidden w-7 h-7 rounded-lg bg-slate-100 text-slate-500 text-xs font-bold">✕</button>
             </div>
@@ -408,7 +434,7 @@
             <button
               type="button"
               onclick="openNewBookForm()"
-              class="w-full py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white text-xs font-extrabold shadow-sm shadow-emerald-500/20 flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]"
+              class="w-full py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white text-xs font-bold shadow-sm shadow-emerald-500/20 flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]"
             >
               <span>➕ 새로운 책·지문 시작하기</span>
             </button>
@@ -416,8 +442,8 @@
 
           <div id="studiedBooksList" class="flex-1 overflow-y-auto custom-scroll p-3 space-y-2.5"></div>
 
-          <div class="px-4 py-2.5 border-t border-slate-100 text-center text-[11px] font-bold text-slate-400 bg-slate-50/50 lg:rounded-b-3xl">
-            <span class="app-version-label">v1.7.0</span> | 술술술 리딩
+          <div class="px-4 py-2.5 border-t border-slate-100 text-center text-[11px] font-normal text-slate-400 bg-slate-50/50 lg:rounded-b-3xl">
+            <span class="app-version-label">v1.7.3</span> | 술술술 리딩
           </div>
         </aside>
 
@@ -433,75 +459,75 @@
               <div class="xl:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-lg shadow-emerald-900/5 border border-emerald-100 flex flex-col justify-between">
                 <div>
                   <div class="flex items-center justify-between gap-2 mb-3">
-                    <span id="setupModeBadge" class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">📖 새 독서 시작</span>
-                    <button type="button" id="btnCancelSetupToActive" onclick="returnToActiveReading()" class="hidden text-xs font-bold text-slate-400 hover:text-slate-700">돌아가기 ✕</button>
+                    <span id="setupModeBadge" class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">📖 새 독서 시작</span>
+                    <button type="button" id="btnCancelSetupToActive" onclick="returnToActiveReading()" class="hidden text-xs font-medium text-slate-400 hover:text-slate-700">돌아가기 ✕</button>
                   </div>
 
-                  <h2 id="setupTitleHeading" class="text-xl sm:text-2xl font-extrabold text-slate-800 mb-1.5 word-keep">
+                  <h2 id="setupTitleHeading" class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-2 word-keep">
                     오늘 공부할 영어책 정보를 적어주세요
                   </h2>
-                  <p id="setupDescText" class="text-xs sm:text-sm text-slate-500 mb-4 word-keep">
+                  <p id="setupDescText" class="text-xs sm:text-sm font-normal text-slate-500 mb-5 leading-relaxed word-keep">
                     같은 책 제목이면 내일이나 다음 주에 다시 읽어도 왼쪽 목록에서 자동으로 하나의 책에 차곡차곡 합쳐집니다!
                   </p>
 
                   <div id="presetChipsWrap" class="flex flex-wrap gap-1.5 mb-5">
-                    <button type="button" onclick="pickBookPreset('영어 동화 / 리더스북', '')" class="px-3 py-1.5 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-xs font-bold text-slate-700 hover:text-emerald-800 transition-all">📗 동화·리더스북</button>
-                    <button type="button" onclick="pickBookPreset('영어 원서 소설', '')" class="px-3 py-1.5 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-xs font-bold text-slate-700 hover:text-emerald-800 transition-all">📘 챕터북·원서</button>
-                    <button type="button" onclick="pickBookPreset('학교 영어 교과서', '교과서 본문')" class="px-3 py-1.5 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-xs font-bold text-slate-700 hover:text-emerald-800 transition-all">🏫 영어 교과서</button>
-                    <button type="button" onclick="pickBookPreset('영어 독해 문제집', '독해 지문')" class="px-3 py-1.5 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-xs font-bold text-slate-700 hover:text-emerald-800 transition-all">✏️ 문제집 지문</button>
-                    <button type="button" onclick="pickBookPreset('어린이 영자 신문', 'News Article')" class="px-3 py-1.5 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-xs font-bold text-slate-700 hover:text-emerald-800 transition-all">📰 영어 신문</button>
+                    <button type="button" onclick="pickBookPreset('영어 동화 / 리더스북', '')" class="px-3 py-1.5 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-xs font-medium text-slate-600 hover:text-emerald-800 transition-all">📗 동화·리더스북</button>
+                    <button type="button" onclick="pickBookPreset('영어 원서 소설', '')" class="px-3 py-1.5 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-xs font-medium text-slate-600 hover:text-emerald-800 transition-all">📘 챕터북·원서</button>
+                    <button type="button" onclick="pickBookPreset('학교 영어 교과서', '교과서 본문')" class="px-3 py-1.5 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-xs font-medium text-slate-600 hover:text-emerald-800 transition-all">🏫 영어 교과서</button>
+                    <button type="button" onclick="pickBookPreset('영어 독해 문제집', '독해 지문')" class="px-3 py-1.5 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-xs font-medium text-slate-600 hover:text-emerald-800 transition-all">✏️ 문제집 지문</button>
+                    <button type="button" onclick="pickBookPreset('어린이 영자 신문', 'News Article')" class="px-3 py-1.5 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-xs font-medium text-slate-600 hover:text-emerald-800 transition-all">📰 영어 신문</button>
                   </div>
 
                   <div id="previousPartsBox" class="hidden mb-5 p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
                     <div class="flex items-center justify-between gap-2 mb-2">
-                      <span class="text-xs font-extrabold text-emerald-800">✅ 이 책에서 공부한 기록 (클릭하면 열기)</span>
-                      <button type="button" id="btnViewAllBookLogs" class="text-[11px] font-extrabold text-teal-700 hover:underline">전체 문장 한눈에 보기 →</button>
+                      <span class="text-xs font-bold text-emerald-800">✅ 이 책에서 공부한 기록 (클릭하면 열기)</span>
+                      <button type="button" id="btnViewAllBookLogs" class="text-[11px] font-bold text-teal-700 hover:underline">전체 문장 한눈에 보기 →</button>
                     </div>
                     <div id="previousPartsChips" class="flex flex-wrap gap-1.5"></div>
                   </div>
 
                   <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 mb-6">
                     <div class="sm:col-span-7">
-                      <label for="bookTitleInput" class="block text-xs font-extrabold text-slate-600 mb-1.5">📕 책 제목 (Title) <span class="text-rose-500">*</span></label>
+                      <label for="bookTitleInput" class="block text-xs font-bold text-slate-600 mb-1.5">📕 책 제목 (Title) <span class="text-rose-500">*</span></label>
                       <input
                         type="text"
                         id="bookTitleInput"
                         placeholder="예: Wonder, Number the Stars"
                         onkeydown="if(event.key==='Enter') startReadingSession()"
-                        class="w-full px-4 py-3 rounded-2xl border-2 border-emerald-200 focus:border-emerald-500 bg-emerald-50/30 focus:bg-white text-sm font-bold outline-none transition-all"
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-emerald-200 focus:border-emerald-500 bg-emerald-50/30 focus:bg-white text-base font-bold text-slate-900 outline-none transition-all"
                       >
                     </div>
 
                     <div class="sm:col-span-5">
-                      <label for="bookAuthorInput" class="block text-xs font-extrabold text-slate-600 mb-1.5">✍️ 작가 / 출처 (Author)</label>
+                      <label for="bookAuthorInput" class="block text-xs font-bold text-slate-600 mb-1.5">✍️ 작가 / 출처 (Author)</label>
                       <input
                         type="text"
                         id="bookAuthorInput"
                         placeholder="예: R. J. Palacio (선택)"
                         onkeydown="if(event.key==='Enter') startReadingSession()"
-                        class="w-full px-4 py-3 rounded-2xl border-2 border-emerald-100 focus:border-emerald-500 bg-slate-50/70 focus:bg-white text-sm font-bold outline-none transition-all"
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-emerald-100 focus:border-emerald-500 bg-slate-50/70 focus:bg-white text-sm font-medium text-slate-800 outline-none transition-all"
                       >
                     </div>
 
                     <div class="sm:col-span-6">
-                      <label for="bookChapterInput" class="block text-xs font-extrabold text-slate-600 mb-1.5">📑 오늘 공부할 챕터 / 단원</label>
+                      <label for="bookChapterInput" class="block text-xs font-bold text-slate-600 mb-1.5">📑 오늘 공부할 챕터 / 단원</label>
                       <input
                         type="text"
                         id="bookChapterInput"
                         placeholder="예: Ch.2 또는 Lesson 3"
                         onkeydown="if(event.key==='Enter') startReadingSession()"
-                        class="w-full px-4 py-3 rounded-2xl border-2 border-emerald-200 focus:border-emerald-500 bg-white text-sm font-bold outline-none transition-all"
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-emerald-200 focus:border-emerald-500 bg-white text-sm font-bold text-slate-800 outline-none transition-all"
                       >
                     </div>
 
                     <div class="sm:col-span-6">
-                      <label for="bookPageInput" class="block text-xs font-extrabold text-slate-600 mb-1.5">📄 오늘 공부할 페이지</label>
+                      <label for="bookPageInput" class="block text-xs font-bold text-slate-600 mb-1.5">📄 오늘 공부할 페이지</label>
                       <input
                         type="text"
                         id="bookPageInput"
                         placeholder="예: 16 또는 16~20"
                         onkeydown="if(event.key==='Enter') startReadingSession()"
-                        class="w-full px-4 py-3 rounded-2xl border-2 border-emerald-200 focus:border-emerald-500 bg-white text-sm font-bold outline-none transition-all"
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-emerald-200 focus:border-emerald-500 bg-white text-sm font-bold text-slate-800 outline-none transition-all"
                       >
                     </div>
                   </div>
@@ -521,20 +547,20 @@
                 <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-3xl p-6 shadow-lg flex-1 flex flex-col justify-center">
                   <h3 class="text-base sm:text-lg font-extrabold mb-4 flex items-center gap-2">
                     <span>💡</span>
-                    <span>일반 vs 고급 마이크 테스트 가이드</span>
+                    <span>술술술 리딩 스마트 학습 기능</span>
                   </h3>
-                  <ol class="space-y-3.5 text-xs sm:text-sm text-emerald-50 leading-relaxed word-keep">
+                  <ol class="space-y-3.5 text-xs sm:text-[13px] font-normal text-emerald-50 leading-relaxed word-keep">
                     <li class="flex items-start gap-3">
-                      <span class="w-6 h-6 rounded-full bg-white/20 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">⚡</span>
-                      <div><strong class="text-white">일반 (브라우저 기본 무료 STT):</strong> API 요금이 들지 않으며 읽는 즉시 영어 단어가 실시간으로 입력창에 타이핑됩니다. (크롬·사파리·엣지 권장)</div>
+                      <span class="w-6 h-6 rounded-full bg-white/20 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">⚡</span>
+                      <div><strong class="font-bold text-white">일반(무료) &amp; 고급(AI) 듀얼 마이크:</strong> 브라우저 무료 실시간 음성인식과 OpenAI 정밀 인식을 언제든 스위치로 바꿔가며 연습할 수 있어요.</div>
                     </li>
                     <li class="flex items-start gap-3">
-                      <span class="w-6 h-6 rounded-full bg-white/20 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">🎯</span>
-                      <div><strong class="text-white">고급 (OpenAI 정밀 STT):</strong> 앞뒤 무음을 자동으로 잘라낸 뒤 문맥과 문장부호·대소문자까지 정밀하게 복원합니다.</div>
+                      <span class="w-6 h-6 rounded-full bg-white/20 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">♻️</span>
+                      <div><strong class="font-bold text-white">반복 낭독 중복 차감 방지:</strong> 이미 이 책에서 공부한 문장을 다시 읽으면 하트나 API 비용 차감 없이 기존 카드로 바로 이동해 발음을 들려줘요!</div>
                     </li>
                     <li class="flex items-start gap-3">
-                      <span class="w-6 h-6 rounded-full bg-white/20 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">🔄</span>
-                      <div><strong class="text-white">실시간 스위치 전환:</strong> 독서 화면 입력창 바로 위의 스위치로 언제든 두 마이크를 오가며 비교해 보세요!</div>
+                      <span class="w-6 h-6 rounded-full bg-white/20 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✕</span>
+                      <div><strong class="font-bold text-white">문장·질문 개별 삭제:</strong> 잘못 들어간 문장이나 Q&amp;A 답변만 골라 우측 상단 <code>✕</code> 버튼으로 깔끔하게 정리할 수 있어요.</div>
                     </li>
                   </ol>
                 </div>
@@ -542,27 +568,28 @@
 
             </div>
 
-            <footer class="pt-3 pb-1 text-center text-[11px] font-bold text-slate-400 lg:hidden shrink-0">
-              <span class="app-version-label">v1.7.0</span> | 노느니 술술술 리딩
+            <footer class="pt-3 pb-1 text-center text-[11px] font-normal text-slate-400 lg:hidden shrink-0">
+              <span class="app-version-label">v1.7.3</span> | 노느니 술술술 리딩
             </footer>
           </div>
 
           <!-- [패널 B] 실시간 독서 & 파트 전환 코칭 워크스페이스 -->
           <div id="activeReadingPanel" class="hidden flex-1 overflow-hidden flex-col">
 
+            <!-- 현재 읽는 책 정보 바 -->
             <div class="bg-white rounded-2xl px-4 py-3 mb-2.5 border border-emerald-100 shadow-2xs flex flex-wrap items-center justify-between gap-2.5 shrink-0">
-              <div class="min-w-0 flex items-center gap-2.5">
-                <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-base font-extrabold shrink-0">📖</span>
+              <div class="min-w-0 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg shrink-0">📖</span>
                 <div class="min-w-0">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <h2 id="activeBookTitleLabel" class="text-sm sm:text-base font-extrabold text-slate-800 truncate">책 제목</h2>
-                    <span id="activeBookAuthorLabel" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 truncate max-w-[140px]"></span>
+                  <div class="flex items-baseline gap-2 flex-wrap">
+                    <h2 id="activeBookTitleLabel" class="text-base sm:text-lg font-black text-slate-900 tracking-tight truncate">책 제목</h2>
+                    <span id="activeBookAuthorLabel" class="hidden text-xs font-medium text-slate-400 truncate max-w-[160px]"></span>
                   </div>
-                  <div class="flex items-center gap-1.5 mt-0.5 text-xs font-bold text-slate-500">
-                    <span>📑 챕터:</span>
-                    <input type="text" id="inlineChapterInput" placeholder="-" onchange="syncInlinePartChange()" class="w-16 sm:w-20 px-1.5 py-0.5 rounded-md bg-emerald-50/60 border border-emerald-200 text-emerald-800 text-xs font-extrabold outline-none focus:border-emerald-500">
-                    <span class="ml-1">📄 p.</span>
-                    <input type="text" id="inlinePageInput" placeholder="-" onchange="syncInlinePartChange()" class="w-14 sm:w-16 px-1.5 py-0.5 rounded-md bg-emerald-50/60 border border-emerald-200 text-emerald-800 text-xs font-extrabold outline-none focus:border-emerald-500">
+                  <div class="flex items-center gap-1.5 mt-0.5 text-[11px] font-medium text-slate-400">
+                    <span>챕터</span>
+                    <input type="text" id="inlineChapterInput" placeholder="-" onchange="syncInlinePartChange()" class="w-16 sm:w-20 px-1.5 py-0.5 rounded-md bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold outline-none focus:border-emerald-500 focus:bg-white">
+                    <span class="ml-1">페이지</span>
+                    <input type="text" id="inlinePageInput" placeholder="-" onchange="syncInlinePartChange()" class="w-14 sm:w-16 px-1.5 py-0.5 rounded-md bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold outline-none focus:border-emerald-500 focus:bg-white">
                   </div>
                 </div>
               </div>
@@ -571,9 +598,9 @@
                 <button
                   type="button"
                   onclick="openAnotherPartForCurrentBook()"
-                  class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-2xs transition-colors flex items-center gap-1"
+                  class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-2xs transition-colors flex items-center gap-1"
                 >
-                  <span>✨ 이 책의 다른 부분 공부하기</span>
+                  <span>✨ 다른 부분 공부하기</span>
                 </button>
               </div>
             </div>
@@ -584,37 +611,37 @@
             <!-- 리딩 카드 스트림 -->
             <div id="readingFeed" class="flex-1 overflow-y-auto custom-scroll bg-slate-200/55 rounded-3xl p-3.5 sm:p-5 space-y-4 shadow-inner"></div>
 
-            <!-- 하단 입력 래퍼: [질문 대상 문장 바] + [일반/고급 마이크 전환 바] + [입력창] -->
+            <!-- 하단 입력 래퍼 -->
             <div class="mt-2 shrink-0">
 
               <!-- 현재 선택된 질문 대상 문장 바 -->
               <div
                 id="questionTargetBar"
-                class="hidden mb-1.5 px-3.5 py-2 rounded-2xl bg-amber-50 border border-amber-300 shadow-2xs flex items-center justify-between gap-2 animate-slide-down"
+                class="hidden mb-1.5 px-3.5 py-2 rounded-2xl bg-amber-50 border border-amber-300/90 shadow-2xs flex items-center justify-between gap-2 animate-slide-down"
               >
                 <div class="min-w-0 flex items-center gap-2 text-xs">
-                  <span class="px-2 py-0.5 rounded-full bg-amber-500 text-white font-extrabold text-[11px] shrink-0">📌 질문 대상 문장</span>
-                  <span id="questionTargetText" class="font-extrabold text-amber-950 truncate">"Select a sentence..."</span>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-500 text-white font-bold text-[10px] shrink-0">📌 질문 대상</span>
+                  <span id="questionTargetText" class="en-reading-font font-bold text-amber-950 truncate">"Select a sentence..."</span>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onclick="triggerQuickActionOnActive('sv')"
-                    class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-extrabold transition-colors"
+                    class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-bold transition-colors"
                   >
                     🔍 주어·동사
                   </button>
                   <button
                     type="button"
                     onclick="triggerQuickActionOnActive('easy')"
-                    class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-extrabold transition-colors"
+                    class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-bold transition-colors"
                   >
                     ✨ 쉬운 영어
                   </button>
                   <button
                     type="button"
                     onclick="clearActiveQuestionTarget()"
-                    class="px-2 py-1 rounded-lg bg-amber-200/70 hover:bg-amber-300 text-amber-950 text-[11px] font-extrabold transition-colors"
+                    class="px-2 py-1 rounded-lg bg-amber-200/70 hover:bg-amber-300 text-amber-950 text-[11px] font-bold transition-colors"
                     title="질문 대상 선택 해제하고 새 영어 문장 읽기 모드로 전환"
                   >
                     ✕ 해제
@@ -622,27 +649,27 @@
                 </div>
               </div>
 
-              <!-- [신규] 일반(무료 브라우저 STT) vs 고급(OpenAI 정밀 STT) 실시간 전환 스위치 바 -->
+              <!-- 일반(무료 브라우저 STT) vs 고급(OpenAI 정밀 STT) 실시간 전환 스위치 바 -->
               <div class="flex flex-wrap items-center justify-between gap-2 px-1.5 mb-1.5">
-                <div class="inline-flex items-center bg-white border border-emerald-200/90 rounded-full p-0.5 shadow-2xs">
+                <div class="inline-flex items-center bg-white border border-slate-200 rounded-full p-0.5 shadow-2xs">
                   <button
                     type="button"
                     id="inlineSttBrowserBtn"
                     onclick="selectSttMode('browser')"
-                    class="px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition-all flex items-center gap-1"
+                    class="px-3 py-1 rounded-full text-[11px] font-bold transition-all flex items-center gap-1"
                   >
-                    <span>⚡ 일반 (브라우저 무료)</span>
+                    <span>⚡ 일반 (무료)</span>
                   </button>
                   <button
                     type="button"
                     id="inlineSttWhisperBtn"
                     onclick="selectSttMode('whisper')"
-                    class="px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition-all flex items-center gap-1"
+                    class="px-3 py-1 rounded-full text-[11px] font-bold transition-all flex items-center gap-1"
                   >
-                    <span>🎯 고급 (OpenAI 정밀)</span>
+                    <span>🎯 고급 (AI)</span>
                   </button>
                 </div>
-                <span id="sttModeStatusHint" class="text-[11px] font-bold text-slate-500 truncate">
+                <span id="sttModeStatusHint" class="text-[11px] font-medium text-slate-500 truncate">
                   ⚡ 실시간 무료 음성인식 대기 중
                 </span>
               </div>
@@ -654,10 +681,10 @@
                     id="readingInput"
                     rows="1"
                     maxlength="500"
-                    placeholder="🎤 마이크를 눌러 새 영어 문장을 읽거나, 카드의 [🙋 이 문장 질문]을 눌러 질문해 보세요..."
+                    placeholder="🎤 마이크를 눌러 새 영어 문장을 읽거나, 카드의 [🙋 직접 질문]을 눌러 질문해 보세요..."
                     onkeydown="handleEnter(event)"
                     oninput="autoResize(this)"
-                    class="w-full py-3 pl-4 pr-12 bg-transparent resize-none min-h-[48px] max-h-[130px] text-sm sm:text-base font-medium text-slate-800 outline-none"
+                    class="w-full py-3 pl-4 pr-12 bg-transparent resize-none min-h-[48px] max-h-[130px] text-sm sm:text-base font-medium text-slate-800 placeholder:text-xs sm:placeholder:text-sm placeholder:font-normal placeholder:text-slate-400 outline-none"
                   ></textarea>
                   <button
                     type="button"
@@ -665,7 +692,7 @@
                     onclick="submitReadingText()"
                     disabled
                     title="전송"
-                    class="absolute right-2 bottom-1.5 w-9 h-9 rounded-full bg-slate-300 text-white font-extrabold text-base flex items-center justify-center transition-all cursor-not-allowed"
+                    class="absolute right-2 bottom-1.5 w-9 h-9 rounded-full bg-slate-300 text-white font-bold text-base flex items-center justify-center transition-all cursor-not-allowed"
                   >
                     ⬆️
                   </button>
@@ -682,8 +709,8 @@
               </div>
             </div>
 
-            <div class="lg:hidden text-center text-[10px] font-bold text-slate-400 pt-1">
-              <span class="app-version-label">v1.7.0</span> | 노느니 술술술 리딩
+            <div class="lg:hidden text-center text-[10px] font-normal text-slate-400 pt-1">
+              <span class="app-version-label">v1.7.3</span> | 노느니 술술술 리딩
             </div>
           </div>
 
@@ -695,21 +722,21 @@
     <!-- STEP 3: 전체 일자별 아코디언 리딩 노트                      -->
     <!-- ========================================================== -->
     <section id="noteSection" class="hidden flex-1 overflow-hidden flex-col py-3 sm:py-5">
-      <header class="flex items-center justify-between pb-3 mb-3 border-b border-emerald-100 shrink-0">
-        <button type="button" onclick="closeNoteSection()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-100 text-sm font-extrabold text-slate-700 flex items-center gap-1.5 shadow-2xs">
+      <header class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-emerald-100 shrink-0">
+        <button type="button" onclick="closeNoteSection()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-1.5 shadow-2xs">
           <span>⬅️</span>
           <span>독서 화면으로</span>
         </button>
-        <h2 class="text-base sm:text-lg font-extrabold text-slate-800">📝 전체 일자별 리딩 노트</h2>
-        <button type="button" onclick="copyReadingNotes()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-xs transition-colors">
+        <h2 class="text-lg sm:text-xl font-black text-slate-900 tracking-tight">📝 전체 일자별 리딩 노트</h2>
+        <button type="button" onclick="copyReadingNotes()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors">
           📋 전체 복사
         </button>
       </header>
 
       <div id="noteListFull" class="flex-1 overflow-y-auto custom-scroll bg-emerald-50/60 border border-emerald-100 rounded-3xl p-4 sm:p-6 space-y-4"></div>
 
-      <footer class="pt-3 text-center text-xs font-bold text-slate-400 shrink-0">
-        <span class="app-version-label">v1.7.0</span> | 노느니 술술술 리딩
+      <footer class="pt-3 text-center text-[11px] font-normal text-slate-400 shrink-0">
+        <span class="app-version-label">v1.7.3</span> | 노느니 술술술 리딩
       </footer>
     </section>
 
@@ -717,13 +744,13 @@
 
   <!-- 메인 스크립트 -->
   <script>
-    const APP_VERSION = 'v1.7.0 (Dual STT Switch: Browser Free & OpenAI Pro)';
+    const APP_VERSION = 'v1.7.3 (Duplicate Sentence Guard)';
 
     const KEY_GEMINI = 'nonene_sul_gemini_key';
     const KEY_OPENAI = 'nonene_sul_openai_key';
     const KEY_NAME = 'nonene_sul_student_name';
     const KEY_HAND = 'nonene_sul_hand_mode';
-    const KEY_STT_MODE = 'nonene_sul_stt_mode'; // 'browser' | 'whisper'
+    const KEY_STT_MODE = 'nonene_sul_stt_mode';
     const KEY_PLAN = 'nonene_sul_plan';
     const KEY_HEARTS = 'nonene_sul_hearts';
     const KEY_LAST_DATE = 'nonene_sul_last_date';
@@ -740,7 +767,6 @@
     let OPENAI_API_KEY = '';
     let STUDENT_NAME = '';
 
-    // 마이크 엔진 상태: 'browser' (일반 무료) | 'whisper' (고급 OpenAI)
     let currentSttMode = 'browser';
 
     let currentBookMeta = {
@@ -761,20 +787,18 @@
     let USER_PLAN = 30;
     let CURRENT_HEARTS = 30;
 
-    // 고급(OpenAI) 녹음 관련 상태
     let mediaRecorder = null;
     let audioChunks = [];
 
-    // 일반(브라우저 기본 Web Speech API) 인식 관련 상태
     const SpeechRecognitionClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
     let browserRecognizer = null;
     let browserFinalTranscript = '';
     let userStoppedBrowserStt = false;
 
-    // 공통 녹음 중 플래그 및 활성 모드 추적
     let isRecording = false;
-    let activeRecordingEngine = null; // 'browser' | 'whisper'
+    let activeRecordingEngine = null;
     let activeAnchorEl = null;
+    let toastTimer = null;
 
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     const audioCtx = AudioContextClass ? new AudioContextClass() : null;
@@ -790,6 +814,10 @@
 
     function generateLogId() {
       return 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function generateQaId() {
+      return 'qa_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
     }
 
     function makeBookId(title) {
@@ -818,11 +846,112 @@
       return part === '기본 파트' ? head : (head + ' · ' + part);
     }
 
+    // 상단 토스트 알림 표시 헬퍼
+    function showAppToast(message, iconStr) {
+      const banner = document.getElementById('appToastBanner');
+      const iconEl = document.getElementById('appToastIcon');
+      const textEl = document.getElementById('appToastText');
+      if (!banner || !textEl) return;
+
+      iconEl.innerText = iconStr || '♻️';
+      textEl.innerText = message;
+      banner.classList.remove('hidden');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        banner.classList.add('hidden');
+      }, 3000);
+    }
+
     // ============================================================
-    // [신규] 마이크 음성인식 모드 (일반 무료 vs 고급 AI) 스위치 관리
+    // [신규] 동일 문장 중복 판별 & 기존 카드로 스크롤·하이라이트 이동
+    // ============================================================
+    function normalizeEnglishSentence(text) {
+      // 스마트 따옴표 통일 후 소문자 변환, 문장부호·여분 공백 제거하여 순수 단어 시퀀스만 비교
+      return String(text || '')
+        .replace(/[’‘]/g, "'")
+        .toLowerCase()
+        .replace(/[^a-z0-9'\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function findExistingSentenceLogInCurrentBook(inputSentence) {
+      const normInput = normalizeEnglishSentence(inputSentence);
+      if (!normInput || normInput.length < 2) return null;
+
+      const shelf = loadBookshelf();
+      const bId = currentBookMeta.bookId || makeBookId(currentBookMeta.title);
+      const book = shelf[bId];
+      if (!book || !Array.isArray(book.logs) || book.logs.length === 0) return null;
+
+      // 현재 보고 있는 파트에 같은 문장이 있으면 우선 반환, 없으면 책 전체 로그에서 탐색
+      const currentPartLogs = currentPartFilterKey === '__ALL__'
+        ? book.logs
+        : book.logs.filter(function (lg) {
+            return ((lg.chapter || '') + '||' + (lg.page || '')) === currentPartFilterKey;
+          });
+
+      const checkMatch = function (lg) {
+        const normSaved = normalizeEnglishSentence(lg.sentence);
+        const normCorrected = normalizeEnglishSentence(lg.info?.correctedSentence || '');
+        const normChunkClean = normalizeEnglishSentence((lg.info?.chunkedEn || '').replace(/\//g, ' '));
+        return (
+          normInput === normSaved ||
+          (normCorrected && normInput === normCorrected) ||
+          (normChunkClean && normInput === normChunkClean)
+        );
+      };
+
+      const inCurrentPart = currentPartLogs.find(checkMatch);
+      if (inCurrentPart) {
+        return { log: inCurrentPart, inCurrentView: true };
+      }
+
+      const inWholeBook = book.logs.find(checkMatch);
+      if (inWholeBook) {
+        return { log: inWholeBook, inCurrentView: false };
+      }
+
+      return null;
+    }
+
+    function focusAndHighlightExistingSentenceCard(matchResult) {
+      if (!matchResult || !matchResult.log) return false;
+      const targetLog = matchResult.log;
+
+      // 현재 필터링된 파트 밖에 있던 문장이면 전체 통합 보기로 자동 전환해 카드를 화면에 노출
+      let cardEl = document.querySelector('.coach-card-item[data-log-id="' + targetLog.logId + '"]');
+      if (!cardEl) {
+        currentPartFilterKey = '__ALL__';
+        refreshActiveHeaderAndPartTabs();
+        renderFeedForCurrentPart();
+        cardEl = document.querySelector('.coach-card-item[data-log-id="' + targetLog.logId + '"]');
+      }
+
+      if (!cardEl) return false;
+
+      const cleanSentence = targetLog.info?.correctedSentence || targetLog.sentence;
+
+      // 질문 대상 카드로 지정 및 부드러운 중앙 스크롤
+      setActiveQuestionTarget(targetLog.logId, cleanSentence, cardEl, false);
+      cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // 에메랄드 반짝임 애니메이션 재실행
+      cardEl.classList.remove('coach-card-duplicate-flash');
+      void cardEl.offsetWidth; // reflow 트리거
+      cardEl.classList.add('coach-card-duplicate-flash');
+
+      // 발음 복습을 위해 원어민 음성 바로 재생 & 상단 토스트 알림
+      replayText(cleanSentence, 0.92);
+      showAppToast('이미 공부한 문장이에요! 하트 차감 없이 기존 카드로 이동했어요.', '♻️');
+      return true;
+    }
+
+    // ============================================================
+    // 마이크 음성인식 모드 (일반 무료 vs 고급 AI) 스위치 관리
     // ============================================================
     function selectSttMode(mode) {
-      // 녹음 도중 모드를 바꾸면 진행 중인 녹음을 먼저 안전하게 종료
       if (isRecording) {
         stopRecording();
       }
@@ -843,7 +972,6 @@
     function updateSttModeUI() {
       const isWhisper = currentSttMode === 'whisper';
 
-      // 1) 독서 화면 인라인 스위치 스타일 업데이트
       const inlineBrowser = document.getElementById('inlineSttBrowserBtn');
       const inlineWhisper = document.getElementById('inlineSttWhisperBtn');
       const statusHint = document.getElementById('sttModeStatusHint');
@@ -851,12 +979,12 @@
 
       if (inlineBrowser && inlineWhisper) {
         inlineBrowser.className = !isWhisper
-          ? 'px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold bg-emerald-500 text-white shadow-xs transition-all flex items-center gap-1'
-          : 'px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold text-slate-500 hover:text-emerald-700 transition-all flex items-center gap-1';
+          ? 'px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500 text-white shadow-xs transition-all flex items-center gap-1'
+          : 'px-3 py-1 rounded-full text-[11px] font-medium text-slate-500 hover:text-emerald-700 transition-all flex items-center gap-1';
 
         inlineWhisper.className = isWhisper
-          ? 'px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold bg-indigo-600 text-white shadow-xs transition-all flex items-center gap-1'
-          : 'px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold text-slate-500 hover:text-indigo-600 transition-all flex items-center gap-1';
+          ? 'px-3 py-1 rounded-full text-[11px] font-bold bg-indigo-600 text-white shadow-xs transition-all flex items-center gap-1'
+          : 'px-3 py-1 rounded-full text-[11px] font-medium text-slate-500 hover:text-indigo-600 transition-all flex items-center gap-1';
       }
 
       if (statusHint) {
@@ -865,15 +993,14 @@
             ? '⚡ 브라우저 무료 실시간 음성인식'
             : '⚠️ 현재 브라우저는 무료 STT 미지원 (크롬·사파리·엣지 권장)';
           statusHint.className = SpeechRecognitionClass
-            ? 'text-[11px] font-bold text-emerald-700 truncate'
-            : 'text-[11px] font-bold text-amber-600 truncate';
+            ? 'text-[11px] font-medium text-emerald-700 truncate'
+            : 'text-[11px] font-medium text-amber-600 truncate';
         } else {
           statusHint.innerText = '🎯 OpenAI 정밀 인식 (무음 자동 제거 ON)';
-          statusHint.className = 'text-[11px] font-bold text-indigo-600 truncate';
+          statusHint.className = 'text-[11px] font-medium text-indigo-600 truncate';
         }
       }
 
-      // 마이크 버튼 색상 테마 구분 (일반=에메랄드, 고급=인디고-틸)
       if (micBtn && !isRecording) {
         micBtn.classList.remove('mic-basic-idle', 'mic-pro-idle');
         micBtn.classList.add(isWhisper ? 'mic-pro-idle' : 'mic-basic-idle');
@@ -882,19 +1009,18 @@
           : '일반 무료 마이크 (누르고 영어 문장 읽기)';
       }
 
-      // 2) 좌측 드로어 설정창 버튼 동기화
       const drBrowser = document.getElementById('drawerSttBrowser');
       const drWhisper = document.getElementById('drawerSttWhisper');
       const drHelp = document.getElementById('drawerSttHelpText');
 
       if (drBrowser && drWhisper) {
         drBrowser.className = !isWhisper
-          ? 'py-2.5 px-2.5 rounded-xl text-xs font-extrabold border-2 border-emerald-400 bg-emerald-50 text-emerald-800 transition-all text-center'
-          : 'py-2.5 px-2.5 rounded-xl text-xs font-bold border-2 border-slate-100 bg-slate-50 text-slate-500 transition-all text-center';
+          ? 'py-2.5 px-2.5 rounded-xl text-xs font-bold border-2 border-emerald-400 bg-emerald-50 text-emerald-800 transition-all text-center'
+          : 'py-2.5 px-2.5 rounded-xl text-xs font-medium border-2 border-slate-100 bg-slate-50 text-slate-500 transition-all text-center';
 
         drWhisper.className = isWhisper
-          ? 'py-2.5 px-2.5 rounded-xl text-xs font-extrabold border-2 border-indigo-400 bg-indigo-50 text-indigo-800 transition-all text-center'
-          : 'py-2.5 px-2.5 rounded-xl text-xs font-bold border-2 border-slate-100 bg-slate-50 text-slate-500 transition-all text-center';
+          ? 'py-2.5 px-2.5 rounded-xl text-xs font-bold border-2 border-indigo-400 bg-indigo-50 text-indigo-800 transition-all text-center'
+          : 'py-2.5 px-2.5 rounded-xl text-xs font-medium border-2 border-slate-100 bg-slate-50 text-slate-500 transition-all text-center';
       }
 
       if (drHelp) {
@@ -903,7 +1029,6 @@
           : '🎯 고급 모드: 아이의 발음이 조금 서툴거나 중간에 쉬어 읽어도 문맥과 문장부호까지 정밀하게 잡아냅니다.';
       }
 
-      // 3) Step 0 셀렉트 박스 동기화
       const step0Select = document.getElementById('step0SttModeSelect');
       if (step0Select) step0Select.value = currentSttMode;
     }
@@ -953,7 +1078,7 @@
 
       const inputEl = document.getElementById('readingInput');
       if (inputEl && CURRENT_HEARTS > 0 && !isRecording) {
-        inputEl.placeholder = '🎤 마이크를 눌러 새 영어 문장을 읽거나, 카드의 [🙋 이 문장 질문]을 눌러 질문해 보세요...';
+        inputEl.placeholder = '🎤 마이크를 눌러 새 영어 문장을 읽거나, 카드의 [🙋 직접 질문]을 눌러 질문해 보세요...';
       }
     }
 
@@ -996,7 +1121,7 @@
             '<span>' + escapeHtml(enPart) + '</span>' +
           '</span>'
         );
-      }).join('<span class="text-emerald-400 font-black mx-0.5 select-none">/</span>');
+      }).join('<span class="text-emerald-300 font-bold text-base mx-1 select-none">/</span>');
     }
 
     function positionChunkBubble(targetEl) {
@@ -1078,7 +1203,7 @@
       const btnNormal = document.getElementById('cbSpeakNormalBtn');
       const btnSlow = document.getElementById('cbSpeakSlowBtn');
 
-      cbBadge.className = 'inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-1';
+      cbBadge.className = 'inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-1';
       cbBadge.innerText = '🧩 뭉터기 직독직해' + (chunkStep ? ' (' + chunkStep + ')' : '');
       cbChunkEn.innerText = chunkEn;
       cbFullNote.classList.add('hidden');
@@ -1153,7 +1278,7 @@
       const btnNormal = document.getElementById('cbSpeakNormalBtn');
       const btnSlow = document.getElementById('cbSpeakSlowBtn');
 
-      cbBadge.className = 'inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-teal-500/25 text-teal-200 border border-teal-400/30 mb-1';
+      cbBadge.className = 'inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-500/25 text-teal-200 border border-teal-400/30 mb-1';
       cbBadge.innerText = '✨ 전체 직독직해 & 우리말 뜻';
       cbChunkEn.innerText = chunkedKo || fullSentenceEn;
       cbMeaning.innerText = naturalKo || chunkedKo || '해석 정보가 없습니다.';
@@ -1175,7 +1300,7 @@
     }
 
     // ============================================================
-    // 내 공부 서재 (Bookshelf) 통합 저장소 관리 + Q&A 로그 연동
+    // 내 공부 서재 (Bookshelf) 통합 저장소 + 개별 삭제(문장 / Q&A) 관리
     // ============================================================
     function loadBookshelf() {
       try {
@@ -1207,6 +1332,13 @@
           }
           if (!Array.isArray(lg.qnaList)) {
             lg.qnaList = [];
+          } else {
+            lg.qnaList.forEach(function (qa) {
+              if (!qa.qaId) {
+                changed = true;
+                qa.qaId = generateQaId();
+              }
+            });
           }
           return lg;
         });
@@ -1251,8 +1383,10 @@
                 logs: []
               };
             }
+            const newLId = item.logId || generateLogId();
+            item.logId = newLId;
             merged[bId].logs.push({
-              logId: generateLogId(),
+              logId: newLId,
               chapter: meta.chapter || '',
               page: meta.page || '',
               partLabel: formatPartLabel(meta.chapter, meta.page),
@@ -1272,6 +1406,9 @@
             changed = true;
           });
         });
+        if (changed) {
+          localStorage.setItem(KEY_NOTES, JSON.stringify(allNotes));
+        }
       }
 
       if (changed) {
@@ -1279,7 +1416,7 @@
       }
     }
 
-    function appendQnaToBookLog(bookId, logId, qKey, questionLabel, answerText) {
+    function appendQnaToBookLog(bookId, logId, qaId, qKey, questionLabel, answerText) {
       if (!bookId || !logId) return;
       const shelf = loadBookshelf();
       const book = shelf[bookId];
@@ -1290,6 +1427,7 @@
 
       if (!Array.isArray(targetLog.qnaList)) targetLog.qnaList = [];
       targetLog.qnaList.push({
+        qaId: qaId || generateQaId(),
         qKey: qKey || 'custom',
         question: questionLabel,
         answer: answerText
@@ -1305,6 +1443,151 @@
       const targetLog = book.logs.find(function (lg) { return lg.logId === logId; });
       if (!targetLog || !Array.isArray(targetLog.qnaList)) return null;
       return targetLog.qnaList.find(function (item) { return item.qKey === qKey; }) || null;
+    }
+
+    function deleteQnaItemFromLog(bookId, logId, qaId, domItemEl, threadBoxEl) {
+      if (domItemEl) {
+        domItemEl.remove();
+      }
+      if (threadBoxEl && threadBoxEl.children.length === 0) {
+        threadBoxEl.classList.add('hidden');
+      }
+
+      if (!bookId || !logId || !qaId) return;
+      const shelf = loadBookshelf();
+      const book = shelf[bookId];
+      if (!book || !Array.isArray(book.logs)) return;
+
+      const targetLog = book.logs.find(function (lg) { return lg.logId === logId; });
+      if (!targetLog || !Array.isArray(targetLog.qnaList)) return;
+
+      targetLog.qnaList = targetLog.qnaList.filter(function (q) {
+        return q.qaId !== qaId;
+      });
+      saveBookshelf(shelf);
+    }
+
+    function deleteSentenceLog(bookId, logId, sentenceText, cardEl) {
+      if (!confirm('이 문장 기록을 삭제할까요?\n"' + sentenceText + '"')) return;
+
+      hideChunkBubble();
+
+      if (activeQuestionTarget && activeQuestionTarget.logId === logId) {
+        clearActiveQuestionTarget();
+      }
+
+      if (cardEl) {
+        cardEl.remove();
+      }
+
+      const shelf = loadBookshelf();
+      const targetBookId = bookId || currentBookMeta.bookId;
+      const book = shelf[targetBookId];
+      let removedDate = null;
+
+      if (book && Array.isArray(book.logs)) {
+        const idx = book.logs.findIndex(function (lg) { return lg.logId === logId; });
+        if (idx !== -1) {
+          removedDate = book.logs[idx].date || null;
+          book.logs.splice(idx, 1);
+        }
+        saveBookshelf(shelf);
+      }
+
+      try {
+        const allNotes = JSON.parse(localStorage.getItem(KEY_NOTES) || '{}');
+        let notesModified = false;
+
+        Object.keys(allNotes).forEach(function (dateKey) {
+          const list = allNotes[dateKey];
+          if (!Array.isArray(list)) return;
+
+          const byIdIdx = list.findIndex(function (n) { return n.logId && n.logId === logId; });
+          if (byIdIdx !== -1) {
+            list.splice(byIdIdx, 1);
+            notesModified = true;
+          } else if ((!removedDate || removedDate === dateKey) && sentenceText) {
+            const bySentIdx = list.findIndex(function (n) {
+              const sameSent = n.sentence === sentenceText;
+              const nBookId = n.bookMeta?.bookId || (n.bookMeta?.title ? makeBookId(n.bookMeta.title) : '');
+              return sameSent && (!targetBookId || !nBookId || nBookId === targetBookId);
+            });
+            if (bySentIdx !== -1) {
+              list.splice(bySentIdx, 1);
+              notesModified = true;
+            }
+          }
+
+          if (list.length === 0) {
+            delete allNotes[dateKey];
+            notesModified = true;
+          }
+        });
+
+        if (notesModified) {
+          localStorage.setItem(KEY_NOTES, JSON.stringify(allNotes));
+        }
+      } catch (_) {}
+
+      renderBookshelfSidebar();
+      refreshActiveHeaderAndPartTabs();
+
+      if (!activeQuestionTarget) {
+        const remainingCards = document.querySelectorAll('.coach-card-item');
+        if (remainingCards.length > 0) {
+          const lastCard = remainingCards[remainingCards.length - 1];
+          setActiveQuestionTarget(
+            lastCard.getAttribute('data-log-id'),
+            lastCard.getAttribute('data-sentence'),
+            lastCard,
+            false
+          );
+        }
+      }
+    }
+
+    function deleteNoteFromNoteSection(dateKey, noteIndex, noteObj) {
+      const targetSent = noteObj?.sentence || '';
+      if (!confirm('이 리딩 노트 기록을 삭제할까요?\n"' + targetSent + '"')) return;
+
+      hideChunkBubble();
+
+      const allNotes = JSON.parse(localStorage.getItem(KEY_NOTES) || '{}');
+      if (Array.isArray(allNotes[dateKey])) {
+        allNotes[dateKey].splice(noteIndex, 1);
+        if (allNotes[dateKey].length === 0) {
+          delete allNotes[dateKey];
+        }
+        localStorage.setItem(KEY_NOTES, JSON.stringify(allNotes));
+      }
+
+      const shelf = loadBookshelf();
+      const bId = noteObj?.bookMeta?.bookId || (noteObj?.bookMeta?.title ? makeBookId(noteObj.bookMeta.title) : '');
+      const targetLogId = noteObj?.logId || '';
+
+      Object.keys(shelf).forEach(function (k) {
+        if (bId && k !== bId) return;
+        const bk = shelf[k];
+        if (!bk || !Array.isArray(bk.logs)) return;
+
+        if (targetLogId) {
+          const idx = bk.logs.findIndex(function (lg) { return lg.logId === targetLogId; });
+          if (idx !== -1) bk.logs.splice(idx, 1);
+        } else if (targetSent) {
+          const idx = bk.logs.findIndex(function (lg) {
+            return lg.sentence === targetSent && (!lg.date || lg.date === dateKey);
+          });
+          if (idx !== -1) bk.logs.splice(idx, 1);
+        }
+      });
+      saveBookshelf(shelf);
+
+      renderBookshelfSidebar();
+      if (hasActiveSession) {
+        refreshActiveHeaderAndPartTabs();
+        renderFeedForCurrentPart();
+      }
+      openNoteSection();
     }
 
     function upsertBookToShelf(meta) {
@@ -1367,7 +1650,7 @@
 
       if (books.length === 0) {
         listEl.innerHTML =
-          '<div class="text-center py-10 px-3 text-xs text-slate-400 leading-relaxed font-bold">' +
+          '<div class="text-center py-10 px-3 text-xs text-slate-400 leading-relaxed font-normal">' +
             '아직 공부한 책이 없어요.<br>오른쪽에서 첫 책을 시작하면<br>같은 책끼리 하나로 묶여 저장됩니다!' +
           '</div>';
         return;
@@ -1387,24 +1670,24 @@
 
         const item = document.createElement('div');
         item.className = isCurrent
-          ? 'group relative rounded-2xl p-3.5 bg-emerald-50 border-2 border-emerald-400 shadow-xs cursor-pointer transition-all'
-          : 'group relative rounded-2xl p-3.5 bg-slate-50/80 hover:bg-emerald-50/50 border border-slate-200/80 hover:border-emerald-300 cursor-pointer transition-all';
+          ? 'group relative rounded-2xl p-3.5 bg-emerald-50/90 border-2 border-emerald-400 shadow-xs cursor-pointer transition-all'
+          : 'group relative rounded-2xl p-3.5 bg-slate-50/70 hover:bg-emerald-50/40 border border-slate-200/80 hover:border-emerald-300 cursor-pointer transition-all';
 
         item.innerHTML =
-          '<div class="flex items-start justify-between gap-2 mb-1">' +
+          '<div class="flex items-start justify-between gap-2">' +
             '<div class="min-w-0 flex-1">' +
-              '<div class="text-sm font-extrabold text-slate-800 truncate">📕 ' + escapeHtml(book.title) + '</div>' +
-              (book.author ? '<div class="text-[11px] font-bold text-slate-500 truncate mt-0.5">✍️ ' + escapeHtml(book.author) + '</div>' : '') +
+              '<div class="text-[15px] font-extrabold text-slate-900 tracking-tight truncate leading-snug">📕 ' + escapeHtml(book.title) + '</div>' +
+              (book.author ? '<div class="text-[11px] font-normal text-slate-400 truncate mt-0.5">' + escapeHtml(book.author) + '</div>' : '') +
             '</div>' +
-            '<button type="button" class="btn-del-book opacity-60 hover:opacity-100 text-slate-400 hover:text-rose-500 text-xs px-1.5 py-0.5 rounded" title="목록에서 삭제">✕</button>' +
+            '<button type="button" class="btn-del-book opacity-50 hover:opacity-100 text-slate-400 hover:text-rose-500 text-xs px-1.5 py-0.5 rounded" title="이 책 전체 삭제">✕</button>' +
           '</div>' +
-          '<div class="flex items-center justify-between text-[11px] font-bold mt-2 pt-2 border-t ' + (isCurrent ? 'border-emerald-200/80 text-emerald-800' : 'border-slate-200/70 text-slate-500') + '">' +
-            '<span class="truncate">최근: ' + escapeHtml(recentPartText) + (studyDays > 1 ? ' (' + studyDays + '일 누적)' : '') + '</span>' +
-            '<span class="shrink-0 ml-1 px-2 py-0.5 rounded-full ' + (isCurrent ? 'bg-emerald-500 text-white' : 'bg-white text-emerald-700 border border-emerald-200') + '">' + logCount + '문장</span>' +
+          '<div class="flex items-center justify-between text-[11px] mt-2.5 pt-2 border-t ' + (isCurrent ? 'border-emerald-200/70 text-emerald-800' : 'border-slate-200/60 text-slate-400') + '">' +
+            '<span class="font-normal truncate">최근 ' + escapeHtml(recentPartText) + (studyDays > 1 ? ' · ' + studyDays + '일 누적' : '') + '</span>' +
+            '<span class="shrink-0 ml-1 px-2 py-0.5 rounded-full font-bold text-[10px] ' + (isCurrent ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600 border border-slate-200') + '">' + logCount + '문장</span>' +
           '</div>' +
-          '<div class="mt-2 flex gap-1.5">' +
-            '<button type="button" class="btn-view-merged flex-1 py-1.5 px-2 rounded-xl bg-emerald-600/10 hover:bg-emerald-600 hover:text-white text-emerald-800 text-[11px] font-extrabold transition-colors text-center">📖 통합 기록</button>' +
-            '<button type="button" class="btn-new-part flex-1 py-1.5 px-2 rounded-xl bg-white hover:bg-teal-600 hover:text-white border border-emerald-200 text-emerald-700 text-[11px] font-extrabold transition-colors text-center">✨ 다른 부분 공부</button>' +
+          '<div class="mt-2.5 flex gap-1.5">' +
+            '<button type="button" class="btn-view-merged flex-1 py-1.5 px-2 rounded-xl bg-emerald-600/10 hover:bg-emerald-600 hover:text-white text-emerald-800 text-[11px] font-bold transition-colors text-center">📖 통합 기록</button>' +
+            '<button type="button" class="btn-new-part flex-1 py-1.5 px-2 rounded-xl bg-white hover:bg-teal-600 hover:text-white border border-slate-200 hover:border-teal-600 text-slate-600 text-[11px] font-medium transition-colors text-center">✨ 다른 부분</button>' +
           '</div>';
 
         item.querySelector('.btn-del-book').onclick = function (e) {
@@ -1456,7 +1739,7 @@
     function prepareNewPartForBook(book) {
       hideChunkBubble();
       document.getElementById('setupModeBadge').innerText = '✨ 이어서 다른 부분 공부하기';
-      document.getElementById('setupModeBadge').className = 'inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold';
+      document.getElementById('setupModeBadge').className = 'inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold';
       document.getElementById('setupTitleHeading').innerText = "'" + book.title + "'의 어느 부분을 공부할까요?";
       document.getElementById('setupDescText').innerText = '다른 날 공부해도 이 책 하나로 계속 합쳐집니다! 새로 공부할 챕터나 페이지 번호를 적고 시작해 보세요.';
       document.getElementById('presetChipsWrap').classList.add('hidden');
@@ -1503,7 +1786,7 @@
         partList.forEach(function (pt) {
           const chip = document.createElement('button');
           chip.type = 'button';
-          chip.className = 'px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-600 hover:text-white border border-emerald-300 text-emerald-800 text-xs font-extrabold transition-colors shadow-2xs';
+          chip.className = 'px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-600 hover:text-white border border-emerald-300 text-emerald-800 text-xs font-bold transition-colors shadow-2xs';
           chip.innerText = '📖 ' + pt.label + ' (' + pt.count + '문장)';
           chip.onclick = function () {
             openBookAtSpecificPart(book, pt.chapter, pt.page);
@@ -1528,7 +1811,7 @@
       hideChunkBubble();
       closeBookSidebar();
       document.getElementById('setupModeBadge').innerText = '📖 새로운 책·지문 등록';
-      document.getElementById('setupModeBadge').className = 'inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold';
+      document.getElementById('setupModeBadge').className = 'inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold';
       document.getElementById('setupTitleHeading').innerText = '공부할 영어책 정보를 적어주세요';
       document.getElementById('setupDescText').innerText = '이미 공부했던 책 제목을 적으면 새 카드를 만들지 않고 기존 책 기록에 자동으로 합쳐집니다!';
       document.getElementById('presetChipsWrap').classList.remove('hidden');
@@ -1605,7 +1888,7 @@
       document.getElementById('activeBookTitleLabel').innerText = currentBookMeta.title;
       const authorEl = document.getElementById('activeBookAuthorLabel');
       if (currentBookMeta.author) {
-        authorEl.innerText = '✍️ ' + currentBookMeta.author;
+        authorEl.innerText = 'by ' + currentBookMeta.author;
         authorEl.classList.remove('hidden');
       } else {
         authorEl.classList.add('hidden');
@@ -1646,9 +1929,9 @@
       allBtn.type = 'button';
       const isAll = currentPartFilterKey === '__ALL__';
       allBtn.className = isAll
-        ? 'px-3 py-1 rounded-full bg-teal-700 text-white text-xs font-extrabold shrink-0 shadow-2xs'
-        : 'px-3 py-1 rounded-full bg-white hover:bg-emerald-50 border border-emerald-200 text-teal-800 text-xs font-extrabold shrink-0 transition-colors';
-      allBtn.innerText = '📚 이 책 전체 통합 (' + book.logs.length + ')';
+        ? 'px-3 py-1 rounded-full bg-slate-800 text-white text-[11px] font-bold shrink-0 shadow-2xs'
+        : 'px-3 py-1 rounded-full bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 text-[11px] font-medium shrink-0 transition-colors';
+      allBtn.innerText = '전체 통합 (' + book.logs.length + ')';
       allBtn.onclick = function () {
         currentPartFilterKey = '__ALL__';
         refreshActiveHeaderAndPartTabs();
@@ -1661,8 +1944,8 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = isCur
-          ? 'px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold shrink-0 shadow-2xs'
-          : 'px-3 py-1 rounded-full bg-white hover:bg-emerald-50 border border-emerald-200 text-slate-600 hover:text-emerald-800 text-xs font-bold shrink-0 transition-colors';
+          ? 'px-3 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold shrink-0 shadow-2xs'
+          : 'px-3 py-1 rounded-full bg-white hover:bg-emerald-50 border border-slate-200 text-slate-500 hover:text-emerald-800 text-[11px] font-medium shrink-0 transition-colors';
         btn.innerText = pt.label + ' (' + pt.count + ')';
         btn.onclick = function () {
           currentBookMeta.chapter = pt.chapter;
@@ -1801,7 +2084,6 @@
       OPENAI_API_KEY = savedOpenAi;
       STUDENT_NAME = savedName;
 
-      // 저장된 STT 모드 복원 (OpenAI 키가 있는데 저장값이 없으면 고급 모드, 키가 없으면 일반 무료 모드)
       if (savedStt === 'whisper' && OPENAI_API_KEY) {
         currentSttMode = 'whisper';
       } else if (!savedStt && OPENAI_API_KEY) {
@@ -1974,8 +2256,8 @@
       currentHandMode = mode === 'left' ? 'left' : 'right';
       const leftBtn = document.getElementById('btnHandLeft');
       const rightBtn = document.getElementById('btnHandRight');
-      const activeCls = 'hand-btn py-2.5 px-3 rounded-xl text-xs font-extrabold border-2 border-emerald-400 bg-emerald-50 text-emerald-800 transition-all';
-      const inactiveCls = 'hand-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-slate-100 bg-slate-50 text-slate-500 transition-all';
+      const activeCls = 'hand-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-emerald-400 bg-emerald-50 text-emerald-800 transition-all';
+      const inactiveCls = 'hand-btn py-2.5 px-3 rounded-xl text-xs font-medium border-2 border-slate-100 bg-slate-50 text-slate-500 transition-all';
 
       if (leftBtn && rightBtn) {
         leftBtn.className = currentHandMode === 'left' ? activeCls : inactiveCls;
@@ -1994,8 +2276,8 @@
       document.querySelectorAll('.voice-btn').forEach(function (btn) {
         const isSel = btn.getAttribute('data-voice') === currentVoiceProfile;
         btn.className = isSel
-          ? 'voice-btn py-2.5 px-3 rounded-xl text-xs font-extrabold border-2 border-emerald-400 bg-emerald-50 text-emerald-800 transition-all'
-          : 'voice-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-slate-100 bg-slate-50 text-slate-500 transition-all';
+          ? 'voice-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-emerald-400 bg-emerald-50 text-emerald-800 transition-all'
+          : 'voice-btn py-2.5 px-3 rounded-xl text-xs font-medium border-2 border-slate-100 bg-slate-50 text-slate-500 transition-all';
       });
     }
 
@@ -2088,7 +2370,7 @@
         if (activeQuestionTarget) {
           inputEl.placeholder = '💬 위 선택된 문장에 대해 궁금한 점을 물어보세요! (새 영어 문장을 읽어도 자동 인식됩니다)';
         } else {
-          inputEl.placeholder = '🎤 마이크를 눌러 새 영어 문장을 읽거나, 카드의 [🙋 이 문장 질문]을 눌러 질문해 보세요...';
+          inputEl.placeholder = '🎤 마이크를 눌러 새 영어 문장을 읽거나, 카드의 [🙋 직접 질문]을 눌러 질문해 보세요...';
         }
         micBtn.disabled = false;
         micBtn.classList.remove('opacity-40', 'cursor-not-allowed');
@@ -2108,20 +2390,17 @@
     function renderWelcomeGuideCard(existingCount) {
       const feed = document.getElementById('readingFeed');
       const card = document.createElement('div');
-      card.className = 'bg-white rounded-2xl p-5 shadow-xs border-t-4 border-emerald-400 animate-slide-down';
+      card.className = 'bg-white/90 rounded-2xl px-4 py-3.5 shadow-2xs border border-emerald-200/70 animate-slide-down';
 
       const subMsg = existingCount > 0
-        ? '이 책에서 공부한 <strong>' + existingCount + '개의 문장 기록</strong>이 불러와졌어! 아래 입력창 위에서 <strong>⚡ 일반(무료)</strong>과 <strong>🎯 고급(AI)</strong> 마이크를 바꿔가며 새 문장을 이어서 읽어볼 수 있어!'
-        : '지금 공부할 부분은 <strong>' + escapeHtml(formatBookMetaLine(currentBookMeta)) + '</strong>이야! 아래에서 <strong>⚡ 일반(무료) / 🎯 고급(AI)</strong> 마이크 모드를 고르고 문장을 소리 내어 읽어줘!';
+        ? '공부한 <strong class="font-bold text-emerald-700">' + existingCount + '개의 문장</strong>을 불러왔어요. 같은 문장을 다시 읽으면 하트 차감 없이 기존 카드로 바로 이동해 발음을 들려줘요!'
+        : '<strong class="font-bold text-slate-800">' + escapeHtml(formatBookMetaLine(currentBookMeta)) + '</strong> 공부를 시작해 볼까요? 아래 마이크로 영어 문장을 소리 내어 읽어보세요!';
 
       card.innerHTML =
-        '<div class="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-emerald-600 mb-1.5">' +
-          '<span>🤖 AI 리딩 코치</span>' +
-          '<span class="text-slate-400">' + escapeHtml(formatBookMetaLine(currentBookMeta)) + '</span>' +
-        '</div>' +
-        '<p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed word-keep">' +
-          subMsg +
-        '</p>';
+        '<div class="flex items-center gap-2 text-xs sm:text-[13px] font-normal text-slate-600 leading-relaxed word-keep">' +
+          '<span class="text-base shrink-0">🤖</span>' +
+          '<p>' + subMsg + '</p>' +
+        '</div>';
       feed.appendChild(card);
     }
 
@@ -2160,9 +2439,6 @@
       }
     }
 
-    // ------------------------------------------------------------
-    // 엔진 A: ⚡ 일반 모드 (브라우저 내장 무료 Web Speech API)
-    // ------------------------------------------------------------
     function startBrowserSpeechRecognition() {
       hideChunkBubble();
       if (window.speechSynthesis) window.speechSynthesis.cancel();
@@ -2184,8 +2460,8 @@
       try {
         browserRecognizer = new SpeechRecognitionClass();
         browserRecognizer.lang = 'en-US';
-        browserRecognizer.continuous = true;     // 아이가 중간에 잠깐 멈칫해도 끊기지 않도록 유지
-        browserRecognizer.interimResults = true; // 읽는 즉시 실시간 타이핑 피드백 제공
+        browserRecognizer.continuous = true;
+        browserRecognizer.interimResults = true;
 
         browserRecognizer.onstart = function () {
           isRecording = true;
@@ -2196,7 +2472,7 @@
           inputEl.placeholder = '⚡ [무료 실시간 인식 중] 영어로 읽으면 글자가 바로 찍혀요! 다 읽으면 마이크를 한 번 더 누르세요...';
           if (statusHint) {
             statusHint.innerText = '🔴 일반(무료) 마이크로 실시간 받아쓰는 중...';
-            statusHint.className = 'text-[11px] font-extrabold text-rose-600 truncate';
+            statusHint.className = 'text-[11px] font-bold text-rose-600 truncate';
           }
         };
 
@@ -2218,14 +2494,11 @@
         browserRecognizer.onerror = function (event) {
           if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
             alert('브라우저 마이크 권한을 허용해 주세요! (카카오톡 등 인앱 브라우저라면 크롬·사파리로 열어주세요)');
-          } else if (event.error === 'no-speech' && !browserFinalTranscript.trim()) {
-            // 무음 시 조용히 안내만 복구
           }
           finishBrowserSttUI();
         };
 
         browserRecognizer.onend = function () {
-          // 사용자가 아직 종료 버튼을 누르지 않았는데 모바일 브라우저가 숨 고르기 중 임의로 끊은 경우 재연결 시도
           if (isRecording && activeRecordingEngine === 'browser' && !userStoppedBrowserStt) {
             try {
               browserRecognizer.start();
@@ -2262,7 +2535,6 @@
       micBtn.classList.remove('mic-recording');
       updateSttModeUI();
 
-      // 브라우저 무료 STT는 마침표나 첫 글자 대문자를 생략하는 경우가 많아 가볍게 첫 글자 대문자 보정
       const val = inputEl.value.trim();
       if (val.length > 0) {
         inputEl.value = val.charAt(0).toUpperCase() + val.slice(1);
@@ -2274,9 +2546,6 @@
       }
     }
 
-    // ------------------------------------------------------------
-    // 엔진 B: 🎯 고급 모드 (OpenAI 정밀 STT + 앞뒤 무음 자동 제거)
-    // ------------------------------------------------------------
     async function trimAudioSilence(audioBlob) {
       if (!audioCtx) return audioBlob;
       try {
@@ -2385,7 +2654,7 @@
         inputEl.placeholder = '🎯 [고급 AI 녹음 중] 천천히 끊어 읽어도 괜찮아요! 다 읽었으면 마이크를 한 번 더 누르세요...';
         if (statusHint) {
           statusHint.innerText = '🔴 고급(OpenAI) 마이크로 정밀 녹음 중...';
-          statusHint.className = 'text-[11px] font-extrabold text-rose-600 truncate';
+          statusHint.className = 'text-[11px] font-bold text-rose-600 truncate';
         }
       } catch (err) {
         alert('마이크 사용 권한을 허용해주세요!');
@@ -2412,7 +2681,7 @@
         inputEl.placeholder = '⏳ 앞뒤 무음을 잘라내고 AI가 정밀 변환 중...';
         if (statusHint) {
           statusHint.innerText = '⏳ OpenAI 정밀 음성 변환 중...';
-          statusHint.className = 'text-[11px] font-bold text-indigo-600 truncate';
+          statusHint.className = 'text-[11px] font-medium text-indigo-600 truncate';
         }
       }
     }
@@ -2455,10 +2724,10 @@
       const sendBtn = document.getElementById('sendBtn');
       if (textarea.value.trim().length > 0 && CURRENT_HEARTS > 0) {
         sendBtn.disabled = false;
-        sendBtn.className = 'absolute right-2 bottom-1.5 w-9 h-9 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-base flex items-center justify-center shadow-sm transition-all cursor-pointer';
+        sendBtn.className = 'absolute right-2 bottom-1.5 w-9 h-9 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-base flex items-center justify-center shadow-sm transition-all cursor-pointer';
       } else {
         sendBtn.disabled = true;
-        sendBtn.className = 'absolute right-2 bottom-1.5 w-9 h-9 rounded-full bg-slate-300 text-white font-extrabold text-base flex items-center justify-center transition-all cursor-not-allowed';
+        sendBtn.className = 'absolute right-2 bottom-1.5 w-9 h-9 rounded-full bg-slate-300 text-white font-bold text-base flex items-center justify-center transition-all cursor-not-allowed';
       }
     }
 
@@ -2531,19 +2800,31 @@
       };
     }
 
-    function renderQnaItemInsideThread(threadBox, questionLabel, answerHtmlOrText, isTrustedHtml) {
+    function renderQnaItemInsideThread(threadBox, questionLabel, answerHtmlOrText, isTrustedHtml, logId, qaId) {
       threadBox.classList.remove('hidden');
+      const itemQaId = qaId || generateQaId();
       const item = document.createElement('div');
-      item.className = 'bg-amber-50/65 border border-amber-200/90 rounded-2xl p-3.5 text-xs sm:text-sm space-y-1.5 animate-slide-down';
+      item.className = 'group relative bg-amber-50/60 border border-amber-200/80 rounded-2xl p-3.5 text-xs sm:text-[13px] space-y-1.5 animate-slide-down';
+      item.setAttribute('data-qa-id', itemQaId);
+
       item.innerHTML =
-        '<div class="font-extrabold text-amber-900 flex items-center gap-1.5">' +
-          '<span>🙋</span><span>' + escapeHtml(questionLabel) + '</span>' +
+        '<div class="flex items-start justify-between gap-2">' +
+          '<div class="font-bold text-amber-900 flex items-center gap-1.5 min-w-0">' +
+            '<span class="shrink-0">🙋</span><span class="word-keep">' + escapeHtml(questionLabel) + '</span>' +
+          '</div>' +
+          '<button type="button" class="btn-del-qna w-5 h-5 rounded-full text-[11px] text-amber-700/50 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center shrink-0 transition-colors" title="이 질문·답변 삭제">✕</button>' +
         '</div>' +
-        '<div class="qna-answer-body text-slate-700 leading-relaxed pl-5 word-keep">' +
+        '<div class="qna-answer-body font-normal text-slate-700 leading-relaxed pl-5 word-keep">' +
           (isTrustedHtml ? answerHtmlOrText : escapeHtml(answerHtmlOrText).replace(/\n/g, '<br>')) +
         '</div>';
+
+      item.querySelector('.btn-del-qna').onclick = function (e) {
+        e.stopPropagation();
+        deleteQnaItemFromLog(currentBookMeta.bookId, logId, itemQaId, item, threadBox);
+      };
+
       threadBox.appendChild(item);
-      return item;
+      return { itemEl: item, qaId: itemQaId };
     }
 
     async function runCardQuickQuestion(logId, targetSentence, cardEl, actionType) {
@@ -2556,8 +2837,8 @@
 
       const qKey = actionType === 'sv' ? 'quick_sv' : 'quick_easy';
       const questionLabel = actionType === 'sv'
-        ? '🔍 이 문장의 주어와 동사는 무엇인가요?'
-        : '✨ 이 문장을 더 쉬운 영어로 바꾸면 어떻게 되나요?';
+        ? '이 문장의 주어와 동사는 무엇인가요?'
+        : '이 문장을 더 쉬운 영어로 바꾸면 어떻게 되나요?';
 
       const existing = findExistingQnaInBookLog(currentBookMeta.bookId, logId, qKey);
       if (existing) {
@@ -2575,11 +2856,14 @@
       localStorage.setItem(KEY_HEARTS, String(CURRENT_HEARTS));
       updateHeartUI();
 
-      const loadingItem = renderQnaItemInsideThread(
+      const newQaId = generateQaId();
+      const rendered = renderQnaItemInsideThread(
         threadBox,
         questionLabel,
-        '<span class="inline-flex items-center gap-2 text-slate-500 font-bold"><span class="spinner" style="width:14px;height:14px;border-width:2px;"></span><span>AI 리딩 코치가 이 문장을 살펴보고 있어요...</span></span>',
-        true
+        '<span class="inline-flex items-center gap-2 text-slate-500 font-medium"><span class="spinner" style="width:14px;height:14px;border-width:2px;"></span><span>AI 리딩 코치가 이 문장을 살펴보고 있어요...</span></span>',
+        true,
+        logId,
+        newQaId
       );
       cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
@@ -2600,10 +2884,14 @@ Task for Korean student '${STUDENT_NAME}': ${specificInstruction}`;
         if (data.error) throw new Error(data.error.message);
         const answer = extractGeminiText(data).trim();
 
-        loadingItem.querySelector('.qna-answer-body').innerHTML = escapeHtml(answer).replace(/\n/g, '<br>');
-        appendQnaToBookLog(currentBookMeta.bookId, logId, qKey, questionLabel, answer);
+        if (rendered.itemEl.isConnected) {
+          rendered.itemEl.querySelector('.qna-answer-body').innerHTML = escapeHtml(answer).replace(/\n/g, '<br>');
+          appendQnaToBookLog(currentBookMeta.bookId, logId, newQaId, qKey, questionLabel, answer);
+        }
       } catch (err) {
-        loadingItem.querySelector('.qna-answer-body').innerHTML = '<span class="text-rose-600 font-bold">⚠️ 답변을 불러오지 못했습니다. 다시 눌러주세요.</span>';
+        if (rendered.itemEl.isConnected) {
+          rendered.itemEl.querySelector('.qna-answer-body').innerHTML = '<span class="text-rose-600 font-bold">⚠️ 답변을 불러오지 못했습니다. 우측 ✕로 닫고 다시 눌러주세요.</span>';
+        }
       }
     }
 
@@ -2620,6 +2908,18 @@ Task for Korean student '${STUDENT_NAME}': ${specificInstruction}`;
       if (!userText) return;
 
       const isQuestion = isQuestionAboutTarget(userText);
+
+      // [중복 방지 가드] 영어 문장 입력일 때 이 책에 이미 저장된 동일 문장이 있으면 하트 차감 & API 호출 없이 즉시 기존 카드로 이동
+      if (!isQuestion) {
+        const existingMatch = findExistingSentenceLogInCurrentBook(userText);
+        if (existingMatch) {
+          inputEl.value = '';
+          autoResize(inputEl);
+          if (focusAndHighlightExistingSentenceCard(existingMatch)) {
+            return;
+          }
+        }
+      }
 
       if (isQuestion && !activeQuestionTarget) {
         const allCards = document.querySelectorAll('.coach-card-item');
@@ -2649,30 +2949,42 @@ Task for Korean student '${STUDENT_NAME}': ${specificInstruction}`;
       const feed = document.getElementById('readingFeed');
 
       if (isQuestion) {
+        const standaloneWrap = document.createElement('div');
+        standaloneWrap.className = 'space-y-2 animate-slide-down';
+
         const qCard = document.createElement('div');
-        qCard.className = 'bg-amber-50/90 border-t-4 border-amber-400 rounded-2xl p-4 sm:p-5 shadow-xs animate-slide-down';
+        qCard.className = 'bg-amber-50/90 border-t-4 border-amber-400 rounded-2xl p-4 shadow-xs';
         qCard.innerHTML =
-          '<div class="text-xs font-extrabold text-amber-700 mb-1">🙋 내 질문</div>' +
-          '<div class="text-sm sm:text-base font-extrabold text-slate-800">' + escapeHtml(userText) + '</div>';
-        feed.appendChild(qCard);
+          '<div class="flex items-center justify-between gap-2 mb-1">' +
+            '<span class="text-[11px] font-bold text-amber-700">🙋 내 질문</span>' +
+            '<button type="button" class="btn-del-standalone w-6 h-6 rounded-full text-xs text-amber-700/60 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition-colors" title="질문 삭제">✕</button>' +
+          '</div>' +
+          '<div class="text-sm font-bold text-slate-800">' + escapeHtml(userText) + '</div>';
 
         const loadingCard = document.createElement('div');
-        loadingCard.className = 'bg-white rounded-2xl p-5 shadow-xs border-t-4 border-teal-400 flex items-center gap-3 text-sm font-bold text-slate-600';
+        loadingCard.className = 'bg-white rounded-2xl p-4 shadow-xs border-t-4 border-teal-400 flex items-center gap-3 text-xs sm:text-sm font-medium text-slate-600';
         loadingCard.innerHTML = '<span class="spinner"></span><span>AI 리딩 코치가 답변을 준비하고 있어요...</span>';
-        feed.appendChild(loadingCard);
+
+        qCard.querySelector('.btn-del-standalone').onclick = function () {
+          standaloneWrap.remove();
+        };
+
+        standaloneWrap.appendChild(qCard);
+        standaloneWrap.appendChild(loadingCard);
+        feed.appendChild(standaloneWrap);
         feed.scrollTop = feed.scrollHeight;
 
-        await handleGeneralQuestionWithoutTarget(userText, loadingCard);
+        await handleGeneralQuestionWithoutTarget(userText, loadingCard, standaloneWrap);
         return;
       }
 
       const loadingCard = document.createElement('div');
-      loadingCard.className = 'bg-white rounded-2xl p-5 shadow-xs border-t-4 border-emerald-400 flex items-center gap-3 text-sm font-bold text-slate-600 animate-slide-down';
+      loadingCard.className = 'bg-white rounded-2xl p-5 shadow-xs border-t-4 border-emerald-400 flex items-center gap-3 text-xs sm:text-sm font-medium text-slate-600 animate-slide-down';
       loadingCard.innerHTML =
         '<span class="spinner shrink-0"></span>' +
         '<div class="min-w-0">' +
-          '<div>AI 리딩 코치가 의미 뭉터기를 나누고 있어요...</div>' +
-          '<div class="text-xs text-slate-400 font-medium truncate mt-0.5">"' + escapeHtml(userText) + '"</div>' +
+          '<div class="font-bold text-slate-700">AI 리딩 코치가 의미 뭉터기를 나누고 있어요...</div>' +
+          '<div class="en-reading-font text-xs text-slate-400 truncate mt-0.5">"' + escapeHtml(userText) + '"</div>' +
         '</div>';
       feed.appendChild(loadingCard);
       feed.scrollTop = feed.scrollHeight;
@@ -2685,11 +2997,14 @@ Task for Korean student '${STUDENT_NAME}': ${specificInstruction}`;
       const threadBox = cardEl.querySelector('.card-qna-thread');
       if (!threadBox) return;
 
-      const loadingItem = renderQnaItemInsideThread(
+      const newQaId = generateQaId();
+      const rendered = renderQnaItemInsideThread(
         threadBox,
         questionText,
-        '<span class="inline-flex items-center gap-2 text-slate-500 font-bold"><span class="spinner" style="width:14px;height:14px;border-width:2px;"></span><span>선택한 문장을 기준으로 답변을 작성하고 있어요...</span></span>',
-        true
+        '<span class="inline-flex items-center gap-2 text-slate-500 font-medium"><span class="spinner" style="width:14px;height:14px;border-width:2px;"></span><span>선택한 문장을 기준으로 답변을 작성하고 있어요...</span></span>',
+        true,
+        targetObj.logId,
+        newQaId
       );
       cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
@@ -2707,14 +3022,18 @@ Answer kindly in easy Korean within 2~4 sentences based on the target sentence.`
         if (data.error) throw new Error(data.error.message);
         const answer = extractGeminiText(data).trim();
 
-        loadingItem.querySelector('.qna-answer-body').innerHTML = escapeHtml(answer).replace(/\n/g, '<br>');
-        appendQnaToBookLog(currentBookMeta.bookId, targetObj.logId, 'custom', questionText, answer);
+        if (rendered.itemEl.isConnected) {
+          rendered.itemEl.querySelector('.qna-answer-body').innerHTML = escapeHtml(answer).replace(/\n/g, '<br>');
+          appendQnaToBookLog(currentBookMeta.bookId, targetObj.logId, newQaId, 'custom', questionText, answer);
+        }
       } catch (err) {
-        loadingItem.querySelector('.qna-answer-body').innerHTML = '<span class="text-rose-600 font-bold">⚠️ 답변을 불러오지 못했습니다. 다시 시도해 주세요.</span>';
+        if (rendered.itemEl.isConnected) {
+          rendered.itemEl.querySelector('.qna-answer-body').innerHTML = '<span class="text-rose-600 font-bold">⚠️ 답변을 불러오지 못했습니다. 우측 ✕로 닫고 다시 시도해 주세요.</span>';
+        }
       }
     }
 
-    async function handleGeneralQuestionWithoutTarget(questionText, loadingCard) {
+    async function handleGeneralQuestionWithoutTarget(questionText, loadingCard, wrapperEl) {
       const feed = document.getElementById('readingFeed');
       const promptText = `Book: ${formatBookMetaLine(currentBookMeta)}
 Student('${STUDENT_NAME}') question: "${questionText}"
@@ -2729,17 +3048,21 @@ Answer kindly in easy Korean within 3~4 sentences.`;
         if (data.error) throw new Error(data.error.message);
         const answer = extractGeminiText(data).trim();
 
+        if (!wrapperEl.isConnected) return;
         loadingCard.remove();
+
         const ansCard = document.createElement('div');
         ansCard.className = 'bg-white rounded-2xl p-5 shadow-xs border-t-4 border-teal-500 animate-slide-down';
         ansCard.innerHTML =
-          '<div class="text-xs font-extrabold text-teal-600 mb-2">🤖 AI 리딩 코치의 답변</div>' +
-          '<div class="text-sm sm:text-base text-slate-700 leading-relaxed word-keep">' +
+          '<div class="text-xs font-bold text-teal-600 mb-2">🤖 AI 리딩 코치의 답변</div>' +
+          '<div class="text-sm text-slate-700 leading-relaxed word-keep">' +
             escapeHtml(answer).replace(/\n/g, '<br>') +
           '</div>';
-        feed.appendChild(ansCard);
+        wrapperEl.appendChild(ansCard);
       } catch (err) {
-        loadingCard.innerHTML = '<span class="text-rose-600 font-bold">⚠️ 답변을 불러오지 못했습니다. 다시 시도해 주세요.</span>';
+        if (loadingCard.isConnected) {
+          loadingCard.innerHTML = '<span class="text-rose-600 font-bold">⚠️ 답변을 불러오지 못했습니다. 다시 시도해 주세요.</span>';
+        }
       }
       feed.scrollTop = feed.scrollHeight;
     }
@@ -2748,7 +3071,6 @@ Answer kindly in easy Korean within 3~4 sentences.`;
       const feed = document.getElementById('readingFeed');
       const metaDesc = formatBookMetaLine(currentBookMeta);
 
-      // 브라우저 무료 STT는 문장부호를 빼먹는 경우가 많으므로, 문장부호/대소문자 보정은 조용히 처리하고 진짜 단어 오인식일 때만 [PRON_TIP]을 띄우도록 세밀하게 지시
       const promptText = `Role: Friendly Korean reading coach for student '${STUDENT_NAME}' reading (${metaDesc}).
 Input sentence: ${sentence}
 Rules: Output ONLY the tags below in Korean (except English fields). No greetings.
@@ -2778,6 +3100,19 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
 
         const parsed = parseReadingAnalysisText(rawText, sentence);
         const cleanSentence = parsed.correctedSentence || sentence;
+
+        // 만약 최초 인식본은 오타가 섞여 있었는데 AI가 보정한 문장(CORRECTED)이 이미 기존 카드와 동일한 경우에도 중복 카드 생성을 막고 기존 카드로 안내
+        const postCorrectionMatch = findExistingSentenceLogInCurrentBook(cleanSentence);
+        if (postCorrectionMatch) {
+          loadingCard.remove();
+          // 이미 소모된 하트 1개 복구
+          CURRENT_HEARTS = Math.min(USER_PLAN, CURRENT_HEARTS + 1);
+          localStorage.setItem(KEY_HEARTS, String(CURRENT_HEARTS));
+          updateHeartUI();
+          focusAndHighlightExistingSentenceCard(postCorrectionMatch);
+          return;
+        }
+
         const newLogId = generateLogId();
 
         const today = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -2791,7 +3126,11 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
         setActiveQuestionTarget(newLogId, cleanSentence, newCardEl, false);
       } catch (err) {
         console.error(err);
-        loadingCard.innerHTML = '<span class="text-rose-600 font-bold">⚠️ 문장 분석 중 오류가 발생했어요: ' + escapeHtml(err.message || '다시 한 번 전송해 주세요.') + '</span>';
+        loadingCard.innerHTML =
+          '<div class="flex items-center justify-between w-full gap-2">' +
+            '<span class="text-rose-600 font-bold">⚠️ 문장 분석 중 오류가 발생했어요: ' + escapeHtml(err.message || '다시 한 번 전송해 주세요.') + '</span>' +
+            '<button type="button" onclick="this.closest(\'div.bg-white\').remove()" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold shrink-0">✕ 닫기</button>' +
+          '</div>';
       }
       feed.scrollTop = feed.scrollHeight;
     }
@@ -2816,9 +3155,9 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
       let pronBannerHtml = '';
       if (info.pronunciationTip && info.pronunciationTip.trim()) {
         pronBannerHtml =
-          '<div class="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 text-xs sm:text-sm text-amber-900 font-medium leading-relaxed">' +
-            '🎙️ <strong>발음·문장 체크:</strong> ' + escapeHtml(info.pronunciationTip) +
-            (originalInput && originalInput !== targetSentence ? '<div class="text-xs text-amber-700/80 mt-1">내가 읽은 인식 결과: "' + escapeHtml(originalInput) + '"</div>' : '') +
+          '<div class="bg-amber-50 border border-amber-200/80 rounded-2xl px-3.5 py-2.5 text-xs text-amber-900 font-normal leading-relaxed">' +
+            '🎙️ <strong class="font-bold">발음·문장 체크:</strong> ' + escapeHtml(info.pronunciationTip) +
+            (originalInput && originalInput !== targetSentence ? '<div class="text-[11px] text-amber-700/75 mt-0.5">인식된 원문: "' + escapeHtml(originalInput) + '"</div>' : '') +
           '</div>';
       }
 
@@ -2830,12 +3169,12 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
               '<div class="bg-white border border-emerald-100 rounded-xl p-3 shadow-2xs">' +
                 '<div class="flex items-center justify-between gap-2 mb-1">' +
                   '<div class="flex items-center gap-1.5">' +
-                    '<span class="font-extrabold text-emerald-700 text-sm">' + escapeHtml(v.word) + '</span>' +
-                    '<button type="button" class="vocab-mini-tts text-xs px-1.5 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700" data-vword="' + escapeHtml(v.word) + '" title="단어 발음 듣기">🔊</button>' +
+                    '<span class="en-reading-font font-extrabold text-emerald-800 text-base">' + escapeHtml(v.word) + '</span>' +
+                    '<button type="button" class="vocab-mini-tts text-[11px] px-1.5 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700" data-vword="' + escapeHtml(v.word) + '" title="단어 발음 듣기">🔊</button>' +
                   '</div>' +
-                  '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">' + escapeHtml(v.meaning) + '</span>' +
+                  '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/60 text-xs font-bold">' + escapeHtml(v.meaning) + '</span>' +
                 '</div>' +
-                (v.note ? '<p class="text-xs text-slate-500 leading-snug">' + escapeHtml(v.note) + '</p>' : '') +
+                (v.note ? '<p class="text-xs font-normal text-slate-500 leading-snug">' + escapeHtml(v.note) + '</p>' : '') +
               '</div>'
             );
           }).join('') +
@@ -2843,36 +3182,41 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
       }
 
       card.innerHTML =
-        '<div class="flex flex-wrap items-center justify-between gap-1.5">' +
+        '<div class="flex flex-wrap items-center justify-between gap-2">' +
+          '<span class="text-[11px] font-medium text-slate-400">' + escapeHtml(badgeLabel) + '</span>' +
           '<div class="flex items-center gap-2">' +
-            '<span class="text-xs font-extrabold text-emerald-700">📖 끊어 읽기 뭉터기</span>' +
-            '<span class="text-[11px] font-bold text-slate-400">' + escapeHtml(badgeLabel) + '</span>' +
+            '<span class="text-[11px] font-medium text-slate-400 hidden sm:inline">👆 뭉터기를 누르면 직독직해 말풍선</span>' +
+            '<button type="button" class="btn-del-card w-6 h-6 rounded-full bg-slate-100/80 hover:bg-rose-50 text-slate-400 hover:text-rose-600 text-xs font-bold flex items-center justify-center transition-colors" title="이 문장 카드 삭제">✕</button>' +
           '</div>' +
-          '<span class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200/80 px-2.5 py-0.5 rounded-full">👆 뭉터기 클릭=직독직해 말풍선</span>' +
         '</div>' +
         pronBannerHtml +
-        '<div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 text-base sm:text-xl font-extrabold text-slate-800 leading-relaxed flex flex-wrap items-center">' +
+        '<div class="en-reading-font bg-slate-50/90 border border-slate-200/75 rounded-2xl p-4 sm:p-5 text-lg sm:text-2xl font-extrabold text-slate-900 leading-relaxed flex flex-wrap items-center">' +
           chunkGroupsHtml +
         '</div>' +
         '<div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">' +
-          '<div class="flex flex-wrap items-center gap-1.5 sm:gap-2">' +
-            '<button type="button" class="btn-listen px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-extrabold transition-colors flex items-center gap-1">🔊 <span>전체 듣기</span></button>' +
-            '<button type="button" class="btn-turtle px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-extrabold transition-colors flex items-center gap-1">🐢 <span>느리게</span></button>' +
-            '<button type="button" class="btn-full-ko-bubble px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-extrabold transition-colors flex items-center gap-1">💬 <span>전체 해석 말풍선</span></button>' +
+          '<div class="flex flex-wrap items-center gap-1.5">' +
+            '<button type="button" class="btn-listen px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 text-xs font-bold transition-colors flex items-center gap-1">🔊 <span>전체 듣기</span></button>' +
+            '<button type="button" class="btn-turtle px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-600 hover:text-emerald-800 text-xs font-medium transition-colors flex items-center gap-1">🐢 <span>느리게</span></button>' +
+            '<button type="button" class="btn-full-ko-bubble px-2.5 py-1.5 rounded-xl bg-amber-50/90 hover:bg-amber-100 border border-amber-200/80 text-amber-800 text-xs font-bold transition-colors flex items-center gap-1">💬 <span>전체 해석</span></button>' +
           '</div>' +
-          '<button type="button" class="btn-toggle-tips px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold shadow-xs transition-colors flex items-center gap-1.5">💡 <span>단어·구문 팁' + (vList.length ? ' (' + vList.length + ')' : '') + '</span></button>' +
+          '<button type="button" class="btn-toggle-tips px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-2xs transition-colors flex items-center gap-1">💡 <span>단어·구문 팁' + (vList.length ? ' (' + vList.length + ')' : '') + '</span></button>' +
         '</div>' +
         '<div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">' +
-          '<span class="text-[11px] font-extrabold text-slate-400 mr-1">이 문장 더 파헤치기:</span>' +
-          '<button type="button" class="btn-card-sv px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-900 text-xs font-extrabold transition-colors">🔍 주어·동사</button>' +
-          '<button type="button" class="btn-card-easy px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-900 text-xs font-extrabold transition-colors">✨ 쉬운 영어로</button>' +
-          '<button type="button" class="btn-card-ask px-2.5 py-1.5 rounded-xl bg-amber-100/80 hover:bg-amber-200 text-amber-900 text-xs font-extrabold transition-colors">🙋 이 문장 질문하기</button>' +
+          '<span class="text-[11px] font-normal text-slate-400 mr-0.5">질문하기:</span>' +
+          '<button type="button" class="btn-card-sv px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-300 text-slate-600 hover:text-emerald-800 text-[11px] font-medium transition-colors">🔍 주어·동사</button>' +
+          '<button type="button" class="btn-card-easy px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-300 text-slate-600 hover:text-emerald-800 text-[11px] font-medium transition-colors">✨ 쉬운 영어로</button>' +
+          '<button type="button" class="btn-card-ask px-2.5 py-1 rounded-lg bg-amber-50/70 hover:bg-amber-100 border border-amber-200/70 text-amber-800 text-[11px] font-bold transition-colors">🙋 직접 질문</button>' +
         '</div>' +
-        '<div class="tips-box hidden bg-emerald-50/60 border border-dashed border-emerald-300 rounded-2xl p-4 space-y-3 animate-slide-down">' +
-          (info.grammarPoint ? '<div class="text-xs sm:text-sm text-slate-700 bg-white p-3 rounded-xl border border-emerald-100"><strong>📌 구문 포인트:</strong> ' + escapeHtml(info.grammarPoint) + '</div>' : '') +
+        '<div class="tips-box hidden bg-emerald-50/50 border border-dashed border-emerald-300 rounded-2xl p-4 space-y-3 animate-slide-down">' +
+          (info.grammarPoint ? '<div class="text-xs sm:text-[13px] font-normal text-slate-700 bg-white p-3 rounded-xl border border-emerald-100 leading-relaxed"><strong class="font-bold text-emerald-900">📌 구문 포인트:</strong> ' + escapeHtml(info.grammarPoint) + '</div>' : '') +
           vocabListHtml +
         '</div>' +
         '<div class="card-qna-thread hidden space-y-2 pt-1"></div>';
+
+      card.querySelector('.btn-del-card').onclick = function (e) {
+        e.stopPropagation();
+        deleteSentenceLog(currentBookMeta.bookId, cardLogId, targetSentence, card);
+      };
 
       card.querySelector('.btn-listen').onclick = function () {
         replayText(targetSentence, 0.92);
@@ -2917,7 +3261,7 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
       const threadBox = card.querySelector('.card-qna-thread');
       if (Array.isArray(savedQnaList) && savedQnaList.length > 0) {
         savedQnaList.forEach(function (qa) {
-          renderQnaItemInsideThread(threadBox, qa.question, qa.answer, false);
+          renderQnaItemInsideThread(threadBox, qa.question, qa.answer, false, cardLogId, qa.qaId);
         });
       }
 
@@ -2977,6 +3321,7 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
       }).join(', ');
 
       allNotes[today].unshift({
+        logId: logId,
         book: formatBookMetaLine(currentBookMeta),
         bookMeta: Object.assign({}, currentBookMeta),
         sentence: sentence,
@@ -2999,7 +3344,7 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
 
       if (dates.length === 0) {
         noteList.innerHTML =
-          '<div class="text-center py-16 text-slate-400 font-bold">' +
+          '<div class="text-center py-16 text-slate-400 font-medium text-sm">' +
             '아직 기록된 리딩 노트가 없습니다.<br>영어책을 소리 내어 읽으면 이곳에 날짜별로 차곡차곡 쌓여요!' +
           '</div>';
       } else {
@@ -3009,31 +3354,37 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
 
           const header = document.createElement('button');
           header.type = 'button';
-          header.className = 'w-full px-5 py-4 flex items-center justify-between text-left font-extrabold text-emerald-800 bg-white hover:bg-emerald-50/50 transition-colors';
+          header.className = 'w-full px-5 py-4 flex items-center justify-between text-left font-extrabold text-base text-slate-800 bg-white hover:bg-emerald-50/50 transition-colors';
           const count = (allNotes[date] || []).length;
           header.innerHTML =
-            '<span>📅 ' + escapeHtml(date) + ' <span class="text-xs font-bold text-emerald-600 ml-1">(' + count + '문장)</span></span>' +
-            '<span class="arrow-icon text-xs transition-transform ' + (idx === 0 ? 'rotate-180' : '') + '">▼</span>';
+            '<span>📅 ' + escapeHtml(date) + ' <span class="text-xs font-medium text-emerald-600 ml-1.5">' + count + '문장</span></span>' +
+            '<span class="arrow-icon text-xs text-slate-400 transition-transform ' + (idx === 0 ? 'rotate-180' : '') + '">▼</span>';
 
           const body = document.createElement('div');
           body.className = (idx === 0 ? 'grid' : 'hidden') + ' grid-cols-1 md:grid-cols-2 gap-3 p-4 pt-2 border-t border-emerald-50 bg-slate-50/50';
 
-          (allNotes[date] || []).forEach(function (note) {
+          (allNotes[date] || []).forEach(function (note, noteIdx) {
             const card = document.createElement('div');
             card.className = 'bg-white p-4 rounded-xl border-l-4 border-emerald-400 shadow-2xs space-y-2';
             const rawSent = note.chunkedEn || note.sentence;
             card.innerHTML =
               '<div class="flex items-center justify-between gap-2">' +
-                '<span class="text-[11px] font-bold text-slate-400 truncate">📖 ' + escapeHtml(note.book || '영어 독서') + '</span>' +
-                '<button type="button" class="note-tts text-xs font-bold text-emerald-600 hover:underline shrink-0">🔊 듣기</button>' +
+                '<span class="text-[11px] font-normal text-slate-400 truncate">📖 ' + escapeHtml(note.book || '영어 독서') + '</span>' +
+                '<div class="flex items-center gap-1.5 shrink-0">' +
+                  '<button type="button" class="note-tts text-xs font-bold text-emerald-600 hover:underline">🔊 듣기</button>' +
+                  '<button type="button" class="note-del w-5 h-5 rounded-full text-[11px] text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition-colors" title="이 문장 삭제">✕</button>' +
+                '</div>' +
               '</div>' +
-              '<div class="text-sm font-extrabold text-slate-800 leading-relaxed flex flex-wrap items-center">' +
+              '<div class="en-reading-font text-base font-extrabold text-slate-900 leading-relaxed flex flex-wrap items-center">' +
                 buildChunkGroupsHtml(rawSent, note.chunkedKo || '', note.sentence, note.naturalKo || '') +
               '</div>' +
-              (note.vocabSummary ? '<div class="text-xs font-bold text-emerald-700 pt-1">💡 ' + escapeHtml(note.vocabSummary) + '</div>' : '');
+              (note.vocabSummary ? '<div class="text-xs font-medium text-emerald-700 pt-1">💡 ' + escapeHtml(note.vocabSummary) + '</div>' : '');
 
             card.querySelector('.note-tts').onclick = function () {
               replayText(note.sentence, 0.9);
+            };
+            card.querySelector('.note-del').onclick = function () {
+              deleteNoteFromNoteSection(date, noteIdx, note);
             };
             body.appendChild(card);
           });
