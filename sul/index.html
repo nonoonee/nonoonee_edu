@@ -66,6 +66,16 @@
       animation: slideDown 0.25s ease forwards;
     }
 
+    /* 통계 막대그래프 차오르는 애니메이션 */
+    @keyframes growUp {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+    .bar-grow-anim {
+      transform-origin: bottom;
+      animation: growUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
     /* 말풍선 팝업 등장 애니메이션 */
     @keyframes popBubble {
       from { opacity: 0; transform: scale(0.92); }
@@ -234,7 +244,7 @@
           <img src="/images/sulsulsul_icon.png" alt="술술술 리딩" class="w-11 h-11 app-icon bg-white/15 object-contain p-0.5 shadow-md">
           <div>
             <h2 class="text-lg font-black tracking-tight leading-tight">술술술 리딩 설정</h2>
-            <p class="text-[11px] font-medium text-emerald-100 mt-0.5">목소리·마이크·노트 관리</p>
+            <p class="text-[11px] font-medium text-emerald-100 mt-0.5">목소리·마이크·통계 관리</p>
           </div>
         </div>
         <button onclick="closeMenu()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-sm font-bold">✕</button>
@@ -283,8 +293,12 @@
       </div>
 
       <div class="border-b border-slate-100 pb-5">
-        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5">📚 전체 독서 기록</div>
-        <button type="button" onclick="openNoteSection()" class="w-full py-3 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm flex items-center justify-between transition-colors mb-2.5">
+        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5">📊 독서 리포트 &amp; 노트</div>
+        <button type="button" onclick="openNoteSection('stats')" class="w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-between transition-colors mb-2">
+          <span>📊 나의 리딩 통계 대시보드</span>
+          <span>→</span>
+        </button>
+        <button type="button" onclick="openNoteSection('notes')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 text-slate-700 font-bold text-xs flex items-center justify-between transition-colors mb-2.5">
           <span>📝 일자별 전체 리딩 노트</span>
           <span>→</span>
         </button>
@@ -306,7 +320,7 @@
     </div>
 
     <div class="px-5 py-3.5 border-t border-slate-100 text-center text-[11px] font-medium text-slate-400 bg-slate-50/60">
-      <span class="app-version-label">v1.7.3</span> | Nonene Sulsulsul Reading
+      <span class="app-version-label">v1.8.0</span> | Nonene Sulsulsul Reading
     </div>
   </aside>
 
@@ -377,7 +391,7 @@
       </div>
 
       <footer class="pt-5 pb-1 text-center text-[11px] font-medium text-slate-400 shrink-0">
-        <span class="app-version-label">v1.7.3</span> | 노느니 술술술 리딩 (AI Reading Coach)
+        <span class="app-version-label">v1.8.0</span> | 노느니 술술술 리딩 (AI Reading Coach)
       </footer>
     </section>
 
@@ -404,9 +418,9 @@
 
         <div class="flex items-center gap-2 shrink-0">
           <span id="heartStatus" class="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200/80 text-rose-600 text-xs font-bold">❤️ 30 / 30</span>
-          <button type="button" onclick="openNoteSection()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 text-slate-700 hover:text-emerald-800 text-xs font-bold transition-colors flex items-center gap-1 shadow-2xs">
-            <span>📝</span>
-            <span class="hidden sm:inline">전체 노트</span>
+          <button type="button" onclick="openNoteSection('stats')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 text-slate-700 hover:text-emerald-800 text-xs font-bold transition-colors flex items-center gap-1 shadow-2xs">
+            <span>📊</span>
+            <span class="hidden sm:inline">노트·통계</span>
           </button>
         </div>
       </header>
@@ -443,7 +457,7 @@
           <div id="studiedBooksList" class="flex-1 overflow-y-auto custom-scroll p-3 space-y-2.5"></div>
 
           <div class="px-4 py-2.5 border-t border-slate-100 text-center text-[11px] font-normal text-slate-400 bg-slate-50/50 lg:rounded-b-3xl">
-            <span class="app-version-label">v1.7.3</span> | 술술술 리딩
+            <span class="app-version-label">v1.8.0</span> | 술술술 리딩
           </div>
         </aside>
 
@@ -559,8 +573,8 @@
                       <div><strong class="font-bold text-white">반복 낭독 중복 차감 방지:</strong> 이미 이 책에서 공부한 문장을 다시 읽으면 하트나 API 비용 차감 없이 기존 카드로 바로 이동해 발음을 들려줘요!</div>
                     </li>
                     <li class="flex items-start gap-3">
-                      <span class="w-6 h-6 rounded-full bg-white/20 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✕</span>
-                      <div><strong class="font-bold text-white">문장·질문 개별 삭제:</strong> 잘못 들어간 문장이나 Q&amp;A 답변만 골라 우측 상단 <code>✕</code> 버튼으로 깔끔하게 정리할 수 있어요.</div>
+                      <span class="w-6 h-6 rounded-full bg-white/20 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">📊</span>
+                      <div><strong class="font-bold text-white">나의 리딩 통계 대시보드:</strong> 상단 <code>📊 노트·통계</code>를 누르면 연속 독서일, 총 읽은 영단어 수, 최근 7일 그래프와 책별 학습량을 한눈에 확인할 수 있어요.</div>
                     </li>
                   </ol>
                 </div>
@@ -569,7 +583,7 @@
             </div>
 
             <footer class="pt-3 pb-1 text-center text-[11px] font-normal text-slate-400 lg:hidden shrink-0">
-              <span class="app-version-label">v1.7.3</span> | 노느니 술술술 리딩
+              <span class="app-version-label">v1.8.0</span> | 노느니 술술술 리딩
             </footer>
           </div>
 
@@ -710,7 +724,7 @@
             </div>
 
             <div class="lg:hidden text-center text-[10px] font-normal text-slate-400 pt-1">
-              <span class="app-version-label">v1.7.3</span> | 노느니 술술술 리딩
+              <span class="app-version-label">v1.8.0</span> | 노느니 술술술 리딩
             </div>
           </div>
 
@@ -719,24 +733,53 @@
     </section>
 
     <!-- ========================================================== -->
-    <!-- STEP 3: 전체 일자별 아코디언 리딩 노트                      -->
+    <!-- STEP 3: [📊 리딩 통계] + [📝 일자별 노트] 통합 탭 섹션      -->
     <!-- ========================================================== -->
     <section id="noteSection" class="hidden flex-1 overflow-hidden flex-col py-3 sm:py-5">
-      <header class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-emerald-100 shrink-0">
-        <button type="button" onclick="closeNoteSection()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-1.5 shadow-2xs">
+      <header class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-emerald-100 shrink-0">
+        <button type="button" onclick="closeNoteSection()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-1.5 shadow-2xs transition-colors">
           <span>⬅️</span>
           <span>독서 화면으로</span>
         </button>
-        <h2 class="text-lg sm:text-xl font-black text-slate-900 tracking-tight">📝 전체 일자별 리딩 노트</h2>
-        <button type="button" onclick="copyReadingNotes()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors">
+
+        <!-- 중앙 탭 스위치: [📊 리딩 통계] vs [📝 일자별 노트] -->
+        <div class="inline-flex items-center bg-slate-200/75 p-1 rounded-2xl">
+          <button
+            type="button"
+            id="tabBtnStats"
+            onclick="switchNoteSectionTab('stats')"
+            class="px-3.5 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all"
+          >
+            📊 리딩 통계
+          </button>
+          <button
+            type="button"
+            id="tabBtnNotes"
+            onclick="switchNoteSectionTab('notes')"
+            class="px-3.5 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all"
+          >
+            📝 일자별 노트
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="copyAllNotesBtn"
+          onclick="copyReadingNotes()"
+          class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors"
+        >
           📋 전체 복사
         </button>
       </header>
 
-      <div id="noteListFull" class="flex-1 overflow-y-auto custom-scroll bg-emerald-50/60 border border-emerald-100 rounded-3xl p-4 sm:p-6 space-y-4"></div>
+      <!-- [탭 1] 📊 리딩 통계 대시보드 패널 -->
+      <div id="statsTabPanel" class="flex-1 overflow-y-auto custom-scroll bg-emerald-50/50 border border-emerald-100 rounded-3xl p-4 sm:p-6 space-y-5"></div>
+
+      <!-- [탭 2] 📝 일자별 아코디언 리딩 노트 패널 -->
+      <div id="notesTabPanel" class="hidden flex-1 overflow-y-auto custom-scroll bg-emerald-50/60 border border-emerald-100 rounded-3xl p-4 sm:p-6 space-y-4"></div>
 
       <footer class="pt-3 text-center text-[11px] font-normal text-slate-400 shrink-0">
-        <span class="app-version-label">v1.7.3</span> | 노느니 술술술 리딩
+        <span class="app-version-label">v1.8.0</span> | 노느니 술술술 리딩
       </footer>
     </section>
 
@@ -744,7 +787,7 @@
 
   <!-- 메인 스크립트 -->
   <script>
-    const APP_VERSION = 'v1.7.3 (Duplicate Sentence Guard)';
+    const APP_VERSION = 'v1.8.0 (Reading Stats & Daily Notes Tabs)';
 
     const KEY_GEMINI = 'nonene_sul_gemini_key';
     const KEY_OPENAI = 'nonene_sul_openai_key';
@@ -768,6 +811,7 @@
     let STUDENT_NAME = '';
 
     let currentSttMode = 'browser';
+    let currentNoteSectionTab = 'stats'; // 'stats' | 'notes'
 
     let currentBookMeta = {
       bookId: '',
@@ -846,7 +890,6 @@
       return part === '기본 파트' ? head : (head + ' · ' + part);
     }
 
-    // 상단 토스트 알림 표시 헬퍼
     function showAppToast(message, iconStr) {
       const banner = document.getElementById('appToastBanner');
       const iconEl = document.getElementById('appToastIcon');
@@ -864,16 +907,25 @@
     }
 
     // ============================================================
-    // [신규] 동일 문장 중복 판별 & 기존 카드로 스크롤·하이라이트 이동
+    // 동일 문장 중복 판별 & 기존 카드로 스크롤·하이라이트 이동
     // ============================================================
     function normalizeEnglishSentence(text) {
-      // 스마트 따옴표 통일 후 소문자 변환, 문장부호·여분 공백 제거하여 순수 단어 시퀀스만 비교
       return String(text || '')
         .replace(/[’‘]/g, "'")
         .toLowerCase()
         .replace(/[^a-z0-9'\s]/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
+    }
+
+    function countEnglishWords(sentence) {
+      const clean = String(sentence || '')
+        .replace(/[’‘]/g, "'")
+        .replace(/\s*\/\s*/g, ' ')
+        .trim();
+      if (!clean) return 0;
+      const matches = clean.match(/[A-Za-z0-9]+(?:'[A-Za-z0-9]+)*/g);
+      return matches ? matches.length : 0;
     }
 
     function findExistingSentenceLogInCurrentBook(inputSentence) {
@@ -885,7 +937,6 @@
       const book = shelf[bId];
       if (!book || !Array.isArray(book.logs) || book.logs.length === 0) return null;
 
-      // 현재 보고 있는 파트에 같은 문장이 있으면 우선 반환, 없으면 책 전체 로그에서 탐색
       const currentPartLogs = currentPartFilterKey === '__ALL__'
         ? book.logs
         : book.logs.filter(function (lg) {
@@ -920,7 +971,6 @@
       if (!matchResult || !matchResult.log) return false;
       const targetLog = matchResult.log;
 
-      // 현재 필터링된 파트 밖에 있던 문장이면 전체 통합 보기로 자동 전환해 카드를 화면에 노출
       let cardEl = document.querySelector('.coach-card-item[data-log-id="' + targetLog.logId + '"]');
       if (!cardEl) {
         currentPartFilterKey = '__ALL__';
@@ -933,16 +983,13 @@
 
       const cleanSentence = targetLog.info?.correctedSentence || targetLog.sentence;
 
-      // 질문 대상 카드로 지정 및 부드러운 중앙 스크롤
       setActiveQuestionTarget(targetLog.logId, cleanSentence, cardEl, false);
       cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-      // 에메랄드 반짝임 애니메이션 재실행
       cardEl.classList.remove('coach-card-duplicate-flash');
-      void cardEl.offsetWidth; // reflow 트리거
+      void cardEl.offsetWidth;
       cardEl.classList.add('coach-card-duplicate-flash');
 
-      // 발음 복습을 위해 원어민 음성 바로 재생 & 상단 토스트 알림
       replayText(cleanSentence, 0.92);
       showAppToast('이미 공부한 문장이에요! 하트 차감 없이 기존 카드로 이동했어요.', '♻️');
       return true;
@@ -1587,7 +1634,8 @@
         refreshActiveHeaderAndPartTabs();
         renderFeedForCurrentPart();
       }
-      openNoteSection();
+      renderDailyNotesTab();
+      renderReadingStatsTab();
     }
 
     function upsertBookToShelf(meta) {
@@ -1717,6 +1765,7 @@
 
     function openBookUnifiedView(bookObj) {
       hideChunkBubble();
+      showTopView('workspaceSection');
       currentBookMeta = {
         bookId: bookObj.bookId,
         title: bookObj.title,
@@ -1733,6 +1782,7 @@
       document.getElementById('activeReadingPanel').classList.remove('hidden');
       document.getElementById('activeReadingPanel').classList.add('flex');
 
+      renderBookshelfSidebar();
       renderFeedForCurrentPart();
     }
 
@@ -2143,7 +2193,7 @@
       });
 
       document.getElementById('readingFeed').addEventListener('scroll', hideChunkBubble);
-      document.getElementById('noteListFull').addEventListener('scroll', hideChunkBubble);
+      document.getElementById('notesTabPanel').addEventListener('scroll', hideChunkBubble);
       window.addEventListener('resize', hideChunkBubble);
 
       if (window.speechSynthesis) {
@@ -2405,7 +2455,7 @@
     }
 
     // ============================================================
-    // 듀얼 음성 인식 컨트롤러: [일반 브라우저 무료 STT] vs [고급 OpenAI 정밀 STT]
+    // 듀얼 음성 인식 컨트롤러
     // ============================================================
     async function toggleRecording(e) {
       if (e) e.preventDefault();
@@ -2909,7 +2959,6 @@ Task for Korean student '${STUDENT_NAME}': ${specificInstruction}`;
 
       const isQuestion = isQuestionAboutTarget(userText);
 
-      // [중복 방지 가드] 영어 문장 입력일 때 이 책에 이미 저장된 동일 문장이 있으면 하트 차감 & API 호출 없이 즉시 기존 카드로 이동
       if (!isQuestion) {
         const existingMatch = findExistingSentenceLogInCurrentBook(userText);
         if (existingMatch) {
@@ -3101,11 +3150,9 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
         const parsed = parseReadingAnalysisText(rawText, sentence);
         const cleanSentence = parsed.correctedSentence || sentence;
 
-        // 만약 최초 인식본은 오타가 섞여 있었는데 AI가 보정한 문장(CORRECTED)이 이미 기존 카드와 동일한 경우에도 중복 카드 생성을 막고 기존 카드로 안내
         const postCorrectionMatch = findExistingSentenceLogInCurrentBook(cleanSentence);
         if (postCorrectionMatch) {
           loadingCard.remove();
-          // 이미 소모된 하트 1개 복구
           CURRENT_HEARTS = Math.min(USER_PLAN, CURRENT_HEARTS + 1);
           localStorage.setItem(KEY_HEARTS, String(CURRENT_HEARTS));
           updateHeartUI();
@@ -3334,9 +3381,365 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
       localStorage.setItem(KEY_NOTES, JSON.stringify(allNotes));
     }
 
-    function openNoteSection() {
-      closeMenu();
-      const noteList = document.getElementById('noteListFull');
+    // ============================================================
+    // [신규] STEP 3: [📊 리딩 통계] & [📝 일자별 노트] 탭 전환 및 집계
+    // ============================================================
+    function formatDateToIsoKey(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + day;
+    }
+
+    // "2026년 12월 20일" 또는 ISO/일반 날짜 문자열을 YYYY-MM-DD 키로 변환
+    function parseKoDateStringToIso(dateStr) {
+      if (!dateStr) return null;
+      const m = String(dateStr).match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+      if (m) {
+        return m[1] + '-' + String(parseInt(m[2], 10)).padStart(2, '0') + '-' + String(parseInt(m[3], 10)).padStart(2, '0');
+      }
+      const parsed = new Date(dateStr);
+      if (!isNaN(parsed.getTime())) {
+        return formatDateToIsoKey(parsed);
+      }
+      return null;
+    }
+
+    function computeReadingStatistics() {
+      const shelf = loadBookshelf();
+      const allNotes = JSON.parse(localStorage.getItem(KEY_NOTES) || '{}');
+      const books = Object.values(shelf);
+
+      // 날짜별 읽은 문장 수 집계 맵 (YYYY-MM-DD -> count)
+      const dailyCountMap = {};
+
+      // 1) 일자별 노트 기반 날짜 카운트 집계
+      Object.keys(allNotes).forEach(function (koDateKey) {
+        const iso = parseKoDateStringToIso(koDateKey);
+        const arr = Array.isArray(allNotes[koDateKey]) ? allNotes[koDateKey] : [];
+        if (iso && arr.length > 0) {
+          dailyCountMap[iso] = (dailyCountMap[iso] || 0) + arr.length;
+        }
+      });
+
+      let totalSentences = 0;
+      let totalWords = 0;
+      let totalVocabItems = 0;
+      let totalQnaItems = 0;
+
+      // 노트에는 없고 서재 로그에만 날짜가 있는 경우 보정용 맵
+      const shelfDailyFallback = {};
+
+      const bookStatsList = books.map(function (bk) {
+        const logs = Array.isArray(bk.logs) ? bk.logs : [];
+        let bookWords = 0;
+        let bookVocab = 0;
+        let bookQna = 0;
+
+        logs.forEach(function (lg) {
+          const sent = lg.info?.correctedSentence || lg.sentence || '';
+          const wCnt = countEnglishWords(sent);
+          bookWords += wCnt;
+          totalWords += wCnt;
+          totalSentences += 1;
+
+          const vCnt = Array.isArray(lg.info?.vocabTips) ? lg.info.vocabTips.length : 0;
+          bookVocab += vCnt;
+          totalVocabItems += vCnt;
+
+          const qCnt = Array.isArray(lg.qnaList) ? lg.qnaList.length : 0;
+          bookQna += qCnt;
+          totalQnaItems += qCnt;
+
+          const iso = parseKoDateStringToIso(lg.date);
+          if (iso) {
+            shelfDailyFallback[iso] = (shelfDailyFallback[iso] || 0) + 1;
+          }
+        });
+
+        const avgWords = logs.length > 0 ? Math.round((bookWords / logs.length) * 10) / 10 : 0;
+
+        return {
+          bookId: bk.bookId,
+          title: bk.title || '자유 영어 독서',
+          author: bk.author || '',
+          sentenceCount: logs.length,
+          wordCount: bookWords,
+          vocabCount: bookVocab,
+          qnaCount: bookQna,
+          avgWords: avgWords,
+          updatedAt: bk.updatedAt || 0,
+          rawBook: bk
+        };
+      }).filter(function (b) {
+        return b.sentenceCount > 0 || books.length <= 5;
+      }).sort(function (a, b) {
+        if (b.sentenceCount !== a.sentenceCount) return b.sentenceCount - a.sentenceCount;
+        return b.updatedAt - a.updatedAt;
+      });
+
+      // 서재 기준 일별 카운트가 더 크면 보완 (데이터 누락 방지)
+      Object.keys(shelfDailyFallback).forEach(function (iso) {
+        if (!dailyCountMap[iso] || shelfDailyFallback[iso] > dailyCountMap[iso]) {
+          dailyCountMap[iso] = shelfDailyFallback[iso];
+        }
+      });
+
+      // 만약 서재가 비어 있는데 일자별 노트만 남아 있는 예외 상황 보완
+      if (totalSentences === 0) {
+        Object.keys(allNotes).forEach(function (k) {
+          (allNotes[k] || []).forEach(function (n) {
+            totalSentences += 1;
+            totalWords += countEnglishWords(n.sentence || '');
+          });
+        });
+      }
+
+      const activeIsoDates = Object.keys(dailyCountMap).filter(function (k) { return dailyCountMap[k] > 0; }).sort();
+      const totalStudyDays = activeIsoDates.length;
+
+      // 연속 독서일(Streak) 계산: 오늘 읽었으면 오늘부터, 아직 오늘 안 읽었어도 어제 읽었으면 어제부터 역산
+      let currentStreak = 0;
+      const todayDate = new Date();
+      todayDate.setHours(0, 0, 0, 0);
+      const todayIso = formatDateToIsoKey(todayDate);
+
+      const yesterdayDate = new Date(todayDate);
+      yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+      const yesterdayIso = formatDateToIsoKey(yesterdayDate);
+
+      let cursorDate = null;
+      if (dailyCountMap[todayIso] > 0) {
+        cursorDate = new Date(todayDate);
+      } else if (dailyCountMap[yesterdayIso] > 0) {
+        cursorDate = new Date(yesterdayDate);
+      }
+
+      while (cursorDate) {
+        const key = formatDateToIsoKey(cursorDate);
+        if (dailyCountMap[key] > 0) {
+          currentStreak++;
+          cursorDate.setDate(cursorDate.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+
+      // 최근 7일 데이터 생성 (6일 전 ~ 오늘)
+      const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+      const last7Days = [];
+      for (let offset = 6; offset >= 0; offset--) {
+        const d = new Date(todayDate);
+        d.setDate(d.getDate() - offset);
+        const iso = formatDateToIsoKey(d);
+        const m = d.getMonth() + 1;
+        const day = d.getDate();
+        last7Days.push({
+          iso: iso,
+          shortDate: m + '/' + day,
+          dayLabel: offset === 0 ? '오늘' : dayNames[d.getDay()],
+          isToday: offset === 0,
+          count: dailyCountMap[iso] || 0
+        });
+      }
+
+      const avgWordsOverall = totalSentences > 0 ? (Math.round((totalWords / totalSentences) * 10) / 10) : 0;
+
+      return {
+        currentStreak: currentStreak,
+        readToday: (dailyCountMap[todayIso] || 0) > 0,
+        todayCount: dailyCountMap[todayIso] || 0,
+        totalStudyDays: totalStudyDays,
+        totalSentences: totalSentences,
+        totalWords: totalWords,
+        avgWordsOverall: avgWordsOverall,
+        totalBooksCount: books.filter(function (b) { return (b.logs || []).length > 0; }).length || books.length,
+        totalVocabItems: totalVocabItems,
+        totalQnaItems: totalQnaItems,
+        last7Days: last7Days,
+        bookStatsList: bookStatsList
+      };
+    }
+
+    function renderReadingStatsTab() {
+      const container = document.getElementById('statsTabPanel');
+      if (!container) return;
+
+      const st = computeReadingStatistics();
+      const max7DayCount = Math.max.apply(null, st.last7Days.map(function (d) { return d.count; }).concat([1]));
+      const weekSum = st.last7Days.reduce(function (acc, d) { return acc + d.count; }, 0);
+
+      // 최근 7일 막대그래프 HTML
+      const barsHtml = st.last7Days.map(function (d) {
+        const heightPct = d.count > 0 ? Math.max(12, Math.round((d.count / max7DayCount) * 100)) : 4;
+        const barColorCls = d.isToday
+          ? (d.count > 0 ? 'bg-gradient-to-t from-emerald-600 to-teal-400 shadow-sm shadow-emerald-500/30' : 'bg-emerald-200/70')
+          : (d.count > 0 ? 'bg-emerald-400/85 hover:bg-emerald-500' : 'bg-slate-200/80');
+        const countTextCls = d.isToday
+          ? 'text-emerald-700 font-black'
+          : (d.count > 0 ? 'text-slate-700 font-bold' : 'text-slate-300 font-medium');
+        const labelCls = d.isToday
+          ? 'text-emerald-800 font-extrabold bg-emerald-100 px-2 py-0.5 rounded-full'
+          : 'text-slate-500 font-medium';
+
+        return (
+          '<div class="flex-1 flex flex-col items-center justify-end gap-1.5 min-w-0">' +
+            '<span class="text-xs ' + countTextCls + '">' + d.count + '</span>' +
+            '<div class="w-full max-w-[38px] h-32 sm:h-36 bg-slate-100/90 rounded-2xl p-1 flex items-end justify-center">' +
+              '<div class="w-full rounded-xl bar-grow-anim transition-all ' + barColorCls + '" style="height:' + heightPct + '%;" title="' + d.shortDate + ': ' + d.count + '문장"></div>' +
+            '</div>' +
+            '<div class="text-center leading-tight mt-0.5">' +
+              '<div class="text-[11px] ' + labelCls + '">' + d.dayLabel + '</div>' +
+              '<div class="text-[10px] text-slate-400 mt-0.5">' + d.shortDate + '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      // 책별 학습량 리스트 HTML
+      let booksRankHtml = '';
+      if (st.bookStatsList.length === 0 || st.totalSentences === 0) {
+        booksRankHtml =
+          '<div class="text-center py-10 text-xs sm:text-sm text-slate-400 font-normal">' +
+            '아직 소리 내어 읽은 문장이 없어요.<br>첫 영어 문장을 읽으면 책별 학습 리포트가 이곳에 자동으로 채워집니다!' +
+          '</div>';
+      } else {
+        const maxBookSent = Math.max(1, st.bookStatsList[0].sentenceCount);
+        booksRankHtml = '<div class="space-y-3">' +
+          st.bookStatsList.map(function (b, idx) {
+            const widthPct = b.sentenceCount > 0 ? Math.max(6, Math.round((b.sentenceCount / maxBookSent) * 100)) : 0;
+            const sharePct = st.totalSentences > 0 ? Math.round((b.sentenceCount / st.totalSentences) * 100) : 0;
+            const rankBadge = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : (idx + 1) + '.'));
+
+            return (
+              '<div class="bg-slate-50/90 hover:bg-emerald-50/40 border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 transition-colors">' +
+                '<div class="flex items-start justify-between gap-2 mb-2">' +
+                  '<div class="min-w-0 flex-1">' +
+                    '<div class="flex items-center gap-1.5">' +
+                      '<span class="text-sm shrink-0">' + rankBadge + '</span>' +
+                      '<h4 class="text-sm sm:text-[15px] font-extrabold text-slate-900 truncate">' + escapeHtml(b.title) + '</h4>' +
+                      (b.author ? '<span class="text-[11px] text-slate-400 truncate hidden sm:inline">· ' + escapeHtml(b.author) + '</span>' : '') +
+                    '</div>' +
+                    '<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500 mt-1">' +
+                      '<span>🗣️ 총 <strong class="font-bold text-slate-700">' + b.wordCount.toLocaleString() + '</strong>단어</span>' +
+                      '<span>📏 평균 <strong class="font-bold text-slate-700">' + b.avgWords + '</strong>단어/문장</span>' +
+                      (b.vocabCount > 0 ? '<span>💡 어휘 <strong class="font-bold text-emerald-700">' + b.vocabCount + '</strong>개</span>' : '') +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="flex items-center gap-2 shrink-0">' +
+                    '<span class="px-2.5 py-1 rounded-full bg-white border border-emerald-200 text-emerald-800 text-xs font-extrabold">' + b.sentenceCount + '문장 <span class="text-[10px] font-normal text-slate-400">(' + sharePct + '%)</span></span>' +
+                    '<button type="button" class="btn-stat-open-book px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition-colors" data-book-id="' + escapeHtml(b.bookId) + '">열기 →</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">' +
+                  '<div class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-500" style="width:' + widthPct + '%;"></div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('') +
+        '</div>';
+      }
+
+      const streakSubMsg = st.readToday
+        ? '오늘 ' + st.todayCount + '문장 낭독 완료! 멋져요 👏'
+        : (st.currentStreak > 0 ? '오늘 1문장만 읽어도 연속 기록이 이어져요!' : '오늘 첫 문장을 읽고 연속 독서를 시작해 보세요!');
+
+      container.innerHTML =
+        '<!-- 상단 환영 요약 배너 -->' +
+        '<div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-3xl p-5 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-3">' +
+          '<div>' +
+            '<span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold mb-1.5">🌟 ' + escapeHtml(STUDENT_NAME || '학생') + '의 영어 낭독 리포트</span>' +
+            '<h3 class="text-lg sm:text-2xl font-black tracking-tight word-keep">' +
+              (st.totalWords > 0
+                ? '지금까지 입 밖으로 총 ' + st.totalWords.toLocaleString() + '개의 영단어를 읽었어요!'
+                : '영어책을 소리 내어 읽고 나만의 독서 통계를 채워보세요!') +
+            '</h3>' +
+            '<p class="text-xs text-emerald-100 mt-1">' + escapeHtml(streakSubMsg) + '</p>' +
+          '</div>' +
+          '<button type="button" onclick="closeNoteSection()" class="px-4 py-2.5 rounded-2xl bg-white text-emerald-800 hover:bg-emerald-50 text-xs sm:text-sm font-extrabold shadow-xs transition-colors shrink-0">' +
+            '🎤 이어서 책 읽기' +
+          '</button>' +
+        '</div>' +
+
+        '<!-- 4대 핵심 KPI 카드 그리드 -->' +
+        '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">' +
+          '<div class="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-100 shadow-2xs">' +
+            '<div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-1.5">' +
+              '<span>연속 독서일</span><span class="text-base">🔥</span>' +
+            '</div>' +
+            '<div class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">' + st.currentStreak + '<span class="text-sm font-bold text-slate-500 ml-1">일 연속</span></div>' +
+            '<div class="text-[11px] text-slate-400 mt-1.5">누적 출석일 <strong class="text-slate-600">' + st.totalStudyDays + '일</strong></div>' +
+          '</div>' +
+
+          '<div class="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-100 shadow-2xs">' +
+            '<div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-1.5">' +
+              '<span>읽은 총 영단어</span><span class="text-base">🗣️</span>' +
+            '</div>' +
+            '<div class="en-reading-font text-2xl sm:text-3xl font-black text-emerald-700 tracking-tight">' + st.totalWords.toLocaleString() + '<span class="text-sm font-bold text-slate-500 ml-1">단어</span></div>' +
+            '<div class="text-[11px] text-slate-400 mt-1.5">문장당 평균 <strong class="text-slate-600">' + st.avgWordsOverall + '단어</strong></div>' +
+          '</div>' +
+
+          '<div class="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-100 shadow-2xs">' +
+            '<div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-1.5">' +
+              '<span>누적 낭독 문장</span><span class="text-base">📖</span>' +
+            '</div>' +
+            '<div class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">' + st.totalSentences.toLocaleString() + '<span class="text-sm font-bold text-slate-500 ml-1">문장</span></div>' +
+            '<div class="text-[11px] text-slate-400 mt-1.5">공부한 책 <strong class="text-slate-600">' + st.totalBooksCount + '권</strong></div>' +
+          '</div>' +
+
+          '<div class="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-100 shadow-2xs">' +
+            '<div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-1.5">' +
+              '<span>수집한 핵심 어휘</span><span class="text-base">💡</span>' +
+            '</div>' +
+            '<div class="text-2xl sm:text-3xl font-black text-teal-700 tracking-tight">' + st.totalVocabItems.toLocaleString() + '<span class="text-sm font-bold text-slate-500 ml-1">개</span></div>' +
+            '<div class="text-[11px] text-slate-400 mt-1.5">심화 질문 <strong class="text-slate-600">' + st.totalQnaItems + '회</strong></div>' +
+          '</div>' +
+        '</div>' +
+
+        '<!-- 하단 2단: [최근 7일 그래프] + [책별 학습량 리포트] -->' +
+        '<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">' +
+
+          '<div class="lg:col-span-5 bg-white rounded-3xl p-5 border border-emerald-100 shadow-2xs flex flex-col justify-between">' +
+            '<div class="flex items-center justify-between gap-2 mb-4">' +
+              '<div>' +
+                '<h3 class="text-[15px] sm:text-base font-extrabold text-slate-900">📅 최근 7일 리딩 추이</h3>' +
+                '<p class="text-[11px] text-slate-400 mt-0.5">일별 소리 내어 읽은 문장 수</p>' +
+              '</div>' +
+              '<span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">최근 7일 ' + weekSum + '문장</span>' +
+            '</div>' +
+            '<div class="flex items-end justify-between gap-1.5 sm:gap-2 pt-2 pb-1">' +
+              barsHtml +
+            '</div>' +
+          '</div>' +
+
+          '<div class="lg:col-span-7 bg-white rounded-3xl p-5 border border-emerald-100 shadow-2xs flex flex-col">' +
+            '<div class="flex items-center justify-between gap-2 mb-4">' +
+              '<div>' +
+                '<h3 class="text-[15px] sm:text-base font-extrabold text-slate-900">📚 책별 학습량 &amp; 문장 호흡</h3>' +
+                '<p class="text-[11px] text-slate-400 mt-0.5">어떤 책을 얼마나 깊이 읽었는지 확인해 보세요</p>' +
+              '</div>' +
+              '<button type="button" onclick="switchNoteSectionTab(\'notes\')" class="text-xs font-bold text-teal-700 hover:underline shrink-0">일자별 노트 보기 →</button>' +
+            '</div>' +
+            booksRankHtml +
+          '</div>' +
+
+        '</div>';
+
+      // 통계 내 책 [열기 →] 버튼 클릭 시 해당 책의 통합 기록으로 바로 이동
+      container.querySelectorAll('.btn-stat-open-book').forEach(function (btn) {
+        btn.onclick = function () {
+          const bId = btn.getAttribute('data-book-id');
+          const shelf = loadBookshelf();
+          if (shelf[bId]) {
+            openBookUnifiedView(shelf[bId]);
+          }
+        };
+      });
+    }
+
+    function renderDailyNotesTab() {
+      const noteList = document.getElementById('notesTabPanel');
+      if (!noteList) return;
       noteList.innerHTML = '';
 
       const allNotes = JSON.parse(localStorage.getItem(KEY_NOTES) || '{}');
@@ -3347,63 +3750,93 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
           '<div class="text-center py-16 text-slate-400 font-medium text-sm">' +
             '아직 기록된 리딩 노트가 없습니다.<br>영어책을 소리 내어 읽으면 이곳에 날짜별로 차곡차곡 쌓여요!' +
           '</div>';
-      } else {
-        dates.forEach(function (date, idx) {
-          const wrapper = document.createElement('div');
-          wrapper.className = 'bg-white rounded-2xl border border-emerald-100 shadow-2xs overflow-hidden';
-
-          const header = document.createElement('button');
-          header.type = 'button';
-          header.className = 'w-full px-5 py-4 flex items-center justify-between text-left font-extrabold text-base text-slate-800 bg-white hover:bg-emerald-50/50 transition-colors';
-          const count = (allNotes[date] || []).length;
-          header.innerHTML =
-            '<span>📅 ' + escapeHtml(date) + ' <span class="text-xs font-medium text-emerald-600 ml-1.5">' + count + '문장</span></span>' +
-            '<span class="arrow-icon text-xs text-slate-400 transition-transform ' + (idx === 0 ? 'rotate-180' : '') + '">▼</span>';
-
-          const body = document.createElement('div');
-          body.className = (idx === 0 ? 'grid' : 'hidden') + ' grid-cols-1 md:grid-cols-2 gap-3 p-4 pt-2 border-t border-emerald-50 bg-slate-50/50';
-
-          (allNotes[date] || []).forEach(function (note, noteIdx) {
-            const card = document.createElement('div');
-            card.className = 'bg-white p-4 rounded-xl border-l-4 border-emerald-400 shadow-2xs space-y-2';
-            const rawSent = note.chunkedEn || note.sentence;
-            card.innerHTML =
-              '<div class="flex items-center justify-between gap-2">' +
-                '<span class="text-[11px] font-normal text-slate-400 truncate">📖 ' + escapeHtml(note.book || '영어 독서') + '</span>' +
-                '<div class="flex items-center gap-1.5 shrink-0">' +
-                  '<button type="button" class="note-tts text-xs font-bold text-emerald-600 hover:underline">🔊 듣기</button>' +
-                  '<button type="button" class="note-del w-5 h-5 rounded-full text-[11px] text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition-colors" title="이 문장 삭제">✕</button>' +
-                '</div>' +
-              '</div>' +
-              '<div class="en-reading-font text-base font-extrabold text-slate-900 leading-relaxed flex flex-wrap items-center">' +
-                buildChunkGroupsHtml(rawSent, note.chunkedKo || '', note.sentence, note.naturalKo || '') +
-              '</div>' +
-              (note.vocabSummary ? '<div class="text-xs font-medium text-emerald-700 pt-1">💡 ' + escapeHtml(note.vocabSummary) + '</div>' : '');
-
-            card.querySelector('.note-tts').onclick = function () {
-              replayText(note.sentence, 0.9);
-            };
-            card.querySelector('.note-del').onclick = function () {
-              deleteNoteFromNoteSection(date, noteIdx, note);
-            };
-            body.appendChild(card);
-          });
-
-          header.onclick = function () {
-            hideChunkBubble();
-            const isHidden = body.classList.toggle('hidden');
-            if (!isHidden) body.classList.add('grid');
-            else body.classList.remove('grid');
-            header.querySelector('.arrow-icon').classList.toggle('rotate-180', !isHidden);
-          };
-
-          wrapper.appendChild(header);
-          wrapper.appendChild(body);
-          noteList.appendChild(wrapper);
-        });
+        return;
       }
 
+      dates.forEach(function (date, idx) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'bg-white rounded-2xl border border-emerald-100 shadow-2xs overflow-hidden';
+
+        const header = document.createElement('button');
+        header.type = 'button';
+        header.className = 'w-full px-5 py-4 flex items-center justify-between text-left font-extrabold text-base text-slate-800 bg-white hover:bg-emerald-50/50 transition-colors';
+        const count = (allNotes[date] || []).length;
+        header.innerHTML =
+          '<span>📅 ' + escapeHtml(date) + ' <span class="text-xs font-medium text-emerald-600 ml-1.5">' + count + '문장</span></span>' +
+          '<span class="arrow-icon text-xs text-slate-400 transition-transform ' + (idx === 0 ? 'rotate-180' : '') + '">▼</span>';
+
+        const body = document.createElement('div');
+        body.className = (idx === 0 ? 'grid' : 'hidden') + ' grid-cols-1 md:grid-cols-2 gap-3 p-4 pt-2 border-t border-emerald-50 bg-slate-50/50';
+
+        (allNotes[date] || []).forEach(function (note, noteIdx) {
+          const card = document.createElement('div');
+          card.className = 'bg-white p-4 rounded-xl border-l-4 border-emerald-400 shadow-2xs space-y-2';
+          const rawSent = note.chunkedEn || note.sentence;
+          card.innerHTML =
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="text-[11px] font-normal text-slate-400 truncate">📖 ' + escapeHtml(note.book || '영어 독서') + '</span>' +
+              '<div class="flex items-center gap-1.5 shrink-0">' +
+                '<button type="button" class="note-tts text-xs font-bold text-emerald-600 hover:underline">🔊 듣기</button>' +
+                '<button type="button" class="note-del w-5 h-5 rounded-full text-[11px] text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition-colors" title="이 문장 삭제">✕</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="en-reading-font text-base font-extrabold text-slate-900 leading-relaxed flex flex-wrap items-center">' +
+              buildChunkGroupsHtml(rawSent, note.chunkedKo || '', note.sentence, note.naturalKo || '') +
+            '</div>' +
+            (note.vocabSummary ? '<div class="text-xs font-medium text-emerald-700 pt-1">💡 ' + escapeHtml(note.vocabSummary) + '</div>' : '');
+
+          card.querySelector('.note-tts').onclick = function () {
+            replayText(note.sentence, 0.9);
+          };
+          card.querySelector('.note-del').onclick = function () {
+            deleteNoteFromNoteSection(date, noteIdx, note);
+          };
+          body.appendChild(card);
+        });
+
+        header.onclick = function () {
+          hideChunkBubble();
+          const isHidden = body.classList.toggle('hidden');
+          if (!isHidden) body.classList.add('grid');
+          else body.classList.remove('grid');
+          header.querySelector('.arrow-icon').classList.toggle('rotate-180', !isHidden);
+        };
+
+        wrapper.appendChild(header);
+        wrapper.appendChild(body);
+        noteList.appendChild(wrapper);
+      });
+    }
+
+    function switchNoteSectionTab(tabName) {
+      hideChunkBubble();
+      currentNoteSectionTab = tabName === 'notes' ? 'notes' : 'stats';
+
+      const btnStats = document.getElementById('tabBtnStats');
+      const btnNotes = document.getElementById('tabBtnNotes');
+      const panelStats = document.getElementById('statsTabPanel');
+      const panelNotes = document.getElementById('notesTabPanel');
+
+      if (currentNoteSectionTab === 'stats') {
+        btnStats.className = 'px-3.5 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-emerald-800 shadow-xs transition-all';
+        btnNotes.className = 'px-3.5 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-800 transition-all';
+        panelStats.classList.remove('hidden');
+        panelNotes.classList.add('hidden');
+        renderReadingStatsTab();
+      } else {
+        btnNotes.className = 'px-3.5 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-emerald-800 shadow-xs transition-all';
+        btnStats.className = 'px-3.5 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-800 transition-all';
+        panelNotes.classList.remove('hidden');
+        panelStats.classList.add('hidden');
+        renderDailyNotesTab();
+      }
+    }
+
+    function openNoteSection(initialTab) {
+      closeMenu();
+      const targetTab = initialTab || currentNoteSectionTab || 'stats';
       showTopView('noteSection');
+      switchNoteSectionTab(targetTab);
     }
 
     function closeNoteSection() {
@@ -3418,7 +3851,11 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
         return;
       }
 
-      let txt = '📖 [' + STUDENT_NAME + '의 술술술 리딩 노트]\n\n';
+      const st = computeReadingStatistics();
+      let txt = '📖 [' + STUDENT_NAME + '의 술술술 리딩 리포트 & 노트]\n';
+      txt += '• 연속 독서: ' + st.currentStreak + '일 (총 ' + st.totalStudyDays + '일 출석)\n';
+      txt += '• 누적 독서량: ' + st.totalBooksCount + '권 / ' + st.totalSentences + '문장 / 총 ' + st.totalWords + '단어\n\n';
+
       dates.forEach(function (date) {
         txt += '=== 📅 ' + date + ' ===\n';
         (allNotes[date] || []).forEach(function (n) {
@@ -3431,7 +3868,7 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
       });
 
       navigator.clipboard.writeText(txt)
-        .then(function () { alert('전체 리딩 노트가 클립보드에 복사되었습니다!'); })
+        .then(function () { alert('리딩 통계 요약과 전체 노트가 클립보드에 복사되었습니다!'); })
         .catch(function () { alert('복사에 실패했습니다.'); });
     }
   </script>
