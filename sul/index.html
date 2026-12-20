@@ -43,6 +43,14 @@
       animation: pulse-ring 1.2s infinite;
     }
 
+    /* 고급 AI 마이크 기본 색상 차별화 */
+    .mic-pro-idle {
+      background: linear-gradient(135deg, #6366f1, #0d9488);
+    }
+    .mic-basic-idle {
+      background: linear-gradient(135deg, #10b981, #14b8a6);
+    }
+
     /* 슬라이드 애니메이션 */
     @keyframes slideDown {
       from { opacity: 0; transform: translateY(-6px); }
@@ -67,7 +75,7 @@
       border-top-color: #f59e0b !important;
     }
 
-    /* 의미 뭉터기(청크) 클릭 버튼 스타일 (앞 아이콘 제거 후 좌우 대칭 패딩) */
+    /* 의미 뭉터기(청크) 클릭 버튼 스타일 */
     .chunk-group {
       display: inline-flex;
       align-items: center;
@@ -213,6 +221,20 @@
         <input type="text" id="menuProfileName" placeholder="영어 이름 입력" onblur="saveProfileName()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-100 focus:border-emerald-400 bg-emerald-50/30 text-sm font-bold outline-none transition-all">
       </div>
 
+      <!-- 음성 인식 엔진(일반 vs 고급) 선택 -->
+      <div class="border-b border-slate-100 pb-5">
+        <div class="text-xs font-extrabold text-slate-400 uppercase mb-2">🎙️ 음성 인식 마이크 모드</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="drawerSttBrowser" onclick="selectSttMode('browser')" class="py-2.5 px-2.5 rounded-xl text-xs font-bold border-2 transition-all text-center">
+            ⚡ 일반 (무료)<br><span class="text-[10px] font-medium opacity-75">브라우저 기본</span>
+          </button>
+          <button type="button" id="drawerSttWhisper" onclick="selectSttMode('whisper')" class="py-2.5 px-2.5 rounded-xl text-xs font-bold border-2 transition-all text-center">
+            🎯 고급 (AI)<br><span class="text-[10px] font-medium opacity-75">OpenAI 정밀</span>
+          </button>
+        </div>
+        <p id="drawerSttHelpText" class="text-[11px] text-slate-500 mt-2 leading-snug word-keep"></p>
+      </div>
+
       <div class="border-b border-slate-100 pb-5">
         <div class="text-xs font-extrabold text-slate-400 uppercase mb-2.5">🖐️ 마이크 버튼 위치</div>
         <div class="grid grid-cols-2 gap-2">
@@ -255,7 +277,7 @@
     </div>
 
     <div class="px-5 py-3.5 border-t border-slate-100 text-center text-[11px] font-bold text-slate-400 bg-slate-50/60">
-      <span class="app-version-label">v1.6.0</span> | Nonene Sulsulsul Reading
+      <span class="app-version-label">v1.7.0</span> | Nonene Sulsulsul Reading
     </div>
   </aside>
 
@@ -281,7 +303,7 @@
           <img src="/images/sulsulsul_icon.png" alt="술술술 리딩 아이콘" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto app-icon shadow-lg shadow-emerald-500/15 mb-4 object-contain">
           <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight">술술술 리딩 시작하기</h1>
           <p class="text-xs sm:text-sm text-slate-500 mt-1.5 word-keep">
-            뭉터기 직독직해 말풍선은 물론, 누적된 문장 중 원하는 문장만 콕 집어 질문할 수 있어요!
+            무료 브라우저 마이크(일반)와 OpenAI 정밀 마이크(고급)를 자유롭게 전환하며 영어책을 읽어보세요!
           </p>
         </div>
 
@@ -292,22 +314,31 @@
           </div>
 
           <div>
-            <label class="block text-xs font-extrabold text-slate-600 mb-1.5">🔑 구글 Gemini API 키 <span class="font-normal text-slate-400">(뭉터기 직독직해·문장별 질문용)</span></label>
+            <label class="block text-xs font-extrabold text-slate-600 mb-1.5">🔑 구글 Gemini API 키 <span class="font-normal text-slate-400">(필수 · 뭉터기 직독직해용)</span></label>
             <input type="password" id="apiKeyInput" placeholder="AIzaSy... 키를 입력하세요" class="w-full px-4 py-3.5 rounded-2xl border-2 border-emerald-100 focus:border-emerald-400 bg-emerald-50/20 text-sm outline-none transition-all">
           </div>
 
           <div>
-            <label class="block text-xs font-extrabold text-slate-600 mb-1.5">🎤 OpenAI Whisper API 키 <span class="font-normal text-slate-400">(낭독 음성 인식용)</span></label>
-            <input type="password" id="openAiKeyInput" placeholder="sk-... 키를 입력하세요 (없으면 텍스트 입력만 사용)" class="w-full px-4 py-3.5 rounded-2xl border-2 border-emerald-100 focus:border-emerald-400 bg-emerald-50/20 text-sm outline-none transition-all">
+            <label class="block text-xs font-extrabold text-slate-600 mb-1.5">🎯 OpenAI API 키 <span class="font-normal text-slate-400">(선택 · 고급 AI 마이크용 / 비워두면 무료 마이크 사용)</span></label>
+            <input type="password" id="openAiKeyInput" placeholder="sk-... (없어도 무료 브라우저 마이크로 음성 인식 가능!)" class="w-full px-4 py-3.5 rounded-2xl border-2 border-emerald-100 focus:border-emerald-400 bg-emerald-50/20 text-sm outline-none transition-all">
           </div>
 
-          <div>
-            <label class="block text-xs font-extrabold text-slate-600 mb-1.5">💳 하루 리딩 하트 (문장 분석 횟수)</label>
-            <select id="planSelect" class="w-full px-4 py-3.5 rounded-2xl border-2 border-emerald-100 focus:border-emerald-400 bg-emerald-50/20 text-sm font-bold outline-none transition-all">
-              <option value="30">베이직 리딩 플랜 (하루 30문장)</option>
-              <option value="60">스탠다드 리딩 플랜 (하루 60문장)</option>
-              <option value="120">프리미엄 리딩 플랜 (하루 120문장)</option>
-            </select>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-600 mb-1.5">🎙️ 기본 마이크 모드</label>
+              <select id="step0SttModeSelect" class="w-full px-3.5 py-3.5 rounded-2xl border-2 border-emerald-100 focus:border-emerald-400 bg-emerald-50/20 text-xs sm:text-sm font-bold outline-none transition-all">
+                <option value="browser">⚡ 일반 (브라우저 무료 STT)</option>
+                <option value="whisper">🎯 고급 (OpenAI 정밀 STT)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-600 mb-1.5">💳 하루 리딩 하트</label>
+              <select id="planSelect" class="w-full px-3.5 py-3.5 rounded-2xl border-2 border-emerald-100 focus:border-emerald-400 bg-emerald-50/20 text-xs sm:text-sm font-bold outline-none transition-all">
+                <option value="30">베이직 (하루 30문장)</option>
+                <option value="60">스탠다드 (하루 60문장)</option>
+                <option value="120">프리미엄 (하루 120문장)</option>
+              </select>
+            </div>
           </div>
 
           <button type="button" onclick="saveApiKey()" class="w-full mt-2 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-extrabold text-base shadow-lg shadow-emerald-500/25 transition-all active:scale-[0.98]">
@@ -317,7 +348,7 @@
       </div>
 
       <footer class="pt-5 pb-1 text-center text-xs font-bold text-slate-400 shrink-0">
-        <span class="app-version-label">v1.6.0</span> | 노느니 술술술 리딩 (AI Reading Coach)
+        <span class="app-version-label">v1.7.0</span> | 노느니 술술술 리딩 (AI Reading Coach)
       </footer>
     </section>
 
@@ -340,7 +371,7 @@
             <img src="/images/sulsulsul_icon.png" alt="로고" class="w-9 h-9 app-icon shadow-2xs object-contain group-hover:scale-105 transition-transform">
             <div class="min-w-0">
               <h1 class="text-sm sm:text-base font-extrabold text-slate-800 leading-tight truncate">노느니 술술술 리딩</h1>
-              <p class="text-[11px] text-emerald-600 font-bold hidden md:block">뭉터기 클릭=직독직해 말풍선 · 카드별 [주어·동사 / 쉬운 영어로 / 질문하기] 지원!</p>
+              <p class="text-[11px] text-emerald-600 font-bold hidden md:block">뭉터기 클릭=직독직해 말풍선 · [⚡일반 무료 / 🎯고급 AI] 듀얼 마이크 지원!</p>
             </div>
           </a>
         </div>
@@ -386,7 +417,7 @@
           <div id="studiedBooksList" class="flex-1 overflow-y-auto custom-scroll p-3 space-y-2.5"></div>
 
           <div class="px-4 py-2.5 border-t border-slate-100 text-center text-[11px] font-bold text-slate-400 bg-slate-50/50 lg:rounded-b-3xl">
-            <span class="app-version-label">v1.6.0</span> | 술술술 리딩
+            <span class="app-version-label">v1.7.0</span> | 술술술 리딩
           </div>
         </aside>
 
@@ -490,20 +521,20 @@
                 <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-3xl p-6 shadow-lg flex-1 flex flex-col justify-center">
                   <h3 class="text-base sm:text-lg font-extrabold mb-4 flex items-center gap-2">
                     <span>💡</span>
-                    <span>술술술 리딩 100% 활용법</span>
+                    <span>일반 vs 고급 마이크 테스트 가이드</span>
                   </h3>
                   <ol class="space-y-3.5 text-xs sm:text-sm text-emerald-50 leading-relaxed word-keep">
                     <li class="flex items-start gap-3">
-                      <span class="w-6 h-6 rounded-full bg-white/20 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
-                      <div><strong class="text-white">뭉터기 직독직해 말풍선:</strong> 나뉜 의미 뭉터기 박스를 누르면 해당 뭉터기 바로 위에 직독직해 뜻과 발음 말풍선이 딱 떠올라요!</div>
+                      <span class="w-6 h-6 rounded-full bg-white/20 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">⚡</span>
+                      <div><strong class="text-white">일반 (브라우저 기본 무료 STT):</strong> API 요금이 들지 않으며 읽는 즉시 영어 단어가 실시간으로 입력창에 타이핑됩니다. (크롬·사파리·엣지 권장)</div>
                     </li>
                     <li class="flex items-start gap-3">
-                      <span class="w-6 h-6 rounded-full bg-white/20 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-                      <div><strong class="text-white">문장별 맞춤 질문 &amp; 주어·동사:</strong> 쌓여 있는 문장 중 어느 카드에서든 <code>🔍 주어·동사</code>, <code>✨ 쉬운 영어로</code>, <code>🙋 이 문장 질문</code>을 바로 누를 수 있어요.</div>
+                      <span class="w-6 h-6 rounded-full bg-white/20 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">🎯</span>
+                      <div><strong class="text-white">고급 (OpenAI 정밀 STT):</strong> 앞뒤 무음을 자동으로 잘라낸 뒤 문맥과 문장부호·대소문자까지 정밀하게 복원합니다.</div>
                     </li>
                     <li class="flex items-start gap-3">
-                      <span class="w-6 h-6 rounded-full bg-white/20 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
-                      <div><strong class="text-white">같은 책은 언제 읽어도 하나로 통합:</strong> 다른 날 읽어도 책 제목이 같으면 왼쪽 목록 한 권에 모든 기록과 질문 답변까지 합쳐져요.</div>
+                      <span class="w-6 h-6 rounded-full bg-white/20 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">🔄</span>
+                      <div><strong class="text-white">실시간 스위치 전환:</strong> 독서 화면 입력창 바로 위의 스위치로 언제든 두 마이크를 오가며 비교해 보세요!</div>
                     </li>
                   </ol>
                 </div>
@@ -512,7 +543,7 @@
             </div>
 
             <footer class="pt-3 pb-1 text-center text-[11px] font-bold text-slate-400 lg:hidden shrink-0">
-              <span class="app-version-label">v1.6.0</span> | 노느니 술술술 리딩
+              <span class="app-version-label">v1.7.0</span> | 노느니 술술술 리딩
             </footer>
           </div>
 
@@ -553,9 +584,10 @@
             <!-- 리딩 카드 스트림 -->
             <div id="readingFeed" class="flex-1 overflow-y-auto custom-scroll bg-slate-200/55 rounded-3xl p-3.5 sm:p-5 space-y-4 shadow-inner"></div>
 
-            <!-- 하단 입력 래퍼: [현재 질문 대상 문장 안내 바] + [마이크·텍스트 입력창] -->
-            <div class="mt-2.5 shrink-0">
+            <!-- 하단 입력 래퍼: [질문 대상 문장 바] + [일반/고급 마이크 전환 바] + [입력창] -->
+            <div class="mt-2 shrink-0">
 
+              <!-- 현재 선택된 질문 대상 문장 바 -->
               <div
                 id="questionTargetBar"
                 class="hidden mb-1.5 px-3.5 py-2 rounded-2xl bg-amber-50 border border-amber-300 shadow-2xs flex items-center justify-between gap-2 animate-slide-down"
@@ -590,6 +622,31 @@
                 </div>
               </div>
 
+              <!-- [신규] 일반(무료 브라우저 STT) vs 고급(OpenAI 정밀 STT) 실시간 전환 스위치 바 -->
+              <div class="flex flex-wrap items-center justify-between gap-2 px-1.5 mb-1.5">
+                <div class="inline-flex items-center bg-white border border-emerald-200/90 rounded-full p-0.5 shadow-2xs">
+                  <button
+                    type="button"
+                    id="inlineSttBrowserBtn"
+                    onclick="selectSttMode('browser')"
+                    class="px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition-all flex items-center gap-1"
+                  >
+                    <span>⚡ 일반 (브라우저 무료)</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="inlineSttWhisperBtn"
+                    onclick="selectSttMode('whisper')"
+                    class="px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition-all flex items-center gap-1"
+                  >
+                    <span>🎯 고급 (OpenAI 정밀)</span>
+                  </button>
+                </div>
+                <span id="sttModeStatusHint" class="text-[11px] font-bold text-slate-500 truncate">
+                  ⚡ 실시간 무료 음성인식 대기 중
+                </span>
+              </div>
+
               <!-- 마이크 & 텍스트 입력 패널 -->
               <div id="readingInputPanel" class="bg-white rounded-3xl p-2.5 sm:p-3 shadow-lg border border-emerald-100 flex items-end gap-2.5">
                 <div class="flex-1 relative flex items-end bg-slate-50 border-2 border-slate-200 focus-within:border-emerald-400 focus-within:bg-white rounded-2xl transition-all">
@@ -618,7 +675,7 @@
                   type="button"
                   id="micBtn"
                   title="누르고 새 영어 문장 소리 내어 읽기"
-                  class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white text-xl sm:text-2xl shadow-md shadow-emerald-500/30 flex items-center justify-center shrink-0 transition-all select-none cursor-pointer active:scale-95"
+                  class="mic-basic-idle w-12 h-12 sm:w-14 sm:h-14 rounded-full text-white text-xl sm:text-2xl shadow-md shadow-emerald-500/25 flex items-center justify-center shrink-0 transition-all select-none cursor-pointer active:scale-95"
                 >
                   🎤
                 </button>
@@ -626,7 +683,7 @@
             </div>
 
             <div class="lg:hidden text-center text-[10px] font-bold text-slate-400 pt-1">
-              <span class="app-version-label">v1.6.0</span> | 노느니 술술술 리딩
+              <span class="app-version-label">v1.7.0</span> | 노느니 술술술 리딩
             </div>
           </div>
 
@@ -652,7 +709,7 @@
       <div id="noteListFull" class="flex-1 overflow-y-auto custom-scroll bg-emerald-50/60 border border-emerald-100 rounded-3xl p-4 sm:p-6 space-y-4"></div>
 
       <footer class="pt-3 text-center text-xs font-bold text-slate-400 shrink-0">
-        <span class="app-version-label">v1.6.0</span> | 노느니 술술술 리딩
+        <span class="app-version-label">v1.7.0</span> | 노느니 술술술 리딩
       </footer>
     </section>
 
@@ -660,12 +717,13 @@
 
   <!-- 메인 스크립트 -->
   <script>
-    const APP_VERSION = 'v1.6.0 (Audio Trim & Prompt Diet)';
+    const APP_VERSION = 'v1.7.0 (Dual STT Switch: Browser Free & OpenAI Pro)';
 
     const KEY_GEMINI = 'nonene_sul_gemini_key';
     const KEY_OPENAI = 'nonene_sul_openai_key';
     const KEY_NAME = 'nonene_sul_student_name';
     const KEY_HAND = 'nonene_sul_hand_mode';
+    const KEY_STT_MODE = 'nonene_sul_stt_mode'; // 'browser' | 'whisper'
     const KEY_PLAN = 'nonene_sul_plan';
     const KEY_HEARTS = 'nonene_sul_hearts';
     const KEY_LAST_DATE = 'nonene_sul_last_date';
@@ -682,6 +740,9 @@
     let OPENAI_API_KEY = '';
     let STUDENT_NAME = '';
 
+    // 마이크 엔진 상태: 'browser' (일반 무료) | 'whisper' (고급 OpenAI)
+    let currentSttMode = 'browser';
+
     let currentBookMeta = {
       bookId: '',
       title: '',
@@ -692,8 +753,6 @@
 
     let currentPartFilterKey = '__ALL__';
     let hasActiveSession = false;
-
-    // 현재 질문 대상으로 선택된 문장 카드 상태 { logId, sentence, cardEl }
     let activeQuestionTarget = null;
 
     let availableVoices = [];
@@ -702,9 +761,19 @@
     let USER_PLAN = 30;
     let CURRENT_HEARTS = 30;
 
+    // 고급(OpenAI) 녹음 관련 상태
     let mediaRecorder = null;
     let audioChunks = [];
+
+    // 일반(브라우저 기본 Web Speech API) 인식 관련 상태
+    const SpeechRecognitionClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    let browserRecognizer = null;
+    let browserFinalTranscript = '';
+    let userStoppedBrowserStt = false;
+
+    // 공통 녹음 중 플래그 및 활성 모드 추적
     let isRecording = false;
+    let activeRecordingEngine = null; // 'browser' | 'whisper'
     let activeAnchorEl = null;
 
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -750,6 +819,96 @@
     }
 
     // ============================================================
+    // [신규] 마이크 음성인식 모드 (일반 무료 vs 고급 AI) 스위치 관리
+    // ============================================================
+    function selectSttMode(mode) {
+      // 녹음 도중 모드를 바꾸면 진행 중인 녹음을 먼저 안전하게 종료
+      if (isRecording) {
+        stopRecording();
+      }
+
+      if (mode === 'whisper' && !OPENAI_API_KEY) {
+        const goSetup = confirm('🎯 고급(OpenAI 정밀) 마이크를 쓰려면 OpenAI API 키가 필요합니다.\n지금 API 키 입력 화면을 열까요?\n(취소를 누르면 ⚡ 일반 무료 마이크로 계속 사용할 수 있어요!)');
+        if (goSetup) {
+          openApiSetupForEdit();
+        }
+        mode = 'browser';
+      }
+
+      currentSttMode = mode === 'whisper' ? 'whisper' : 'browser';
+      localStorage.setItem(KEY_STT_MODE, currentSttMode);
+      updateSttModeUI();
+    }
+
+    function updateSttModeUI() {
+      const isWhisper = currentSttMode === 'whisper';
+
+      // 1) 독서 화면 인라인 스위치 스타일 업데이트
+      const inlineBrowser = document.getElementById('inlineSttBrowserBtn');
+      const inlineWhisper = document.getElementById('inlineSttWhisperBtn');
+      const statusHint = document.getElementById('sttModeStatusHint');
+      const micBtn = document.getElementById('micBtn');
+
+      if (inlineBrowser && inlineWhisper) {
+        inlineBrowser.className = !isWhisper
+          ? 'px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold bg-emerald-500 text-white shadow-xs transition-all flex items-center gap-1'
+          : 'px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold text-slate-500 hover:text-emerald-700 transition-all flex items-center gap-1';
+
+        inlineWhisper.className = isWhisper
+          ? 'px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold bg-indigo-600 text-white shadow-xs transition-all flex items-center gap-1'
+          : 'px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold text-slate-500 hover:text-indigo-600 transition-all flex items-center gap-1';
+      }
+
+      if (statusHint) {
+        if (!isWhisper) {
+          statusHint.innerText = SpeechRecognitionClass
+            ? '⚡ 브라우저 무료 실시간 음성인식'
+            : '⚠️ 현재 브라우저는 무료 STT 미지원 (크롬·사파리·엣지 권장)';
+          statusHint.className = SpeechRecognitionClass
+            ? 'text-[11px] font-bold text-emerald-700 truncate'
+            : 'text-[11px] font-bold text-amber-600 truncate';
+        } else {
+          statusHint.innerText = '🎯 OpenAI 정밀 인식 (무음 자동 제거 ON)';
+          statusHint.className = 'text-[11px] font-bold text-indigo-600 truncate';
+        }
+      }
+
+      // 마이크 버튼 색상 테마 구분 (일반=에메랄드, 고급=인디고-틸)
+      if (micBtn && !isRecording) {
+        micBtn.classList.remove('mic-basic-idle', 'mic-pro-idle');
+        micBtn.classList.add(isWhisper ? 'mic-pro-idle' : 'mic-basic-idle');
+        micBtn.title = isWhisper
+          ? '고급 AI 마이크 (누르고 영어 문장 읽기)'
+          : '일반 무료 마이크 (누르고 영어 문장 읽기)';
+      }
+
+      // 2) 좌측 드로어 설정창 버튼 동기화
+      const drBrowser = document.getElementById('drawerSttBrowser');
+      const drWhisper = document.getElementById('drawerSttWhisper');
+      const drHelp = document.getElementById('drawerSttHelpText');
+
+      if (drBrowser && drWhisper) {
+        drBrowser.className = !isWhisper
+          ? 'py-2.5 px-2.5 rounded-xl text-xs font-extrabold border-2 border-emerald-400 bg-emerald-50 text-emerald-800 transition-all text-center'
+          : 'py-2.5 px-2.5 rounded-xl text-xs font-bold border-2 border-slate-100 bg-slate-50 text-slate-500 transition-all text-center';
+
+        drWhisper.className = isWhisper
+          ? 'py-2.5 px-2.5 rounded-xl text-xs font-extrabold border-2 border-indigo-400 bg-indigo-50 text-indigo-800 transition-all text-center'
+          : 'py-2.5 px-2.5 rounded-xl text-xs font-bold border-2 border-slate-100 bg-slate-50 text-slate-500 transition-all text-center';
+      }
+
+      if (drHelp) {
+        drHelp.innerText = !isWhisper
+          ? '⚡ 일반 모드: API 비용 0원으로 읽는 즉시 글자가 실시간 입력됩니다. (크롬·사파리·엣지 지원)'
+          : '🎯 고급 모드: 아이의 발음이 조금 서툴거나 중간에 쉬어 읽어도 문맥과 문장부호까지 정밀하게 잡아냅니다.';
+      }
+
+      // 3) Step 0 셀렉트 박스 동기화
+      const step0Select = document.getElementById('step0SttModeSelect');
+      if (step0Select) step0Select.value = currentSttMode;
+    }
+
+    // ============================================================
     // 질문 대상 문장 (Target Sentence Context) 선택 / 표시 / 해제
     // ============================================================
     function setActiveQuestionTarget(logId, sentenceText, cardEl, focusInput) {
@@ -776,7 +935,7 @@
         bar.classList.remove('hidden');
       }
 
-      if (inputEl && CURRENT_HEARTS > 0) {
+      if (inputEl && CURRENT_HEARTS > 0 && !isRecording) {
         inputEl.placeholder = '💬 위 선택된 문장에 대해 궁금한 점을 물어보세요! (새 영어 문장을 읽어도 자동 인식됩니다)';
         if (focusInput) {
           inputEl.focus();
@@ -793,7 +952,7 @@
       if (bar) bar.classList.add('hidden');
 
       const inputEl = document.getElementById('readingInput');
-      if (inputEl && CURRENT_HEARTS > 0) {
+      if (inputEl && CURRENT_HEARTS > 0 && !isRecording) {
         inputEl.placeholder = '🎤 마이크를 눌러 새 영어 문장을 읽거나, 카드의 [🙋 이 문장 질문]을 눌러 질문해 보세요...';
       }
     }
@@ -809,7 +968,7 @@
     }
 
     // ============================================================
-    // 뭉터기(청크) 전용 말풍선 렌더링 (앞 💬 배지 제거 완료)
+    // 뭉터기(청크) 전용 말풍선 렌더링
     // ============================================================
     function buildChunkGroupsHtml(chunkedEnText, chunkedKoText, contextSentence, naturalKoText) {
       const rawEn = String(chunkedEnText || '');
@@ -1636,21 +1795,34 @@
       const savedOpenAi = localStorage.getItem(KEY_OPENAI) || localStorage.getItem(BLAH_OPENAI) || '';
       const savedName = localStorage.getItem(KEY_NAME) || localStorage.getItem(BLAH_NAME) || '';
       const savedHand = localStorage.getItem(KEY_HAND) || localStorage.getItem(BLAH_HAND) || 'right';
+      const savedStt = localStorage.getItem(KEY_STT_MODE);
+
+      USER_API_KEY = savedKey;
+      OPENAI_API_KEY = savedOpenAi;
+      STUDENT_NAME = savedName;
+
+      // 저장된 STT 모드 복원 (OpenAI 키가 있는데 저장값이 없으면 고급 모드, 키가 없으면 일반 무료 모드)
+      if (savedStt === 'whisper' && OPENAI_API_KEY) {
+        currentSttMode = 'whisper';
+      } else if (!savedStt && OPENAI_API_KEY) {
+        currentSttMode = 'whisper';
+      } else {
+        currentSttMode = 'browser';
+      }
 
       selectHandMode(savedHand);
       updateVoiceButtonsUI();
+      updateSttModeUI();
 
       document.getElementById('studentNameInput').value = savedName;
       document.getElementById('apiKeyInput').value = savedKey;
       document.getElementById('openAiKeyInput').value = savedOpenAi;
+      document.getElementById('step0SttModeSelect').value = currentSttMode;
 
       mergeAndNormalizeBookshelf();
       renderBookshelfSidebar();
 
       if (savedKey && savedName) {
-        USER_API_KEY = savedKey;
-        OPENAI_API_KEY = savedOpenAi;
-        STUDENT_NAME = savedName;
         checkAndResetHearts();
         showTopView('workspaceSection');
 
@@ -1704,6 +1876,7 @@
 
     function showTopView(viewId) {
       hideChunkBubble();
+      if (isRecording) stopRecording();
       ['step0', 'workspaceSection', 'noteSection'].forEach(function (id) {
         const el = document.getElementById(id);
         if (!el) return;
@@ -1721,10 +1894,15 @@
       const inputName = document.getElementById('studentNameInput').value.trim();
       const inputKey = document.getElementById('apiKeyInput').value.trim();
       const inputOpenAi = document.getElementById('openAiKeyInput').value.trim();
+      const chosenStt = document.getElementById('step0SttModeSelect').value;
 
       if (!inputName || !inputKey) {
         alert('학생 이름과 구글 Gemini API 키는 꼭 입력해주세요!');
         return;
+      }
+
+      if (chosenStt === 'whisper' && !inputOpenAi) {
+        alert('🎯 고급(OpenAI 정밀) 모드를 선택하셨지만 OpenAI API 키가 비어 있어 ⚡ 일반(브라우저 무료) 모드로 시작합니다!');
       }
 
       STUDENT_NAME = inputName;
@@ -1734,8 +1912,13 @@
       localStorage.setItem(KEY_NAME, STUDENT_NAME);
       localStorage.setItem(KEY_GEMINI, USER_API_KEY);
       if (OPENAI_API_KEY) localStorage.setItem(KEY_OPENAI, OPENAI_API_KEY);
+      else localStorage.removeItem(KEY_OPENAI);
+
+      currentSttMode = (chosenStt === 'whisper' && OPENAI_API_KEY) ? 'whisper' : 'browser';
+      localStorage.setItem(KEY_STT_MODE, currentSttMode);
       localStorage.setItem(KEY_PLAN, document.getElementById('planSelect').value);
 
+      updateSttModeUI();
       checkAndResetHearts();
       renderBookshelfSidebar();
       showTopView('workspaceSection');
@@ -1747,13 +1930,14 @@
       document.getElementById('studentNameInput').value = STUDENT_NAME;
       document.getElementById('apiKeyInput').value = USER_API_KEY;
       document.getElementById('openAiKeyInput').value = OPENAI_API_KEY;
+      document.getElementById('step0SttModeSelect').value = currentSttMode;
       document.getElementById('planSelect').value = String(USER_PLAN);
       showTopView('step0');
     }
 
     function resetSulData() {
       if (confirm('술술술 리딩에 저장된 모든 책 목록과 리딩 노트를 초기화하시겠습니까?')) {
-        [KEY_GEMINI, KEY_OPENAI, KEY_NAME, KEY_HAND, KEY_PLAN, KEY_HEARTS, KEY_LAST_DATE, KEY_NOTES, KEY_BOOK_SHELF].forEach(function (k) {
+        [KEY_GEMINI, KEY_OPENAI, KEY_NAME, KEY_HAND, KEY_STT_MODE, KEY_PLAN, KEY_HEARTS, KEY_LAST_DATE, KEY_NOTES, KEY_BOOK_SHELF].forEach(function (k) {
           localStorage.removeItem(k);
         });
         location.reload();
@@ -1764,6 +1948,7 @@
       hideChunkBubble();
       document.getElementById('menuProfileName').value = STUDENT_NAME;
       document.getElementById('drawerHeartStatus').innerText = CURRENT_HEARTS + ' / ' + USER_PLAN;
+      updateSttModeUI();
       document.getElementById('drawerOverlay').classList.remove('hidden');
       setTimeout(function () {
         document.getElementById('drawerMenu').classList.remove('-translate-x-full');
@@ -1926,8 +2111,8 @@
       card.className = 'bg-white rounded-2xl p-5 shadow-xs border-t-4 border-emerald-400 animate-slide-down';
 
       const subMsg = existingCount > 0
-        ? '이 책에서 공부한 <strong>' + existingCount + '개의 문장 기록</strong>이 불러와졌어! 어느 문장이든 뭉터기를 누르면 직독직해 말풍선이 뜨고, 카드 안의 <strong>🔍 주어·동사</strong>, <strong>✨ 쉬운 영어로</strong>, <strong>🙋 이 문장 질문</strong> 버튼을 누르면 그 문장에 대해 바로 알려줄게!'
-        : '지금 공부할 부분은 <strong>' + escapeHtml(formatBookMetaLine(currentBookMeta)) + '</strong>이야! 아래 <strong>🎤 마이크</strong>로 문장을 읽으면 의미 뭉터기 말풍선과 문장별 질문 버튼이 함께 만들어져!';
+        ? '이 책에서 공부한 <strong>' + existingCount + '개의 문장 기록</strong>이 불러와졌어! 아래 입력창 위에서 <strong>⚡ 일반(무료)</strong>과 <strong>🎯 고급(AI)</strong> 마이크를 바꿔가며 새 문장을 이어서 읽어볼 수 있어!'
+        : '지금 공부할 부분은 <strong>' + escapeHtml(formatBookMetaLine(currentBookMeta)) + '</strong>이야! 아래에서 <strong>⚡ 일반(무료) / 🎯 고급(AI)</strong> 마이크 모드를 고르고 문장을 소리 내어 읽어줘!';
 
       card.innerHTML =
         '<div class="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-emerald-600 mb-1.5">' +
@@ -1941,24 +2126,157 @@
     }
 
     // ============================================================
-    // [4번 최적화] 앞뒤 무음 자동 제거 + 32kbps 음성 전용 압축 녹음
+    // 듀얼 음성 인식 컨트롤러: [일반 브라우저 무료 STT] vs [고급 OpenAI 정밀 STT]
     // ============================================================
     async function toggleRecording(e) {
       if (e) e.preventDefault();
       if (CURRENT_HEARTS <= 0) return;
 
-      if (!OPENAI_API_KEY) {
-        alert('음성 인식을 사용하려면 좌측 상단 설정(☰) -> [API 키 변경하기]에서 OpenAI Whisper API 키를 입력해주세요! (키가 없어도 키보드로 영어 문장을 입력해 사용할 수 있어요.)');
+      if (isRecording) {
+        stopRecording();
         return;
       }
 
-      if (isRecording) {
-        stopRecording();
+      if (currentSttMode === 'whisper') {
+        if (!OPENAI_API_KEY) {
+          alert('🎯 고급 마이크는 OpenAI API 키가 필요합니다. ⚡ 일반(브라우저 무료) 모드로 전환하여 시작할게요!');
+          selectSttMode('browser');
+          startBrowserSpeechRecognition();
+          return;
+        }
+        await startWhisperRecording();
       } else {
-        await startRecording();
+        startBrowserSpeechRecognition();
       }
     }
 
+    function stopRecording() {
+      if (!isRecording) return;
+
+      if (activeRecordingEngine === 'browser') {
+        stopBrowserSpeechRecognition();
+      } else if (activeRecordingEngine === 'whisper') {
+        stopWhisperRecording();
+      }
+    }
+
+    // ------------------------------------------------------------
+    // 엔진 A: ⚡ 일반 모드 (브라우저 내장 무료 Web Speech API)
+    // ------------------------------------------------------------
+    function startBrowserSpeechRecognition() {
+      hideChunkBubble();
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+      if (!SpeechRecognitionClass) {
+        alert('현재 사용 중인 브라우저에서는 무료 내장 음성 인식(Web Speech API)을 지원하지 않아요.\nPC/모바일 크롬, 사파리, 엣지 브라우저로 열거나 🎯 고급(OpenAI) 모드를 이용해 주세요!');
+        return;
+      }
+
+      const micBtn = document.getElementById('micBtn');
+      const inputEl = document.getElementById('readingInput');
+      const statusHint = document.getElementById('sttModeStatusHint');
+
+      inputEl.value = '';
+      autoResize(inputEl);
+      browserFinalTranscript = '';
+      userStoppedBrowserStt = false;
+
+      try {
+        browserRecognizer = new SpeechRecognitionClass();
+        browserRecognizer.lang = 'en-US';
+        browserRecognizer.continuous = true;     // 아이가 중간에 잠깐 멈칫해도 끊기지 않도록 유지
+        browserRecognizer.interimResults = true; // 읽는 즉시 실시간 타이핑 피드백 제공
+
+        browserRecognizer.onstart = function () {
+          isRecording = true;
+          activeRecordingEngine = 'browser';
+          micBtn.classList.add('mic-recording');
+          playBeep('start');
+          if (navigator.vibrate) navigator.vibrate(50);
+          inputEl.placeholder = '⚡ [무료 실시간 인식 중] 영어로 읽으면 글자가 바로 찍혀요! 다 읽으면 마이크를 한 번 더 누르세요...';
+          if (statusHint) {
+            statusHint.innerText = '🔴 일반(무료) 마이크로 실시간 받아쓰는 중...';
+            statusHint.className = 'text-[11px] font-extrabold text-rose-600 truncate';
+          }
+        };
+
+        browserRecognizer.onresult = function (event) {
+          let interimText = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const piece = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              browserFinalTranscript += piece + ' ';
+            } else {
+              interimText += piece;
+            }
+          }
+          const combined = (browserFinalTranscript + interimText).replace(/\s+/g, ' ').trim();
+          inputEl.value = combined;
+          autoResize(inputEl);
+        };
+
+        browserRecognizer.onerror = function (event) {
+          if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+            alert('브라우저 마이크 권한을 허용해 주세요! (카카오톡 등 인앱 브라우저라면 크롬·사파리로 열어주세요)');
+          } else if (event.error === 'no-speech' && !browserFinalTranscript.trim()) {
+            // 무음 시 조용히 안내만 복구
+          }
+          finishBrowserSttUI();
+        };
+
+        browserRecognizer.onend = function () {
+          // 사용자가 아직 종료 버튼을 누르지 않았는데 모바일 브라우저가 숨 고르기 중 임의로 끊은 경우 재연결 시도
+          if (isRecording && activeRecordingEngine === 'browser' && !userStoppedBrowserStt) {
+            try {
+              browserRecognizer.start();
+              return;
+            } catch (_) {}
+          }
+          finishBrowserSttUI();
+        };
+
+        browserRecognizer.start();
+      } catch (err) {
+        alert('무료 음성 인식을 시작하지 못했습니다. 브라우저 권한을 확인해 주세요.');
+        finishBrowserSttUI();
+      }
+    }
+
+    function stopBrowserSpeechRecognition() {
+      userStoppedBrowserStt = true;
+      if (browserRecognizer) {
+        try {
+          browserRecognizer.stop();
+        } catch (_) {}
+      }
+      playBeep('stop');
+      if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
+      finishBrowserSttUI();
+    }
+
+    function finishBrowserSttUI() {
+      const micBtn = document.getElementById('micBtn');
+      const inputEl = document.getElementById('readingInput');
+      isRecording = false;
+      activeRecordingEngine = null;
+      micBtn.classList.remove('mic-recording');
+      updateSttModeUI();
+
+      // 브라우저 무료 STT는 마침표나 첫 글자 대문자를 생략하는 경우가 많아 가볍게 첫 글자 대문자 보정
+      const val = inputEl.value.trim();
+      if (val.length > 0) {
+        inputEl.value = val.charAt(0).toUpperCase() + val.slice(1);
+        autoResize(inputEl);
+        inputEl.placeholder = '인식된 문장을 확인하고 ⬆️ 전송 버튼을 누르세요!';
+        inputEl.focus();
+      } else {
+        updateHeartUI();
+      }
+    }
+
+    // ------------------------------------------------------------
+    // 엔진 B: 🎯 고급 모드 (OpenAI 정밀 STT + 앞뒤 무음 자동 제거)
+    // ------------------------------------------------------------
     async function trimAudioSilence(audioBlob) {
       if (!audioCtx) return audioBlob;
       try {
@@ -1976,17 +2294,14 @@
         while (startIdx < len && Math.abs(channelData[startIdx]) < threshold) startIdx++;
         while (endIdx > startIdx && Math.abs(channelData[endIdx]) < threshold) endIdx--;
 
-        // 아무 말 없이 무음만 녹음된 경우 API 호출 차단 (비용 절감)
         if (startIdx >= endIdx) return null;
 
         const pad = Math.floor(sampleRate * 0.25);
         startIdx = Math.max(0, startIdx - pad);
         endIdx = Math.min(len - 1, endIdx + pad);
 
-        // 잘라낼 앞뒤 공백이 전체의 8% 미만이면 압축 원본(WebM) 그대로 전송
         if ((endIdx - startIdx) > len * 0.92) return audioBlob;
 
-        // 16kHz 모노 다운샘플링으로 WAV 파일 용량도 함께 경량화
         const targetRate = 16000;
         const ratio = sampleRate / targetRate;
         const outSamples = Math.max(1, Math.floor((endIdx - startIdx + 1) / ratio));
@@ -2024,10 +2339,13 @@
       }
     }
 
-    async function startRecording() {
+    async function startWhisperRecording() {
       hideChunkBubble();
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+
       const micBtn = document.getElementById('micBtn');
       const inputEl = document.getElementById('readingInput');
+      const statusHint = document.getElementById('sttModeStatusHint');
       inputEl.value = '';
       autoResize(inputEl);
 
@@ -2051,6 +2369,7 @@
 
           if (!trimmedBlob) {
             alert('목소리가 감지되지 않았어요. 마이크 가까이에서 다시 읽어주세요!');
+            updateSttModeUI();
             updateHeartUI();
             return;
           }
@@ -2059,28 +2378,42 @@
 
         mediaRecorder.start();
         isRecording = true;
+        activeRecordingEngine = 'whisper';
         micBtn.classList.add('mic-recording');
         playBeep('start');
         if (navigator.vibrate) navigator.vibrate(50);
-        inputEl.placeholder = '👂 듣고 있어요! 새 영어 문장을 다 읽었으면 마이크를 한 번 더 누르세요...';
+        inputEl.placeholder = '🎯 [고급 AI 녹음 중] 천천히 끊어 읽어도 괜찮아요! 다 읽었으면 마이크를 한 번 더 누르세요...';
+        if (statusHint) {
+          statusHint.innerText = '🔴 고급(OpenAI) 마이크로 정밀 녹음 중...';
+          statusHint.className = 'text-[11px] font-extrabold text-rose-600 truncate';
+        }
       } catch (err) {
         alert('마이크 사용 권한을 허용해주세요!');
         isRecording = false;
+        activeRecordingEngine = null;
+        updateSttModeUI();
       }
     }
 
-    function stopRecording() {
+    function stopWhisperRecording() {
       if (mediaRecorder && mediaRecorder.state === 'recording') {
         const micBtn = document.getElementById('micBtn');
         const inputEl = document.getElementById('readingInput');
+        const statusHint = document.getElementById('sttModeStatusHint');
+
         mediaRecorder.stop();
         mediaRecorder.stream.getTracks().forEach(function (track) { track.stop(); });
 
         isRecording = false;
+        activeRecordingEngine = null;
         micBtn.classList.remove('mic-recording');
         playBeep('stop');
         if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
-        inputEl.placeholder = '⏳ 앞뒤 공백을 정리하고 영어 문장으로 변환 중...';
+        inputEl.placeholder = '⏳ 앞뒤 무음을 잘라내고 AI가 정밀 변환 중...';
+        if (statusHint) {
+          statusHint.innerText = '⏳ OpenAI 정밀 음성 변환 중...';
+          statusHint.className = 'text-[11px] font-bold text-indigo-600 truncate';
+        }
       }
     }
 
@@ -2099,6 +2432,7 @@
           body: formData
         });
         const data = await response.json();
+        updateSttModeUI();
         if (data.text) {
           inputEl.value = data.text.trim();
           autoResize(inputEl);
@@ -2108,7 +2442,8 @@
           throw new Error(data.error?.message || '음성 변환 실패');
         }
       } catch (err) {
-        alert('음성 인식 중 오류가 발생했습니다. OpenAI API 키를 확인하거나 다시 읽어주세요.');
+        updateSttModeUI();
+        alert('고급 음성 인식 중 오류가 발생했습니다. OpenAI API 키를 확인하거나 ⚡ 일반(무료) 모드로 전환해 보세요.');
         updateHeartUI();
       }
     }
@@ -2211,7 +2546,6 @@
       return item;
     }
 
-    // [5번 최적화] 압축된 영문 지시 프롬프트 적용 (출력은 친절한 한국어 동일 유지)
     async function runCardQuickQuestion(logId, targetSentence, cardEl, actionType) {
       hideChunkBubble();
       if (!cardEl) return;
@@ -2275,6 +2609,7 @@ Task for Korean student '${STUDENT_NAME}': ${specificInstruction}`;
 
     async function submitReadingText() {
       if (CURRENT_HEARTS <= 0) return;
+      if (isRecording) stopRecording();
       hideChunkBubble();
 
       currentBookMeta.chapter = document.getElementById('inlineChapterInput').value.trim();
@@ -2409,15 +2744,15 @@ Answer kindly in easy Korean within 3~4 sentences.`;
       feed.scrollTop = feed.scrollHeight;
     }
 
-    // [5번 최적화] 토큰 절감형 문장 분석 프롬프트
     async function handleEnglishReadingAnalysis(sentence, loadingCard) {
       const feed = document.getElementById('readingFeed');
       const metaDesc = formatBookMetaLine(currentBookMeta);
 
+      // 브라우저 무료 STT는 문장부호를 빼먹는 경우가 많으므로, 문장부호/대소문자 보정은 조용히 처리하고 진짜 단어 오인식일 때만 [PRON_TIP]을 띄우도록 세밀하게 지시
       const promptText = `Role: Friendly Korean reading coach for student '${STUDENT_NAME}' reading (${metaDesc}).
 Input sentence: ${sentence}
 Rules: Output ONLY the tags below in Korean (except English fields). No greetings.
-- If Whisper misheard a word given the book context, fix it in [CORRECTED] and explain gently in 1 Korean sentence in [PRON_TIP]; otherwise repeat input in [CORRECTED] and write 없음 in [PRON_TIP].
+- Restore natural punctuation/capitalization in [CORRECTED]. If a spoken word was clearly misheard given the book context, fix the word in [CORRECTED] and gently mention it in 1 Korean sentence in [PRON_TIP]; if only punctuation/casing changed or words are fine, write 없음 in [PRON_TIP].
 - Split [CHUNK_EN] into reading chunks with " / ".
 - [CHUNK_KO] MUST have the exact same number of " / " chunks in 1:1 literal Korean order.
 - [VOCAB]: 2~4 key words/idioms/polysemy as "- word | contextual Korean meaning | short Korean tip".
@@ -2446,7 +2781,8 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
         const newLogId = generateLogId();
 
         const today = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
-        const metaBadge = today + ' · ' + formatPartLabel(currentBookMeta.chapter, currentBookMeta.page);
+        const sttBadge = currentSttMode === 'whisper' ? '🎯AI' : '⚡무료';
+        const metaBadge = today + ' · ' + formatPartLabel(currentBookMeta.chapter, currentBookMeta.page) + ' · ' + sttBadge;
 
         loadingCard.remove();
         const newCardEl = renderReadingCoachCard(sentence, parsed, false, metaBadge, newLogId, []);
