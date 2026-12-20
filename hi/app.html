@@ -16,8 +16,8 @@
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <!-- Google Fonts (Nunito 이탤릭 웨이트 포함) -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700;1,800&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 
   <style>
     html, body {
@@ -150,11 +150,12 @@
 
     /* 생성된 대본 내 영어 강조 태그(<b>) 스타일링 */
     #scriptResult b, #mobileScriptBox b {
-      color: #92400e;
+      color: #b45309;
       background-color: #fef3c7;
-      padding: 1px 5px;
+      padding: 1px 6px;
       border-radius: 5px;
       font-weight: 800;
+      font-style: italic;
       font-family: 'Nunito', 'Noto Sans KR', sans-serif;
     }
 
@@ -246,7 +247,7 @@
     </div>
 
     <div class="px-5 py-3 border-t border-slate-100 text-center text-[11px] text-slate-400">
-      <span class="app-version-label">v9.0.0</span> · Nonene BlahBlah Talk
+      <span class="app-version-label">v9.1.1</span> · Nonene BlahBlah Talk
     </div>
   </aside>
 
@@ -271,7 +272,7 @@
           </div>
           <h1 class="text-2xl font-black text-slate-900 tracking-tight">노느니 블라블라 토크</h1>
           <p class="text-xs sm:text-sm font-normal text-slate-500 mt-1.5 word-keep leading-relaxed">
-            상황별 맞춤 대본부터 프리토킹·실시간 표현 교정까지 AI 영어 튜터와 가볍게 대화해 보세요.
+            상황별 맞춤 대본부터 프리토킹·담백한 표현 교정까지 AI 영어 튜터와 가볍게 대화해 보세요.
           </p>
         </div>
 
@@ -316,7 +317,7 @@
       </div>
 
       <footer class="pt-4 text-center text-[11px] text-slate-400 shrink-0">
-        <span class="app-version-label">v9.0.0</span> · 노느니 블라블라 토크
+        <span class="app-version-label">v9.1.1</span> · 노느니 블라블라 토크
       </footer>
     </section>
 
@@ -325,7 +326,7 @@
     <!-- ========================================================== -->
     <section id="workspaceSection" class="hidden flex-1 overflow-hidden flex-col">
 
-      <!-- 상단 풀와이드 화이트 네비게이션 바 (술술술 리딩과 패밀리룩) -->
+      <!-- 상단 풀와이드 화이트 네비게이션 바 -->
       <header class="w-full bg-white border-b border-slate-200 shrink-0">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
@@ -362,11 +363,11 @@
         </div>
       </header>
 
-      <!-- 본문 반응형 2단 컨테이너: PC/태블릿에서는 좌(상황·대본) + 우(실시간 대화) 동시 표시 -->
+      <!-- 본문 반응형 2단 컨테이너 -->
       <div class="flex-1 overflow-hidden w-full max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-5 flex gap-5 relative">
 
         <!-- ====================================================== -->
-        <!-- LEFT PANEL (PC 상시 표시 / 모바일에서는 주제 선택 시 표시) -->
+        <!-- LEFT PANEL: 대화 상황 선택 & 맞춤 대본                 -->
         <!-- ====================================================== -->
         <aside
           id="scenarioSetupPanel"
@@ -422,7 +423,7 @@
               >
             </div>
 
-            <!-- 실행 버튼 2종: [대본 먼저 짜기] / [바로 프리토킹] -->
+            <!-- 실행 버튼 2종 -->
             <div class="grid grid-cols-2 gap-2">
               <button
                 type="button"
@@ -446,7 +447,7 @@
               <span>맞춤 스몰토크 대본을 준비하고 있어요...</span>
             </div>
 
-            <!-- 생성된 대본 결과 박스 (데스크톱에서는 대화 중에도 왼쪽에 계속 띄워 두고 참고 가능!) -->
+            <!-- 생성된 대본 결과 박스 -->
             <div id="scriptResultWrap" class="hidden space-y-3 animate-slide-down">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-extrabold text-slate-800">📄 맞춤 스몰토크 대본</span>
@@ -468,7 +469,7 @@
           </div>
 
           <div class="px-5 py-2.5 border-t border-slate-100 text-center text-[11px] text-slate-400 bg-slate-50/40 shrink-0">
-            <span class="app-version-label">v9.0.0</span> · 블라블라 토크
+            <span class="app-version-label">v9.1.1</span> · 블라블라 토크
           </div>
         </aside>
 
@@ -527,7 +528,7 @@
             <div id="mobileScriptBox"></div>
           </div>
 
-          <!-- 대화 카드 피드 (움푹 파인 그림자를 없애고 깨끗한 플랫 스트림으로 구성) -->
+          <!-- 대화 카드 피드 -->
           <div id="chatBox" class="flex-1 overflow-y-auto custom-scroll pr-0.5 space-y-3.5">
             <!-- PC 초기 빈 화면 안내 -->
             <div id="desktopEmptyChatGuide" class="h-full min-h-[260px] bg-white rounded-2xl border border-slate-200 p-8 flex flex-col items-center justify-center text-center">
@@ -662,7 +663,7 @@
 
   <!-- 메인 스크립트 -->
   <script>
-    const APP_VERSION = 'v9.0.0';
+    const APP_VERSION = 'v9.1.1';
 
     // 기존 블라블라 토크 로컬스토리지 키 100% 유지
     const KEY_GEMINI = 'gemini_tutor_api_key';
@@ -694,13 +695,12 @@
     let currentVoiceProfile = 'female';
     let currentChatMode = 'script';
     let currentHandMode = 'right';
-    let currentSttMode = 'browser'; // 'browser' | 'whisper'
+    let currentSttMode = 'browser';
     let currentNoteTab = 'stats';
 
     let USER_PLAN = 20;
     let CURRENT_HEARTS = 20;
 
-    // 녹음 및 무료 브라우저 STT 상태
     let mediaRecorder = null;
     let audioChunks = [];
     const SpeechRecognitionClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -762,6 +762,160 @@
       return 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=' + USER_API_KEY;
     }
 
+    // ============================================================
+    // [타이포그래피 포매터 1] 튜터의 [해석 · 답변 힌트]
+    // ============================================================
+    function buildFormattedHintHtml(rawText) {
+      const cleaned = String(rawText || '').replace(/```\w*/g, '').replace(/```/g, '').replace(/\*\*/g, '').trim();
+
+      function pickTag(tag) {
+        const regex = new RegExp('\\[' + tag + '\\]\\s*:?\\s*(.+)', 'i');
+        const m = cleaned.match(regex);
+        return m ? m[1].trim().replace(/^["'“”]+|["'“”]+$/g, '') : '';
+      }
+
+      const koMeaning = pickTag('KO');
+      const r1En = pickTag('R1_EN');
+      const r1Ko = pickTag('R1_KO');
+      const r2En = pickTag('R2_EN');
+      const r2Ko = pickTag('R2_KO');
+
+      if (koMeaning || r1En) {
+        let html = '<div class="space-y-3">';
+
+        if (koMeaning) {
+          html +=
+            '<div>' +
+              '<div class="text-[11px] font-extrabold text-slate-900 tracking-tight mb-0.5">우리말 해석</div>' +
+              '<div class="text-xs sm:text-[13px] font-medium text-slate-700 leading-relaxed">' + escapeHtml(koMeaning) + '</div>' +
+            '</div>';
+        }
+
+        const replies = [];
+        if (r1En) replies.push({ label: '추천 답변 1', en: r1En, ko: r1Ko });
+        if (r2En) replies.push({ label: '추천 답변 2', en: r2En, ko: r2Ko });
+
+        if (replies.length > 0) {
+          html += '<div class="pt-2.5 border-t border-slate-200/80 space-y-2.5">';
+          replies.forEach(function (item) {
+            html +=
+              '<div class="space-y-0.5">' +
+                '<div class="text-[11px] font-extrabold text-slate-900 tracking-tight">' + escapeHtml(item.label) + '</div>' +
+                '<div class="flex items-baseline gap-1.5 flex-wrap">' +
+                  '<button type="button" class="inline-speak-en text-left en-dialogue-font italic font-bold text-sm sm:text-[15px] text-amber-700 hover:text-amber-800 transition-colors" data-en="' + escapeHtml(item.en) + '" title="클릭하여 발음 듣기">' +
+                    '“' + escapeHtml(item.en) + '” <span class="not-italic text-xs opacity-75">🔊</span>' +
+                  '</button>' +
+                '</div>' +
+                (item.ko ? '<div class="text-xs text-slate-500">' + escapeHtml(item.ko) + '</div>' : '') +
+              '</div>';
+          });
+          html += '</div>';
+        }
+
+        html += '</div>';
+        return html;
+      }
+
+      return formatLegacyEnglishHighlight(cleaned);
+    }
+
+    // ============================================================
+    // [타이포그래피 포매터 2] 내 대답의 [AI 표현 교정 팁] & [교정 노트] (담백한 피드백 버전)
+    // ============================================================
+    function formatLegacyEnglishHighlight(rawStr) {
+      const safe = escapeHtml(String(rawStr || '').replace(/\*\*/g, '').trim());
+      return safe
+        .replace(/^([•\-]?\s*\[?[^:\n]{1,16}\]?:)/gm, '<strong class="font-extrabold text-slate-900">$1</strong>')
+        .replace(/(&quot;|")?([A-Za-z][A-Za-z0-9\s,'?!.\-]{3,}[A-Za-z.?!])(&quot;|")?/g, function (_, q1, enPart) {
+          const trimmedEn = enPart.trim();
+          return (
+            '<button type="button" class="inline-speak-en en-dialogue-font italic font-bold text-amber-700 hover:text-amber-800 transition-colors" data-en="' + trimmedEn + '" title="클릭하여 발음 듣기">' +
+              '“' + trimmedEn + '” <span class="not-italic text-[11px] opacity-75">🔊</span>' +
+            '</button>'
+          );
+        })
+        .replace(/\n/g, '<br>');
+    }
+
+    function parseCorrectionFeedback(rawText) {
+      const cleaned = String(rawText || '').replace(/```\w*/g, '').replace(/```/g, '').replace(/\*\*/g, '').trim();
+
+      function pickTag(tag) {
+        const regex = new RegExp('\\[' + tag + '\\]\\s*:?\\s*(.+)', 'i');
+        const m = cleaned.match(regex);
+        return m ? m[1].trim().replace(/^["'“”]+|["'“”]+$/g, '') : '';
+      }
+
+      // 신규 [CHECK] 태그 우선, 이전 버전 노트([PRAISE])도 호환 지원
+      const checkComment = pickTag('CHECK') || pickTag('PRAISE');
+      const betterEn = pickTag('BETTER_EN');
+      const betterKo = pickTag('BETTER_KO');
+      const tip = pickTag('TIP');
+
+      return {
+        isStructured: Boolean(checkComment || betterEn),
+        checkComment: checkComment,
+        betterEn: betterEn,
+        betterKo: betterKo,
+        tip: tip,
+        rawCleaned: cleaned
+      };
+    }
+
+    function buildFormattedFeedbackHtml(rawText) {
+      const parsed = parseCorrectionFeedback(rawText);
+
+      if (parsed.isStructured) {
+        let html = '<div class="space-y-2.5">';
+
+        if (parsed.checkComment && !/^(없음|none|-)$/i.test(parsed.checkComment)) {
+          html +=
+            '<div>' +
+              '<div class="text-[11px] font-extrabold text-slate-900 tracking-tight mb-0.5">문장 체크</div>' +
+              '<div class="text-xs sm:text-[13px] font-medium text-slate-700 leading-relaxed">' + escapeHtml(parsed.checkComment) + '</div>' +
+            '</div>';
+        }
+
+        if (parsed.betterEn) {
+          html +=
+            '<div class="' + (parsed.checkComment ? 'pt-2.5 border-t border-slate-200/80 ' : '') + 'space-y-0.5">' +
+              '<div class="text-[11px] font-extrabold text-slate-900 tracking-tight">추천 표현</div>' +
+              '<div>' +
+                '<button type="button" class="inline-speak-en text-left en-dialogue-font italic font-bold text-sm sm:text-[15px] text-amber-700 hover:text-amber-800 transition-colors" data-en="' + escapeHtml(parsed.betterEn) + '" title="클릭하여 발음 듣기">' +
+                  '“' + escapeHtml(parsed.betterEn) + '” <span class="not-italic text-xs opacity-75">🔊</span>' +
+                '</button>' +
+              '</div>' +
+              (parsed.betterKo ? '<div class="text-xs text-slate-500">' + escapeHtml(parsed.betterKo) + '</div>' : '') +
+            '</div>';
+        }
+
+        if (parsed.tip && !/^(없음|none|-)$/i.test(parsed.tip)) {
+          html +=
+            '<div class="pt-2 border-t border-slate-100">' +
+              '<span class="text-[11px] font-extrabold text-slate-900 mr-1.5">교정 포인트 ·</span>' +
+              '<span class="text-xs text-slate-500 leading-relaxed">' + escapeHtml(parsed.tip) + '</span>' +
+            '</div>';
+        }
+
+        html += '</div>';
+        return html;
+      }
+
+      return '<div class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">' + formatLegacyEnglishHighlight(parsed.rawCleaned) + '</div>';
+    }
+
+    function formatFeedbackForPlainCopy(rawText) {
+      const parsed = parseCorrectionFeedback(rawText);
+      if (!parsed.isStructured) return parsed.rawCleaned;
+      const lines = [];
+      if (parsed.betterEn) {
+        lines.push('"' + parsed.betterEn + '"' + (parsed.betterKo ? ' (' + parsed.betterKo + ')' : ''));
+      }
+      if (parsed.checkComment) lines.push('체크: ' + parsed.checkComment);
+      if (parsed.tip && !/^(없음|none|-)$/i.test(parsed.tip)) lines.push('포인트: ' + parsed.tip);
+      return lines.join(' / ');
+    }
+
     window.onload = function () {
       document.querySelectorAll('.app-version-label').forEach(function (el) {
         el.innerText = APP_VERSION;
@@ -805,6 +959,17 @@
       const micBtn = document.getElementById('micBtn');
       micBtn.addEventListener('click', toggleRecording);
 
+      // 힌트·교정 팁·교정 노트 내부의 모든 이탤릭 영어 추천 표현 클릭 시 원어민 발음 재생
+      document.addEventListener('click', function (e) {
+        const speakBtn = e.target.closest('.inline-speak-en');
+        if (speakBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          const enSentence = speakBtn.getAttribute('data-en');
+          if (enSentence) replayText(enSentence, 0.9);
+        }
+      });
+
       if (window.speechSynthesis) {
         availableVoices = window.speechSynthesis.getVoices();
         if (speechSynthesis.onvoiceschanged !== undefined) {
@@ -837,7 +1002,6 @@
       });
     }
 
-    // 모바일(< lg)에서 주제 선택 패널 <-> 대화방 패널 전환 제어
     function showMobileSetupView() {
       const setupPanel = document.getElementById('scenarioSetupPanel');
       const chatPanel = document.getElementById('activeChatPanel');
@@ -859,7 +1023,6 @@
       const setupPanel = document.getElementById('scenarioSetupPanel');
       const chatPanel = document.getElementById('activeChatPanel');
 
-      // lg 이상에서는 Tailwind의 lg:flex가 양쪽 모두 표시되도록 제어하고, 모바일에서는 setup을 숨기고 chat을 노출
       setupPanel.classList.add('hidden', 'lg:flex');
       setupPanel.classList.remove('flex');
       chatPanel.classList.remove('hidden');
@@ -1261,13 +1424,12 @@
         document.getElementById('mobileScriptDrawer').classList.add('hidden');
       }
 
-      // 모바일 화면일 경우 대화 화면으로 전환 (PC에서는 좌우 2단 유지)
       showMobileChatView();
       restartConversation(mode);
     }
 
     // ============================================================
-    // 실시간 AI 튜터 회화 로직
+    // 실시간 AI 튜터 회화 로직 (빈말 칭찬 제거 · 담백한 코칭 톤)
     // ============================================================
     async function restartConversation(mode) {
       const targetMode = mode || currentChatMode;
@@ -1290,7 +1452,7 @@
       autoResize(inputEl);
 
       if (targetMode === 'script') {
-        const systemPrompt = `너는 왕초보 '${STUDENT_NAME}'을 돕는 AI 튜터야. 주제는 '${currentUserInput}'. 첫인사 무조건 'Hi ${STUDENT_NAME}! How was your day?'. 틀리면 올바른 영어 표현을 제시하며 'Can you say [올바른 문장]?'이라고 영어로만 유도해. [중요 규칙]: 모든 대화는 100% 영어로만 출력해. 괄호() 안에 한국어 뜻이나 설명을 절대 적지 마. 무조건 1~2문장으로 짧게 대답해.`;
+        const systemPrompt = `너는 '${STUDENT_NAME}'의 영어 회화를 돕는 담백한 AI 튜터야. 주제는 '${currentUserInput}'. 첫인사는 'Hi ${STUDENT_NAME}! How was your day?'. 과장된 칭찬(Great job, Perfect, Awesome, Good try 등)은 하지 말고 자연스럽게 대화해. 문법이나 표현이 틀렸거나 어색하면 빈말 칭찬 없이 바로 'Can you say [올바른 문장]?'이라고만 깔끔하게 영어로 유도해. [중요 규칙]: 모든 대화는 100% 영어로만 출력해. 괄호() 안에 한국어 뜻이나 설명을 절대 적지 마. 1~2문장으로 짧고 담백하게 대답해.`;
         const greeting = 'Hi ' + STUDENT_NAME + '! How was your day?';
         chatHistory = [
           { role: 'user', parts: [{ text: systemPrompt }] },
@@ -1301,7 +1463,7 @@
         addTeacherMessage(greeting);
         speakText(greeting);
       } else {
-        const systemPrompt = `너는 왕초보 '${STUDENT_NAME}'을 돕는 친절한 외국인(카페/호텔/친구) 역할이야. 주제 '${currentUserInput}'에 몰입해서 첫 질문을 영어로 던져. 틀리면 올바른 영어 표현을 제시하며 'Can you say [올바른 문장]?'이라고 영어로만 유도해. [중요 규칙]: 모든 대화는 100% 영어로만 출력해. 괄호() 안에 한국어 뜻이나 설명을 절대 적지 마. 무조건 1~2문장으로 짧게 대답해.`;
+        const systemPrompt = `너는 '${STUDENT_NAME}'과 대화하는 현지인(카페 직원/호텔리어/동료 등) 역할이야. 주제 '${currentUserInput}'에 맞춰 첫 질문을 영어로 던져. 과장된 칭찬(Great job, Perfect, Awesome, Good try 등)은 하지 말고 실제 대화처럼 담백하게 반응해. 문법이나 표현이 틀렸거나 어색하면 빈말 칭찬 없이 바로 'Can you say [올바른 문장]?'이라고만 깔끔하게 영어로 유도해. [중요 규칙]: 모든 대화는 100% 영어로만 출력해. 괄호() 안에 한국어 뜻이나 설명을 절대 적지 마. 1~2문장으로 짧고 담백하게 대답해.`;
         chatHistory = [];
         try {
           const response = await fetch(getModelUrl(), {
@@ -1329,7 +1491,7 @@
       }
     }
 
-    // 모던 플랫 튜터 카드 (상단 굵은 초록 띠 제거, 블러 클릭 토글, 깔끔한 라인 버튼)
+    // 모던 플랫 튜터 카드
     function addTeacherMessage(text) {
       const chatBox = document.getElementById('chatBox');
       const card = document.createElement('div');
@@ -1410,7 +1572,13 @@
           chatBox.scrollTop = chatBox.scrollHeight;
           if (!isHintLoaded) {
             isHintLoaded = true;
-            const hintPrompt = `Tutor said: "${text}"\nProvide Korean translation and 2 short, easy reply suggestions for a beginner in this exact format:\n• 우리말 해석: (자연스러운 한국어 뜻)\n• 추천 답변 1: (영어 문장) — (한국어 뜻)\n• 추천 답변 2: (영어 문장) — (한국어 뜻)`;
+            const hintPrompt = `Tutor said: "${text}"
+Output ONLY the 5 tags below for a Korean beginner (no extra greeting, no quotes around sentences):
+[KO]: (natural Korean translation of what the tutor said)
+[R1_EN]: (short, easy English reply suggestion 1)
+[R1_KO]: (Korean meaning of reply 1)
+[R2_EN]: (short, easy English reply suggestion 2)
+[R2_KO]: (Korean meaning of reply 2)`;
             try {
               const response = await fetch(getModelUrl(), {
                 method: 'POST',
@@ -1418,7 +1586,7 @@
               });
               const data = await response.json();
               if (data.error) throw new Error(data.error.message);
-              hintBox.innerHTML = escapeHtml(extractGeminiText(data).trim()).replace(/\n/g, '<br>');
+              hintBox.innerHTML = buildFormattedHintHtml(extractGeminiText(data));
             } catch (error) {
               hintBox.innerHTML = '<span class="text-rose-500 font-semibold">정보를 불러오지 못했습니다. 다시 눌러주세요.</span>';
               isHintLoaded = false;
@@ -1435,7 +1603,7 @@
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
-    // 모던 플랫 내 대답 카드 (소프트 웜 옐로우 틴트 배경 + 1px 앰버 실선)
+    // 모던 플랫 내 대답 카드
     function addStudentMessage(text) {
       const chatBox = document.getElementById('chatBox');
       const card = document.createElement('div');
@@ -1465,7 +1633,7 @@
 
       const tipBox = document.createElement('div');
       tipBox.className = 'hidden bg-white border border-amber-200 rounded-xl p-4 text-xs sm:text-[13px] text-slate-700 leading-relaxed animate-slide-down word-keep';
-      tipBox.innerHTML = '<div class="flex items-center gap-2 text-slate-500"><span class="spinner"></span><span>더 자연스러운 표현을 정리하고 있어요...</span></div>';
+      tipBox.innerHTML = '<div class="flex items-center gap-2 text-slate-500"><span class="spinner"></span><span>문장을 점검하고 있어요...</span></div>';
 
       tipBtn.onclick = function () {
         const isHidden = tipBox.classList.toggle('hidden');
@@ -1540,8 +1708,13 @@
       chatBox.appendChild(typingIndicator);
       chatBox.scrollTop = chatBox.scrollHeight;
 
-      const checkPrompt = `Beginner student's English reply in scenario (${currentUserInput}): "${userText}"
-Do NOT scold errors. First praise warmly ("의미 전달 완벽해!" etc.), then suggest 1 more natural English expression with short Korean explanation in 2~3 lines. If already natural, praise and give 1 alternative expression.`;
+      // 빈말 칭찬 없이 객관적이고 담백하게 점검하는 피드백 프롬프트
+      const checkPrompt = `Student's English reply in scenario (${currentUserInput}): "${userText}"
+Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated praise. Output ONLY the 4 tags below (no quotes around English):
+[CHECK]: (If there is any grammar, word choice, or nuance issue, objectively state what needs fixing in 1 short Korean sentence without praising. Only if the sentence is already accurate and natural, write 자연스럽고 정확한 표현입니다.)
+[BETTER_EN]: (Corrected English sentence, or 1 alternative natural native expression if already correct)
+[BETTER_KO]: (Korean meaning of BETTER_EN)
+[TIP]: (1 concise Korean line explaining the correction or expression point)`;
 
       const grammarFetch = fetch(getModelUrl(), {
         method: 'POST',
@@ -1559,14 +1732,12 @@ Do NOT scold errors. First praise warmly ("의미 전달 완벽해!" etc.), then
         const teacherData = results[1];
 
         if (grammarData.error) throw new Error(grammarData.error.message);
-        const feedbackText = extractGeminiText(grammarData).trim();
+        const feedbackRawText = extractGeminiText(grammarData).trim();
 
-        msgRefs.tipBox.innerHTML =
-          '<div class="font-bold text-amber-900 mb-1">💡 AI 튜터의 추천 표현</div>' +
-          '<div>' + escapeHtml(feedbackText).replace(/\n/g, '<br>') + '</div>';
+        msgRefs.tipBox.innerHTML = buildFormattedFeedbackHtml(feedbackRawText);
         msgRefs.tipBtn.innerHTML = '💡 <span>AI 표현 교정 팁 보기</span>';
 
-        saveNoteToStorage(userText, feedbackText, currentUserInput);
+        saveNoteToStorage(userText, feedbackRawText, currentUserInput);
 
         if (teacherData.error) throw new Error(teacherData.error.message);
         const ind = document.getElementById('typingIndicator');
@@ -1723,7 +1894,6 @@ Do NOT scold errors. First praise warmly ("의미 전달 완벽해!" etc.), then
       }
     }
 
-    // 앞뒤 무음 자동 제거 및 16kHz 경량 압축
     async function trimAudioSilence(audioBlob) {
       if (!audioCtx) return audioBlob;
       try {
@@ -2195,15 +2365,16 @@ Do NOT scold errors. First praise warmly ("의미 전달 완벽해!" etc.), then
             '<div class="flex items-center justify-between gap-2">' +
               '<span class="text-[11px] font-medium text-slate-400 truncate">' + escapeHtml(note.topic || '영어 스몰토크') + '</span>' +
               '<div class="flex items-center gap-1.5 shrink-0">' +
-                '<button type="button" class="note-tts text-xs font-semibold text-slate-600 hover:text-amber-600">🔊 듣기</button>' +
+                '<button type="button" class="note-tts text-xs font-semibold text-slate-600 hover:text-amber-600">🔊 내 문장 듣기</button>' +
                 '<button type="button" class="note-del w-5 h-5 rounded text-[11px] text-slate-300 hover:text-rose-500 flex items-center justify-center transition-colors" title="삭제">✕</button>' +
               '</div>' +
             '</div>' +
-            '<div class="en-dialogue-font text-sm sm:text-base font-bold text-slate-900 leading-snug">' +
-              '<span class="text-amber-600 mr-1">내가 한 말 ·</span>"' + escapeHtml(note.original) + '"' +
+            '<div>' +
+              '<div class="text-[11px] font-extrabold text-slate-900 tracking-tight mb-0.5">내가 한 말</div>' +
+              '<div class="en-dialogue-font text-sm sm:text-base font-bold text-slate-800 leading-snug">“' + escapeHtml(note.original) + '”</div>' +
             '</div>' +
-            '<div class="text-xs sm:text-[13px] text-slate-600 leading-relaxed pt-2 border-t border-slate-100 word-keep">' +
-              escapeHtml(note.correction).replace(/\n/g, '<br>') +
+            '<div class="pt-2.5 border-t border-slate-100 word-keep">' +
+              buildFormattedFeedbackHtml(note.correction) +
             '</div>';
 
           card.querySelector('.note-tts').onclick = function () {
@@ -2275,7 +2446,8 @@ Do NOT scold errors. First praise warmly ("의미 전달 완벽해!" etc.), then
         textToCopy += '=== ' + date + ' ===\n';
         (allNotes[date] || []).forEach(function (note) {
           if (note.topic) textToCopy += '[상황]: ' + note.topic + '\n';
-          textToCopy += '[내가 한 말]: "' + note.original + '"\n[추천 표현]: ' + note.correction + '\n\n';
+          textToCopy += '[내가 한 말]: "' + note.original + '"\n';
+          textToCopy += '[추천 표현]: ' + formatFeedbackForPlainCopy(note.correction) + '\n\n';
         });
       });
       navigator.clipboard.writeText(textToCopy)
