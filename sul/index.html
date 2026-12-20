@@ -111,6 +111,15 @@
       animation: duplicateFlash 1.3s ease;
     }
 
+    /* 인라인 새 파트 전환 시 입력칸 강조 */
+    @keyframes inlinePartPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35); border-color: #10b981; }
+      100% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); border-color: transparent; }
+    }
+    .inline-part-highlight {
+      animation: inlinePartPulse 0.9s ease;
+    }
+
     /* 의미 뭉터기(청크) — 깔끔한 소프트 민트 틴트 블럭 */
     .chunk-group {
       display: inline-flex;
@@ -325,7 +334,7 @@
     </div>
 
     <div class="px-5 py-3 border-t border-slate-100 text-center text-[11px] text-slate-400">
-      <span class="app-version-label">v2.1.1</span> · Nonene Sulsulsul
+      <span class="app-version-label">v2.2.0</span> · Nonene Sulsulsul
     </div>
   </aside>
 
@@ -396,7 +405,7 @@
       </div>
 
       <footer class="pt-4 text-center text-[11px] text-slate-400 shrink-0">
-        <span class="app-version-label">v2.1.1</span> · 노느니 술술술 리딩
+        <span class="app-version-label">v2.2.0</span> · 노느니 술술술 리딩
       </footer>
     </section>
 
@@ -475,131 +484,123 @@
           <div id="studiedBooksList" class="flex-1 overflow-y-auto custom-scroll divide-y divide-slate-100"></div>
 
           <div class="px-4 py-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 bg-slate-50/40">
-            <span><span class="app-version-label">v2.1.1</span> · ⚡ 초고속</span>
+            <span><span class="app-version-label">v2.2.0</span> · ⚡ 초고속</span>
             <span id="mobileHeartFallback" class="sm:hidden font-semibold text-slate-600"></span>
           </div>
         </aside>
 
         <!-- ====================================================== -->
-        <!-- RIGHT PANEL: [A] 새 책/새 파트 설정 폼 OR [B] 독서 화면 -->
+        <!-- RIGHT PANEL: [A] 심플 한 줄 책 시작 OR [B] 독서 화면    -->
         <!-- ====================================================== -->
         <div class="flex-1 min-w-0 flex flex-col overflow-hidden">
 
-          <!-- [패널 A] 책 정보 등록 / 다른 부분 시작 카드 -->
+          <!-- [패널 A] 초심플 한 줄 스마트 입력 & 원클릭 시작 카드 -->
           <div id="bookSetupPanel" class="flex-1 overflow-y-auto custom-scroll flex flex-col">
-            <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 my-auto">
+            <div class="w-full max-w-xl mx-auto my-auto py-4">
+              <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold">새 독서 시작</span>
+                  <button type="button" id="btnCancelSetupToActive" onclick="returnToActiveReading()" class="hidden text-xs font-semibold text-slate-400 hover:text-slate-800 transition-colors">읽던 화면으로 ✕</button>
+                </div>
 
-              <div class="xl:col-span-8 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center justify-between gap-2 mb-3">
-                    <span id="setupModeBadge" class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold">새 독서 시작</span>
-                    <button type="button" id="btnCancelSetupToActive" onclick="returnToActiveReading()" class="hidden text-xs font-medium text-slate-400 hover:text-slate-800">돌아가기 ✕</button>
-                  </div>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-1.5 word-keep">
+                  어떤 영어책이나 지문을 읽을까요?
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mb-5 leading-relaxed word-keep">
+                  제목만 적거나 <span class="font-semibold text-slate-700">Wonder Ch.2 p.15</span>처럼 한 줄로 적으면 챕터·페이지까지 알아서 정리됩니다.
+                </p>
 
-                  <h2 id="setupTitleHeading" class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-1.5 word-keep">
-                    오늘 공부할 영어책 정보를 적어주세요
-                  </h2>
-                  <p id="setupDescText" class="text-xs sm:text-sm text-slate-500 mb-5 leading-relaxed word-keep">
-                    같은 책 제목이면 다른 날 다시 읽어도 왼쪽 목록에서 자동으로 한 권에 통합됩니다.
-                  </p>
+                <!-- 한 줄 스마트 입력 + 시작 버튼 -->
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                  <input
+                    type="text"
+                    id="bookSmartInput"
+                    placeholder="예: Wonder  또는  영어 교과서 3단원 24쪽"
+                    oninput="updateSmartParsePreview()"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();startReadingSession();}"
+                    class="flex-1 px-4 py-3.5 rounded-xl border border-slate-200 focus:border-emerald-500 bg-white text-sm sm:text-base font-bold text-slate-900 placeholder:font-normal placeholder:text-slate-400 outline-none transition-colors"
+                  >
+                  <button
+                    type="button"
+                    onclick="startReadingSession()"
+                    class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm sm:text-base shrink-0 transition-colors active:scale-[0.99]"
+                  >
+                    바로 읽기 시작
+                  </button>
+                </div>
 
-                  <div id="presetChipsWrap" class="flex flex-wrap gap-1.5 mb-6">
-                    <button type="button" onclick="pickBookPreset('영어 동화 / 리더스북', '')" class="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-600 transition-colors">동화·리더스북</button>
-                    <button type="button" onclick="pickBookPreset('영어 원서 소설', '')" class="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-600 transition-colors">챕터북·원서</button>
-                    <button type="button" onclick="pickBookPreset('학교 영어 교과서', '교과서 본문')" class="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-600 transition-colors">영어 교과서</button>
-                    <button type="button" onclick="pickBookPreset('영어 독해 문제집', '독해 지문')" class="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-600 transition-colors">문제집 지문</button>
-                    <button type="button" onclick="pickBookPreset('어린이 영자 신문', 'News Article')" class="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-600 transition-colors">영자 신문</button>
-                  </div>
+                <!-- 실시간 스마트 파싱 미리보기 배지 -->
+                <div id="smartParsePreview" class="hidden mt-2.5 px-3 py-2 rounded-xl bg-emerald-50/70 border border-emerald-200/70 text-xs text-slate-700 flex flex-wrap items-center gap-x-2 gap-y-1 animate-slide-down"></div>
 
-                  <div id="previousPartsBox" class="hidden mb-6 p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                    <div class="flex items-center justify-between gap-2 mb-2.5">
-                      <span class="text-xs font-bold text-slate-700">이 책에서 공부한 파트</span>
-                      <button type="button" id="btnViewAllBookLogs" class="text-xs font-bold text-emerald-600 hover:underline">전체 통합 기록 열기 →</button>
-                    </div>
-                    <div id="previousPartsChips" class="flex flex-wrap gap-1.5"></div>
-                  </div>
+                <!-- 선택 사항: 세부 정보 접기/펼치기 토글 -->
+                <div class="mt-3.5">
+                  <button
+                    type="button"
+                    id="btnToggleOptionalDetails"
+                    onclick="toggleOptionalBookDetails()"
+                    class="text-xs font-semibold text-slate-400 hover:text-slate-700 flex items-center gap-1 transition-colors"
+                  >
+                    <span id="optionalToggleArrow" class="text-[10px] transition-transform">▸</span>
+                    <span>세부 정보 따로 입력 (챕터 · 페이지 · 작가)</span>
+                  </button>
 
-                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 mb-7">
-                    <div class="sm:col-span-7">
-                      <label for="bookTitleInput" class="block text-xs font-semibold text-slate-600 mb-1.5">책 제목 <span class="text-emerald-600">*</span></label>
-                      <input
-                        type="text"
-                        id="bookTitleInput"
-                        placeholder="예: Wonder, Number the Stars"
-                        onkeydown="if(event.key==='Enter') startReadingSession()"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 bg-white text-sm sm:text-base font-bold text-slate-900 outline-none transition-colors"
-                      >
-                    </div>
-
-                    <div class="sm:col-span-5">
-                      <label for="bookAuthorInput" class="block text-xs font-semibold text-slate-600 mb-1.5">작가 / 출처</label>
-                      <input
-                        type="text"
-                        id="bookAuthorInput"
-                        placeholder="예: R. J. Palacio (선택)"
-                        onkeydown="if(event.key==='Enter') startReadingSession()"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 bg-white text-sm font-medium text-slate-800 outline-none transition-colors"
-                      >
-                    </div>
-
-                    <div class="sm:col-span-6">
-                      <label for="bookChapterInput" class="block text-xs font-semibold text-slate-600 mb-1.5">챕터 / 단원</label>
+                  <div id="optionalBookDetails" class="hidden mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-2.5 animate-slide-down">
+                    <div>
+                      <label for="bookChapterInput" class="block text-[11px] font-semibold text-slate-500 mb-1">챕터 / 단원</label>
                       <input
                         type="text"
                         id="bookChapterInput"
-                        placeholder="예: Ch.2 또는 Lesson 3"
-                        onkeydown="if(event.key==='Enter') startReadingSession()"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 bg-white text-sm font-semibold text-slate-800 outline-none transition-colors"
+                        placeholder="예: Ch.2 / 3단원"
+                        oninput="updateSmartParsePreview()"
+                        onkeydown="if(event.key==='Enter'){event.preventDefault();startReadingSession();}"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-emerald-500 bg-slate-50/50 focus:bg-white text-xs sm:text-sm font-semibold text-slate-800 outline-none transition-colors"
                       >
                     </div>
-
-                    <div class="sm:col-span-6">
-                      <label for="bookPageInput" class="block text-xs font-semibold text-slate-600 mb-1.5">페이지</label>
+                    <div>
+                      <label for="bookPageInput" class="block text-[11px] font-semibold text-slate-500 mb-1">페이지</label>
                       <input
                         type="text"
                         id="bookPageInput"
                         placeholder="예: 12~15"
-                        onkeydown="if(event.key==='Enter') startReadingSession()"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 bg-white text-sm font-semibold text-slate-800 outline-none transition-colors"
+                        oninput="updateSmartParsePreview()"
+                        onkeydown="if(event.key==='Enter'){event.preventDefault();startReadingSession();}"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-emerald-500 bg-slate-50/50 focus:bg-white text-xs sm:text-sm font-semibold text-slate-800 outline-none transition-colors"
+                      >
+                    </div>
+                    <div>
+                      <label for="bookAuthorInput" class="block text-[11px] font-semibold text-slate-500 mb-1">작가 / 출처</label>
+                      <input
+                        type="text"
+                        id="bookAuthorInput"
+                        placeholder="선택 입력"
+                        oninput="updateSmartParsePreview()"
+                        onkeydown="if(event.key==='Enter'){event.preventDefault();startReadingSession();}"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-emerald-500 bg-slate-50/50 focus:bg-white text-xs sm:text-sm font-medium text-slate-800 outline-none transition-colors"
                       >
                     </div>
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onclick="startReadingSession()"
-                  class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm sm:text-base transition-colors active:scale-[0.99]"
-                >
-                  <span id="startSessionBtnLabel">이 부분 소리 내어 읽기 시작</span>
-                </button>
+                <!-- 원클릭 바로 시작 프리셋 -->
+                <div class="mt-6 pt-5 border-t border-slate-100">
+                  <div class="text-[11px] font-semibold text-slate-400 mb-2.5">또는 제목 입력 없이 원클릭 바로 시작</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="quickStartPreset('자유 영어 독서', '')" class="px-3 py-1.5 rounded-lg bg-emerald-50/70 hover:bg-emerald-100/80 border border-emerald-200/80 text-xs font-bold text-emerald-800 transition-colors">⚡ 자유 독서</button>
+                    <button type="button" onclick="quickStartPreset('학교 영어 교과서', '교과서 본문')" class="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition-colors">영어 교과서</button>
+                    <button type="button" onclick="quickStartPreset('영어 독해 문제집', '독해 지문')" class="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition-colors">문제집 지문</button>
+                    <button type="button" onclick="quickStartPreset('영어 동화 / 리더스북', '')" class="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition-colors">동화·리더스북</button>
+                    <button type="button" onclick="quickStartPreset('영어 원서 소설', '')" class="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition-colors">챕터북·원서</button>
+                    <button type="button" onclick="quickStartPreset('어린이 영자 신문', 'News Article')" class="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition-colors">영자 신문</button>
+                  </div>
+                </div>
               </div>
-
-              <div class="xl:col-span-4 bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-center">
-                <h3 class="text-sm font-extrabold text-slate-900 mb-4">⚡ 초고속 술술술 리딩 가이드</h3>
-                <ol class="space-y-4 text-xs text-slate-600 leading-relaxed word-keep">
-                  <li class="flex items-start gap-2.5">
-                    <span class="w-5 h-5 rounded-md bg-emerald-50 text-emerald-700 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">1</span>
-                    <div><strong class="font-bold text-slate-900">뭉터기 터치 → 직독직해 &amp; 전체 해석</strong><br>나뉜 영어 뭉터기를 누르면 말풍선에 해당 뭉터기 뜻과 전체 문장 해석이 함께 표시됩니다.</div>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="w-5 h-5 rounded-md bg-emerald-50 text-emerald-700 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">2</span>
-                    <div><strong class="font-bold text-slate-900">[💡 설명] 원터치 종합 해설</strong><br>단어·구문 팁, 주어·동사 구조, 쉬운 영어 표현까지 소제목별로 한 번에 깔끔하게 펼쳐집니다.</div>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="w-5 h-5 rounded-md bg-emerald-50 text-emerald-700 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">3</span>
-                    <div><strong class="font-bold text-slate-900">↑ 전송 버튼 전용 안전 등록</strong><br>실수 방지를 위해 문장 입력 후 우측 <strong>↑</strong> 버튼을 눌렀을 때만 등록되며, 반복 낭독은 하트가 차감되지 않습니다.</div>
-                  </li>
-                </ol>
-              </div>
-
             </div>
           </div>
 
           <!-- [패널 B] 실시간 독서 워크스페이스 -->
           <div id="activeReadingPanel" class="hidden flex-1 overflow-hidden flex-col gap-2.5">
 
-            <!-- 상단 책 정보 바 -->
+            <!-- 상단 책 정보 바 (화면 전환 없이 인라인 파트 수정 & + 새 파트 즉시 추가) -->
             <div class="bg-white rounded-2xl px-4 sm:px-5 py-3 border border-slate-200 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
               <div class="min-w-0 flex items-center gap-2.5 flex-wrap">
                 <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -610,23 +611,42 @@
 
                 <span class="text-slate-300 hidden sm:inline">·</span>
 
-                <div class="flex items-center gap-1.5 text-xs text-slate-500">
-                  <input type="text" id="inlineChapterInput" placeholder="챕터" onchange="syncInlinePartChange()" class="w-16 sm:w-20 px-2 py-0.5 rounded-md bg-slate-50 hover:bg-slate-100 focus:bg-white border border-transparent focus:border-slate-300 text-slate-700 text-xs font-semibold outline-none transition-colors" title="챕터 수정">
+                <div id="inlinePartBox" class="flex items-center gap-1.5 text-xs text-slate-500 px-1.5 py-0.5 rounded-lg border border-transparent transition-colors">
+                  <input
+                    type="text"
+                    id="inlineChapterInput"
+                    placeholder="챕터"
+                    onchange="syncInlinePartChange()"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"
+                    class="w-16 sm:w-20 px-2 py-0.5 rounded-md bg-slate-50 hover:bg-slate-100 focus:bg-white border border-transparent focus:border-emerald-400 text-slate-700 text-xs font-semibold outline-none transition-colors"
+                    title="챕터·단원 수정"
+                  >
                   <span class="text-slate-300">/</span>
                   <div class="flex items-center">
                     <span class="text-slate-400 mr-0.5">p.</span>
-                    <input type="text" id="inlinePageInput" placeholder="쪽" onchange="syncInlinePartChange()" class="w-14 sm:w-16 px-1.5 py-0.5 rounded-md bg-slate-50 hover:bg-slate-100 focus:bg-white border border-transparent focus:border-slate-300 text-slate-700 text-xs font-semibold outline-none transition-colors" title="페이지 수정">
+                    <input
+                      type="text"
+                      id="inlinePageInput"
+                      placeholder="쪽"
+                      onchange="syncInlinePartChange()"
+                      onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"
+                      class="w-14 sm:w-16 px-1.5 py-0.5 rounded-md bg-slate-50 hover:bg-slate-100 focus:bg-white border border-transparent focus:border-emerald-400 text-slate-700 text-xs font-semibold outline-none transition-colors"
+                      title="페이지 수정"
+                    >
                   </div>
                 </div>
               </div>
 
-              <button
-                type="button"
-                onclick="openAnotherPartForCurrentBook()"
-                class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors shrink-0"
-              >
-                다른 부분 공부하기
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onclick="startNewPartInline()"
+                  class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-700 hover:text-emerald-800 text-xs font-semibold transition-colors"
+                  title="이 책의 새로운 챕터·페이지 이어서 읽기"
+                >
+                  + 새 파트
+                </button>
+              </div>
             </div>
 
             <!-- 파트 필터 탭 바 -->
@@ -781,7 +801,7 @@
 
   <!-- 메인 스크립트 -->
   <script>
-    const APP_VERSION = 'v2.1.1';
+    const APP_VERSION = 'v2.2.0';
     const GEMINI_MODEL_NAME = 'gemini-3.8-flash';
 
     const KEY_GEMINI = 'nonene_sul_gemini_key';
@@ -874,8 +894,8 @@
       const ch = String(chapter || '').trim();
       const pg = String(page || '').trim();
       const arr = [];
-      if (ch) arr.push(/^(ch|chapter|lesson|unit|단원)/i.test(ch) ? ch : 'Ch.' + ch);
-      if (pg) arr.push(/^p/i.test(pg) ? pg : 'p.' + pg);
+      if (ch) arr.push(/(^(ch|chapter|lesson|unit|part)|단원$|장$|과$|파트$)/i.test(ch) ? ch : 'Ch.' + ch);
+      if (pg) arr.push(/(^p|쪽$|페이지$)/i.test(pg) ? pg : 'p.' + pg);
       return arr.length > 0 ? arr.join(' · ') : '기본 파트';
     }
 
@@ -886,6 +906,122 @@
       if (m.author && m.author.trim()) head += ' (' + m.author.trim() + ')';
       const part = formatPartLabel(m.chapter, m.page);
       return part === '기본 파트' ? head : (head + ' · ' + part);
+    }
+
+    // ============================================================
+    // 한 줄 스마트 책 입력 파서 (예: "Wonder Ch.2 p.12~15", "영어 교과서 3단원 24쪽")
+    // ============================================================
+    function parseSmartBookInput(raw) {
+      let text = String(raw || '').trim();
+      if (!text) {
+        return { title: '', chapter: '', page: '' };
+      }
+
+      let chapter = '';
+      let page = '';
+
+      // 1) 페이지 추출 (p.12, pp.12~15, page 12, 12~15쪽, 12페이지)
+      const pageRegexFront = /(?:^|\s|[·,/|])(?:pp?\.?|page)\s*(\d+(?:\s*[~\-–]\s*\d+)?)(?=\s|$|[·,/|])/i;
+      const pageRegexBack = /(?:^|\s|[·,/|])(\d+(?:\s*[~\-–]\s*\d+)?)\s*(?:쪽|페이지)(?=\s|$|[·,/|])/i;
+
+      let pm = text.match(pageRegexFront);
+      if (pm) {
+        page = pm[1].replace(/\s+/g, '');
+        text = text.replace(pm[0], ' ');
+      } else {
+        pm = text.match(pageRegexBack);
+        if (pm) {
+          page = pm[1].replace(/\s+/g, '');
+          text = text.replace(pm[0], ' ');
+        }
+      }
+
+      // 2) 챕터/단원 추출 (Ch.2, Chapter 2, Lesson 3, Unit 4, Part 1, 3단원, 2장, 3과, 1파트)
+      const chRegexFront = /(?:^|\s|[·,/|])(ch\.?|chapter|lesson|unit|part)\s*([0-9a-zA-Z\-]+)(?=\s|$|[·,/|])/i;
+      const chRegexBack = /(?:^|\s|[·,/|])(\d+\s*(?:단원|장|과|파트))(?=\s|$|[·,/|])/i;
+
+      let cm = text.match(chRegexFront);
+      if (cm) {
+        const prefixRaw = cm[1].replace(/\.$/, '');
+        const prefix = /^ch$/i.test(prefixRaw)
+          ? 'Ch.'
+          : (prefixRaw.charAt(0).toUpperCase() + prefixRaw.slice(1).toLowerCase() + ' ');
+        chapter = (prefix + cm[2]).trim();
+        text = text.replace(cm[0], ' ');
+      } else {
+        cm = text.match(chRegexBack);
+        if (cm) {
+          chapter = cm[1].replace(/\s+/g, '');
+          text = text.replace(cm[0], ' ');
+        }
+      }
+
+      const cleanTitle = text
+        .replace(/\s+/g, ' ')
+        .replace(/^[\s·,/|\-]+|[\s·,/|\-]+$/g, '')
+        .trim();
+
+      return {
+        title: cleanTitle,
+        chapter: chapter,
+        page: page
+      };
+    }
+
+    function updateSmartParsePreview() {
+      const previewEl = document.getElementById('smartParsePreview');
+      const smartInput = document.getElementById('bookSmartInput');
+      if (!previewEl || !smartInput) return;
+
+      const raw = smartInput.value.trim();
+      const parsed = parseSmartBookInput(raw);
+      const optCh = (document.getElementById('bookChapterInput')?.value || '').trim();
+      const optPg = (document.getElementById('bookPageInput')?.value || '').trim();
+      const optAu = (document.getElementById('bookAuthorInput')?.value || '').trim();
+
+      const finalCh = optCh || parsed.chapter;
+      const finalPg = optPg || parsed.page;
+      const finalTitle = parsed.title || (raw || finalCh || finalPg ? '자유 영어 독서' : '');
+
+      // 챕터/페이지/작가가 감지되었거나 기존 서재에 동일 책이 있을 때만 깔끔하게 표시
+      const shelf = loadBookshelf();
+      const matchedExisting = finalTitle ? shelf[makeBookId(finalTitle)] : null;
+
+      if (!finalCh && !finalPg && !optAu && !matchedExisting) {
+        previewEl.classList.add('hidden');
+        previewEl.innerHTML = '';
+        return;
+      }
+
+      const badges = [];
+      badges.push('<span class="font-bold text-emerald-800">📘 ' + escapeHtml(finalTitle || '자유 영어 독서') + '</span>');
+      if (optAu) {
+        badges.push('<span class="text-slate-500">· ' + escapeHtml(optAu) + '</span>');
+      }
+      if (finalCh || finalPg) {
+        badges.push('<span class="px-2 py-0.5 rounded-md bg-white border border-emerald-200 text-emerald-700 font-bold">' + escapeHtml(formatPartLabel(finalCh, finalPg)) + '</span>');
+      }
+      if (matchedExisting && Array.isArray(matchedExisting.logs) && matchedExisting.logs.length > 0) {
+        badges.push('<span class="text-emerald-700 font-semibold">· 기존 기록(' + matchedExisting.logs.length + '문장)에 자동 통합</span>');
+      }
+
+      previewEl.innerHTML = badges.join(' ');
+      previewEl.classList.remove('hidden');
+    }
+
+    function toggleOptionalBookDetails(forceClose) {
+      const box = document.getElementById('optionalBookDetails');
+      const arrow = document.getElementById('optionalToggleArrow');
+      if (!box || !arrow) return;
+
+      const shouldHide = forceClose === true ? true : !box.classList.contains('hidden');
+      if (shouldHide) {
+        box.classList.add('hidden');
+        arrow.classList.remove('rotate-90');
+      } else {
+        box.classList.remove('hidden');
+        arrow.classList.add('rotate-90');
+      }
     }
 
     function updateHeaderStudentBadge() {
@@ -1080,9 +1216,11 @@
 
       const currentPartLogs = currentPartFilterKey === '__ALL__'
         ? book.logs
-        : book.logs.filter(function (lg) {
-            return ((lg.chapter || '') + '||' + (lg.page || '')) === currentPartFilterKey;
-          });
+        : (currentPartFilterKey === '__NEW_PART__'
+          ? []
+          : book.logs.filter(function (lg) {
+              return ((lg.chapter || '') + '||' + (lg.page || '')) === currentPartFilterKey;
+            }));
 
       const checkMatch = function (lg) {
         const normSaved = normalizeEnglishSentence(lg.sentence);
@@ -1796,7 +1934,7 @@
       }
 
       books.forEach(function (book) {
-        const isCurrent = book.bookId === currentBookMeta.bookId;
+        const isCurrent = book.bookId === currentBookMeta.bookId && hasActiveSession;
         const logs = Array.isArray(book.logs) ? book.logs : [];
         const logCount = logs.length;
         const recentPartText = formatPartLabel(book.lastChapter, book.lastPage);
@@ -1820,7 +1958,7 @@
               '</div>' +
             '</div>' +
             '<div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">' +
-              '<button type="button" class="btn-new-part px-1.5 py-0.5 rounded text-[11px] font-semibold text-slate-500 hover:text-emerald-700 hover:bg-emerald-50" title="다른 부분 공부">+파트</button>' +
+              '<button type="button" class="btn-new-part px-1.5 py-0.5 rounded text-[11px] font-semibold text-slate-500 hover:text-emerald-700 hover:bg-emerald-50" title="새 파트 바로 읽기">+파트</button>' +
               '<button type="button" class="btn-del-book w-5 h-5 rounded text-xs text-slate-300 hover:text-rose-500 flex items-center justify-center" title="책 삭제">✕</button>' +
             '</div>' +
           '</div>';
@@ -1832,16 +1970,12 @@
         item.querySelector('.btn-new-part').onclick = function (e) {
           e.stopPropagation();
           closeBookSidebar();
-          prepareNewPartForBook(book);
+          startNewPartInline(book);
         };
 
         item.onclick = function () {
           closeBookSidebar();
-          if (logs.length > 0) {
-            openBookUnifiedView(book);
-          } else {
-            prepareNewPartForBook(book);
-          }
+          openBookUnifiedView(book);
         };
 
         listEl.appendChild(item);
@@ -1871,87 +2005,61 @@
       renderFeedForCurrentPart();
     }
 
-    function prepareNewPartForBook(book) {
+    // ============================================================
+    // 화면 이탈 없이 독서 화면 상단 바에서 즉시 새 파트 추가
+    // ============================================================
+    function startNewPartInline(targetBookObj) {
       hideChunkBubble();
-      document.getElementById('setupModeBadge').innerText = '이어서 다른 부분 공부';
-      document.getElementById('setupModeBadge').className = 'inline-block px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-bold';
-      document.getElementById('setupTitleHeading').innerText = "'" + book.title + "'의 어느 부분을 공부할까요?";
-      document.getElementById('setupDescText').innerText = '새로 공부할 챕터나 페이지 번호를 적고 시작해 보세요. 기존 기록에 이어서 합쳐집니다.';
-      document.getElementById('presetChipsWrap').classList.add('hidden');
-      document.getElementById('startSessionBtnLabel').innerText = '이 파트 공부 시작하기';
+      showTopView('workspaceSection');
 
-      if (hasActiveSession) {
-        document.getElementById('btnCancelSetupToActive').classList.remove('hidden');
-      }
-
-      document.getElementById('bookTitleInput').value = book.title || '';
-      document.getElementById('bookAuthorInput').value = book.author || '';
-
-      const chInput = document.getElementById('bookChapterInput');
-      const pgInput = document.getElementById('bookPageInput');
-      chInput.value = book.lastChapter || '';
-      pgInput.value = '';
-      pgInput.placeholder = book.lastPage ? ('직전 p.' + book.lastPage) : '예: 16~20';
-
-      const prevBox = document.getElementById('previousPartsBox');
-      const prevChips = document.getElementById('previousPartsChips');
-      prevChips.innerHTML = '';
-
-      document.getElementById('btnViewAllBookLogs').onclick = function () {
-        openBookUnifiedView(book);
-      };
-
-      const partMap = {};
-      (book.logs || []).forEach(function (lg) {
-        const key = (lg.chapter || '') + '||' + (lg.page || '');
-        if (!partMap[key]) {
-          partMap[key] = {
-            chapter: lg.chapter || '',
-            page: lg.page || '',
-            label: formatPartLabel(lg.chapter, lg.page),
-            count: 0
-          };
-        }
-        partMap[key].count++;
-      });
-
-      const partList = Object.values(partMap);
-      if (partList.length > 0) {
-        prevBox.classList.remove('hidden');
-        partList.forEach(function (pt) {
-          const chip = document.createElement('button');
-          chip.type = 'button';
-          chip.className = 'px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-700 hover:text-emerald-800 text-xs font-semibold transition-colors';
-          chip.innerText = pt.label + ' (' + pt.count + ')';
-          chip.onclick = function () {
-            openBookAtSpecificPart(book, pt.chapter, pt.page);
-          };
-          prevChips.appendChild(chip);
-        });
+      if (targetBookObj) {
+        currentBookMeta = {
+          bookId: targetBookObj.bookId,
+          title: targetBookObj.title,
+          author: targetBookObj.author || '',
+          chapter: '',
+          page: ''
+        };
       } else {
-        prevBox.classList.add('hidden');
+        currentBookMeta.chapter = '';
+        currentBookMeta.page = '';
       }
 
-      document.getElementById('activeReadingPanel').classList.add('hidden');
-      document.getElementById('activeReadingPanel').classList.remove('flex');
-      document.getElementById('bookSetupPanel').classList.remove('hidden');
-      document.getElementById('bookSetupPanel').classList.add('flex');
+      hasActiveSession = true;
+      currentPartFilterKey = '__NEW_PART__';
+
+      document.getElementById('bookSetupPanel').classList.add('hidden');
+      document.getElementById('bookSetupPanel').classList.remove('flex');
+      document.getElementById('activeReadingPanel').classList.remove('hidden');
+      document.getElementById('activeReadingPanel').classList.add('flex');
+
+      renderBookshelfSidebar();
+      refreshActiveHeaderAndPartTabs();
+      renderFeedForCurrentPart();
+
+      const chEl = document.getElementById('inlineChapterInput');
+      const pgEl = document.getElementById('inlinePageInput');
+      const partBox = document.getElementById('inlinePartBox');
+
+      if (chEl) chEl.value = '';
+      if (pgEl) pgEl.value = '';
+
+      if (partBox) {
+        partBox.classList.remove('inline-part-highlight');
+        void partBox.offsetWidth;
+        partBox.classList.add('inline-part-highlight');
+      }
 
       setTimeout(function () {
-        pgInput.focus();
-      }, 50);
+        if (chEl) chEl.focus();
+      }, 40);
+
+      showAppToast('상단에 새 챕터·페이지를 적거나 바로 마이크를 눌러 읽어보세요!', '✨');
     }
 
     function openNewBookForm() {
       hideChunkBubble();
       closeBookSidebar();
-      document.getElementById('setupModeBadge').innerText = '새로운 책·지문 등록';
-      document.getElementById('setupModeBadge').className = 'inline-block px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold';
-      document.getElementById('setupTitleHeading').innerText = '공부할 영어책 정보를 적어주세요';
-      document.getElementById('setupDescText').innerText = '이미 공부했던 책 제목을 적으면 새 항목을 만들지 않고 기존 책 기록에 자동으로 합쳐집니다.';
-      document.getElementById('presetChipsWrap').classList.remove('hidden');
-      document.getElementById('previousPartsBox').classList.add('hidden');
-      document.getElementById('startSessionBtnLabel').innerText = '술술술 리딩 시작하기';
 
       if (hasActiveSession) {
         document.getElementById('btnCancelSetupToActive').classList.remove('hidden');
@@ -1959,11 +2067,13 @@
         document.getElementById('btnCancelSetupToActive').classList.add('hidden');
       }
 
-      document.getElementById('bookTitleInput').value = '';
+      document.getElementById('bookSmartInput').value = '';
       document.getElementById('bookAuthorInput').value = '';
       document.getElementById('bookChapterInput').value = '';
       document.getElementById('bookPageInput').value = '';
-      document.getElementById('bookPageInput').placeholder = '예: 12~15';
+
+      toggleOptionalBookDetails(true);
+      updateSmartParsePreview();
 
       document.getElementById('activeReadingPanel').classList.add('hidden');
       document.getElementById('activeReadingPanel').classList.remove('flex');
@@ -1971,7 +2081,7 @@
       document.getElementById('bookSetupPanel').classList.add('flex');
 
       setTimeout(function () {
-        document.getElementById('bookTitleInput').focus();
+        document.getElementById('bookSmartInput').focus();
       }, 50);
     }
 
@@ -1981,19 +2091,6 @@
       document.getElementById('bookSetupPanel').classList.remove('flex');
       document.getElementById('activeReadingPanel').classList.remove('hidden');
       document.getElementById('activeReadingPanel').classList.add('flex');
-    }
-
-    function openAnotherPartForCurrentBook() {
-      const shelf = loadBookshelf();
-      const book = shelf[currentBookMeta.bookId] || {
-        bookId: currentBookMeta.bookId,
-        title: currentBookMeta.title,
-        author: currentBookMeta.author,
-        lastChapter: currentBookMeta.chapter,
-        lastPage: currentBookMeta.page,
-        logs: []
-      };
-      prepareNewPartForBook(book);
     }
 
     function openBookAtSpecificPart(bookObj, chapterStr, pageStr) {
@@ -2075,7 +2172,7 @@
       tabBar.appendChild(allBtn);
 
       parts.forEach(function (pt) {
-        const isCur = !isAll && pt.key === currentPartFilterKey;
+        const isCur = !isAll && currentPartFilterKey !== '__NEW_PART__' && pt.key === currentPartFilterKey;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = isCur
@@ -2091,6 +2188,13 @@
         };
         tabBar.appendChild(btn);
       });
+
+      if (currentPartFilterKey === '__NEW_PART__') {
+        const newBadge = document.createElement('span');
+        newBadge.className = 'px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold shrink-0';
+        newBadge.innerText = '✨ 새 파트';
+        tabBar.appendChild(newBadge);
+      }
     }
 
     function renderFeedForCurrentPart() {
@@ -2107,9 +2211,11 @@
 
       const matchingLogs = currentPartFilterKey === '__ALL__'
         ? allLogs
-        : allLogs.filter(function (lg) {
-            return ((lg.chapter || '') + '||' + (lg.page || '')) === currentPartFilterKey;
-          });
+        : (currentPartFilterKey === '__NEW_PART__'
+          ? []
+          : allLogs.filter(function (lg) {
+              return ((lg.chapter || '') + '||' + (lg.page || '')) === currentPartFilterKey;
+            }));
 
       if (matchingLogs.length === 0) {
         renderEmptyGuideCard();
@@ -2159,21 +2265,58 @@
     }
 
     function startReadingSession() {
-      const titleVal = document.getElementById('bookTitleInput').value.trim() || '자유 영어 독서';
-      const authorVal = document.getElementById('bookAuthorInput').value.trim();
-      const chapterVal = document.getElementById('bookChapterInput').value.trim();
-      const pageVal = document.getElementById('bookPageInput').value.trim();
+      const smartRaw = document.getElementById('bookSmartInput').value.trim();
+      const parsed = parseSmartBookInput(smartRaw);
+
+      const optChapter = document.getElementById('bookChapterInput').value.trim();
+      const optPage = document.getElementById('bookPageInput').value.trim();
+      const optAuthor = document.getElementById('bookAuthorInput').value.trim();
+
+      const titleVal = parsed.title || '자유 영어 독서';
+      const chapterVal = optChapter || parsed.chapter || '';
+      const pageVal = optPage || parsed.page || '';
+      const authorVal = optAuthor;
 
       const bId = makeBookId(titleVal);
+      const shelf = loadBookshelf();
+      const existing = shelf[bId];
+
       const bookObj = upsertBookToShelf({
         bookId: bId,
         title: titleVal,
-        author: authorVal,
+        author: authorVal || existing?.author || '',
         chapter: chapterVal,
         page: pageVal
       });
 
-      openBookAtSpecificPart(bookObj, chapterVal, pageVal);
+      // 챕터나 페이지를 지정했으면 해당 파트로, 제목만 적었는데 기존 기록이 있으면 통합 뷰로 바로 진입
+      if (!chapterVal && !pageVal && existing && Array.isArray(existing.logs) && existing.logs.length > 0) {
+        openBookUnifiedView(bookObj);
+      } else {
+        openBookAtSpecificPart(bookObj, chapterVal, pageVal);
+      }
+    }
+
+    function quickStartPreset(presetTitle, presetAuthor) {
+      const bId = makeBookId(presetTitle);
+      const shelf = loadBookshelf();
+      const existing = shelf[bId];
+      const lastCh = existing?.lastChapter || '';
+      const lastPg = existing?.lastPage || '';
+
+      const bookObj = upsertBookToShelf({
+        bookId: bId,
+        title: presetTitle,
+        author: existing?.author || presetAuthor || '',
+        chapter: lastCh,
+        page: lastPg
+      });
+
+      if (existing && Array.isArray(existing.logs) && existing.logs.length > 0) {
+        openBookUnifiedView(bookObj);
+      } else {
+        openBookAtSpecificPart(bookObj, lastCh, lastPg);
+      }
     }
 
     function openBookSidebar() {
@@ -2250,10 +2393,8 @@
 
         const shelf = loadBookshelf();
         const books = Object.values(shelf).sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
-        if (books.length > 0 && (books[0].logs || []).length > 0) {
+        if (books.length > 0) {
           openBookUnifiedView(books[0]);
-        } else if (books.length > 0) {
-          prepareNewPartForBook(books[0]);
         } else {
           openNewBookForm();
         }
@@ -2549,23 +2690,16 @@
       }
     }
 
-    function pickBookPreset(presetTitle, presetAuthor) {
-      const titleEl = document.getElementById('bookTitleInput');
-      const authorEl = document.getElementById('bookAuthorInput');
-      titleEl.value = presetTitle;
-      if (presetAuthor !== undefined && !authorEl.value.trim()) {
-        authorEl.value = presetAuthor;
-      }
-      document.getElementById('bookChapterInput').focus();
-    }
-
     function renderEmptyGuideCard() {
       const feed = document.getElementById('readingFeed');
       const card = document.createElement('div');
       card.id = 'emptyPartPlaceholder';
       card.className = 'bg-white rounded-2xl p-8 border border-slate-200 text-center space-y-2 animate-slide-down';
+      const titleLine = currentPartFilterKey === '__NEW_PART__'
+        ? ((currentBookMeta.title || '자유 영어 독서') + ' · 새 파트')
+        : formatBookMetaLine(currentBookMeta);
       card.innerHTML =
-        '<div class="text-sm font-bold text-slate-800">' + escapeHtml(formatBookMetaLine(currentBookMeta)) + '</div>' +
+        '<div class="text-sm font-bold text-slate-800">' + escapeHtml(titleLine) + '</div>' +
         '<p class="text-xs text-slate-400 leading-relaxed word-keep">아래 마이크 버튼을 누르고 영어 문장을 읽은 뒤 우측 <strong>↑</strong> 버튼을 누르면<br>초고속 스트리밍으로 의미 뭉터기별 직독직해와 종합 설명 카드가 즉시 생성됩니다.</p>';
       feed.appendChild(card);
     }
@@ -3566,6 +3700,10 @@ Output ONLY the tags below concisely without greetings or names:
         qnaList: [],
         date: today
       });
+
+      if (currentPartFilterKey === '__NEW_PART__') {
+        currentPartFilterKey = (currentBookMeta.chapter || '') + '||' + (currentBookMeta.page || '');
+      }
 
       saveBookshelf(shelf);
       renderBookshelfSidebar();
