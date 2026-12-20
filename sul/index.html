@@ -11,6 +11,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="술술술리딩">
 
+  <!-- API 서버 사전 연결(Preconnect)로 첫 패킷 핸드셰이크 지연 단축 -->
+  <link rel="preconnect" href="https://generativelanguage.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://api.openai.com" crossorigin>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
@@ -38,7 +42,7 @@
       letter-spacing: -0.01em;
     }
 
-    /* 마이크 녹음 파동 애니메이션 (단색 모던 로즈) */
+    /* 마이크 녹음 파동 애니메이션 */
     @keyframes pulse-ring {
       0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.45); transform: scale(0.97); }
       70% { box-shadow: 0 0 0 14px rgba(244, 63, 94, 0); transform: scale(1.04); }
@@ -69,7 +73,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-slide-down {
-      animation: slideDown 0.2s ease forwards;
+      animation: slideDown 0.18s ease forwards;
     }
 
     /* 통계 막대그래프 애니메이션 */
@@ -91,7 +95,7 @@
       animation: popBubble 0.14s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* 질문 대상으로 선택된 문장 카드 강조 (깔끔한 1.5px 링) */
+    /* 질문 대상으로 선택된 문장 카드 강조 */
     .coach-card-selected {
       border-color: #10b981 !important;
       box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.14) !important;
@@ -107,7 +111,7 @@
       animation: duplicateFlash 1.3s ease;
     }
 
-    /* 의미 뭉터기(청크) — 테두리/그림자 없는 깔끔한 소프트 민트 틴트 블럭 */
+    /* 의미 뭉터기(청크) — 깔끔한 소프트 민트 틴트 블럭 */
     .chunk-group {
       display: inline-flex;
       align-items: center;
@@ -156,9 +160,9 @@
       border: 2.5px solid #e2e8f0;
       border-top-color: #10b981;
       border-radius: 50%;
-      width: 16px;
-      height: 16px;
-      animation: spin 0.85s linear infinite;
+      width: 15px;
+      height: 15px;
+      animation: spin 0.75s linear infinite;
       display: inline-block;
     }
     @keyframes spin {
@@ -186,7 +190,7 @@
   </div>
 
   <!-- ============================================================ -->
-  <!-- 뭉터기 직독직해 & 전체해석 다크 말풍선 팝오버 (플로팅 요소만 섀도우 유지) -->
+  <!-- 뭉터기 직독직해 & 전체해석 다크 말풍선 팝오버                 -->
   <!-- ============================================================ -->
   <div
     id="chunkBubblePopover"
@@ -241,7 +245,7 @@
   </div>
 
   <!-- ============================================================ -->
-  <!-- 환경 설정 슬라이드 드로어 (모던 화이트 플랫 헤더)             -->
+  <!-- 환경 설정 슬라이드 드로어                                     -->
   <!-- ============================================================ -->
   <div id="drawerOverlay" onclick="closeMenu()" class="fixed inset-0 bg-slate-900/25 backdrop-blur-[1px] z-50 hidden transition-opacity"></div>
   <aside id="drawerMenu" class="fixed top-0 left-0 -translate-x-full w-80 max-w-[85vw] h-full bg-white z-50 border-r border-slate-200 transition-transform duration-300 flex flex-col">
@@ -266,7 +270,7 @@
         <div class="text-[11px] font-semibold text-slate-400 mb-2">음성 인식 마이크 모드</div>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" id="drawerSttBrowser" onclick="selectSttMode('browser')" class="py-2.5 px-2.5 rounded-xl text-xs border transition-colors text-center">
-            일반 (무료)<br><span class="text-[10px] font-normal opacity-75">브라우저 기본</span>
+            일반 (무료)<br><span class="text-[10px] font-normal opacity-75">0초 실시간</span>
           </button>
           <button type="button" id="drawerSttWhisper" onclick="selectSttMode('whisper')" class="py-2.5 px-2.5 rounded-xl text-xs border transition-colors text-center">
             고급 (AI)<br><span class="text-[10px] font-normal opacity-75">OpenAI 정밀</span>
@@ -321,7 +325,7 @@
     </div>
 
     <div class="px-5 py-3 border-t border-slate-100 text-center text-[11px] text-slate-400">
-      <span class="app-version-label">v1.9.0</span> · Nonene Sulsulsul
+      <span class="app-version-label">v2.0.0</span> · Nonene Sulsulsul
     </div>
   </aside>
 
@@ -332,7 +336,7 @@
   <div class="h-[100dvh] w-full flex flex-col box-border">
 
     <!-- ========================================================== -->
-    <!-- STEP 0: 초기 API & 프로필 설정 (플랫 화이트 카드)          -->
+    <!-- STEP 0: 초기 API & 프로필 설정                              -->
     <!-- ========================================================== -->
     <section id="step0" class="flex-1 overflow-y-auto custom-scroll py-6 px-4 flex flex-col items-center justify-between">
       <div class="w-full max-w-md bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 my-auto">
@@ -347,14 +351,14 @@
           <img src="/images/sulsulsul_icon.png" alt="술술술 리딩 아이콘" class="w-16 h-16 mx-auto app-icon border border-slate-200 mb-3.5 object-contain">
           <h1 class="text-2xl font-black text-slate-900 tracking-tight">노느니 술술술 리딩</h1>
           <p class="text-xs sm:text-sm font-normal text-slate-500 mt-1.5 word-keep leading-relaxed">
-            영어책을 소리 내어 읽으면 의미 뭉터기별 직독직해와 핵심 어휘를 깔끔하게 정리해 드립니다.
+            영어책을 소리 내어 읽으면 초고속 스트리밍으로 원어민 발음과 의미 뭉터기별 직독직해를 즉시 정리해 드립니다.
           </p>
         </div>
 
         <div class="space-y-4">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1.5">학생 이름</label>
-            <input type="text" id="studentNameInput" placeholder="예: Alex 또는 지민" class="w-full px-3.5 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 bg-white text-sm font-semibold text-slate-900 outline-none transition-colors">
+            <input type="text" id="studentNameInput" placeholder="예: Stella 또는 지민" class="w-full px-3.5 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 bg-white text-sm font-semibold text-slate-900 outline-none transition-colors">
           </div>
 
           <div>
@@ -371,7 +375,7 @@
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1.5">기본 마이크</label>
               <select id="step0SttModeSelect" class="w-full px-3 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 bg-white text-xs font-semibold text-slate-800 outline-none transition-colors">
-                <option value="browser">일반 (무료 STT)</option>
+                <option value="browser">일반 (무료 0초 STT)</option>
                 <option value="whisper">고급 (OpenAI)</option>
               </select>
             </div>
@@ -392,12 +396,12 @@
       </div>
 
       <footer class="pt-4 text-center text-[11px] text-slate-400 shrink-0">
-        <span class="app-version-label">v1.9.0</span> · 노느니 술술술 리딩
+        <span class="app-version-label">v2.0.0</span> · 노느니 술술술 리딩
       </footer>
     </section>
 
     <!-- ========================================================== -->
-    <!-- MAIN WORKSPACE: 시안과 동일한 풀화이트 상단바 + 2단 레이아웃 -->
+    <!-- MAIN WORKSPACE: 풀화이트 상단바 + 2단 레이아웃              -->
     <!-- ========================================================== -->
     <section id="workspaceSection" class="hidden flex-1 overflow-hidden flex-col">
 
@@ -422,7 +426,6 @@
           </div>
 
           <div class="flex items-center gap-2 shrink-0">
-            <!-- 시안 상단 우측의 세그먼트형 노트·통계 진입 버튼 -->
             <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200/60">
               <button type="button" onclick="openNoteSection('stats')" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-white text-slate-800 hover:text-emerald-600 text-xs font-bold transition-colors">
                 📊 <span class="hidden sm:inline">리딩 통계</span><span class="sm:hidden">통계</span>
@@ -446,7 +449,7 @@
       <div class="flex-1 overflow-hidden w-full max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-5 flex gap-5 relative">
 
         <!-- ====================================================== -->
-        <!-- LEFT SIDEBAR: 시안과 동일한 깔끔한 디바이더 책 목록     -->
+        <!-- LEFT SIDEBAR: 깔끔한 디바이더 책 목록                   -->
         <!-- ====================================================== -->
         <aside
           id="bookLibrarySidebar"
@@ -472,7 +475,7 @@
           <div id="studiedBooksList" class="flex-1 overflow-y-auto custom-scroll divide-y divide-slate-100"></div>
 
           <div class="px-4 py-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 bg-slate-50/40">
-            <span class="app-version-label">v1.9.0</span>
+            <span><span class="app-version-label">v2.0.0</span> · ⚡ 초고속</span>
             <span id="mobileHeartFallback" class="sm:hidden font-semibold text-slate-600"></span>
           </div>
         </aside>
@@ -482,7 +485,7 @@
         <!-- ====================================================== -->
         <div class="flex-1 min-w-0 flex flex-col overflow-hidden">
 
-          <!-- [패널 A] 책 정보 등록 / 다른 부분 시작 카드 (모던 플랫 화이트) -->
+          <!-- [패널 A] 책 정보 등록 / 다른 부분 시작 카드 -->
           <div id="bookSetupPanel" class="flex-1 overflow-y-auto custom-scroll flex flex-col">
             <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 my-auto">
 
@@ -572,17 +575,16 @@
                 </button>
               </div>
 
-              <!-- 우측 가이드 카드: 과한 그라데이션을 빼고 깔끔한 슬레이트 보더 카드로 정돈 -->
               <div class="xl:col-span-4 bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-center">
-                <h3 class="text-sm font-extrabold text-slate-900 mb-4">술술술 리딩 가이드</h3>
+                <h3 class="text-sm font-extrabold text-slate-900 mb-4">⚡ 초고속 술술술 리딩 가이드</h3>
                 <ol class="space-y-4 text-xs text-slate-600 leading-relaxed word-keep">
                   <li class="flex items-start gap-2.5">
                     <span class="w-5 h-5 rounded-md bg-emerald-50 text-emerald-700 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">1</span>
-                    <div><strong class="font-bold text-slate-900">뭉터기 직독직해 말풍선</strong><br>나뉜 영어 뭉터기를 누르면 바로 위에 직독직해 뜻과 발음 듣기 말풍선이 열립니다.</div>
+                    <div><strong class="font-bold text-slate-900">스트리밍 즉시 발음 &amp; 뭉터기</strong><br>문장을 전송하자마자 원어민 음성과 영어 의미 뭉터기부터 즉시 열리고 우리말 직독직해가 채워집니다.</div>
                   </li>
                   <li class="flex items-start gap-2.5">
                     <span class="w-5 h-5 rounded-md bg-emerald-50 text-emerald-700 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">2</span>
-                    <div><strong class="font-bold text-slate-900">무료 &amp; AI 듀얼 마이크</strong><br>입력창 위 스위치로 브라우저 무료 STT와 OpenAI 정밀 인식을 즉시 전환할 수 있습니다.</div>
+                    <div><strong class="font-bold text-slate-900">무료 0초 &amp; AI 듀얼 마이크</strong><br>입력창 위 스위치로 대기 시간 0초 무료 STT와 OpenAI 정밀 인식을 즉시 전환할 수 있습니다.</div>
                   </li>
                   <li class="flex items-start gap-2.5">
                     <span class="w-5 h-5 rounded-md bg-emerald-50 text-emerald-700 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">3</span>
@@ -594,7 +596,7 @@
             </div>
           </div>
 
-          <!-- [패널 B] 실시간 독서 워크스페이스 (시안과 동일한 플랫 화이트 카드 구성) -->
+          <!-- [패널 B] 실시간 독서 워크스페이스 -->
           <div id="activeReadingPanel" class="hidden flex-1 overflow-hidden flex-col gap-2.5">
 
             <!-- 상단 책 정보 바 -->
@@ -630,13 +632,13 @@
             <!-- 파트 필터 탭 바 -->
             <div id="bookPartsTabBar" class="hidden flex items-center gap-1.5 overflow-x-auto custom-scroll pb-0.5 shrink-0"></div>
 
-            <!-- 리딩 카드 스트림: 움푹 파인 회색 그림자(shadow-inner)를 완전히 제거한 깨끗한 피드 -->
+            <!-- 리딩 카드 스트림 -->
             <div id="readingFeed" class="flex-1 overflow-y-auto custom-scroll pr-0.5 space-y-3.5"></div>
 
             <!-- 하단 입력 영역 -->
             <div class="shrink-0 space-y-1.5 pt-0.5">
 
-              <!-- 현재 선택된 질문 대상 문장 바 (미니멀 스타일) -->
+              <!-- 현재 선택된 질문 대상 문장 바 -->
               <div
                 id="questionTargetBar"
                 class="hidden px-3.5 py-2 rounded-xl bg-white border border-emerald-200 flex items-center justify-between gap-2 animate-slide-down"
@@ -671,7 +673,7 @@
                 </div>
               </div>
 
-              <!-- 시안 스타일의 미니멀 마이크 & 텍스트 입력 카드 -->
+              <!-- 미니멀 마이크 & 텍스트 입력 카드 -->
               <div class="bg-white rounded-2xl p-2.5 sm:p-3 border border-slate-200">
                 <div class="flex items-center justify-between gap-2 px-1 pb-2 mb-2 border-b border-slate-100">
                   <div class="inline-flex items-center bg-slate-100 rounded-lg p-0.5">
@@ -693,7 +695,7 @@
                     </button>
                   </div>
                   <span id="sttModeStatusHint" class="text-[11px] text-slate-400 truncate">
-                    실시간 무료 음성인식 대기 중
+                    ⚡ 실시간 무료 음성인식 대기 중
                   </span>
                 </div>
 
@@ -795,7 +797,8 @@
 
   <!-- 메인 스크립트 -->
   <script>
-    const APP_VERSION = 'v1.9.0';
+    const APP_VERSION = 'v2.0.0';
+    const GEMINI_MODEL_NAME = 'gemini-3.8-flash';
 
     const KEY_GEMINI = 'nonene_sul_gemini_key';
     const KEY_OPENAI = 'nonene_sul_openai_key';
@@ -852,6 +855,9 @@
     let activeAnchorEl = null;
     let toastTimer = null;
 
+    // 고속 엔진 thinkingConfig 지원 여부 자동 감지 플래그
+    let thinkingZeroSupported = true;
+
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     const audioCtx = AudioContextClass ? new AudioContextClass() : null;
 
@@ -901,11 +907,7 @@
     function updateHeaderStudentBadge() {
       const el = document.getElementById('headerStudentBadge');
       if (el) {
-        if (STUDENT_NAME) {
-          el.innerText = STUDENT_NAME + ' 님';
-        } else {
-          el.innerText = '';
-        }
+        el.innerText = STUDENT_NAME ? (STUDENT_NAME + ' 님') : '';
       }
     }
 
@@ -923,6 +925,142 @@
       toastTimer = setTimeout(function () {
         banner.classList.add('hidden');
       }, 3000);
+    }
+
+    function extractGeminiText(data) {
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      const valid = parts.filter(function (p) { return !p.thought && typeof p.text === 'string'; });
+      return valid.map(function (p) { return p.text; }).join('');
+    }
+
+    // ============================================================
+    // ⚡ 초고속 Gemini 호출 엔진: [Thinking 0 + SSE 실시간 스트리밍 + 자동 폴백]
+    // ============================================================
+    function getFastModelUrl(useStream) {
+      const action = useStream ? 'streamGenerateContent?alt=sse&key=' : 'generateContent?key=';
+      return 'https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL_NAME + ':' + action + USER_API_KEY;
+    }
+
+    function buildFastRequestBody(contentsArray, maxTokens, includeThinkingZero) {
+      const genConfig = {
+        temperature: 0.4
+      };
+      if (maxTokens) {
+        genConfig.maxOutputTokens = maxTokens;
+      }
+      if (includeThinkingZero && thinkingZeroSupported) {
+        genConfig.thinkingConfig = { thinkingBudget: 0 };
+      }
+      return {
+        contents: contentsArray,
+        generationConfig: genConfig
+      };
+    }
+
+    async function fastGenerateText(contentsArray, maxTokens) {
+      let bodyObj = buildFastRequestBody(contentsArray, maxTokens, true);
+      let res = await fetch(getFastModelUrl(false), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(bodyObj)
+      });
+
+      if (!res.ok && thinkingZeroSupported) {
+        const errJson = await res.json().catch(function () { return {}; });
+        const errMsg = String(errJson?.error?.message || '');
+        if (/thinking/i.test(errMsg) || res.status === 400) {
+          thinkingZeroSupported = false;
+          bodyObj = buildFastRequestBody(contentsArray, maxTokens, false);
+          res = await fetch(getFastModelUrl(false), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(bodyObj)
+          });
+        } else {
+          throw new Error(errMsg || 'API 요청 오류');
+        }
+      }
+
+      const data = await res.json();
+      if (data.error) throw new Error(data.error.message);
+      return extractGeminiText(data).trim();
+    }
+
+    async function fastStreamText(contentsArray, maxTokens, onDelta) {
+      let bodyObj = buildFastRequestBody(contentsArray, maxTokens, true);
+      let res = await fetch(getFastModelUrl(true), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(bodyObj)
+      });
+
+      if (!res.ok && thinkingZeroSupported) {
+        const errJson = await res.json().catch(function () { return {}; });
+        const errMsg = String(errJson?.error?.message || '');
+        if (/thinking/i.test(errMsg) || res.status === 400) {
+          thinkingZeroSupported = false;
+          bodyObj = buildFastRequestBody(contentsArray, maxTokens, false);
+          res = await fetch(getFastModelUrl(true), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(bodyObj)
+          });
+        } else {
+          throw new Error(errMsg || '스트리밍 요청 오류');
+        }
+      }
+
+      if (!res.ok || !res.body) {
+        const fallbackTxt = await fastGenerateText(contentsArray, maxTokens);
+        if (onDelta) onDelta(fallbackTxt, fallbackTxt);
+        return fallbackTxt;
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder('utf-8');
+      let sseBuffer = '';
+      let fullText = '';
+
+      while (true) {
+        const chunk = await reader.read();
+        if (chunk.done) break;
+        sseBuffer += decoder.decode(chunk.value, { stream: true });
+
+        const lines = sseBuffer.split(/\r?\n/);
+        sseBuffer = lines.pop() || '';
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i].trim();
+          if (!line.startsWith('data:')) continue;
+          const payload = line.slice(5).trim();
+          if (!payload || payload === '[DONE]') continue;
+
+          try {
+            const parsed = JSON.parse(payload);
+            const piece = extractGeminiText(parsed);
+            if (piece) {
+              fullText += piece;
+              if (onDelta) onDelta(piece, fullText);
+            }
+          } catch (_) {}
+        }
+      }
+
+      if (sseBuffer.trim().startsWith('data:')) {
+        const payload = sseBuffer.trim().slice(5).trim();
+        if (payload && payload !== '[DONE]') {
+          try {
+            const parsed = JSON.parse(payload);
+            const piece = extractGeminiText(parsed);
+            if (piece) {
+              fullText += piece;
+              if (onDelta) onDelta(piece, fullText);
+            }
+          } catch (_) {}
+        }
+      }
+
+      return fullText.trim();
     }
 
     // ============================================================
@@ -1056,7 +1194,7 @@
       if (statusHint) {
         if (!isWhisper) {
           statusHint.innerText = SpeechRecognitionClass
-            ? '브라우저 무료 실시간 인식'
+            ? '⚡ 브라우저 무료 0초 실시간 인식'
             : '현재 브라우저는 무료 STT 미지원 (크롬·사파리·엣지 권장)';
           statusHint.className = SpeechRecognitionClass
             ? 'text-[11px] font-medium text-slate-400 truncate'
@@ -1091,8 +1229,8 @@
 
       if (drHelp) {
         drHelp.innerText = !isWhisper
-          ? '일반 모드: API 비용 없이 읽는 즉시 영어 단어가 실시간 입력됩니다.'
-          : '고급 모드: 앞뒤 공백을 제거하고 문맥과 문장부호까지 정밀하게 복원합니다.';
+          ? '일반 모드: 변환 대기 0초! 읽는 즉시 영어 단어가 실시간 입력됩니다.'
+          : '고급 모드: 앞뒤 무음을 제거하고 고속 모델로 문장부호까지 정밀 복원합니다.';
       }
 
       const step0Select = document.getElementById('step0SttModeSelect');
@@ -1159,7 +1297,7 @@
     }
 
     // ============================================================
-    // 뭉터기(청크) 렌더링 — 시안과 동일한 소프트 민트 블럭 + 연회색 슬래시
+    // 뭉터기(청크) 렌더링 & 말풍선 팝오버 (Thinking 0 고속 해석)
     // ============================================================
     function buildChunkGroupsHtml(chunkedEnText, chunkedKoText, contextSentence, naturalKoText) {
       const rawEn = String(chunkedEnText || '');
@@ -1296,17 +1434,12 @@
         return;
       }
 
-      cbMeaning.innerHTML = '<span class="inline-flex items-center gap-2 text-slate-300"><span class="spinner" style="width:14px;height:14px;border-width:2px;"></span><span>해석 불러오는 중...</span></span>';
+      cbMeaning.innerHTML = '<span class="inline-flex items-center gap-2 text-slate-300"><span class="spinner" style="width:13px;height:13px;border-width:2px;"></span><span>해석 불러오는 중...</span></span>';
       positionChunkBubble(chunkEl);
 
       try {
         const prompt = `Sentence: "${fullEn}"\nChunk: "${chunkEn}"\nOutput ONLY the 1-line literal Korean meaning of this chunk in context (no quotes/notes).`;
-        const response = await fetch(getModelUrl(), {
-          method: 'POST',
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-        });
-        const data = await response.json();
-        const koResult = extractGeminiText(data).trim();
+        const koResult = await fastGenerateText([{ parts: [{ text: prompt }] }], 80);
         if (koResult) {
           chunkEl.setAttribute('data-chunk-ko', koResult);
         }
@@ -1701,7 +1834,6 @@
       renderBookshelfSidebar();
     }
 
-    // 시안의 좌측 사이드바 스타일 적용: 중첩 박스 없이 깔끔한 디바이더 리스트 + 선택 시 좌측 3px 에메랄드 바
     function renderBookshelfSidebar() {
       const shelf = loadBookshelf();
       const books = Object.values(shelf).sort(function (a, b) {
@@ -1762,7 +1894,6 @@
           prepareNewPartForBook(book);
         };
 
-        // 책 리스트 클릭 시 통합 기록 바로 열기 (모던 UX)
         item.onclick = function () {
           closeBookSidebar();
           if (logs.length > 0) {
@@ -2130,10 +2261,6 @@
       }
     }
 
-    function getModelUrl() {
-      return 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=' + USER_API_KEY;
-    }
-
     window.onload = function () {
       document.querySelectorAll('.app-version-label').forEach(function (el) {
         el.innerText = APP_VERSION;
@@ -2458,7 +2585,6 @@
       document.getElementById('bookChapterInput').focus();
     }
 
-    // 기록이 아직 0개일 때만 심플한 엠프티 가이드를 보여주고, 문장이 있을 때는 군더더기 안내 카드를 빼서 화면을 깔끔하게 유지
     function renderEmptyGuideCard() {
       const feed = document.getElementById('readingFeed');
       const card = document.createElement('div');
@@ -2466,12 +2592,12 @@
       card.className = 'bg-white rounded-2xl p-8 border border-slate-200 text-center space-y-2 animate-slide-down';
       card.innerHTML =
         '<div class="text-sm font-bold text-slate-800">' + escapeHtml(formatBookMetaLine(currentBookMeta)) + '</div>' +
-        '<p class="text-xs text-slate-400 leading-relaxed word-keep">아래 마이크 버튼을 누르고 영어 문장을 소리 내어 읽으면<br>의미 뭉터기별 직독직해 카드가 이곳에 차곡차곡 쌓입니다.</p>';
+        '<p class="text-xs text-slate-400 leading-relaxed word-keep">아래 마이크 버튼을 누르고 영어 문장을 소리 내어 읽으면<br>초고속 스트리밍으로 의미 뭉터기별 직독직해 카드가 즉시 생성됩니다.</p>';
       feed.appendChild(card);
     }
 
     // ============================================================
-    // 듀얼 음성 인식 컨트롤러
+    // 듀얼 음성 인식 컨트롤러: [일반 무료 0초 STT] vs [고급 OpenAI 고속 STT]
     // ============================================================
     async function toggleRecording(e) {
       if (e) e.preventDefault();
@@ -2631,11 +2757,9 @@
 
         if (startIdx >= endIdx) return null;
 
-        const pad = Math.floor(sampleRate * 0.25);
+        const pad = Math.floor(sampleRate * 0.2);
         startIdx = Math.max(0, startIdx - pad);
         endIdx = Math.min(len - 1, endIdx + pad);
-
-        if ((endIdx - startIdx) > len * 0.92) return audioBlob;
 
         const targetRate = 16000;
         const ratio = sampleRate / targetRate;
@@ -2690,8 +2814,8 @@
         });
 
         const recOptions = (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported('audio/webm;codecs=opus'))
-          ? { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 32000 }
-          : { audioBitsPerSecond: 32000 };
+          ? { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 24000 }
+          : { audioBitsPerSecond: 24000 };
 
         mediaRecorder = new MediaRecorder(stream, recOptions);
         audioChunks = [];
@@ -2744,7 +2868,7 @@
         micBtn.classList.remove('mic-recording');
         playBeep('stop');
         if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
-        inputEl.placeholder = '음성을 텍스트로 정밀 변환 중...';
+        inputEl.placeholder = '⚡ 고속 음성 변환 중...';
         if (statusHint) {
           statusHint.innerText = '변환 중...';
           statusHint.className = 'text-[11px] font-medium text-slate-500 truncate';
@@ -2752,21 +2876,28 @@
       }
     }
 
-    async function sendToWhisper(audioBlob) {
-      const inputEl = document.getElementById('readingInput');
+    async function requestOpenAiTranscription(audioBlob, modelName) {
       const formData = new FormData();
       const ext = audioBlob.type.indexOf('wav') !== -1 ? 'reading.wav' : 'reading.webm';
       formData.append('file', audioBlob, ext);
-      formData.append('model', 'whisper-1');
+      formData.append('model', modelName);
       formData.append('language', 'en');
 
+      const response = await fetch('https://api.openai.com/v1/audio/transcriptions', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + OPENAI_API_KEY },
+        body: formData
+      });
+      return response.json();
+    }
+
+    async function sendToWhisper(audioBlob) {
+      const inputEl = document.getElementById('readingInput');
       try {
-        const response = await fetch('https://api.openai.com/v1/audio/transcriptions', {
-          method: 'POST',
-          headers: { 'Authorization': 'Bearer ' + OPENAI_API_KEY },
-          body: formData
-        });
-        const data = await response.json();
+        let data = await requestOpenAiTranscription(audioBlob, 'gpt-4o-mini-transcribe');
+        if (!data.text && data.error) {
+          data = await requestOpenAiTranscription(audioBlob, 'whisper-1');
+        }
         updateSttModeUI();
         if (data.text) {
           inputEl.value = data.text.trim();
@@ -2809,12 +2940,6 @@
     function isQuestionAboutTarget(text) {
       const korMatches = text.match(/[가-힣]/g) || [];
       return korMatches.length >= 2;
-    }
-
-    function extractGeminiText(data) {
-      const parts = data?.candidates?.[0]?.content?.parts || [];
-      const valid = parts.filter(function (p) { return !p.thought && typeof p.text === 'string'; });
-      return valid.length > 0 ? valid[valid.length - 1].text : (parts[0]?.text || '');
     }
 
     function parseReadingAnalysisText(rawText, fallbackSentence) {
@@ -2866,7 +2991,6 @@
       };
     }
 
-    // Q&A 스레드 항목도 알록달록한 노란 박스를 빼고 깔끔한 연회색(Slate-50) 플랫 박스로 정돈
     function renderQnaItemInsideThread(threadBox, questionLabel, answerHtmlOrText, isTrustedHtml, logId, qaId) {
       threadBox.classList.remove('hidden');
       const itemQaId = qaId || generateQaId();
@@ -2894,6 +3018,7 @@
       return { itemEl: item, qaId: itemQaId };
     }
 
+    // ⚡ [실시간 스트리밍 Q&A] 주어·동사 및 쉬운 영어 질문도 첫 글자 도착 즉시 타이핑 렌더링
     async function runCardQuickQuestion(logId, targetSentence, cardEl, actionType) {
       hideChunkBubble();
       if (!cardEl) return;
@@ -2942,22 +3067,26 @@
 Sentence: "${targetSentence}"
 Task for Korean student '${STUDENT_NAME}': ${specificInstruction}`;
 
+      const ansBody = rendered.itemEl.querySelector('.qna-answer-body');
+
       try {
-        const response = await fetch(getModelUrl(), {
-          method: 'POST',
-          body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
-        });
-        const data = await response.json();
-        if (data.error) throw new Error(data.error.message);
-        const answer = extractGeminiText(data).trim();
+        const finalAnswer = await fastStreamText(
+          [{ parts: [{ text: promptText }] }],
+          280,
+          function (_, accumulated) {
+            if (rendered.itemEl.isConnected) {
+              ansBody.innerHTML = escapeHtml(accumulated).replace(/\n/g, '<br>');
+            }
+          }
+        );
 
         if (rendered.itemEl.isConnected) {
-          rendered.itemEl.querySelector('.qna-answer-body').innerHTML = escapeHtml(answer).replace(/\n/g, '<br>');
-          appendQnaToBookLog(currentBookMeta.bookId, logId, newQaId, qKey, questionLabel, answer);
+          ansBody.innerHTML = escapeHtml(finalAnswer).replace(/\n/g, '<br>');
+          appendQnaToBookLog(currentBookMeta.bookId, logId, newQaId, qKey, questionLabel, finalAnswer);
         }
       } catch (err) {
         if (rendered.itemEl.isConnected) {
-          rendered.itemEl.querySelector('.qna-answer-body').innerHTML = '<span class="text-rose-500 font-semibold">답변을 불러오지 못했습니다. 우측 ✕로 닫고 다시 눌러주세요.</span>';
+          ansBody.innerHTML = '<span class="text-rose-500 font-semibold">답변을 불러오지 못했습니다. 우측 ✕로 닫고 다시 눌러주세요.</span>';
         }
       }
     }
@@ -3025,7 +3154,7 @@ Task for Korean student '${STUDENT_NAME}': ${specificInstruction}`;
             '<span class="text-xs font-bold text-slate-900"><span class="text-emerald-600 mr-1">Q.</span>' + escapeHtml(userText) + '</span>' +
             '<button type="button" class="btn-del-standalone w-6 h-6 rounded text-xs text-slate-400 hover:text-rose-500 flex items-center justify-center" title="삭제">✕</button>' +
           '</div>' +
-          '<div class="standalone-ans text-xs sm:text-sm text-slate-500 flex items-center gap-2"><span class="spinner"></span><span>답변 준비 중...</span></div>';
+          '<div class="standalone-ans text-xs sm:text-sm text-slate-600 leading-relaxed word-keep flex items-center gap-2"><span class="spinner"></span><span>답변 준비 중...</span></div>';
 
         standaloneWrap.querySelector('.btn-del-standalone').onclick = function () {
           standaloneWrap.remove();
@@ -3038,13 +3167,16 @@ Task for Korean student '${STUDENT_NAME}': ${specificInstruction}`;
         return;
       }
 
+      // ⚡ 스트리밍 도중 영어 의미 뭉터기가 먼저 실시간으로 열리는 라이브 프리뷰 카드
       const loadingCard = document.createElement('div');
-      loadingCard.className = 'bg-white rounded-2xl p-5 border border-slate-200 flex items-center gap-3 text-xs sm:text-sm text-slate-600 animate-slide-down';
+      loadingCard.className = 'bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 space-y-3 animate-slide-down';
       loadingCard.innerHTML =
-        '<span class="spinner shrink-0"></span>' +
-        '<div class="min-w-0">' +
-          '<div class="font-semibold text-slate-800">의미 뭉터기를 분석하고 있어요...</div>' +
-          '<div class="en-reading-font text-xs text-slate-400 truncate mt-0.5">"' + escapeHtml(userText) + '"</div>' +
+        '<div class="flex items-center gap-2.5 text-xs text-slate-500">' +
+          '<span class="spinner shrink-0"></span>' +
+          '<span class="streaming-status-label font-semibold text-slate-700">⚡ 의미 뭉터기를 실시간으로 나누고 있어요...</span>' +
+        '</div>' +
+        '<div class="streaming-chunks-preview en-reading-font text-lg sm:text-[22px] font-bold text-slate-400 leading-relaxed flex flex-wrap items-center">' +
+          escapeHtml(userText) +
         '</div>';
       feed.appendChild(loadingCard);
       feed.scrollTop = feed.scrollHeight;
@@ -3071,24 +3203,28 @@ Task for Korean student '${STUDENT_NAME}': ${specificInstruction}`;
       const promptText = `Book: ${formatBookMetaLine(currentBookMeta)}
 Target sentence: "${targetObj.sentence}"
 Student('${STUDENT_NAME}') question: "${questionText}"
-Answer kindly in easy Korean within 2~4 sentences based on the target sentence.`;
+Answer kindly and concisely in easy Korean within 2~4 sentences based on the target sentence.`;
+
+      const ansBody = rendered.itemEl.querySelector('.qna-answer-body');
 
       try {
-        const response = await fetch(getModelUrl(), {
-          method: 'POST',
-          body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
-        });
-        const data = await response.json();
-        if (data.error) throw new Error(data.error.message);
-        const answer = extractGeminiText(data).trim();
+        const finalAnswer = await fastStreamText(
+          [{ parts: [{ text: promptText }] }],
+          300,
+          function (_, accumulated) {
+            if (rendered.itemEl.isConnected) {
+              ansBody.innerHTML = escapeHtml(accumulated).replace(/\n/g, '<br>');
+            }
+          }
+        );
 
         if (rendered.itemEl.isConnected) {
-          rendered.itemEl.querySelector('.qna-answer-body').innerHTML = escapeHtml(answer).replace(/\n/g, '<br>');
-          appendQnaToBookLog(currentBookMeta.bookId, targetObj.logId, newQaId, 'custom', questionText, answer);
+          ansBody.innerHTML = escapeHtml(finalAnswer).replace(/\n/g, '<br>');
+          appendQnaToBookLog(currentBookMeta.bookId, targetObj.logId, newQaId, 'custom', questionText, finalAnswer);
         }
       } catch (err) {
         if (rendered.itemEl.isConnected) {
-          rendered.itemEl.querySelector('.qna-answer-body').innerHTML = '<span class="text-rose-500 font-semibold">답변을 불러오지 못했습니다. 우측 ✕로 닫고 다시 시도해 주세요.</span>';
+          ansBody.innerHTML = '<span class="text-rose-500 font-semibold">답변을 불러오지 못했습니다. 우측 ✕로 닫고 다시 시도해 주세요.</span>';
         }
       }
     }
@@ -3097,57 +3233,91 @@ Answer kindly in easy Korean within 2~4 sentences based on the target sentence.`
       const feed = document.getElementById('readingFeed');
       const promptText = `Book: ${formatBookMetaLine(currentBookMeta)}
 Student('${STUDENT_NAME}') question: "${questionText}"
-Answer kindly in easy Korean within 3~4 sentences.`;
+Answer kindly and concisely in easy Korean within 3~4 sentences.`;
+
+      const ansEl = wrapperEl.querySelector('.standalone-ans');
 
       try {
-        const response = await fetch(getModelUrl(), {
-          method: 'POST',
-          body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
-        });
-        const data = await response.json();
-        if (data.error) throw new Error(data.error.message);
-        const answer = extractGeminiText(data).trim();
-
-        if (!wrapperEl.isConnected) return;
-        wrapperEl.querySelector('.standalone-ans').innerHTML =
-          '<div class="text-slate-600 leading-relaxed word-keep">' + escapeHtml(answer).replace(/\n/g, '<br>') + '</div>';
+        const finalAnswer = await fastStreamText(
+          [{ parts: [{ text: promptText }] }],
+          300,
+          function (_, accumulated) {
+            if (wrapperEl.isConnected) {
+              ansEl.className = 'standalone-ans text-xs sm:text-sm text-slate-600 leading-relaxed word-keep';
+              ansEl.innerHTML = escapeHtml(accumulated).replace(/\n/g, '<br>');
+              feed.scrollTop = feed.scrollHeight;
+            }
+          }
+        );
+        if (wrapperEl.isConnected) {
+          ansEl.innerHTML = escapeHtml(finalAnswer).replace(/\n/g, '<br>');
+        }
       } catch (err) {
         if (wrapperEl.isConnected) {
-          wrapperEl.querySelector('.standalone-ans').innerHTML = '<span class="text-rose-500 font-semibold">답변을 불러오지 못했습니다.</span>';
+          ansEl.innerHTML = '<span class="text-rose-500 font-semibold">답변을 불러오지 못했습니다.</span>';
         }
       }
       feed.scrollTop = feed.scrollHeight;
     }
 
+    // ⚡ [핵심 고속 엔진] 스트림 앞부분([CORRECTED]·[CHUNK_EN]) 도착 즉시 원어민 TTS 선(先)재생 & 영어 뭉터기 즉시 렌더링!
     async function handleEnglishReadingAnalysis(sentence, loadingCard) {
       const feed = document.getElementById('readingFeed');
       const metaDesc = formatBookMetaLine(currentBookMeta);
 
-      const promptText = `Role: Friendly Korean reading coach for student '${STUDENT_NAME}' reading (${metaDesc}).
+      const promptText = `Role: Concise Korean reading coach for student '${STUDENT_NAME}' reading (${metaDesc}).
 Input sentence: ${sentence}
-Rules: Output ONLY the tags below in Korean (except English fields). No greetings.
-- Restore natural punctuation/capitalization in [CORRECTED]. If a spoken word was clearly misheard given the book context, fix the word in [CORRECTED] and gently mention it in 1 Korean sentence in [PRON_TIP]; if only punctuation/casing changed or words are fine, write 없음 in [PRON_TIP].
+Rules: Output ONLY the tags below in exact order. No greetings.
+- Restore natural punctuation/capitalization in [CORRECTED]. If a spoken word was clearly misheard given the book context, fix the word in [CORRECTED] and mention it in 1 short Korean sentence in [PRON_TIP]; otherwise write 없음 in [PRON_TIP].
 - Split [CHUNK_EN] into reading chunks with " / ".
 - [CHUNK_KO] MUST have the exact same number of " / " chunks in 1:1 literal Korean order.
-- [VOCAB]: 2~4 key words/idioms/polysemy as "- word | contextual Korean meaning | short Korean tip".
+- [VOCAB]: 2~3 key words/idioms as "- word | contextual Korean meaning | short Korean tip".
 
 [CORRECTED]:
 [PRON_TIP]:
 [CHUNK_EN]:
 [CHUNK_KO]:
 [NATURAL_KO]:
-[GRAMMAR]: (1~2 easy Korean sentences on key structure)
+[GRAMMAR]: (1 concise Korean sentence on key structure)
 [VOCAB]:`;
 
-      try {
-        const response = await fetch(getModelUrl(), {
-          method: 'POST',
-          body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
-        });
-        const data = await response.json();
-        if (data.error) throw new Error(data.error.message);
+      const statusLbl = loadingCard.querySelector('.streaming-status-label');
+      const previewBox = loadingCard.querySelector('.streaming-chunks-preview');
+      let earlySpoken = false;
+      let earlyChunkRendered = false;
 
-        const rawText = extractGeminiText(data);
+      try {
+        const rawText = await fastStreamText(
+          [{ parts: [{ text: promptText }] }],
+          520,
+          function (_, accumulated) {
+            // 1) [CORRECTED] 줄이 완성되자마자(보통 0.4초 내외) 기존 중복 여부 확인 후 원어민 음성부터 즉시 선재생!
+            if (!earlySpoken && /\[PRON_TIP\]/i.test(accumulated)) {
+              const corrMatch = accumulated.match(/\*?\*?\[CORRECTED\]\*?\*?\s*:?\s*(.+)/i);
+              if (corrMatch && corrMatch[1].trim()) {
+                earlySpoken = true;
+                const earlyClean = corrMatch[1].trim();
+                if (!findExistingSentenceLogInCurrentBook(earlyClean)) {
+                  replayText(earlyClean, 0.92);
+                }
+              }
+            }
+
+            // 2) [CHUNK_EN] 줄이 완성되자마자(보통 0.6초 내외) 화면에 소프트 민트 뭉터기 블럭을 즉시 먼저 그려줌!
+            if (!earlyChunkRendered && /\[CHUNK_KO\]/i.test(accumulated)) {
+              const chunkEnMatch = accumulated.match(/\*?\*?\[CHUNK_EN\]\*?\*?\s*:?\s*(.+)/i);
+              if (chunkEnMatch && chunkEnMatch[1].trim() && previewBox) {
+                earlyChunkRendered = true;
+                previewBox.className = 'streaming-chunks-preview en-reading-font text-lg sm:text-[22px] font-bold text-slate-900 leading-relaxed flex flex-wrap items-center';
+                previewBox.innerHTML = buildChunkGroupsHtml(chunkEnMatch[1].trim(), '', sentence, '');
+                if (statusLbl) {
+                  statusLbl.innerText = '⚡ 우리말 직독직해와 핵심 어휘를 마무리하고 있어요...';
+                }
+              }
+            }
+          }
+        );
+
         if (!rawText) throw new Error('AI 응답이 비어 있습니다.');
 
         const parsed = parseReadingAnalysisText(rawText, sentence);
@@ -3170,7 +3340,8 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
         const metaBadge = today + ' · ' + formatPartLabel(currentBookMeta.chapter, currentBookMeta.page) + ' · ' + sttBadge;
 
         loadingCard.remove();
-        const newCardEl = renderReadingCoachCard(sentence, parsed, false, metaBadge, newLogId, []);
+        // 이미 스트리밍 초반에 earlySpoken으로 발음이 시작되었다면 중복 재생하지 않도록 skipAutoSpeak = earlySpoken 전달
+        const newCardEl = renderReadingCoachCard(sentence, parsed, earlySpoken, metaBadge, newLogId, []);
 
         saveSentenceToBookAndDailyNote(newLogId, cleanSentence, parsed);
         setActiveQuestionTarget(newLogId, cleanSentence, newCardEl, false);
@@ -3178,14 +3349,14 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
         console.error(err);
         loadingCard.innerHTML =
           '<div class="flex items-center justify-between w-full gap-2">' +
-            '<span class="text-rose-500 font-semibold">문장 분석 중 오류가 발생했어요: ' + escapeHtml(err.message || '다시 전송해 주세요.') + '</span>' +
+            '<span class="text-rose-500 font-semibold text-xs sm:text-sm">문장 분석 중 오류가 발생했어요: ' + escapeHtml(err.message || '다시 전송해 주세요.') + '</span>' +
             '<button type="button" onclick="this.closest(\'div.bg-white\').remove()" class="px-2.5 py-1 rounded-lg border border-slate-200 text-slate-500 text-xs font-semibold shrink-0">닫기</button>' +
           '</div>';
       }
       feed.scrollTop = feed.scrollHeight;
     }
 
-    // 시안 이미지와 동일한 모던 플랫 문장 카드 (상단 굵은 띠 제거 · 중첩 회색박스 제거 · 무채색 라인 버튼 · 깔끔한 불릿 어휘 리스트)
+    // 모던 플랫 문장 카드
     function renderReadingCoachCard(originalInput, info, skipAutoSpeak, metaBadgeText, logId, savedQnaList) {
       const feed = document.getElementById('readingFeed');
       const targetSentence = info.correctedSentence || originalInput;
@@ -3212,7 +3383,6 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
           '</div>';
       }
 
-      // 시안 하단과 동일한 깔끔한 불릿 리스트형 어휘·구문 박스
       let vocabListHtml = '';
       if (vList.length > 0) {
         vocabListHtml = '<ul class="space-y-2">' +
@@ -3233,17 +3403,14 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
       }
 
       card.innerHTML =
-        '<!-- 상단 미니멀 메타 정보 & 삭제 버튼 -->' +
         '<div class="flex items-center justify-between gap-2">' +
           '<span class="text-[11px] font-medium text-slate-400">' + escapeHtml(badgeLabel) + '</span>' +
           '<button type="button" class="btn-del-card w-6 h-6 rounded-lg hover:bg-slate-100 text-slate-300 hover:text-rose-500 text-xs flex items-center justify-center transition-colors" title="이 문장 삭제">✕</button>' +
         '</div>' +
         pronBannerHtml +
-        '<!-- 주인공 영역: 중첩 박스 없이 흰 여백 위에 바로 놓이는 소프트 민트 뭉터기 -->' +
         '<div class="en-reading-font text-lg sm:text-[22px] font-bold text-slate-900 leading-relaxed flex flex-wrap items-center py-0.5">' +
           chunkGroupsHtml +
         '</div>' +
-        '<!-- 시안 스타일의 깔끔한 화이트 실선 컨트롤 버튼 바 -->' +
         '<div class="flex flex-wrap items-center justify-between gap-2 pt-1">' +
           '<div class="flex flex-wrap items-center gap-1.5">' +
             '<button type="button" class="btn-listen px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors flex items-center gap-1">🔊 <span>전체 듣기</span></button>' +
@@ -3257,7 +3424,6 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
             '<button type="button" class="btn-card-ask px-2.5 py-1.5 rounded-lg hover:bg-emerald-50 text-emerald-600 hover:text-emerald-700 text-xs font-semibold transition-colors">+ 질문</button>' +
           '</div>' +
         '</div>' +
-        '<!-- 시안 하단과 동일한 라운드 그레이 실선 단어·구문 팁 박스 -->' +
         '<div class="tips-box hidden bg-slate-50/70 border border-slate-200/80 rounded-xl p-4 space-y-3 animate-slide-down">' +
           vocabListHtml +
           (info.grammarPoint ? '<div class="text-xs text-slate-600 ' + (vList.length ? 'pt-2.5 border-t border-slate-200/70' : '') + ' leading-relaxed"><strong class="font-bold text-slate-800">구문 포인트 ·</strong> ' + escapeHtml(info.grammarPoint) + '</div>' : '') +
@@ -3637,7 +3803,6 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
         : (st.currentStreak > 0 ? '오늘 1문장만 읽어도 연속 독서 기록이 이어집니다.' : '오늘 첫 문장을 소리 내어 읽어보세요.');
 
       container.innerHTML =
-        '<!-- 상단 미니멀 화이트 요약 헤더 카드 (그라데이션 제거) -->' +
         '<div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 flex flex-wrap items-center justify-between gap-4">' +
           '<div>' +
             '<div class="text-xs font-bold text-emerald-600 mb-1">' + escapeHtml(STUDENT_NAME || '학생') + ' 님의 영어 낭독 리포트</div>' +
@@ -3653,7 +3818,6 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
           '</button>' +
         '</div>' +
 
-        '<!-- 4대 핵심 KPI 카드 (토스/노션 스타일 플랫 화이트 보더 카드) -->' +
         '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">' +
           '<div class="bg-white rounded-2xl p-5 border border-slate-200">' +
             '<div class="text-xs font-semibold text-slate-400 mb-2">연속 독서일</div>' +
@@ -3680,7 +3844,6 @@ Rules: Output ONLY the tags below in Korean (except English fields). No greeting
           '</div>' +
         '</div>' +
 
-        '<!-- 하단 2단: [최근 7일 그래프] + [책별 학습량 리포트] -->' +
         '<div class="grid grid-cols-1 lg:grid-cols-12 gap-4">' +
           '<div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 flex flex-col justify-between">' +
             '<div class="flex items-center justify-between gap-2 mb-5">' +
