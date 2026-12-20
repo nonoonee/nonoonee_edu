@@ -245,7 +245,7 @@
     <div class="p-5 flex-1 overflow-y-auto custom-scroll space-y-6">
       <div class="border-b border-slate-100 pb-5">
         <div class="text-[11px] font-semibold text-slate-400 mb-2">내 프로필 이름</div>
-        <input type="text" id="menuProfileName" placeholder="영어 이름 입력" onblur="saveProfileName()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-amber-400 bg-slate-50/50 focus:bg-white text-sm font-bold text-slate-900 outline-none transition-colors">
+        <input type="text" id="menuProfileName" placeholder="영어 이름 입력 (예: Stella)" onblur="saveProfileName()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-amber-400 bg-slate-50/50 focus:bg-white text-sm font-bold text-slate-900 outline-none transition-colors">
       </div>
 
       <div class="border-b border-slate-100 pb-5">
@@ -307,7 +307,7 @@
     </div>
 
     <div class="px-5 py-3 border-t border-slate-100 text-center text-[11px] text-slate-400">
-      <span class="app-version-label">v9.3.0</span> · Nonene BlahBlah Talk
+      <span class="app-version-label">v9.3.1</span> · Nonene BlahBlah Talk
     </div>
   </aside>
 
@@ -339,7 +339,7 @@
         <div class="space-y-4">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1.5">학생 영어 이름</label>
-            <input type="text" id="studentNameInput" placeholder="예: Alex 또는 Jimin" class="w-full px-3.5 py-3 rounded-xl border border-slate-200 focus:border-amber-400 bg-white text-sm font-semibold text-slate-900 outline-none transition-colors">
+            <input type="text" id="studentNameInput" placeholder="예: Stella" class="w-full px-3.5 py-3 rounded-xl border border-slate-200 focus:border-amber-400 bg-white text-sm font-semibold text-slate-900 outline-none transition-colors">
           </div>
 
           <div>
@@ -377,7 +377,7 @@
       </div>
 
       <footer class="pt-4 text-center text-[11px] text-slate-400 shrink-0">
-        <span class="app-version-label">v9.3.0</span> · 노느니 블라블라 토크
+        <span class="app-version-label">v9.3.1</span> · 노느니 블라블라 토크
       </footer>
     </section>
 
@@ -529,7 +529,7 @@
           </div>
 
           <div class="px-5 py-2.5 border-t border-slate-100 text-center text-[11px] text-slate-400 bg-slate-50/40 shrink-0">
-            <span class="app-version-label">v9.3.0</span> · 블라블라 토크
+            <span class="app-version-label">v9.3.1</span> · 블라블라 토크
           </div>
         </aside>
 
@@ -723,7 +723,7 @@
 
   <!-- 메인 스크립트 -->
   <script>
-    const APP_VERSION = 'v9.3.0';
+    const APP_VERSION = 'v9.3.1';
 
     // 기존 블라블라 토크 로컬스토리지 키 100% 유지
     const KEY_GEMINI = 'gemini_tutor_api_key';
@@ -786,6 +786,21 @@
         .replace(/'/g, '&#39;');
     }
 
+    // 학생 이름 첫 글자 이니셜 추출 (예: "Stella" -> "S", "스텔라" -> "스", 없으면 "나")
+    function getStudentAvatarInitial() {
+      const trimmed = String(STUDENT_NAME || '').trim();
+      if (!trimmed) return '나';
+      const firstChar = Array.from(trimmed)[0];
+      return /[a-zA-Z]/.test(firstChar) ? firstChar.toUpperCase() : firstChar;
+    }
+
+    function refreshAllStudentAvatars() {
+      const initial = getStudentAvatarInitial();
+      document.querySelectorAll('.student-avatar-initial').forEach(function (el) {
+        el.innerText = initial;
+      });
+    }
+
     function extractGeminiText(data) {
       const parts = data?.candidates?.[0]?.content?.parts || [];
       const valid = parts.filter(function (p) { return !p.thought && typeof p.text === 'string'; });
@@ -831,7 +846,6 @@
     function setFlipCardState(flipSceneEl, toBack) {
       if (!flipSceneEl) return;
 
-      // 다른 말풍선이 이미 뒤집혀 있다면 먼저 원상태로 복귀
       if (toBack && activeFlippedScene && activeFlippedScene !== flipSceneEl) {
         setFlipCardState(activeFlippedScene, false);
       }
@@ -869,7 +883,6 @@
 
     function attachAutoUnflipOnBlur(flipSceneEl) {
       flipSceneEl.setAttribute('tabindex', '-1');
-      // 키보드 탭이나 입력창 클릭 등으로 포커스가 카드 밖으로 이동하면 즉시 원상태로 뒤집기
       flipSceneEl.addEventListener('focusout', function (e) {
         setTimeout(function () {
           if (!flipSceneEl.classList.contains('is-flipped')) return;
@@ -1077,7 +1090,7 @@
       const micBtn = document.getElementById('micBtn');
       micBtn.addEventListener('click', toggleRecording);
 
-      // [포커스 아웃 전역 감지] 뒤집힌 말풍선 바깥의 어떤 영역이라도 터치/클릭하면 즉시 원상태로 복귀
+      // 뒤집힌 말풍선 바깥의 어떤 영역이라도 터치/클릭하면 즉시 원상태로 복귀
       document.addEventListener('pointerdown', function (e) {
         if (activeFlippedScene && !activeFlippedScene.contains(e.target)) {
           setFlipCardState(activeFlippedScene, false);
@@ -1092,7 +1105,6 @@
           e.stopPropagation();
           const enSentence = speakBtn.getAttribute('data-en');
           if (enSentence) replayText(enSentence, 0.9);
-          // 발음 듣기를 눌렀을 때는 카드 포커스를 유지해 닫히지 않게 처리
           if (activeFlippedScene && activeFlippedScene.contains(speakBtn)) {
             activeFlippedScene.focus({ preventScroll: true });
           }
@@ -1298,6 +1310,7 @@
         STUDENT_NAME = newName;
         localStorage.setItem(KEY_NAME, STUDENT_NAME);
         updateHeaderStudentBadge();
+        refreshAllStudentAvatars();
       }
     }
 
@@ -1441,6 +1454,7 @@
       localStorage.setItem(KEY_STT_MODE, currentSttMode);
 
       updateHeaderStudentBadge();
+      refreshAllStudentAvatars();
       updateSttModeUI();
       checkAndResetHearts();
       showTopView('workspaceSection');
@@ -1559,12 +1573,21 @@
     }
 
     // ============================================================
-    // 실시간 AI 튜터 회화 로직 (카톡/메신저형 좌우 말풍선 + 자동 복귀 플립)
+    // 실시간 AI 튜터 회화 로직 (좌측 AI 원형 프로필 vs 우측 S 원형 프로필)
     // ============================================================
     function createTutorAvatarHtml() {
       return (
-        '<div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-900 text-amber-300 border border-slate-800 flex items-center justify-center shrink-0 mt-0.5 select-none shadow-2xs" title="AI 영어 튜터">' +
-          '<span class="text-[11px] font-black tracking-tighter">AI</span>' +
+        '<div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-900 text-amber-300 border border-slate-800 flex items-center justify-center shrink-0 select-none shadow-2xs" title="AI 튜터">' +
+          '<span class="en-dialogue-font text-[11px] sm:text-xs font-black tracking-tighter">AI</span>' +
+        '</div>'
+      );
+    }
+
+    function createStudentAvatarHtml() {
+      const initial = escapeHtml(getStudentAvatarInitial());
+      return (
+        '<div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-amber-400 text-slate-950 border border-amber-500/40 flex items-center justify-center shrink-0 select-none shadow-2xs" title="' + escapeHtml(STUDENT_NAME || '나') + '">' +
+          '<span class="student-avatar-initial en-dialogue-font text-xs sm:text-sm font-black tracking-tight">' + initial + '</span>' +
         '</div>'
       );
     }
@@ -1633,11 +1656,10 @@
       }
     }
 
-    // 왼쪽 정렬: 동그란 AI 튜터 프로필 + 화이트 말풍선 (`rounded-tl-sm`)
+    // 왼쪽 정렬: [동그란 AI 프로필] + ['AI 튜터' 텍스트 없이 바로 붙는 화이트 말풍선]
     function addTeacherMessage(text) {
       const chatBox = document.getElementById('chatBox');
 
-      // 카톡형 좌측 행 래퍼 (원형 아바타 + 말풍선 컬럼)
       const rowWrap = document.createElement('div');
       rowWrap.className = 'flex items-start gap-2.5 sm:gap-3 animate-slide-down';
 
@@ -1645,13 +1667,7 @@
       avatarCol.innerHTML = createTutorAvatarHtml();
 
       const contentCol = document.createElement('div');
-      contentCol.className = 'flex flex-col items-start max-w-[85%] sm:max-w-[78%] min-w-[230px]';
-
-      const nameLabel = document.createElement('div');
-      nameLabel.className = 'flex items-center gap-2 mb-1 ml-1';
-      nameLabel.innerHTML =
-        '<span class="text-xs font-bold text-slate-600">AI 튜터</span>' +
-        '<span class="blur-guide-label text-[11px] text-slate-400">문장 터치 시 블러 해제</span>';
+      contentCol.className = 'flex flex-col items-start max-w-[82%] sm:max-w-[76%] min-w-[230px]';
 
       const flipScene = document.createElement('div');
       flipScene.className = 'flip-scene w-full';
@@ -1666,6 +1682,7 @@
 
       const frontBody = document.createElement('div');
       frontBody.className = 'en-dialogue-font text-base sm:text-[19px] font-bold text-slate-900 leading-relaxed blurred-text word-keep';
+      frontBody.title = '터치하면 문장이 보입니다';
       frontBody.innerText = text;
 
       const frontTools = document.createElement('div');
@@ -1695,16 +1712,13 @@
 
       let isBlurred = true;
       const toggleBlur = function () {
-        const guideLbl = nameLabel.querySelector('.blur-guide-label');
         if (isBlurred) {
           frontBody.classList.remove('blurred-text');
           showBtn.innerHTML = '🙈 <span>숨기기</span>';
-          if (guideLbl) guideLbl.innerText = '';
           isBlurred = false;
         } else {
           frontBody.classList.add('blurred-text');
           showBtn.innerHTML = '👁️ <span>보기</span>';
-          if (guideLbl) guideLbl.innerText = '문장 터치 시 블러 해제';
           isBlurred = true;
         }
       };
@@ -1720,7 +1734,7 @@
       frontTools.append(leftTools, flipToHintBtn);
       frontFace.append(frontBody, frontTools);
 
-      // ---------------- [뒷면: 복귀 버튼 없이 깔끔한 해석 & 추천 답변 말풍선] ----------------
+      // ---------------- [뒷면: 해석 & 추천 답변 말풍선] ----------------
       const backFace = document.createElement('div');
       backFace.className = 'flip-face flip-face-back face-collapsed bg-white rounded-2xl rounded-tl-sm px-4 py-3.5 sm:px-5 sm:py-4 border border-amber-300 shadow-xs flex flex-col justify-between space-y-2.5';
 
@@ -1769,7 +1783,6 @@ Output ONLY the 5 tags below for a Korean beginner (no extra greeting, no quotes
         replayText(text, 0.9);
       };
 
-      // 뒷면 빈 곳을 가볍게 클릭해도 바로 앞면으로 복귀 (단, 텍스트 드래그나 발음 버튼 클릭은 제외)
       backFace.onclick = function (e) {
         if (e.target.closest('button')) return;
         if (window.getSelection && String(window.getSelection()).length > 0) return;
@@ -1778,21 +1791,24 @@ Output ONLY the 5 tags below for a Korean beginner (no extra greeting, no quotes
 
       flipInner.append(frontFace, backFace);
       flipScene.appendChild(flipInner);
-      contentCol.append(nameLabel, flipScene);
+      contentCol.appendChild(flipScene);
       rowWrap.append(avatarCol.firstElementChild, contentCol);
       chatBox.appendChild(rowWrap);
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
-    // 오른쪽 정렬: 카톡형 노란색 내 대답 말풍선 (`rounded-tr-sm`)
+    // 오른쪽 정렬: [노란색 내 대답 말풍선] + [동그란 이니셜(S) 프로필]
     function addStudentMessage(text) {
       const chatBox = document.getElementById('chatBox');
 
       const rowWrap = document.createElement('div');
-      rowWrap.className = 'flex justify-end animate-slide-down';
+      rowWrap.className = 'flex items-start justify-end gap-2.5 sm:gap-3 animate-slide-down';
 
       const contentCol = document.createElement('div');
-      contentCol.className = 'flex flex-col items-end max-w-[85%] sm:max-w-[76%] min-w-[210px]';
+      contentCol.className = 'flex flex-col items-end max-w-[82%] sm:max-w-[74%] min-w-[210px]';
+
+      const avatarCol = document.createElement('div');
+      avatarCol.innerHTML = createStudentAvatarHtml();
 
       const flipScene = document.createElement('div');
       flipScene.className = 'flip-scene w-full';
@@ -1826,7 +1842,7 @@ Output ONLY the 5 tags below for a Korean beginner (no extra greeting, no quotes
       frontTools.append(myTtsBtn, tipBtn);
       frontFace.append(frontBody, frontTools);
 
-      // ---------------- [뒷면: 복귀 버튼 없이 깔끔한 AI 표현 교정 말풍선] ----------------
+      // ---------------- [뒷면: AI 표현 교정 말풍선] ----------------
       const backFace = document.createElement('div');
       backFace.className = 'flip-face flip-face-back face-collapsed bg-white rounded-2xl rounded-tr-sm px-4 py-3.5 sm:px-5 sm:py-4 border border-amber-300 shadow-xs flex flex-col justify-between space-y-2.5';
 
@@ -1861,7 +1877,7 @@ Output ONLY the 5 tags below for a Korean beginner (no extra greeting, no quotes
       flipInner.append(frontFace, backFace);
       flipScene.appendChild(flipInner);
       contentCol.appendChild(flipScene);
-      rowWrap.appendChild(contentCol);
+      rowWrap.append(contentCol, avatarCol.firstElementChild);
       chatBox.appendChild(rowWrap);
       chatBox.scrollTop = chatBox.scrollHeight;
       return { tipBox: tipBox, tipBtn: tipBtn };
@@ -1915,7 +1931,6 @@ Output ONLY the 5 tags below for a Korean beginner (no extra greeting, no quotes
         chatHistory = basePrompts.concat(recentChats);
       }
 
-      // 카톡 스타일 좌측 튜터 입력 중(...) 말풍선
       const chatBox = document.getElementById('chatBox');
       const typingIndicator = document.createElement('div');
       typingIndicator.id = 'typingIndicator';
