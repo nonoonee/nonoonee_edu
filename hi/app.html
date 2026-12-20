@@ -49,6 +49,64 @@
       cursor: pointer;
     }
 
+    /* ============================================================ */
+    /* 3D 카드 뒤집기 (Flip Card) 전용 스타일 — 높이 자동 적응형     */
+    /* ============================================================ */
+    .flip-scene {
+      perspective: 1400px;
+      -webkit-perspective: 1400px;
+    }
+    .flip-card-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+    .flip-scene.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+    .flip-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform-style: preserve-3d;
+    }
+    .flip-face-front {
+      transform: rotateY(0deg);
+      -webkit-transform: rotateY(0deg);
+      z-index: 2;
+    }
+    .flip-face-back {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+      pointer-events: none;
+    }
+    /* 뒤집혔을 때 앞/뒤 터치 간섭 완벽 차단 및 비활성 면 높이 축소 방지 */
+    .flip-scene:not(.is-flipped) .flip-face-back.face-collapsed {
+      height: 0;
+      overflow: hidden;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      border-width: 0 !important;
+    }
+    .flip-scene.is-flipped .flip-face-front {
+      pointer-events: none;
+    }
+    .flip-scene.is-flipped .flip-face-front.face-collapsed {
+      height: 0;
+      overflow: hidden;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      border-width: 0 !important;
+    }
+    .flip-scene.is-flipped .flip-face-back {
+      pointer-events: auto;
+      z-index: 3;
+    }
+
     /* 마이크 녹음 파동 애니메이션 */
     @keyframes pulse-ring {
       0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.45); transform: scale(0.97); }
@@ -61,7 +119,7 @@
       animation: pulse-ring 1.25s infinite;
     }
 
-    /* 단색 모던 마이크 버튼 (일반=웜옐로우, 고급=다크슬레이트) */
+    /* 단색 모던 마이크 버튼 */
     .mic-basic-idle {
       background-color: #fbbf24;
       color: #0f172a;
@@ -133,7 +191,7 @@
       background: #cbd5e1;
     }
 
-    /* 로딩 스피너 (웜 앰버 포인트) */
+    /* 로딩 스피너 */
     .spinner {
       border: 2.5px solid #e2e8f0;
       border-top-color: #f59e0b;
@@ -167,7 +225,7 @@
 <body class="antialiased selection:bg-amber-300 selection:text-slate-900">
 
   <!-- ============================================================ -->
-  <!-- 환경 설정 슬라이드 드로어 (모던 화이트 플랫 스타일)          -->
+  <!-- 환경 설정 슬라이드 드로어                                     -->
   <!-- ============================================================ -->
   <div id="drawerOverlay" onclick="closeMenu()" class="fixed inset-0 bg-slate-900/25 backdrop-blur-[1px] z-50 hidden transition-opacity"></div>
   <aside id="drawerMenu" class="fixed top-0 left-0 -translate-x-full w-80 max-w-[85vw] h-full bg-white z-50 border-r border-slate-200 transition-transform duration-300 flex flex-col">
@@ -247,7 +305,7 @@
     </div>
 
     <div class="px-5 py-3 border-t border-slate-100 text-center text-[11px] text-slate-400">
-      <span class="app-version-label">v9.1.1</span> · Nonene BlahBlah Talk
+      <span class="app-version-label">v9.2.0</span> · Nonene BlahBlah Talk
     </div>
   </aside>
 
@@ -255,7 +313,7 @@
   <div class="h-[100dvh] w-full flex flex-col box-border">
 
     <!-- ========================================================== -->
-    <!-- STEP 0: 초기 API & 프로필 설정 (모던 플랫 화이트 카드)     -->
+    <!-- STEP 0: 초기 API & 프로필 설정                              -->
     <!-- ========================================================== -->
     <section id="step0" class="flex-1 overflow-y-auto custom-scroll py-6 px-4 flex flex-col items-center justify-between">
       <div class="w-full max-w-md bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 my-auto">
@@ -317,7 +375,7 @@
       </div>
 
       <footer class="pt-4 text-center text-[11px] text-slate-400 shrink-0">
-        <span class="app-version-label">v9.1.1</span> · 노느니 블라블라 토크
+        <span class="app-version-label">v9.2.0</span> · 노느니 블라블라 토크
       </footer>
     </section>
 
@@ -469,7 +527,7 @@
           </div>
 
           <div class="px-5 py-2.5 border-t border-slate-100 text-center text-[11px] text-slate-400 bg-slate-50/40 shrink-0">
-            <span class="app-version-label">v9.1.1</span> · 블라블라 토크
+            <span class="app-version-label">v9.2.0</span> · 블라블라 토크
           </div>
         </aside>
 
@@ -663,7 +721,7 @@
 
   <!-- 메인 스크립트 -->
   <script>
-    const APP_VERSION = 'v9.1.1';
+    const APP_VERSION = 'v9.2.0';
 
     // 기존 블라블라 토크 로컬스토리지 키 100% 유지
     const KEY_GEMINI = 'gemini_tutor_api_key';
@@ -763,7 +821,39 @@
     }
 
     // ============================================================
-    // [타이포그래피 포매터 1] 튜터의 [해석 · 답변 힌트]
+    // 3D 플립 상태 전환 헬퍼 (애니메이션 동안 양면 유지 후 비활성 면 정리)
+    // ============================================================
+    function setFlipCardState(flipSceneEl, toBack) {
+      if (!flipSceneEl) return;
+      const frontFace = flipSceneEl.querySelector('.flip-face-front');
+      const backFace = flipSceneEl.querySelector('.flip-face-back');
+
+      if (toBack) {
+        if (backFace) backFace.classList.remove('face-collapsed');
+        // 다음 프레임에서 회전 실행 (자연스러운 높이 전환)
+        requestAnimationFrame(function () {
+          flipSceneEl.classList.add('is-flipped');
+        });
+        setTimeout(function () {
+          if (flipSceneEl.classList.contains('is-flipped') && frontFace) {
+            frontFace.classList.add('face-collapsed');
+          }
+        }, 490);
+      } else {
+        if (frontFace) frontFace.classList.remove('face-collapsed');
+        requestAnimationFrame(function () {
+          flipSceneEl.classList.remove('is-flipped');
+        });
+        setTimeout(function () {
+          if (!flipSceneEl.classList.contains('is-flipped') && backFace) {
+            backFace.classList.add('face-collapsed');
+          }
+        }, 490);
+      }
+    }
+
+    // ============================================================
+    // [타이포그래피 포매터 1] 튜터 뒷면 [해석 · 답변 힌트]
     // ============================================================
     function buildFormattedHintHtml(rawText) {
       const cleaned = String(rawText || '').replace(/```\w*/g, '').replace(/```/g, '').replace(/\*\*/g, '').trim();
@@ -820,7 +910,7 @@
     }
 
     // ============================================================
-    // [타이포그래피 포매터 2] 내 대답의 [AI 표현 교정 팁] & [교정 노트] (담백한 피드백 버전)
+    // [타이포그래피 포매터 2] 내 대답 뒷면 [AI 표현 교정 팁] & [교정 노트]
     // ============================================================
     function formatLegacyEnglishHighlight(rawStr) {
       const safe = escapeHtml(String(rawStr || '').replace(/\*\*/g, '').trim());
@@ -846,7 +936,6 @@
         return m ? m[1].trim().replace(/^["'“”]+|["'“”]+$/g, '') : '';
       }
 
-      // 신규 [CHECK] 태그 우선, 이전 버전 노트([PRAISE])도 호환 지원
       const checkComment = pickTag('CHECK') || pickTag('PRAISE');
       const betterEn = pickTag('BETTER_EN');
       const betterKo = pickTag('BETTER_KO');
@@ -959,7 +1048,7 @@
       const micBtn = document.getElementById('micBtn');
       micBtn.addEventListener('click', toggleRecording);
 
-      // 힌트·교정 팁·교정 노트 내부의 모든 이탤릭 영어 추천 표현 클릭 시 원어민 발음 재생
+      // 카드 뒷면 및 교정 노트 내부의 모든 이탤릭 영어 추천 표현 클릭 시 원어민 발음 재생
       document.addEventListener('click', function (e) {
         const speakBtn = e.target.closest('.inline-speak-en');
         if (speakBtn) {
@@ -1043,7 +1132,7 @@
     }
 
     // ============================================================
-    // 마이크 음성인식 모드 (일반 무료 vs 고급 AI) 스위치 관리
+    // 마이크 음성인식 모드 스위치 관리
     // ============================================================
     function selectSttMode(mode) {
       if (isRecording) stopRecording();
@@ -1429,7 +1518,7 @@
     }
 
     // ============================================================
-    // 실시간 AI 튜터 회화 로직 (빈말 칭찬 제거 · 담백한 코칭 톤)
+    // 실시간 AI 튜터 회화 로직 (3D 카드 뒤집기 UI 적용)
     // ============================================================
     async function restartConversation(mode) {
       const targetMode = mode || currentChatMode;
@@ -1491,26 +1580,34 @@
       }
     }
 
-    // 모던 플랫 튜터 카드
+    // 3D 플립형 튜터 카드: 앞면(영어 대화) <-> 뒷면(우리말 해석 & 추천 답변 힌트)
     function addTeacherMessage(text) {
       const chatBox = document.getElementById('chatBox');
-      const card = document.createElement('div');
-      card.className = 'bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 space-y-3.5 animate-slide-down';
 
-      const header = document.createElement('div');
-      header.className = 'flex items-center justify-between text-xs';
-      header.innerHTML =
+      const flipScene = document.createElement('div');
+      flipScene.className = 'flip-scene animate-slide-down';
+
+      const flipInner = document.createElement('div');
+      flipInner.className = 'flip-card-inner';
+
+      // ---------------- [앞면: AI 튜터 영어 문장] ----------------
+      const frontFace = document.createElement('div');
+      frontFace.className = 'flip-face flip-face-front bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 flex flex-col justify-between space-y-3.5';
+
+      const frontHeader = document.createElement('div');
+      frontHeader.className = 'flex items-center justify-between text-xs';
+      frontHeader.innerHTML =
         '<div class="flex items-center gap-2">' +
           '<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold text-[11px]">AI 튜터</span>' +
           '<span class="blur-guide-label text-[11px] text-slate-400">귀로 먼저 들어보세요 (문장 클릭 시 표시)</span>' +
         '</div>';
 
-      const body = document.createElement('div');
-      body.className = 'en-dialogue-font text-lg sm:text-[21px] font-bold text-slate-900 leading-relaxed blurred-text py-0.5 word-keep';
-      body.innerText = text;
+      const frontBody = document.createElement('div');
+      frontBody.className = 'en-dialogue-font text-lg sm:text-[21px] font-bold text-slate-900 leading-relaxed blurred-text py-0.5 word-keep';
+      frontBody.innerText = text;
 
-      const tools = document.createElement('div');
-      tools.className = 'flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100';
+      const frontTools = document.createElement('div');
+      frontTools.className = 'flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100';
 
       const leftTools = document.createElement('div');
       leftTools.className = 'flex flex-wrap items-center gap-1.5';
@@ -1536,116 +1633,183 @@
 
       let isBlurred = true;
       const toggleBlur = function () {
-        const guideLbl = header.querySelector('.blur-guide-label');
+        const guideLbl = frontHeader.querySelector('.blur-guide-label');
         if (isBlurred) {
-          body.classList.remove('blurred-text');
+          frontBody.classList.remove('blurred-text');
           showBtn.innerHTML = '🙈 <span>숨기기</span>';
           if (guideLbl) guideLbl.innerText = '';
           isBlurred = false;
         } else {
-          body.classList.add('blurred-text');
+          frontBody.classList.add('blurred-text');
           showBtn.innerHTML = '👁️ <span>문장 보기</span>';
           if (guideLbl) guideLbl.innerText = '귀로 먼저 들어보세요 (문장 클릭 시 표시)';
           isBlurred = true;
         }
       };
       showBtn.onclick = toggleBlur;
-      body.onclick = toggleBlur;
+      frontBody.onclick = toggleBlur;
 
-      const hintBtn = document.createElement('button');
-      hintBtn.type = 'button';
-      hintBtn.className = 'px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100/80 border border-amber-200 text-amber-950 text-xs font-bold transition-colors flex items-center gap-1';
-      hintBtn.innerHTML = '💬 <span>해석 · 답변 힌트</span>';
+      const flipToHintBtn = document.createElement('button');
+      flipToHintBtn.type = 'button';
+      flipToHintBtn.className = 'px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100/80 border border-amber-200 text-amber-950 text-xs font-bold transition-colors flex items-center gap-1';
+      flipToHintBtn.innerHTML = '💬 <span>해석 · 답변 힌트</span> <span class="text-[11px] opacity-60">↻</span>';
 
-      const hintBox = document.createElement('div');
-      hintBox.className = 'hidden bg-slate-50/80 border border-slate-200/80 rounded-xl p-4 text-xs sm:text-[13px] text-slate-700 leading-relaxed animate-slide-down word-keep';
-      hintBox.innerHTML = '<div class="flex items-center gap-2 text-slate-500"><span class="spinner"></span><span>해석과 추천 답변을 만들고 있어요...</span></div>';
+      leftTools.append(replayBtn, turtleBtn, showBtn);
+      frontTools.append(leftTools, flipToHintBtn);
+      frontFace.append(frontHeader, frontBody, frontTools);
+
+      // ---------------- [뒷면: 우리말 해석 & 추천 답변 힌트] ----------------
+      const backFace = document.createElement('div');
+      backFace.className = 'flip-face flip-face-back face-collapsed bg-white rounded-2xl p-5 sm:p-6 border border-amber-300 flex flex-col justify-between space-y-3.5';
+
+      const backHeader = document.createElement('div');
+      backHeader.className = 'flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100';
+      backHeader.innerHTML =
+        '<div class="flex items-center gap-2 min-w-0">' +
+          '<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-950 font-bold text-[11px] shrink-0">해석 · 답변 힌트</span>' +
+          '<span class="en-dialogue-font text-xs text-slate-400 truncate">“' + escapeHtml(text) + '”</span>' +
+        '</div>' +
+        '<button type="button" class="btn-flip-back px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold shrink-0 transition-colors flex items-center gap-1">' +
+          '<span>↩</span><span>원문 보기</span>' +
+        '</button>';
+
+      const hintContentBody = document.createElement('div');
+      hintContentBody.className = 'text-xs sm:text-[13px] text-slate-700 leading-relaxed word-keep py-1';
+      hintContentBody.innerHTML = '<div class="flex items-center gap-2 text-slate-500 py-3"><span class="spinner"></span><span>해석과 추천 답변을 만들고 있어요...</span></div>';
+
+      const backFooter = document.createElement('div');
+      backFooter.className = 'flex items-center justify-between pt-2 border-t border-slate-100';
+      backFooter.innerHTML =
+        '<button type="button" class="btn-back-replay text-xs font-semibold text-slate-500 hover:text-amber-700 transition-colors">🔊 튜터 문장 다시 듣기</button>' +
+        '<button type="button" class="btn-flip-back-bottom text-xs font-bold text-amber-800 hover:text-amber-950 transition-colors">↩ 앞면으로 뒤집기</button>';
+
+      backFace.append(backHeader, hintContentBody, backFooter);
 
       let isHintLoaded = false;
-      hintBtn.onclick = async function () {
-        const isHidden = hintBox.classList.toggle('hidden');
-        hintBtn.className = isHidden
-          ? 'px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100/80 border border-amber-200 text-amber-950 text-xs font-bold transition-colors flex items-center gap-1'
-          : 'px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-900 text-white text-xs font-bold transition-colors flex items-center gap-1';
-
-        if (!isHidden) {
-          chatBox.scrollTop = chatBox.scrollHeight;
-          if (!isHintLoaded) {
-            isHintLoaded = true;
-            const hintPrompt = `Tutor said: "${text}"
+      flipToHintBtn.onclick = async function () {
+        setFlipCardState(flipScene, true);
+        if (!isHintLoaded) {
+          isHintLoaded = true;
+          const hintPrompt = `Tutor said: "${text}"
 Output ONLY the 5 tags below for a Korean beginner (no extra greeting, no quotes around sentences):
 [KO]: (natural Korean translation of what the tutor said)
 [R1_EN]: (short, easy English reply suggestion 1)
 [R1_KO]: (Korean meaning of reply 1)
 [R2_EN]: (short, easy English reply suggestion 2)
 [R2_KO]: (Korean meaning of reply 2)`;
-            try {
-              const response = await fetch(getModelUrl(), {
-                method: 'POST',
-                body: JSON.stringify({ contents: [{ parts: [{ text: hintPrompt }] }] })
-              });
-              const data = await response.json();
-              if (data.error) throw new Error(data.error.message);
-              hintBox.innerHTML = buildFormattedHintHtml(extractGeminiText(data));
-            } catch (error) {
-              hintBox.innerHTML = '<span class="text-rose-500 font-semibold">정보를 불러오지 못했습니다. 다시 눌러주세요.</span>';
-              isHintLoaded = false;
-            }
-            chatBox.scrollTop = chatBox.scrollHeight;
+          try {
+            const response = await fetch(getModelUrl(), {
+              method: 'POST',
+              body: JSON.stringify({ contents: [{ parts: [{ text: hintPrompt }] }] })
+            });
+            const data = await response.json();
+            if (data.error) throw new Error(data.error.message);
+            hintContentBody.innerHTML = buildFormattedHintHtml(extractGeminiText(data));
+          } catch (error) {
+            hintContentBody.innerHTML = '<span class="text-rose-500 font-semibold">정보를 불러오지 못했습니다. 카드를 닫았다가 다시 뒤집어 주세요.</span>';
+            isHintLoaded = false;
           }
         }
       };
 
-      leftTools.append(replayBtn, turtleBtn, showBtn);
-      tools.append(leftTools, hintBtn);
-      card.append(header, body, tools, hintBox);
-      chatBox.appendChild(card);
-      chatBox.scrollTop = chatBox.scrollHeight;
-    }
-
-    // 모던 플랫 내 대답 카드
-    function addStudentMessage(text) {
-      const chatBox = document.getElementById('chatBox');
-      const card = document.createElement('div');
-      card.className = 'bg-amber-50/55 rounded-2xl p-5 sm:p-6 border border-amber-200/90 space-y-3.5 animate-slide-down';
-
-      const header = document.createElement('div');
-      header.className = 'flex items-center justify-between text-xs';
-      header.innerHTML =
-        '<span class="px-2 py-0.5 rounded-md bg-amber-400/30 text-amber-950 font-bold text-[11px]">내 대답</span>' +
-        '<button type="button" class="my-tts-btn text-xs font-semibold text-amber-800 hover:text-amber-950">🔊 발음 들어보기</button>';
-
-      header.querySelector('.my-tts-btn').onclick = function () {
+      backHeader.querySelector('.btn-flip-back').onclick = function () {
+        setFlipCardState(flipScene, false);
+      };
+      backFooter.querySelector('.btn-flip-back-bottom').onclick = function () {
+        setFlipCardState(flipScene, false);
+      };
+      backFooter.querySelector('.btn-back-replay').onclick = function () {
         replayText(text, 0.9);
       };
 
-      const body = document.createElement('div');
-      body.className = 'en-dialogue-font text-lg sm:text-[21px] font-bold text-slate-900 leading-relaxed word-keep';
-      body.innerText = text;
+      flipInner.append(frontFace, backFace);
+      flipScene.appendChild(flipInner);
+      chatBox.appendChild(flipScene);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
 
-      const tools = document.createElement('div');
-      tools.className = 'pt-1';
+    // 3D 플립형 내 대답 카드: 앞면(내가 말한 영어) <-> 뒷면(담백한 문장 체크 & 추천 표현)
+    function addStudentMessage(text) {
+      const chatBox = document.getElementById('chatBox');
+
+      const flipScene = document.createElement('div');
+      flipScene.className = 'flip-scene animate-slide-down';
+
+      const flipInner = document.createElement('div');
+      flipInner.className = 'flip-card-inner';
+
+      // ---------------- [앞면: 내가 말한 영어 대답] ----------------
+      const frontFace = document.createElement('div');
+      frontFace.className = 'flip-face flip-face-front bg-amber-50/55 rounded-2xl p-5 sm:p-6 border border-amber-200/90 flex flex-col justify-between space-y-3.5';
+
+      const frontHeader = document.createElement('div');
+      frontHeader.className = 'flex items-center justify-between text-xs';
+      frontHeader.innerHTML =
+        '<span class="px-2 py-0.5 rounded-md bg-amber-400/30 text-amber-950 font-bold text-[11px]">내 대답</span>' +
+        '<button type="button" class="my-tts-btn text-xs font-semibold text-amber-800 hover:text-amber-950">🔊 발음 들어보기</button>';
+
+      frontHeader.querySelector('.my-tts-btn').onclick = function () {
+        replayText(text, 0.9);
+      };
+
+      const frontBody = document.createElement('div');
+      frontBody.className = 'en-dialogue-font text-lg sm:text-[21px] font-bold text-slate-900 leading-relaxed word-keep';
+      frontBody.innerText = text;
+
+      const frontTools = document.createElement('div');
+      frontTools.className = 'pt-2 border-t border-amber-200/50 flex items-center justify-end';
 
       const tipBtn = document.createElement('button');
       tipBtn.type = 'button';
       tipBtn.className = 'px-3 py-1.5 rounded-lg bg-white hover:bg-amber-100/60 border border-amber-300/80 text-amber-950 text-xs font-bold transition-colors inline-flex items-center gap-1.5';
       tipBtn.innerHTML = '💡 <span>AI 표현 교정 팁 확인 중...</span>';
 
+      frontTools.appendChild(tipBtn);
+      frontFace.append(frontHeader, frontBody, frontTools);
+
+      // ---------------- [뒷면: 담백한 AI 표현 교정 팁] ----------------
+      const backFace = document.createElement('div');
+      backFace.className = 'flip-face flip-face-back face-collapsed bg-white rounded-2xl p-5 sm:p-6 border border-amber-300 flex flex-col justify-between space-y-3.5';
+
+      const backHeader = document.createElement('div');
+      backHeader.className = 'flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100';
+      backHeader.innerHTML =
+        '<div class="flex items-center gap-2 min-w-0">' +
+          '<span class="px-2 py-0.5 rounded-md bg-amber-400/30 text-amber-950 font-bold text-[11px] shrink-0">AI 표현 교정 팁</span>' +
+          '<span class="en-dialogue-font text-xs text-slate-400 truncate">“' + escapeHtml(text) + '”</span>' +
+        '</div>' +
+        '<button type="button" class="btn-flip-back px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold shrink-0 transition-colors flex items-center gap-1">' +
+          '<span>↩</span><span>내 대답 보기</span>' +
+        '</button>';
+
       const tipBox = document.createElement('div');
-      tipBox.className = 'hidden bg-white border border-amber-200 rounded-xl p-4 text-xs sm:text-[13px] text-slate-700 leading-relaxed animate-slide-down word-keep';
-      tipBox.innerHTML = '<div class="flex items-center gap-2 text-slate-500"><span class="spinner"></span><span>문장을 점검하고 있어요...</span></div>';
+      tipBox.className = 'text-xs sm:text-[13px] text-slate-700 leading-relaxed word-keep py-1';
+      tipBox.innerHTML = '<div class="flex items-center gap-2 text-slate-500 py-3"><span class="spinner"></span><span>문장을 점검하고 있어요...</span></div>';
+
+      const backFooter = document.createElement('div');
+      backFooter.className = 'flex items-center justify-between pt-2 border-t border-slate-100';
+      backFooter.innerHTML =
+        '<button type="button" class="btn-back-my-tts text-xs font-semibold text-slate-500 hover:text-amber-700 transition-colors">🔊 내가 한 말 듣기</button>' +
+        '<button type="button" class="btn-flip-back-bottom text-xs font-bold text-amber-800 hover:text-amber-950 transition-colors">↩ 앞면으로 뒤집기</button>';
+
+      backFace.append(backHeader, tipBox, backFooter);
 
       tipBtn.onclick = function () {
-        const isHidden = tipBox.classList.toggle('hidden');
-        tipBtn.className = isHidden
-          ? 'px-3 py-1.5 rounded-lg bg-white hover:bg-amber-100/60 border border-amber-300/80 text-amber-950 text-xs font-bold transition-colors inline-flex items-center gap-1.5'
-          : 'px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-900 text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5';
-        chatBox.scrollTop = chatBox.scrollHeight;
+        setFlipCardState(flipScene, true);
+      };
+      backHeader.querySelector('.btn-flip-back').onclick = function () {
+        setFlipCardState(flipScene, false);
+      };
+      backFooter.querySelector('.btn-flip-back-bottom').onclick = function () {
+        setFlipCardState(flipScene, false);
+      };
+      backFooter.querySelector('.btn-back-my-tts').onclick = function () {
+        replayText(text, 0.9);
       };
 
-      tools.appendChild(tipBtn);
-      card.append(header, body, tools, tipBox);
-      chatBox.appendChild(card);
+      flipInner.append(frontFace, backFace);
+      flipScene.appendChild(flipInner);
+      chatBox.appendChild(flipScene);
       chatBox.scrollTop = chatBox.scrollHeight;
       return { tipBox: tipBox, tipBtn: tipBtn };
     }
@@ -1708,7 +1872,6 @@ Output ONLY the 5 tags below for a Korean beginner (no extra greeting, no quotes
       chatBox.appendChild(typingIndicator);
       chatBox.scrollTop = chatBox.scrollHeight;
 
-      // 빈말 칭찬 없이 객관적이고 담백하게 점검하는 피드백 프롬프트
       const checkPrompt = `Student's English reply in scenario (${currentUserInput}): "${userText}"
 Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated praise. Output ONLY the 4 tags below (no quotes around English):
 [CHECK]: (If there is any grammar, word choice, or nuance issue, objectively state what needs fixing in 1 short Korean sentence without praising. Only if the sentence is already accurate and natural, write 자연스럽고 정확한 표현입니다.)
@@ -1735,7 +1898,7 @@ Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated pra
         const feedbackRawText = extractGeminiText(grammarData).trim();
 
         msgRefs.tipBox.innerHTML = buildFormattedFeedbackHtml(feedbackRawText);
-        msgRefs.tipBtn.innerHTML = '💡 <span>AI 표현 교정 팁 보기</span>';
+        msgRefs.tipBtn.innerHTML = '💡 <span>AI 표현 교정 팁 보기</span> <span class="text-[11px] opacity-60">↻</span>';
 
         saveNoteToStorage(userText, feedbackRawText, currentUserInput);
 
