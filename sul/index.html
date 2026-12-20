@@ -18,7 +18,7 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 
   <style>
     html, body {
@@ -190,7 +190,7 @@
   </div>
 
   <!-- ============================================================ -->
-  <!-- 뭉터기 직독직해 & 전체해석 다크 말풍선 팝오버                 -->
+  <!-- 뭉터기 직독직해 & 전체 해석 다크 말풍선 팝오버                -->
   <!-- ============================================================ -->
   <div
     id="chunkBubblePopover"
@@ -221,7 +221,7 @@
           <span class="text-emerald-400 font-bold shrink-0">→</span>
           <div id="cbMeaningText" class="font-semibold text-slate-100 word-keep">뜻 불러오는 중...</div>
         </div>
-        <div id="cbFullNoteText" class="text-xs font-normal text-slate-400 mt-2 pt-2 border-t border-slate-800/90 hidden word-keep"></div>
+        <div id="cbFullNoteText" class="text-xs font-normal text-slate-400 mt-2 pt-2 border-t border-slate-800/90 hidden word-keep leading-relaxed"></div>
       </div>
 
       <div class="flex items-center gap-1.5 pt-0.5">
@@ -325,7 +325,7 @@
     </div>
 
     <div class="px-5 py-3 border-t border-slate-100 text-center text-[11px] text-slate-400">
-      <span class="app-version-label">v2.0.2</span> · Nonene Sulsulsul
+      <span class="app-version-label">v2.1.0</span> · Nonene Sulsulsul
     </div>
   </aside>
 
@@ -351,7 +351,7 @@
           <img src="/images/sulsulsul_icon.png" alt="술술술 리딩 아이콘" class="w-16 h-16 mx-auto app-icon border border-slate-200 mb-3.5 object-contain">
           <h1 class="text-2xl font-black text-slate-900 tracking-tight">노느니 술술술 리딩</h1>
           <p class="text-xs sm:text-sm font-normal text-slate-500 mt-1.5 word-keep leading-relaxed">
-            영어책을 소리 내어 읽으면 초고속 스트리밍으로 원어민 발음과 의미 뭉터기별 직독직해를 즉시 정리해 드립니다.
+            영어책을 소리 내어 읽으면 초고속 스트리밍으로 원어민 발음과 의미 뭉터기별 직독직해·종합 설명을 즉시 정리해 드립니다.
           </p>
         </div>
 
@@ -396,7 +396,7 @@
       </div>
 
       <footer class="pt-4 text-center text-[11px] text-slate-400 shrink-0">
-        <span class="app-version-label">v2.0.2</span> · 노느니 술술술 리딩
+        <span class="app-version-label">v2.1.0</span> · 노느니 술술술 리딩
       </footer>
     </section>
 
@@ -475,7 +475,7 @@
           <div id="studiedBooksList" class="flex-1 overflow-y-auto custom-scroll divide-y divide-slate-100"></div>
 
           <div class="px-4 py-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 bg-slate-50/40">
-            <span><span class="app-version-label">v2.0.2</span> · ⚡ 초고속</span>
+            <span><span class="app-version-label">v2.1.0</span> · ⚡ 초고속</span>
             <span id="mobileHeartFallback" class="sm:hidden font-semibold text-slate-600"></span>
           </div>
         </aside>
@@ -580,11 +580,11 @@
                 <ol class="space-y-4 text-xs text-slate-600 leading-relaxed word-keep">
                   <li class="flex items-start gap-2.5">
                     <span class="w-5 h-5 rounded-md bg-emerald-50 text-emerald-700 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">1</span>
-                    <div><strong class="font-bold text-slate-900">스트리밍 즉시 발음 &amp; 뭉터기</strong><br>문장을 전송하자마자 원어민 음성과 영어 의미 뭉터기부터 즉시 열리고 우리말 직독직해가 채워집니다.</div>
+                    <div><strong class="font-bold text-slate-900">뭉터기 터치 → 직독직해 &amp; 전체 해석</strong><br>나뉜 영어 뭉터기를 누르면 말풍선에 해당 뭉터기 뜻과 전체 문장 해석이 함께 표시됩니다.</div>
                   </li>
                   <li class="flex items-start gap-2.5">
                     <span class="w-5 h-5 rounded-md bg-emerald-50 text-emerald-700 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">2</span>
-                    <div><strong class="font-bold text-slate-900">무료 0초 &amp; AI 듀얼 마이크</strong><br>입력창 위 스위치로 대기 시간 0초 무료 STT와 OpenAI 정밀 인식을 즉시 전환할 수 있습니다.</div>
+                    <div><strong class="font-bold text-slate-900">[💡 설명] 원터치 종합 해설</strong><br>단어·구문 팁, 주어·동사 구조, 쉬운 영어 표현까지 소제목별로 한 번에 깔끔하게 펼쳐집니다.</div>
                   </li>
                   <li class="flex items-start gap-2.5">
                     <span class="w-5 h-5 rounded-md bg-emerald-50 text-emerald-700 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">3</span>
@@ -638,7 +638,7 @@
             <!-- 하단 입력 영역 -->
             <div class="shrink-0 space-y-1.5 pt-0.5">
 
-              <!-- 현재 선택된 질문 대상 문장 바 -->
+              <!-- 현재 선택된 질문 대상 문장 바 (중복 보조 버튼 제거하여 깔끔하게 유지) -->
               <div
                 id="questionTargetBar"
                 class="hidden px-3.5 py-2 rounded-xl bg-white border border-emerald-200 flex items-center justify-between gap-2 animate-slide-down"
@@ -647,30 +647,14 @@
                   <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-bold text-[11px] shrink-0">질문 대상</span>
                   <span id="questionTargetText" class="en-reading-font font-semibold text-slate-700 truncate">"Select a sentence..."</span>
                 </div>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button
-                    type="button"
-                    onclick="triggerQuickActionOnActive('sv')"
-                    class="hidden sm:inline-flex px-2 py-1 rounded-md hover:bg-slate-100 text-slate-600 text-[11px] font-medium transition-colors"
-                  >
-                    주어·동사
-                  </button>
-                  <button
-                    type="button"
-                    onclick="triggerQuickActionOnActive('easy')"
-                    class="hidden sm:inline-flex px-2 py-1 rounded-md hover:bg-slate-100 text-slate-600 text-[11px] font-medium transition-colors"
-                  >
-                    쉬운 영어
-                  </button>
-                  <button
-                    type="button"
-                    onclick="clearActiveQuestionTarget()"
-                    class="px-2 py-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 text-[11px] font-semibold transition-colors"
-                    title="질문 대상 선택 해제"
-                  >
-                    해제 ✕
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onclick="clearActiveQuestionTarget()"
+                  class="px-2 py-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 text-[11px] font-semibold transition-colors shrink-0"
+                  title="질문 대상 선택 해제"
+                >
+                  해제 ✕
+                </button>
               </div>
 
               <!-- 미니멀 마이크 & 텍스트 입력 카드 -->
@@ -797,7 +781,7 @@
 
   <!-- 메인 스크립트 -->
   <script>
-    const APP_VERSION = 'v2.0.2';
+    const APP_VERSION = 'v2.1.0';
     const GEMINI_MODEL_NAME = 'gemini-3.8-flash';
 
     const KEY_GEMINI = 'nonene_sul_gemini_key';
@@ -855,7 +839,6 @@
     let activeAnchorEl = null;
     let toastTimer = null;
 
-    // 고속 엔진 thinkingConfig 지원 여부 자동 감지 플래그
     let thinkingZeroSupported = true;
 
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -1286,18 +1269,8 @@
       }
     }
 
-    function triggerQuickActionOnActive(actionType) {
-      if (!activeQuestionTarget) return;
-      runCardQuickQuestion(
-        activeQuestionTarget.logId,
-        activeQuestionTarget.sentence,
-        activeQuestionTarget.cardEl,
-        actionType
-      );
-    }
-
     // ============================================================
-    // 뭉터기(청크) 렌더링 & 말풍선 팝오버 (Thinking 0 고속 해석)
+    // 뭉터기(청크) 렌더링 & 말풍선 팝오버 (뭉터기 뜻 + 전체 해석 통합 표시)
     // ============================================================
     function buildChunkGroupsHtml(chunkedEnText, chunkedKoText, contextSentence, naturalKoText) {
       const rawEn = String(chunkedEnText || '');
@@ -1410,7 +1383,7 @@
       cbBadge.innerText = '🧩 뭉터기 직독직해' + (chunkStep ? ' · ' + chunkStep : '');
       cbChunkEn.innerText = chunkEn;
       cbFullNote.classList.add('hidden');
-      cbFullNote.innerText = '';
+      cbFullNote.innerHTML = '';
 
       btnNormal.innerHTML = '<span>🔊 이 뭉터기 듣기</span>';
       btnNormal.onclick = function (e) {
@@ -1427,7 +1400,7 @@
       if (chunkKo) {
         cbMeaning.innerText = chunkKo;
         if (naturalKo) {
-          cbFullNote.innerText = '전체 해석: ' + naturalKo;
+          cbFullNote.innerHTML = '<strong class="font-bold text-slate-300">전체 해석 ·</strong> ' + escapeHtml(naturalKo);
           cbFullNote.classList.remove('hidden');
         }
         positionChunkBubble(chunkEl);
@@ -1446,7 +1419,7 @@
         if (activeAnchorEl === chunkEl) {
           cbMeaning.innerText = koResult || naturalKo || '해석을 불러오지 못했어요.';
           if (naturalKo) {
-            cbFullNote.innerText = '전체 해석: ' + naturalKo;
+            cbFullNote.innerHTML = '<strong class="font-bold text-slate-300">전체 해석 ·</strong> ' + escapeHtml(naturalKo);
             cbFullNote.classList.remove('hidden');
           }
           positionChunkBubble(chunkEl);
@@ -1457,43 +1430,6 @@
           positionChunkBubble(chunkEl);
         }
       }
-    }
-
-    function openFullSentenceBubble(btnEl, fullSentenceEn, chunkedKo, naturalKo) {
-      const popover = document.getElementById('chunkBubblePopover');
-      if (activeAnchorEl === btnEl && !popover.classList.contains('hidden')) {
-        hideChunkBubble();
-        return;
-      }
-
-      if (activeAnchorEl) activeAnchorEl.classList.remove('chunk-active');
-      activeAnchorEl = btnEl;
-
-      const cbBadge = document.getElementById('cbTypeBadge');
-      const cbChunkEn = document.getElementById('cbChunkEnText');
-      const cbMeaning = document.getElementById('cbMeaningText');
-      const cbFullNote = document.getElementById('cbFullNoteText');
-      const btnNormal = document.getElementById('cbSpeakNormalBtn');
-      const btnSlow = document.getElementById('cbSpeakSlowBtn');
-
-      cbBadge.innerText = '전체 직독직해 & 우리말 뜻';
-      cbChunkEn.innerText = chunkedKo || fullSentenceEn;
-      cbMeaning.innerText = naturalKo || chunkedKo || '해석 정보가 없습니다.';
-      cbFullNote.classList.add('hidden');
-      cbFullNote.innerText = '';
-
-      btnNormal.innerHTML = '<span>🔊 전체 문장 듣기</span>';
-      btnNormal.onclick = function (e) {
-        e.stopPropagation();
-        replayText(fullSentenceEn, 0.92);
-      };
-      btnSlow.onclick = function (e) {
-        e.stopPropagation();
-        replayText(fullSentenceEn, 0.65);
-      };
-
-      popover.classList.remove('hidden');
-      positionChunkBubble(btnEl);
     }
 
     // ============================================================
@@ -1595,6 +1531,9 @@
                 chunkedKo: item.chunkedKo || '',
                 naturalKo: item.naturalKo || '',
                 grammarPoint: '',
+                svStructure: '',
+                easyEn: '',
+                easyNote: '',
                 vocabTips: []
               },
               qnaList: [],
@@ -1611,6 +1550,17 @@
       if (changed) {
         saveBookshelf(merged);
       }
+    }
+
+    function updateBookLogInfoFields(bookId, logId, patchFields) {
+      if (!bookId || !logId || !patchFields) return;
+      const shelf = loadBookshelf();
+      const book = shelf[bookId];
+      if (!book || !Array.isArray(book.logs)) return;
+      const targetLog = book.logs.find(function (lg) { return lg.logId === logId; });
+      if (!targetLog) return;
+      targetLog.info = Object.assign({}, targetLog.info || {}, patchFields);
+      saveBookshelf(shelf);
     }
 
     function appendQnaToBookLog(bookId, logId, qaId, qKey, questionLabel, answerText) {
@@ -1630,16 +1580,6 @@
         answer: answerText
       });
       saveBookshelf(shelf);
-    }
-
-    function findExistingQnaInBookLog(bookId, logId, qKey) {
-      if (!bookId || !logId || !qKey || qKey === 'custom') return null;
-      const shelf = loadBookshelf();
-      const book = shelf[bookId];
-      if (!book || !Array.isArray(book.logs)) return null;
-      const targetLog = book.logs.find(function (lg) { return lg.logId === logId; });
-      if (!targetLog || !Array.isArray(targetLog.qnaList)) return null;
-      return targetLog.qnaList.find(function (item) { return item.qKey === qKey; }) || null;
     }
 
     function deleteQnaItemFromLog(bookId, logId, qaId, domItemEl, threadBoxEl) {
@@ -2187,9 +2127,16 @@
           chunkedKo: '',
           naturalKo: '',
           grammarPoint: '',
+          svStructure: '',
+          easyEn: '',
+          easyNote: '',
           vocabTips: []
         };
-        lastRenderedCard = renderReadingCoachCard(lg.sentence, fallbackInfo, true, metaBadge, lg.logId, lg.qnaList || []);
+        // 이전 버전에서 quick_sv / quick_easy Q&A로 저장해 둔 기록이 있으면 별도 사용자 질문만 Q&A 스레드에 남김
+        const customOnlyQna = (lg.qnaList || []).filter(function (qa) {
+          return qa.qKey !== 'quick_sv' && qa.qKey !== 'quick_easy';
+        });
+        lastRenderedCard = renderReadingCoachCard(lg.sentence, fallbackInfo, true, metaBadge, lg.logId, customOnlyQna);
         lastRenderedLog = lg;
       });
 
@@ -2326,8 +2273,13 @@
           return;
         }
 
-        const fullBubbleBtn = e.target.closest('.btn-full-ko-bubble');
-        if (fullBubbleBtn) {
+        // 종합 설명 박스 내부의 단어·쉬운영어 발음 재생 버튼 이벤트 위임
+        const miniSpeak = e.target.closest('.inline-tts-btn');
+        if (miniSpeak) {
+          e.preventDefault();
+          e.stopPropagation();
+          const txt = miniSpeak.getAttribute('data-speak');
+          if (txt) replayText(txt, 0.9);
           return;
         }
 
@@ -2592,7 +2544,7 @@
       card.className = 'bg-white rounded-2xl p-8 border border-slate-200 text-center space-y-2 animate-slide-down';
       card.innerHTML =
         '<div class="text-sm font-bold text-slate-800">' + escapeHtml(formatBookMetaLine(currentBookMeta)) + '</div>' +
-        '<p class="text-xs text-slate-400 leading-relaxed word-keep">아래 마이크 버튼을 누르고 영어 문장을 소리 내어 읽으면<br>초고속 스트리밍으로 의미 뭉터기별 직독직해 카드가 즉시 생성됩니다.</p>';
+        '<p class="text-xs text-slate-400 leading-relaxed word-keep">아래 마이크 버튼을 누르고 영어 문장을 소리 내어 읽으면<br>초고속 스트리밍으로 의미 뭉터기별 직독직해와 종합 설명 카드가 즉시 생성됩니다.</p>';
       feed.appendChild(card);
     }
 
@@ -2942,13 +2894,16 @@
       return korMatches.length >= 2;
     }
 
+    // ============================================================
+    // 통합 분석 결과 파서 ([VOCAB], [GRAMMAR], [SV], [EASY_EN], [EASY_NOTE] 일괄 추출)
+    // ============================================================
     function parseReadingAnalysisText(rawText, fallbackSentence) {
       const cleaned = String(rawText || '').replace(/```\w*/g, '').replace(/```/g, '').trim();
 
       function pickTagLine(tagName) {
         const regex = new RegExp('\\*?\\*?\\[' + tagName + '\\]\\*?\\*?\\s*:?\\s*(.+)', 'i');
         const m = cleaned.match(regex);
-        return m ? m[1].trim() : '';
+        return m ? m[1].trim().replace(/^["'“”]+|["'“”]+$/g, '') : '';
       }
 
       const correctedSentence = pickTagLine('CORRECTED') || fallbackSentence;
@@ -2959,8 +2914,11 @@
 
       const chunkedEn = pickTagLine('CHUNK_EN') || correctedSentence;
       const chunkedKo = pickTagLine('CHUNK_KO') || '';
-      const naturalKo = pickTagLine('NATURAL_KO') || cleaned;
+      const naturalKo = pickTagLine('NATURAL_KO') || '';
       const grammarPoint = pickTagLine('GRAMMAR') || '';
+      const svStructure = pickTagLine('SV') || '';
+      const easyEn = pickTagLine('EASY_EN') || '';
+      const easyNote = pickTagLine('EASY_NOTE') || '';
 
       const vocabTips = [];
       const vocabSplit = cleaned.split(/\*?\*?\[VOCAB\]\*?\*?\s*:?/i);
@@ -2968,7 +2926,7 @@
         const lines = vocabSplit[1].split('\n');
         lines.forEach(function (line) {
           const trimmed = line.replace(/^[\s\-•*\d.)]+/, '').trim();
-          if (!trimmed || trimmed.indexOf('|') === -1) return;
+          if (!trimmed || trimmed.indexOf('|') === -1 || /^\[[A-Z_]+\]/i.test(trimmed)) return;
           const cols = trimmed.split('|').map(function (c) { return c.trim(); });
           if (cols[0] && cols[1]) {
             vocabTips.push({
@@ -2987,8 +2945,86 @@
         chunkedKo: chunkedKo,
         naturalKo: naturalKo,
         grammarPoint: grammarPoint,
+        svStructure: svStructure,
+        easyEn: easyEn,
+        easyNote: easyNote,
         vocabTips: vocabTips
       };
+    }
+
+    // [💡 설명] 통합 패널 HTML 빌더 — 각 항목을 소제목으로 깔끔하게 구분
+    function buildUnifiedExplanationHtml(info) {
+      const vList = Array.isArray(info.vocabTips) ? info.vocabTips : [];
+      const sections = [];
+
+      // 1. 핵심 단어 · 표현
+      if (vList.length > 0) {
+        const vocabItems = vList.map(function (v) {
+          return (
+            '<li class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs sm:text-[13px] leading-relaxed">' +
+              '<span class="text-slate-400 select-none">•</span>' +
+              '<button type="button" class="inline-tts-btn en-reading-font font-extrabold text-slate-900 hover:text-emerald-600 transition-colors" data-speak="' + escapeHtml(v.word) + '" title="클릭하여 발음 듣기">' +
+                escapeHtml(v.word) + ' <span class="text-[11px] font-normal opacity-70">🔊</span>' +
+              '</button>' +
+              '<span class="text-slate-300 select-none">|</span>' +
+              '<span class="font-medium text-slate-700">' + escapeHtml(v.meaning) + '</span>' +
+              (v.note ? '<span class="text-xs text-slate-400">(' + escapeHtml(v.note) + ')</span>' : '') +
+            '</li>'
+          );
+        }).join('');
+
+        sections.push(
+          '<div>' +
+            '<div class="text-[11px] font-extrabold text-slate-900 tracking-tight mb-1.5">핵심 단어 · 표현</div>' +
+            '<ul class="space-y-1.5">' + vocabItems + '</ul>' +
+          '</div>'
+        );
+      }
+
+      // 2. 구문 포인트
+      if (info.grammarPoint && info.grammarPoint.trim()) {
+        sections.push(
+          '<div>' +
+            '<div class="text-[11px] font-extrabold text-slate-900 tracking-tight mb-1">구문 포인트</div>' +
+            '<div class="text-xs sm:text-[13px] text-slate-700 leading-relaxed word-keep">' + escapeHtml(info.grammarPoint) + '</div>' +
+          '</div>'
+        );
+      }
+
+      // 3. 주어 · 동사 구조
+      if (info.svStructure && info.svStructure.trim()) {
+        sections.push(
+          '<div>' +
+            '<div class="text-[11px] font-extrabold text-slate-900 tracking-tight mb-1">주어 · 동사 구조</div>' +
+            '<div class="text-xs sm:text-[13px] text-slate-700 leading-relaxed word-keep">' + escapeHtml(info.svStructure) + '</div>' +
+          '</div>'
+        );
+      }
+
+      // 4. 쉬운 영어로 바꾸면
+      if (info.easyEn && info.easyEn.trim()) {
+        sections.push(
+          '<div>' +
+            '<div class="text-[11px] font-extrabold text-slate-900 tracking-tight mb-1">쉬운 영어로 바꾸면</div>' +
+            '<div class="space-y-1">' +
+              '<div>' +
+                '<button type="button" class="inline-tts-btn text-left en-reading-font italic font-bold text-sm sm:text-[15px] text-emerald-700 hover:text-emerald-800 transition-colors" data-speak="' + escapeHtml(info.easyEn) + '" title="클릭하여 쉬운 영어 문장 듣기">' +
+                  '“' + escapeHtml(info.easyEn) + '” <span class="not-italic text-xs opacity-75">🔊</span>' +
+                '</button>' +
+              '</div>' +
+              (info.easyNote ? '<div class="text-xs text-slate-500 leading-relaxed word-keep">' + escapeHtml(info.easyNote) + '</div>' : '') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      if (sections.length === 0) {
+        return '<div class="text-xs text-slate-400">표시할 상세 설명이 없습니다.</div>';
+      }
+
+      return sections.map(function (sec, idx) {
+        return idx === 0 ? sec : ('<div class="pt-3 border-t border-slate-200/75">' + sec + '</div>');
+      }).join('');
     }
 
     function renderQnaItemInsideThread(threadBox, questionLabel, answerHtmlOrText, isTrustedHtml, logId, qaId) {
@@ -3016,80 +3052,6 @@
 
       threadBox.appendChild(item);
       return { itemEl: item, qaId: itemQaId };
-    }
-
-    // ⚡ [담백한 실시간 스트리밍 Q&A] 학생 이름/인사말 없이 질문에 대한 핵심 설명만 바로 출력
-    async function runCardQuickQuestion(logId, targetSentence, cardEl, actionType) {
-      hideChunkBubble();
-      if (!cardEl) return;
-
-      setActiveQuestionTarget(logId, targetSentence, cardEl, false);
-      const threadBox = cardEl.querySelector('.card-qna-thread');
-      if (!threadBox) return;
-
-      const qKey = actionType === 'sv' ? 'quick_sv' : 'quick_easy';
-      const questionLabel = actionType === 'sv'
-        ? '이 문장의 주어와 동사는 무엇인가요?'
-        : '이 문장을 더 쉬운 영어로 바꾸면 어떻게 되나요?';
-
-      const existing = findExistingQnaInBookLog(currentBookMeta.bookId, logId, qKey);
-      if (existing) {
-        threadBox.classList.remove('hidden');
-        cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        return;
-      }
-
-      if (CURRENT_HEARTS <= 0) {
-        alert('오늘의 리딩 하트를 모두 사용했어요!');
-        return;
-      }
-
-      CURRENT_HEARTS--;
-      localStorage.setItem(KEY_HEARTS, String(CURRENT_HEARTS));
-      updateHeartUI();
-
-      const newQaId = generateQaId();
-      const rendered = renderQnaItemInsideThread(
-        threadBox,
-        questionLabel,
-        '<span class="inline-flex items-center gap-2 text-slate-400"><span class="spinner" style="width:13px;height:13px;border-width:2px;"></span><span>살펴보는 중...</span></span>',
-        true,
-        logId,
-        newQaId
-      );
-      cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-      const specificInstruction = actionType === 'sv'
-        ? '주절의 주어(S), 동사(V), 주요 수식어구를 2~3문장의 쉬운 한국어로 바로 설명하세요.'
-        : '더 쉬운 영어 문장 1~2개로 바꿔 적고, 원문과의 차이를 한국어 1문장으로 간결하게 덧붙이세요.';
-
-      const promptText = `출처: ${formatBookMetaLine(currentBookMeta)}
-대상 문장: "${targetSentence}"
-요청: ${specificInstruction}
-규칙: 인사말, 호칭(학생 이름 언급 등), 서론·칭찬 없이 본론만 담백하게 바로 작성하세요.`;
-
-      const ansBody = rendered.itemEl.querySelector('.qna-answer-body');
-
-      try {
-        const finalAnswer = await fastStreamText(
-          [{ parts: [{ text: promptText }] }],
-          280,
-          function (_, accumulated) {
-            if (rendered.itemEl.isConnected) {
-              ansBody.innerHTML = escapeHtml(accumulated).replace(/\n/g, '<br>');
-            }
-          }
-        );
-
-        if (rendered.itemEl.isConnected) {
-          ansBody.innerHTML = escapeHtml(finalAnswer).replace(/\n/g, '<br>');
-          appendQnaToBookLog(currentBookMeta.bookId, logId, newQaId, qKey, questionLabel, finalAnswer);
-        }
-      } catch (err) {
-        if (rendered.itemEl.isConnected) {
-          ansBody.innerHTML = '<span class="text-rose-500 font-semibold">답변을 불러오지 못했습니다. 우측 ✕로 닫고 다시 눌러주세요.</span>';
-        }
-      }
     }
 
     async function submitReadingText() {
@@ -3184,7 +3146,6 @@
       await handleEnglishReadingAnalysis(userText, loadingCard);
     }
 
-    // ⚡ [담백한 타겟 문장 질문] 호칭·인사말 완전 배제
     async function handleTargetedCardQuestion(questionText, targetObj) {
       const cardEl = targetObj.cardEl;
       const threadBox = cardEl.querySelector('.card-qna-thread');
@@ -3230,7 +3191,6 @@
       }
     }
 
-    // ⚡ [담백한 일반 질문] 호칭·인사말 완전 배제
     async function handleGeneralQuestionWithoutTarget(questionText, wrapperEl) {
       const feed = document.getElementById('readingFeed');
       const promptText = `출처: ${formatBookMetaLine(currentBookMeta)}
@@ -3262,7 +3222,7 @@
       feed.scrollTop = feed.scrollHeight;
     }
 
-    // ⚡ [핵심 고속 엔진] 문장 분석 프롬프트에서도 이름 변수를 빼서 군더더기 호칭 원천 차단
+    // ⚡ [핵심 고속 엔진] 1회 스트리밍으로 뭉터기 + 단어·구문 팁 + 주어·동사 구조 + 쉬운 영어까지 한 번에 분석!
     async function handleEnglishReadingAnalysis(sentence, loadingCard) {
       const feed = document.getElementById('readingFeed');
       const metaDesc = formatBookMetaLine(currentBookMeta);
@@ -3273,6 +3233,9 @@ Rules: Output ONLY the tags below in exact order. No greetings, no student names
 - Restore natural punctuation/capitalization in [CORRECTED]. If a spoken word was clearly misheard given the book context, fix the word in [CORRECTED] and state it objectively in 1 short Korean sentence in [PRON_TIP]; otherwise write 없음 in [PRON_TIP].
 - Split [CHUNK_EN] into reading chunks with " / ".
 - [CHUNK_KO] MUST have the exact same number of " / " chunks in 1:1 literal Korean order.
+- [SV]: Identify the main Subject(S), Verb(V), and key modifiers concisely in 1~2 Korean sentences.
+- [EASY_EN]: Rewrite the sentence into 1 simpler, easier English sentence (no quotes).
+- [EASY_NOTE]: 1 short Korean sentence comparing EASY_EN with the original sentence.
 - [VOCAB]: 2~3 key words/idioms as "- word | contextual Korean meaning | short Korean tip".
 
 [CORRECTED]:
@@ -3280,7 +3243,10 @@ Rules: Output ONLY the tags below in exact order. No greetings, no student names
 [CHUNK_EN]:
 [CHUNK_KO]:
 [NATURAL_KO]:
-[GRAMMAR]: (1 concise Korean sentence on key structure without addressing anyone)
+[GRAMMAR]: (1 concise Korean sentence on key grammar/structure)
+[SV]:
+[EASY_EN]:
+[EASY_NOTE]:
 [VOCAB]:`;
 
       const statusLbl = loadingCard.querySelector('.streaming-status-label');
@@ -3291,7 +3257,7 @@ Rules: Output ONLY the tags below in exact order. No greetings, no student names
       try {
         const rawText = await fastStreamText(
           [{ parts: [{ text: promptText }] }],
-          520,
+          680,
           function (_, accumulated) {
             if (!earlySpoken && /\[PRON_TIP\]/i.test(accumulated)) {
               const corrMatch = accumulated.match(/\*?\*?\[CORRECTED\]\*?\*?\s*:?\s*(.+)/i);
@@ -3311,7 +3277,7 @@ Rules: Output ONLY the tags below in exact order. No greetings, no student names
                 previewBox.className = 'streaming-chunks-preview en-reading-font text-lg sm:text-[22px] font-bold text-slate-900 leading-relaxed flex flex-wrap items-center';
                 previewBox.innerHTML = buildChunkGroupsHtml(chunkEnMatch[1].trim(), '', sentence, '');
                 if (statusLbl) {
-                  statusLbl.innerText = '⚡ 우리말 직독직해와 핵심 어휘를 마무리하고 있어요...';
+                  statusLbl.innerText = '⚡ 직독직해와 종합 설명을 정리하고 있어요...';
                 }
               }
             }
@@ -3355,14 +3321,48 @@ Rules: Output ONLY the tags below in exact order. No greetings, no student names
       feed.scrollTop = feed.scrollHeight;
     }
 
-    // 모던 플랫 문장 카드 (버튼 좌측 2종 / 우측 5종 분리 정렬)
+    // 구버전(v2.0 이하)에 저장된 카드에서 [💡 설명]을 열었을 때 주어·동사 / 쉬운 영어가 비어 있으면 자동 보충(하트 차감 없음)
+    async function backfillLegacyExplanationIfNeeded(cardLogId, targetSentence, infoObj, tipsBoxEl) {
+      if (infoObj.svStructure && infoObj.easyEn) return;
+      const loadingRow = document.createElement('div');
+      loadingRow.className = 'pt-3 border-t border-slate-200/75 flex items-center gap-2 text-xs text-slate-400';
+      loadingRow.innerHTML = '<span class="spinner" style="width:13px;height:13px;border-width:2px;"></span><span>주어·동사 구조와 쉬운 영어 표현을 보충하고 있어요...</span>';
+      tipsBoxEl.appendChild(loadingRow);
+
+      const prompt = `Sentence: "${targetSentence}"
+Output ONLY the tags below concisely without greetings or names:
+[GRAMMAR]: (1 concise Korean sentence on key grammar/structure)
+[SV]: (main Subject, Verb, and modifiers in 1~2 Korean sentences)
+[EASY_EN]: (1 simpler English sentence, no quotes)
+[EASY_NOTE]: (1 short Korean line comparing EASY_EN with original)
+[VOCAB]: (if none provided yet, 2 key words as "- word | Korean meaning | short tip")`;
+
+      try {
+        const raw = await fastGenerateText([{ parts: [{ text: prompt }] }], 340);
+        const extra = parseReadingAnalysisText(raw, targetSentence);
+        if (!infoObj.grammarPoint && extra.grammarPoint) infoObj.grammarPoint = extra.grammarPoint;
+        if (!infoObj.svStructure && extra.svStructure) infoObj.svStructure = extra.svStructure;
+        if (!infoObj.easyEn && extra.easyEn) infoObj.easyEn = extra.easyEn;
+        if (!infoObj.easyNote && extra.easyNote) infoObj.easyNote = extra.easyNote;
+        if ((!infoObj.vocabTips || infoObj.vocabTips.length === 0) && extra.vocabTips.length > 0) {
+          infoObj.vocabTips = extra.vocabTips;
+        }
+        updateBookLogInfoFields(currentBookMeta.bookId, cardLogId, infoObj);
+        tipsBoxEl.innerHTML = buildUnifiedExplanationHtml(infoObj);
+      } catch (_) {
+        if (loadingRow.isConnected) loadingRow.remove();
+      }
+    }
+
+    // ============================================================
+    // 모던 플랫 문장 카드 — 좌측 [전체 듣기, 느리게] / 우측 [설명, + 질문] 딱 4개 버튼 구성!
+    // ============================================================
     function renderReadingCoachCard(originalInput, info, skipAutoSpeak, metaBadgeText, logId, savedQnaList) {
       const feed = document.getElementById('readingFeed');
       const targetSentence = info.correctedSentence || originalInput;
       const chunkedEn = info.chunkedEn || targetSentence;
       const chunkedKo = info.chunkedKo || '';
       const naturalKo = info.naturalKo || '';
-      const vList = Array.isArray(info.vocabTips) ? info.vocabTips : [];
       const cardLogId = logId || generateLogId();
 
       const chunkGroupsHtml = buildChunkGroupsHtml(chunkedEn, chunkedKo, targetSentence, naturalKo);
@@ -3382,25 +3382,6 @@ Rules: Output ONLY the tags below in exact order. No greetings, no student names
           '</div>';
       }
 
-      let vocabListHtml = '';
-      if (vList.length > 0) {
-        vocabListHtml = '<ul class="space-y-2">' +
-          vList.map(function (v) {
-            return (
-              '<li class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs sm:text-[13px] leading-relaxed">' +
-                '<span class="text-slate-400 select-none">•</span>' +
-                '<button type="button" class="vocab-mini-tts en-reading-font font-extrabold text-slate-900 hover:text-emerald-600 transition-colors" data-vword="' + escapeHtml(v.word) + '" title="클릭하여 단어 발음 듣기">' +
-                  escapeHtml(v.word) +
-                '</button>' +
-                '<span class="text-slate-300 select-none">|</span>' +
-                '<span class="font-medium text-slate-700">' + escapeHtml(v.meaning) + '</span>' +
-                (v.note ? '<span class="text-xs text-slate-400">(' + escapeHtml(v.note) + ')</span>' : '') +
-              '</li>'
-            );
-          }).join('') +
-        '</ul>';
-      }
-
       card.innerHTML =
         '<div class="flex items-center justify-between gap-2">' +
           '<span class="text-[11px] font-medium text-slate-400">' + escapeHtml(badgeLabel) + '</span>' +
@@ -3410,22 +3391,20 @@ Rules: Output ONLY the tags below in exact order. No greetings, no student names
         '<div class="en-reading-font text-lg sm:text-[22px] font-bold text-slate-900 leading-relaxed flex flex-wrap items-center py-0.5">' +
           chunkGroupsHtml +
         '</div>' +
+        '<!-- 좌측 [전체 듣기, 느리게] / 우측 [설명, + 질문] 2그룹 양끝 정렬 -->' +
         '<div class="flex flex-wrap items-center justify-between gap-y-2 gap-x-4 pt-1">' +
           '<div class="flex items-center gap-1.5 shrink-0">' +
             '<button type="button" class="btn-listen px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors flex items-center gap-1">🔊 <span>전체 듣기</span></button>' +
             '<button type="button" class="btn-turtle px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 text-xs font-medium transition-colors flex items-center gap-1">🐢 <span>느리게</span></button>' +
           '</div>' +
-          '<div class="flex flex-wrap items-center justify-end gap-1.5 ml-auto">' +
-            '<button type="button" class="btn-full-ko-bubble px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors flex items-center gap-1">💬 <span>전체 해석</span></button>' +
-            '<button type="button" class="btn-toggle-tips px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors flex items-center gap-1">💡 <span>단어·구문 팁' + (vList.length ? ' (' + vList.length + ')' : '') + '</span></button>' +
-            '<button type="button" class="btn-card-sv px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/70 text-slate-600 hover:text-slate-900 text-xs font-medium transition-colors">주어·동사</button>' +
-            '<button type="button" class="btn-card-easy px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/70 text-slate-600 hover:text-slate-900 text-xs font-medium transition-colors">쉬운 영어</button>' +
-            '<button type="button" class="btn-card-ask px-2.5 py-1.5 rounded-lg bg-emerald-50/70 hover:bg-emerald-100/80 border border-emerald-200/80 text-emerald-700 text-xs font-semibold transition-colors">+ 질문</button>' +
+          '<div class="flex items-center justify-end gap-1.5 ml-auto">' +
+            '<button type="button" class="btn-toggle-explain px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors flex items-center gap-1">💡 <span>설명</span></button>' +
+            '<button type="button" class="btn-card-ask px-3 py-1.5 rounded-lg bg-emerald-50/70 hover:bg-emerald-100/80 border border-emerald-200/80 text-emerald-700 text-xs font-semibold transition-colors">+ 질문</button>' +
           '</div>' +
         '</div>' +
-        '<div class="tips-box hidden bg-slate-50/70 border border-slate-200/80 rounded-xl p-4 space-y-3 animate-slide-down">' +
-          vocabListHtml +
-          (info.grammarPoint ? '<div class="text-xs text-slate-600 ' + (vList.length ? 'pt-2.5 border-t border-slate-200/70' : '') + ' leading-relaxed"><strong class="font-bold text-slate-800">구문 포인트 ·</strong> ' + escapeHtml(info.grammarPoint) + '</div>' : '') +
+        '<!-- [💡 설명] 통합 해설 패널: 핵심 단어 · 구문 포인트 · 주어·동사 구조 · 쉬운 영어 소제목 구성 -->' +
+        '<div class="explain-box hidden bg-slate-50/75 border border-slate-200/85 rounded-xl p-4 sm:p-5 space-y-3.5 animate-slide-down">' +
+          buildUnifiedExplanationHtml(info) +
         '</div>' +
         '<div class="card-qna-thread hidden space-y-2 pt-1"></div>';
 
@@ -3441,37 +3420,25 @@ Rules: Output ONLY the tags below in exact order. No greetings, no student names
         replayText(targetSentence, 0.65);
       };
 
-      const fullBubbleBtn = card.querySelector('.btn-full-ko-bubble');
-      fullBubbleBtn.onclick = function (e) {
-        e.stopPropagation();
-        openFullSentenceBubble(fullBubbleBtn, targetSentence, chunkedKo, naturalKo);
-      };
-
-      card.querySelector('.btn-card-sv').onclick = function () {
-        runCardQuickQuestion(cardLogId, targetSentence, card, 'sv');
-      };
-      card.querySelector('.btn-card-easy').onclick = function () {
-        runCardQuickQuestion(cardLogId, targetSentence, card, 'easy');
-      };
       card.querySelector('.btn-card-ask').onclick = function () {
         setActiveQuestionTarget(cardLogId, targetSentence, card, true);
       };
 
-      card.querySelectorAll('.vocab-mini-tts').forEach(function (b) {
-        b.onclick = function (e) {
-          e.stopPropagation();
-          replayText(b.getAttribute('data-vword'), 0.9);
-        };
-      });
+      const explainBtn = card.querySelector('.btn-toggle-explain');
+      const explainBox = card.querySelector('.explain-box');
+      let legacyChecked = false;
 
-      const tipsBtn = card.querySelector('.btn-toggle-tips');
-      const tipsBox = card.querySelector('.tips-box');
-      tipsBtn.onclick = function () {
+      explainBtn.onclick = function () {
         hideChunkBubble();
-        const isHidden = tipsBox.classList.toggle('hidden');
-        tipsBtn.className = isHidden
-          ? 'btn-toggle-tips px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors flex items-center gap-1'
-          : 'btn-toggle-tips px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-900 text-white text-xs font-semibold transition-colors flex items-center gap-1';
+        const isHidden = explainBox.classList.toggle('hidden');
+        explainBtn.className = isHidden
+          ? 'btn-toggle-explain px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors flex items-center gap-1'
+          : 'btn-toggle-explain px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-900 text-white text-xs font-semibold transition-colors flex items-center gap-1';
+
+        if (!isHidden && !legacyChecked) {
+          legacyChecked = true;
+          backfillLegacyExplanationIfNeeded(cardLogId, targetSentence, info, explainBox);
+        }
       };
 
       const threadBox = card.querySelector('.card-qna-thread');
