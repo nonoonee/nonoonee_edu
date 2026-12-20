@@ -325,7 +325,7 @@
     </div>
 
     <div class="px-5 py-3 border-t border-slate-100 text-center text-[11px] text-slate-400">
-      <span class="app-version-label">v2.1.0</span> · Nonene Sulsulsul
+      <span class="app-version-label">v2.1.1</span> · Nonene Sulsulsul
     </div>
   </aside>
 
@@ -396,7 +396,7 @@
       </div>
 
       <footer class="pt-4 text-center text-[11px] text-slate-400 shrink-0">
-        <span class="app-version-label">v2.1.0</span> · 노느니 술술술 리딩
+        <span class="app-version-label">v2.1.1</span> · 노느니 술술술 리딩
       </footer>
     </section>
 
@@ -475,7 +475,7 @@
           <div id="studiedBooksList" class="flex-1 overflow-y-auto custom-scroll divide-y divide-slate-100"></div>
 
           <div class="px-4 py-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 bg-slate-50/40">
-            <span><span class="app-version-label">v2.1.0</span> · ⚡ 초고속</span>
+            <span><span class="app-version-label">v2.1.1</span> · ⚡ 초고속</span>
             <span id="mobileHeartFallback" class="sm:hidden font-semibold text-slate-600"></span>
           </div>
         </aside>
@@ -588,7 +588,7 @@
                   </li>
                   <li class="flex items-start gap-2.5">
                     <span class="w-5 h-5 rounded-md bg-emerald-50 text-emerald-700 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">3</span>
-                    <div><strong class="font-bold text-slate-900">반복 낭독 중복 차감 방지</strong><br>이미 공부한 문장을 다시 읽으면 하트 차감 없이 기존 카드로 바로 이동합니다.</div>
+                    <div><strong class="font-bold text-slate-900">↑ 전송 버튼 전용 안전 등록</strong><br>실수 방지를 위해 문장 입력 후 우측 <strong>↑</strong> 버튼을 눌렀을 때만 등록되며, 반복 낭독은 하트가 차감되지 않습니다.</div>
                   </li>
                 </ol>
               </div>
@@ -638,7 +638,7 @@
             <!-- 하단 입력 영역 -->
             <div class="shrink-0 space-y-1.5 pt-0.5">
 
-              <!-- 현재 선택된 질문 대상 문장 바 (중복 보조 버튼 제거하여 깔끔하게 유지) -->
+              <!-- 현재 선택된 질문 대상 문장 바 -->
               <div
                 id="questionTargetBar"
                 class="hidden px-3.5 py-2 rounded-xl bg-white border border-emerald-200 flex items-center justify-between gap-2 animate-slide-down"
@@ -689,7 +689,7 @@
                       id="readingInput"
                       rows="1"
                       maxlength="500"
-                      placeholder="마이크를 누르거나 새 영어 문장을 소리 내어 읽어보세요..."
+                      placeholder="마이크로 읽거나 입력한 뒤 우측 ↑ 버튼을 눌러주세요..."
                       onkeydown="handleEnter(event)"
                       oninput="autoResize(this)"
                       class="w-full py-2.5 pl-3.5 pr-11 bg-transparent resize-none min-h-[44px] max-h-[120px] text-sm sm:text-[15px] font-medium text-slate-800 placeholder:text-xs sm:placeholder:text-sm placeholder:font-normal placeholder:text-slate-400 outline-none"
@@ -699,7 +699,7 @@
                       id="sendBtn"
                       onclick="submitReadingText()"
                       disabled
-                      title="전송"
+                      title="↑ 버튼을 눌러 등록"
                       class="absolute right-1.5 bottom-1.5 w-8 h-8 rounded-lg bg-slate-100 text-slate-400 text-sm font-bold flex items-center justify-center transition-colors cursor-not-allowed"
                     >
                       ↑
@@ -781,7 +781,7 @@
 
   <!-- 메인 스크립트 -->
   <script>
-    const APP_VERSION = 'v2.1.0';
+    const APP_VERSION = 'v2.1.1';
     const GEMINI_MODEL_NAME = 'gemini-3.8-flash';
 
     const KEY_GEMINI = 'nonene_sul_gemini_key';
@@ -828,6 +828,7 @@
 
     let mediaRecorder = null;
     let audioChunks = [];
+    let whisperAborted = false;
 
     const SpeechRecognitionClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
     let browserRecognizer = null;
@@ -1177,13 +1178,13 @@
       if (statusHint) {
         if (!isWhisper) {
           statusHint.innerText = SpeechRecognitionClass
-            ? '⚡ 브라우저 무료 0초 실시간 인식'
+            ? '⚡ 브라우저 무료 0초 실시간 인식 · ↑ 버튼으로 등록'
             : '현재 브라우저는 무료 STT 미지원 (크롬·사파리·엣지 권장)';
           statusHint.className = SpeechRecognitionClass
             ? 'text-[11px] font-medium text-slate-400 truncate'
             : 'text-[11px] font-medium text-rose-500 truncate';
         } else {
-          statusHint.innerText = 'OpenAI 정밀 인식 · 무음 자동 제거';
+          statusHint.innerText = 'OpenAI 정밀 인식 · ↑ 버튼으로 등록';
           statusHint.className = 'text-[11px] font-medium text-slate-500 truncate';
         }
       }
@@ -1248,7 +1249,7 @@
       }
 
       if (inputEl && CURRENT_HEARTS > 0 && !isRecording) {
-        inputEl.placeholder = '선택된 문장에 대해 궁금한 점을 물어보세요 (새 영어 문장을 읽어도 자동 인식됩니다)...';
+        inputEl.placeholder = '질문을 적고 우측 ↑ 버튼을 눌러주세요 (새 영어 문장을 읽어도 자동 인식)...';
         if (focusInput) {
           inputEl.focus();
         }
@@ -1265,7 +1266,7 @@
 
       const inputEl = document.getElementById('readingInput');
       if (inputEl && CURRENT_HEARTS > 0 && !isRecording) {
-        inputEl.placeholder = '마이크를 누르거나 새 영어 문장을 소리 내어 읽어보세요...';
+        inputEl.placeholder = '마이크로 읽거나 입력한 뒤 우측 ↑ 버튼을 눌러주세요...';
       }
     }
 
@@ -2132,7 +2133,6 @@
           easyNote: '',
           vocabTips: []
         };
-        // 이전 버전에서 quick_sv / quick_easy Q&A로 저장해 둔 기록이 있으면 별도 사용자 질문만 Q&A 스레드에 남김
         const customOnlyQna = (lg.qnaList || []).filter(function (qa) {
           return qa.qKey !== 'quick_sv' && qa.qKey !== 'quick_easy';
         });
@@ -2262,7 +2262,28 @@
       }
 
       const micBtn = document.getElementById('micBtn');
+      const readingInputEl = document.getElementById('readingInput');
+
       micBtn.addEventListener('click', toggleRecording);
+      // 마이크 버튼에 포커스가 남은 상태로 Enter/Space를 칠 때 마이크가 오작동으로 켜지는 현상 원천 차단
+      micBtn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          micBtn.blur();
+        }
+      });
+
+      // 입력창을 직접 터치·클릭하거나 붙여넣기 할 때 켜져 있던 마이크를 먼저 즉시 종료
+      readingInputEl.addEventListener('pointerdown', function () {
+        if (isRecording) {
+          stopRecording();
+        }
+      });
+      readingInputEl.addEventListener('paste', function () {
+        if (isRecording) {
+          stopRecording();
+        }
+      });
 
       document.addEventListener('click', function (e) {
         const chunkSpan = e.target.closest('.chunk-group');
@@ -2273,7 +2294,6 @@
           return;
         }
 
-        // 종합 설명 박스 내부의 단어·쉬운영어 발음 재생 버튼 이벤트 위임
         const miniSpeak = e.target.closest('.inline-tts-btn');
         if (miniSpeak) {
           e.preventDefault();
@@ -2517,10 +2537,12 @@
         micBtn.classList.add('opacity-40', 'cursor-not-allowed');
       } else {
         inputEl.disabled = false;
-        if (activeQuestionTarget) {
-          inputEl.placeholder = '선택된 문장에 대해 궁금한 점을 물어보세요 (새 영어 문장을 읽어도 자동 인식됩니다)...';
-        } else {
-          inputEl.placeholder = '마이크를 누르거나 새 영어 문장을 소리 내어 읽어보세요...';
+        if (!isRecording) {
+          if (activeQuestionTarget) {
+            inputEl.placeholder = '질문을 적고 우측 ↑ 버튼을 눌러주세요 (새 영어 문장을 읽어도 자동 인식)...';
+          } else {
+            inputEl.placeholder = '마이크로 읽거나 입력한 뒤 우측 ↑ 버튼을 눌러주세요...';
+          }
         }
         micBtn.disabled = false;
         micBtn.classList.remove('opacity-40', 'cursor-not-allowed');
@@ -2544,15 +2566,18 @@
       card.className = 'bg-white rounded-2xl p-8 border border-slate-200 text-center space-y-2 animate-slide-down';
       card.innerHTML =
         '<div class="text-sm font-bold text-slate-800">' + escapeHtml(formatBookMetaLine(currentBookMeta)) + '</div>' +
-        '<p class="text-xs text-slate-400 leading-relaxed word-keep">아래 마이크 버튼을 누르고 영어 문장을 소리 내어 읽으면<br>초고속 스트리밍으로 의미 뭉터기별 직독직해와 종합 설명 카드가 즉시 생성됩니다.</p>';
+        '<p class="text-xs text-slate-400 leading-relaxed word-keep">아래 마이크 버튼을 누르고 영어 문장을 읽은 뒤 우측 <strong>↑</strong> 버튼을 누르면<br>초고속 스트리밍으로 의미 뭉터기별 직독직해와 종합 설명 카드가 즉시 생성됩니다.</p>';
       feed.appendChild(card);
     }
 
     // ============================================================
-    // 듀얼 음성 인식 컨트롤러: [일반 무료 0초 STT] vs [고급 OpenAI 고속 STT]
+    // 듀얼 음성 인식 컨트롤러 (녹음 종료 즉시 주변 소리 유입 완벽 차단)
     // ============================================================
     async function toggleRecording(e) {
       if (e) e.preventDefault();
+      const micBtn = document.getElementById('micBtn');
+      if (micBtn) micBtn.blur();
+
       if (CURRENT_HEARTS <= 0) return;
 
       if (isRecording) {
@@ -2596,31 +2621,49 @@
       const inputEl = document.getElementById('readingInput');
       const statusHint = document.getElementById('sttModeStatusHint');
 
+      micBtn.blur();
+
+      // 이전 세션 잔여 인스턴스가 있다면 완전히 폐기
+      if (browserRecognizer) {
+        try {
+          browserRecognizer.onresult = null;
+          browserRecognizer.onend = null;
+          browserRecognizer.onerror = null;
+          browserRecognizer.abort();
+        } catch (_) {}
+        browserRecognizer = null;
+      }
+
       inputEl.value = '';
       autoResize(inputEl);
       browserFinalTranscript = '';
       userStoppedBrowserStt = false;
 
       try {
-        browserRecognizer = new SpeechRecognitionClass();
-        browserRecognizer.lang = 'en-US';
-        browserRecognizer.continuous = true;
-        browserRecognizer.interimResults = true;
+        const recognizer = new SpeechRecognitionClass();
+        browserRecognizer = recognizer;
+        recognizer.lang = 'en-US';
+        recognizer.continuous = true;
+        recognizer.interimResults = true;
 
-        browserRecognizer.onstart = function () {
+        recognizer.onstart = function () {
+          if (userStoppedBrowserStt || browserRecognizer !== recognizer) return;
           isRecording = true;
           activeRecordingEngine = 'browser';
           micBtn.classList.add('mic-recording');
           playBeep('start');
           if (navigator.vibrate) navigator.vibrate(50);
-          inputEl.placeholder = '듣고 있어요... 다 읽으면 마이크를 한 번 더 눌러주세요.';
+          inputEl.placeholder = '듣고 있어요... 다 읽으면 마이크를 한 번 더 눌러 종료하세요.';
           if (statusHint) {
             statusHint.innerText = '● 실시간 음성 받아쓰는 중...';
             statusHint.className = 'text-[11px] font-bold text-rose-500 truncate';
           }
         };
 
-        browserRecognizer.onresult = function (event) {
+        recognizer.onresult = function (event) {
+          // 녹음 종료 플래그가 켜진 순간부터 뒤늦게 도착하는 주변 소음 패킷은 100% 폐기
+          if (!isRecording || userStoppedBrowserStt || browserRecognizer !== recognizer) return;
+
           let interimText = '';
           for (let i = event.resultIndex; i < event.results.length; i++) {
             const piece = event.results[i][0].transcript;
@@ -2635,24 +2678,25 @@
           autoResize(inputEl);
         };
 
-        browserRecognizer.onerror = function (event) {
+        recognizer.onerror = function (event) {
+          if (event.error === 'aborted') return;
           if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
             alert('브라우저 마이크 권한을 허용해 주세요.');
           }
           finishBrowserSttUI();
         };
 
-        browserRecognizer.onend = function () {
-          if (isRecording && activeRecordingEngine === 'browser' && !userStoppedBrowserStt) {
+        recognizer.onend = function () {
+          if (isRecording && activeRecordingEngine === 'browser' && !userStoppedBrowserStt && browserRecognizer === recognizer) {
             try {
-              browserRecognizer.start();
+              recognizer.start();
               return;
             } catch (_) {}
           }
           finishBrowserSttUI();
         };
 
-        browserRecognizer.start();
+        recognizer.start();
       } catch (err) {
         alert('무료 음성 인식을 시작하지 못했습니다. 브라우저 권한을 확인해 주세요.');
         finishBrowserSttUI();
@@ -2661,11 +2705,20 @@
 
     function stopBrowserSpeechRecognition() {
       userStoppedBrowserStt = true;
-      if (browserRecognizer) {
+      isRecording = false;
+      const rec = browserRecognizer;
+      browserRecognizer = null;
+
+      if (rec) {
         try {
-          browserRecognizer.stop();
+          // 핸들러를 먼저 끊고 abort()를 호출해 종료 직후 주변 소리 유입을 즉시 차단
+          rec.onresult = null;
+          rec.onend = null;
+          rec.onerror = null;
+          rec.abort();
         } catch (_) {}
       }
+
       playBeep('stop');
       if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
       finishBrowserSttUI();
@@ -2677,14 +2730,14 @@
       isRecording = false;
       activeRecordingEngine = null;
       micBtn.classList.remove('mic-recording');
+      micBtn.blur();
       updateSttModeUI();
 
       const val = inputEl.value.trim();
       if (val.length > 0) {
         inputEl.value = val.charAt(0).toUpperCase() + val.slice(1);
         autoResize(inputEl);
-        inputEl.placeholder = '인식된 문장을 확인하고 ↑ 전송 버튼을 누르세요.';
-        inputEl.focus();
+        inputEl.placeholder = '문장을 확인한 뒤 우측 ↑ 버튼을 눌러 등록하세요.';
       } else {
         updateHeartUI();
       }
@@ -2709,7 +2762,7 @@
 
         if (startIdx >= endIdx) return null;
 
-        const pad = Math.floor(sampleRate * 0.2);
+        const pad = Math.floor(sampleRate * 0.18);
         startIdx = Math.max(0, startIdx - pad);
         endIdx = Math.min(len - 1, endIdx + pad);
 
@@ -2757,6 +2810,9 @@
       const micBtn = document.getElementById('micBtn');
       const inputEl = document.getElementById('readingInput');
       const statusHint = document.getElementById('sttModeStatusHint');
+
+      micBtn.blur();
+      whisperAborted = false;
       inputEl.value = '';
       autoResize(inputEl);
 
@@ -2772,9 +2828,16 @@
         mediaRecorder = new MediaRecorder(stream, recOptions);
         audioChunks = [];
         mediaRecorder.ondataavailable = function (event) {
-          if (event.data && event.data.size > 0) audioChunks.push(event.data);
+          if (!whisperAborted && event.data && event.data.size > 0) {
+            audioChunks.push(event.data);
+          }
         };
         mediaRecorder.onstop = async function () {
+          if (whisperAborted) {
+            updateSttModeUI();
+            updateHeartUI();
+            return;
+          }
           const rawBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
           const trimmedBlob = await trimAudioSilence(rawBlob);
 
@@ -2793,7 +2856,7 @@
         micBtn.classList.add('mic-recording');
         playBeep('start');
         if (navigator.vibrate) navigator.vibrate(50);
-        inputEl.placeholder = '고급 AI 녹음 중... 다 읽었으면 마이크를 한 번 더 눌러주세요.';
+        inputEl.placeholder = '고급 AI 녹음 중... 다 읽었으면 마이크를 한 번 더 눌러 종료하세요.';
         if (statusHint) {
           statusHint.innerText = '● OpenAI 정밀 녹음 중...';
           statusHint.className = 'text-[11px] font-bold text-rose-500 truncate';
@@ -2812,12 +2875,14 @@
         const inputEl = document.getElementById('readingInput');
         const statusHint = document.getElementById('sttModeStatusHint');
 
-        mediaRecorder.stop();
+        // 오디오 트랙부터 즉시 정지하여 종료 이후 주변 소리 녹음 차단
         mediaRecorder.stream.getTracks().forEach(function (track) { track.stop(); });
+        mediaRecorder.stop();
 
         isRecording = false;
         activeRecordingEngine = null;
         micBtn.classList.remove('mic-recording');
+        micBtn.blur();
         playBeep('stop');
         if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
         inputEl.placeholder = '⚡ 고속 음성 변환 중...';
@@ -2852,10 +2917,12 @@
         }
         updateSttModeUI();
         if (data.text) {
-          inputEl.value = data.text.trim();
+          // 사용자가 이미 직접 다른 문장을 붙여넣거나 입력 중이면 덮어쓰지 않음
+          if (!inputEl.value.trim()) {
+            inputEl.value = data.text.trim();
+          }
           autoResize(inputEl);
-          inputEl.placeholder = '책의 문장과 맞는지 확인하고 ↑ 전송 버튼을 누르세요.';
-          inputEl.focus();
+          inputEl.placeholder = '책의 문장과 맞는지 확인하고 우측 ↑ 버튼을 눌러 등록하세요.';
         } else {
           throw new Error(data.error?.message || '음성 변환 실패');
         }
@@ -2880,11 +2947,14 @@
       }
     }
 
+    // ★ 엔터 키 자동 전송 완전 차단: 오직 우측 ↑ 전송 버튼을 클릭했을 때만 등록!
     function handleEnter(e) {
+      if (e.isComposing || e.keyCode === 229) return;
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
-        if (!document.getElementById('sendBtn').disabled) {
-          submitReadingText();
+        // 녹음 중 엔터를 쳤다면 전송하지 않고 마이크만 안전하게 종료
+        if (isRecording) {
+          stopRecording();
         }
       }
     }
@@ -2957,7 +3027,6 @@
       const vList = Array.isArray(info.vocabTips) ? info.vocabTips : [];
       const sections = [];
 
-      // 1. 핵심 단어 · 표현
       if (vList.length > 0) {
         const vocabItems = vList.map(function (v) {
           return (
@@ -2981,7 +3050,6 @@
         );
       }
 
-      // 2. 구문 포인트
       if (info.grammarPoint && info.grammarPoint.trim()) {
         sections.push(
           '<div>' +
@@ -2991,7 +3059,6 @@
         );
       }
 
-      // 3. 주어 · 동사 구조
       if (info.svStructure && info.svStructure.trim()) {
         sections.push(
           '<div>' +
@@ -3001,7 +3068,6 @@
         );
       }
 
-      // 4. 쉬운 영어로 바꾸면
       if (info.easyEn && info.easyEn.trim()) {
         sections.push(
           '<div>' +
@@ -3056,15 +3122,27 @@
 
     async function submitReadingText() {
       if (CURRENT_HEARTS <= 0) return;
-      if (isRecording) stopRecording();
+
+      const inputEl = document.getElementById('readingInput');
+      // 전송 버튼 클릭 시 먼저 텍스트를 확보하고 마이크가 켜져 있었다면 즉시 폐기 종료
+      const userText = inputEl.value.trim();
+      if (isRecording) {
+        whisperAborted = true;
+        stopRecording();
+      }
       hideChunkBubble();
+
+      if (!userText) return;
+
+      // 1글자짜리 무의미한 잡음 오인식("a", "." 등) 방지 가드
+      const alphaOrKor = userText.replace(/[^A-Za-z가-힣0-9]/g, '');
+      if (alphaOrKor.length < 2) {
+        showAppToast('문장이 너무 짧아요. 다시 읽거나 확인 후 ↑ 버튼을 눌러주세요.', '⚠️');
+        return;
+      }
 
       currentBookMeta.chapter = document.getElementById('inlineChapterInput').value.trim();
       currentBookMeta.page = document.getElementById('inlinePageInput').value.trim();
-
-      const inputEl = document.getElementById('readingInput');
-      const userText = inputEl.value.trim();
-      if (!userText) return;
 
       const isQuestion = isQuestionAboutTarget(userText);
 
@@ -3321,7 +3399,6 @@ Rules: Output ONLY the tags below in exact order. No greetings, no student names
       feed.scrollTop = feed.scrollHeight;
     }
 
-    // 구버전(v2.0 이하)에 저장된 카드에서 [💡 설명]을 열었을 때 주어·동사 / 쉬운 영어가 비어 있으면 자동 보충(하트 차감 없음)
     async function backfillLegacyExplanationIfNeeded(cardLogId, targetSentence, infoObj, tipsBoxEl) {
       if (infoObj.svStructure && infoObj.easyEn) return;
       const loadingRow = document.createElement('div');
@@ -3355,7 +3432,7 @@ Output ONLY the tags below concisely without greetings or names:
     }
 
     // ============================================================
-    // 모던 플랫 문장 카드 — 좌측 [전체 듣기, 느리게] / 우측 [설명, + 질문] 딱 4개 버튼 구성!
+    // 모던 플랫 문장 카드 — 좌측 [전체 듣기, 느리게] / 우측 [설명, + 질문] 딱 4개 버튼 구성
     // ============================================================
     function renderReadingCoachCard(originalInput, info, skipAutoSpeak, metaBadgeText, logId, savedQnaList) {
       const feed = document.getElementById('readingFeed');
@@ -3391,7 +3468,6 @@ Output ONLY the tags below concisely without greetings or names:
         '<div class="en-reading-font text-lg sm:text-[22px] font-bold text-slate-900 leading-relaxed flex flex-wrap items-center py-0.5">' +
           chunkGroupsHtml +
         '</div>' +
-        '<!-- 좌측 [전체 듣기, 느리게] / 우측 [설명, + 질문] 2그룹 양끝 정렬 -->' +
         '<div class="flex flex-wrap items-center justify-between gap-y-2 gap-x-4 pt-1">' +
           '<div class="flex items-center gap-1.5 shrink-0">' +
             '<button type="button" class="btn-listen px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors flex items-center gap-1">🔊 <span>전체 듣기</span></button>' +
@@ -3402,7 +3478,6 @@ Output ONLY the tags below concisely without greetings or names:
             '<button type="button" class="btn-card-ask px-3 py-1.5 rounded-lg bg-emerald-50/70 hover:bg-emerald-100/80 border border-emerald-200/80 text-emerald-700 text-xs font-semibold transition-colors">+ 질문</button>' +
           '</div>' +
         '</div>' +
-        '<!-- [💡 설명] 통합 해설 패널: 핵심 단어 · 구문 포인트 · 주어·동사 구조 · 쉬운 영어 소제목 구성 -->' +
         '<div class="explain-box hidden bg-slate-50/75 border border-slate-200/85 rounded-xl p-4 sm:p-5 space-y-3.5 animate-slide-down">' +
           buildUnifiedExplanationHtml(info) +
         '</div>' +
