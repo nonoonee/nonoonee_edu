@@ -43,13 +43,6 @@
       animation: pulse-ring 1.2s infinite;
     }
 
-    /* 숨김형 블러 효과 */
-    .blurred-text {
-      filter: blur(6px);
-      transition: filter 0.25s ease;
-      user-select: none;
-    }
-
     /* 슬라이드 애니메이션 */
     @keyframes slideDown {
       from { opacity: 0; transform: translateY(-6px); }
@@ -371,7 +364,7 @@
       <!-- 본문 반응형 영역: 데스크톱(lg)에서는 좌측에 빠른 도우미 사이드 패널 + 우측 넓은 리딩 스트림 -->
       <div class="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
 
-        <!-- 데스크톱 전용 좌측 미니 가이드 & 오늘 읽은 문장 카운터 (lg 이상에서만 표시) -->
+        <!-- 데스크톱 전용 좌측 미니 가이드 (lg 이상에서만 표시) -->
         <aside class="hidden lg:flex lg:col-span-4 xl:col-span-3 flex-col gap-3 overflow-y-auto custom-scroll pr-1">
           <div class="bg-white rounded-2xl p-5 border border-emerald-100 shadow-xs">
             <div class="flex items-center gap-2.5 mb-3">
@@ -401,7 +394,7 @@
           <!-- 리딩 카드들이 쌓이는 스크롤 박스 -->
           <div id="readingFeed" class="flex-1 overflow-y-auto custom-scroll bg-slate-200/55 rounded-3xl p-3.5 sm:p-6 space-y-4 shadow-inner"></div>
 
-          <!-- 하단 입력 패널 (블라블라 토크 스타일 마이크 + 텍스트 입력창) -->
+          <!-- 하단 입력 패널 -->
           <div id="readingInputPanel" class="mt-3 bg-white rounded-3xl p-2.5 sm:p-3.5 shadow-lg border border-emerald-100 flex items-end gap-2.5 shrink-0">
             <div class="flex-1 relative flex items-end bg-slate-50 border-2 border-slate-200 focus-within:border-emerald-400 focus-within:bg-white rounded-2xl transition-all">
               <textarea
@@ -459,9 +452,8 @@
 
   </div>
 
-  <!-- 메인 스크립트 (블라블라 토크 v8.2.0 엔진 기반) -->
+  <!-- 메인 스크립트 (따옴표·특수문자에 절대 깨지지 않는 태그 파서 적용) -->
   <script>
-    // 블라블라 토크와 API 키·이름은 자동 호환하되, 하트와 리딩 노트는 독립 키로 관리
     const KEY_GEMINI = 'nonene_sul_gemini_key';
     const KEY_OPENAI = 'nonene_sul_openai_key';
     const KEY_NAME = 'nonene_sul_student_name';
@@ -471,7 +463,7 @@
     const KEY_LAST_DATE = 'nonene_sul_last_date';
     const KEY_NOTES = 'nonene_sul_daily_notes';
 
-    // 블라블라 토크 기존 로컬스토리지 키 (자동 연동용)
+    // 블라블라 토크 기존 로컬스토리지 키 호환
     const BLAH_GEMINI = 'gemini_tutor_api_key';
     const BLAH_OPENAI = 'gemini_tutor_openai_key';
     const BLAH_NAME = 'gemini_tutor_student_name';
@@ -505,7 +497,6 @@
         .replace(/'/g, '&#39;');
     }
 
-    // 녹음 시작/종료 비프음
     function playBeep(type) {
       if (!audioCtx) return;
       if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -528,7 +519,6 @@
       }
     }
 
-    // 블라블라 토크와 동일한 작동 검증 모델 URL
     function getModelUrl() {
       return 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=' + USER_API_KEY;
     }
@@ -542,7 +532,6 @@
       selectHandMode(savedHand);
       updateVoiceButtonsUI();
 
-      // 입력칸에 기존 값 미리 채워두기
       document.getElementById('studentNameInput').value = savedName;
       document.getElementById('apiKeyInput').value = savedKey;
       document.getElementById('openAiKeyInput').value = savedOpenAi;
@@ -585,7 +574,6 @@
       });
     }
 
-    // API 키 및 초기 설정 저장
     function saveApiKey() {
       const inputName = document.getElementById('studentNameInput').value.trim();
       const inputKey = document.getElementById('apiKeyInput').value.trim();
@@ -628,7 +616,6 @@
       }
     }
 
-    // 드로어 메뉴 제어
     function openMenu() {
       document.getElementById('menuProfileName').value = STUDENT_NAME;
       document.getElementById('drawerHeartStatus').innerText = CURRENT_HEARTS + ' / ' + USER_PLAN;
@@ -655,7 +642,6 @@
       }
     }
 
-    // 왼손 / 오른손 마이크 위치 전환
     function selectHandMode(mode) {
       currentHandMode = mode === 'left' ? 'left' : 'right';
       const leftBtn = document.getElementById('btnHandLeft');
@@ -676,7 +662,6 @@
       localStorage.setItem(KEY_HAND, currentHandMode);
     }
 
-    // 원어민 발음 목소리 선택
     function updateVoiceButtonsUI() {
       document.querySelectorAll('.voice-btn').forEach(function (btn) {
         const isSel = btn.getAttribute('data-voice') === currentVoiceProfile;
@@ -739,7 +724,6 @@
       window.speechSynthesis.speak(utterance);
     }
 
-    // 하트(일일 한도) 관리
     function checkAndResetHearts() {
       const savedPlan = localStorage.getItem(KEY_PLAN);
       if (savedPlan) USER_PLAN = parseInt(savedPlan, 10) || 30;
@@ -781,7 +765,6 @@
       }
     }
 
-    // Step 1 -> 독서 세션 시작
     function pickBookPreset(presetText) {
       const input = document.getElementById('bookTitleInput');
       input.value = presetText;
@@ -833,7 +816,7 @@
       feed.appendChild(card);
     }
 
-    // Whisper 마이크 녹음 토글 (블라블라 토크 방식)
+    // Whisper 마이크 녹음 토글
     async function toggleRecording(e) {
       if (e) e.preventDefault();
       if (CURRENT_HEARTS <= 0) return;
@@ -923,7 +906,6 @@
       }
     }
 
-    // 입력창 자동 높이 조절
     function autoResize(textarea) {
       textarea.style.height = '48px';
       textarea.style.height = Math.min(textarea.scrollHeight, 130) + 'px';
@@ -954,31 +936,68 @@
       inputEl.focus();
     }
 
-    // 한글 질문인지 vs 영어 문장 낭독인지 판별
     function isKoreanQuestionInput(text) {
       const korMatches = text.match(/[가-힣]/g) || [];
       const engMatches = text.match(/[a-zA-Z]/g) || [];
       return korMatches.length > engMatches.length;
     }
 
-    // Gemini 응답 텍스트 안전 추출
     function extractGeminiText(data) {
       const parts = data?.candidates?.[0]?.content?.parts || [];
       const valid = parts.filter(function (p) { return !p.thought && typeof p.text === 'string'; });
       return valid.length > 0 ? valid[valid.length - 1].text : (parts[0]?.text || '');
     }
 
-    function extractGeminiJson(data) {
-      let raw = extractGeminiText(data).replace(/```json/gi, '').replace(/```/g, '').trim();
-      const first = raw.indexOf('{');
-      const last = raw.lastIndexOf('}');
-      if (first !== -1 && last !== -1 && last > first) {
-        raw = raw.slice(first, last + 1);
+    // [핵심 해결] JSON.parse 오류를 원천 차단하는 태그 기반 안전 파서
+    function parseReadingAnalysisText(rawText, fallbackSentence) {
+      const cleaned = String(rawText || '').replace(/```\w*/g, '').replace(/```/g, '').trim();
+
+      function pickTagLine(tagName) {
+        const regex = new RegExp('\\*?\\*?\\[' + tagName + '\\]\\*?\\*?\\s*:?\\s*(.+)', 'i');
+        const m = cleaned.match(regex);
+        return m ? m[1].trim() : '';
       }
-      return JSON.parse(raw);
+
+      const correctedSentence = pickTagLine('CORRECTED') || fallbackSentence;
+      let pronunciationTip = pickTagLine('PRON_TIP');
+      if (/^(없음|none|-|완벽|해당\s*없음)\.?$/i.test(pronunciationTip)) {
+        pronunciationTip = '';
+      }
+
+      const chunkedEn = pickTagLine('CHUNK_EN') || correctedSentence;
+      const chunkedKo = pickTagLine('CHUNK_KO') || '';
+      const naturalKo = pickTagLine('NATURAL_KO') || cleaned;
+      const grammarPoint = pickTagLine('GRAMMAR') || '';
+
+      const vocabTips = [];
+      const vocabSplit = cleaned.split(/\*?\*?\[VOCAB\]\*?\*?\s*:?/i);
+      if (vocabSplit.length > 1) {
+        const lines = vocabSplit[1].split('\n');
+        lines.forEach(function (line) {
+          const trimmed = line.replace(/^[\s\-•*\d.)]+/, '').trim();
+          if (!trimmed || trimmed.indexOf('|') === -1) return;
+          const cols = trimmed.split('|').map(function (c) { return c.trim(); });
+          if (cols[0] && cols[1]) {
+            vocabTips.push({
+              word: cols[0].replace(/\*\*/g, ''),
+              meaning: cols[1].replace(/\*\*/g, ''),
+              note: (cols[2] || '').replace(/\*\*/g, '')
+            });
+          }
+        });
+      }
+
+      return {
+        correctedSentence: correctedSentence,
+        pronunciationTip: pronunciationTip,
+        chunkedEn: chunkedEn,
+        chunkedKo: chunkedKo,
+        naturalKo: naturalKo,
+        grammarPoint: grammarPoint,
+        vocabTips: vocabTips
+      };
     }
 
-    // 메인 전송: 영어 문장이면 [끊어읽기·직독직해·문맥어휘 카드] 생성, 한글 질문이면 [꼬리질문 코칭 답변] 생성
     async function submitReadingText() {
       if (CURRENT_HEARTS <= 0) return;
       const inputEl = document.getElementById('readingInput');
@@ -994,7 +1013,6 @@
 
       const feed = document.getElementById('readingFeed');
 
-      // 1) 내가 읽은 문장 / 질문 버블 표시
       const myCard = document.createElement('div');
       const isQuestion = isKoreanQuestionInput(userText);
       myCard.className = 'bg-amber-50/90 border-t-4 border-amber-400 rounded-2xl p-4 sm:p-5 shadow-xs animate-slide-down';
@@ -1008,7 +1026,6 @@
         '</div>';
       feed.appendChild(myCard);
 
-      // 2) 로딩 카드 추가
       const loadingCard = document.createElement('div');
       loadingCard.className = 'bg-white rounded-2xl p-5 shadow-xs border-t-4 border-emerald-400 flex items-center gap-3 text-sm font-bold text-slate-600';
       loadingCard.innerHTML = '<span class="spinner"></span><span>AI 리딩 코치가 문장을 분석하고 있어요...</span>';
@@ -1023,33 +1040,27 @@
       }
     }
 
-    // 영어 문장 낭독 분석 (끊어읽기 + 숨김형 직독직해 + 문맥 단어/다의어 + 발음 오인식 보정)
+    // 영어 문장 낭독 분석 (블라블라 토크처럼 태그 형식으로 응답받아 100% 무오류 파싱)
     async function handleEnglishReadingAnalysis(sentence, loadingCard) {
       const feed = document.getElementById('readingFeed');
       const promptText = `너는 한국 초·중학생 '${STUDENT_NAME}'이 영어책(${currentBookTitle})을 읽을 때 옆에서 도와주는 다정한 AI 리딩 코치야.
-학생이 책을 소리 내어 읽고 음성인식(Whisper)으로 변환된 영어 문장은 다음과 같아:
-"${sentence}"
+학생이 책을 소리 내어 읽어서 입력된 영어 문장은 다음과 같아:
+${sentence}
 
-[분석 규칙]
-1. 만약 음성인식 과정에서 발음 때문에 문맥상 살짝 어색하게 적힌 단어가 있다면 "correctedSentence"에 원래 책에 적혔을 법한 자연스러운 문장으로 살짝 다듬어주고 "pronunciationTip"에 다정하게 알려줘. 완벽하면 "correctedSentence"는 원문 그대로 두고 "pronunciationTip"은 빈 문자열("")로 둬.
-2. "chunkedEn": 학생이 영어 어순 그대로 끊어 읽기 좋게 의미 단위마다 " / " 슬래시를 넣어줘.
-3. "chunkedKo": 위 "chunkedEn"의 슬래시(" / ") 순서에 1:1로 대응하는 한국어 직독직해(끊어 해석)를 적어줘.
-4. "naturalKo": 문장 전체의 자연스러운 한국어 뜻을 적어줘.
-5. "vocabTips": 이 문장에서 학생이 꼭 알아야 할 핵심 영단어, 숙어, 또는 다의어(문맥 속 뜻)를 1~4개 골라 배열로 만들어줘.
-6. "grammarPoint": 이 문장을 이해할 때 가장 도움이 되는 핵심 구문·어순 포인트를 한국어 1~2문장으로 쉽게 설명해줘.
-7. JSON 값 내부에는 큰따옴표(") 대신 작은따옴표(')만 사용하고, 인사말이나 코드블록 없이 순수 JSON만 출력해.
+아래 태그 양식을 정확히 지켜서 출력해 줘. (다른 인사말 없이 태그만 출력)
+- 만약 음성인식 발음 오차로 문맥상 어색한 단어가 적혔다면 [CORRECTED]에 원래 문장을 복원하고 [PRON_TIP]에 친절한 한국어 1문장으로 알려줘. 어색한 곳이 없으면 [CORRECTED]에 원문을 그대로 적고 [PRON_TIP]에는 없음 이라고만 적어줘.
+- [CHUNK_EN]에는 학생이 영어 어순 그대로 끊어 읽기 좋게 의미 덩어리마다 / 슬래시를 넣어줘.
+- [CHUNK_KO]에는 위 슬래시(/) 순서와 똑같이 1:1로 대응하는 한국어 직독직해를 적어줘.
+- [VOCAB] 아래에는 이 문장의 핵심 영단어·숙어·다의어를 1~4개 골라 '단어 | 문맥 속 뜻 | 쉬운 설명' 형식으로 한 줄에 하나씩 적어줘.
 
-{
-  "correctedSentence": "자연스러운 영어 문장",
-  "pronunciationTip": "음성인식/발음 팁이 있을 때만 한국어 1문장, 없으면 빈 문자열",
-  "chunkedEn": "Meaning chunk 1 / meaning chunk 2 / meaning chunk 3.",
-  "chunkedKo": "의미 덩어리 1 / 의미 덩어리 2 / 의미 덩어리 3",
-  "naturalKo": "자연스러운 전체 우리말 해석",
-  "vocabTips": [
-    { "word": "단어 또는 숙어", "meaning": "이 문맥에서의 뜻", "note": "다의어 반전이나 쉬운 기억 팁" }
-  ],
-  "grammarPoint": "직독직해 구문 팁 한 줄 설명"
-}`;
+[CORRECTED]: 자연스러운 영어 문장
+[PRON_TIP]: 없음
+[CHUNK_EN]: Meaning chunk 1 / meaning chunk 2 / meaning chunk 3.
+[CHUNK_KO]: 의미 덩어리 1 / 의미 덩어리 2 / 의미 덩어리 3
+[NATURAL_KO]: 문장 전체의 자연스러운 우리말 해석
+[GRAMMAR]: 이 문장을 이해할 때 가장 도움이 되는 구문·어순 팁 한국어 1~2문장
+[VOCAB]:
+- 단어 또는 숙어 | 이 문맥에서의 뜻 | 다의어 주의점이나 쉬운 기억 팁`;
 
       try {
         const response = await fetch(getModelUrl(), {
@@ -1059,14 +1070,15 @@
         const data = await response.json();
         if (data.error) throw new Error(data.error.message);
 
-        const parsed = extractGeminiJson(data);
+        const rawText = extractGeminiText(data);
+        if (!rawText) throw new Error('AI 응답이 비어 있습니다.');
+
+        const parsed = parseReadingAnalysisText(rawText, sentence);
         const cleanSentence = parsed.correctedSentence || sentence;
         lastReadSentence = cleanSentence;
 
         loadingCard.remove();
         renderReadingCoachCard(sentence, parsed);
-
-        // 일자별 리딩 노트에 자동 저장
         saveReadingNoteToStorage(cleanSentence, parsed);
       } catch (err) {
         console.error(err);
@@ -1075,13 +1087,11 @@
       feed.scrollTop = feed.scrollHeight;
     }
 
-    // AI 리딩 코치 카드 렌더링 (반응형 2열 팁 + 듣기/거북이/블러 해석 토글)
     function renderReadingCoachCard(originalInput, info) {
       const feed = document.getElementById('readingFeed');
       const targetSentence = info.correctedSentence || originalInput;
       const chunkedEn = info.chunkedEn || targetSentence;
 
-      // 슬래시(/)를 시각적 배지 구분선으로 강조
       const styledChunkEn = escapeHtml(chunkedEn).replace(/\s*\/\s*/g, ' <span class="text-emerald-500 font-black mx-1">/</span> ');
 
       const card = document.createElement('div');
@@ -1128,20 +1138,17 @@
             '<button type="button" class="btn-turtle px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-extrabold transition-colors flex items-center gap-1.5">🐢 <span>느리게 듣기</span></button>' +
             '<button type="button" class="btn-toggle-ko px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-extrabold transition-colors flex items-center gap-1.5">👁️ <span>직독직해 보기</span></button>' +
           '</div>' +
-          '<button type="button" class="btn-toggle-tips px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-extrabold shadow-xs transition-colors flex items-center gap-1.5">💡 <span>단어·구문 팁 (' + vList.length + ')</span></button>' +
+          '<button type="button" class="btn-toggle-tips px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-extrabold shadow-xs transition-colors flex items-center gap-1.5">💡 <span>단어·구문 팁' + (vList.length ? ' (' + vList.length + ')' : '') + '</span></button>' +
         '</div>' +
-        '<!-- 숨김형 직독직해 박스 -->' +
         '<div class="ko-box hidden bg-amber-50/70 border border-dashed border-amber-300 rounded-2xl p-4 space-y-2 text-sm animate-slide-down">' +
-          '<div><span class="text-xs font-extrabold text-amber-700 block mb-0.5">🧩 어순 그대로 직독직해</span><p class="font-bold text-slate-800 leading-relaxed">' + escapeHtml(info.chunkedKo || '') + '</p></div>' +
-          '<div class="pt-2 border-t border-amber-200/70"><span class="text-xs font-extrabold text-slate-500 block mb-0.5">✨ 자연스러운 해석</span><p class="text-slate-700 leading-relaxed">' + escapeHtml(info.naturalKo || '') + '</p></div>' +
+          (info.chunkedKo ? '<div><span class="text-xs font-extrabold text-amber-700 block mb-0.5">🧩 어순 그대로 직독직해</span><p class="font-bold text-slate-800 leading-relaxed">' + escapeHtml(info.chunkedKo) + '</p></div>' : '') +
+          '<div class="' + (info.chunkedKo ? 'pt-2 border-t border-amber-200/70' : '') + '"><span class="text-xs font-extrabold text-slate-500 block mb-0.5">✨ 자연스러운 해석</span><p class="text-slate-700 leading-relaxed">' + escapeHtml(info.naturalKo || '') + '</p></div>' +
         '</div>' +
-        '<!-- 단어 및 구문 팁 박스 -->' +
         '<div class="tips-box hidden bg-emerald-50/60 border border-dashed border-emerald-300 rounded-2xl p-4 space-y-3 animate-slide-down">' +
           (info.grammarPoint ? '<div class="text-xs sm:text-sm text-slate-700 bg-white p-3 rounded-xl border border-emerald-100"><strong>📌 구문 포인트:</strong> ' + escapeHtml(info.grammarPoint) + '</div>' : '') +
           vocabListHtml +
         '</div>';
 
-      // 버튼 이벤트 바인딩
       card.querySelector('.btn-listen').onclick = function () {
         replayText(targetSentence, 0.92);
       };
@@ -1162,17 +1169,15 @@
       tipsBtn.onclick = function () {
         const isHidden = tipsBox.classList.toggle('hidden');
         tipsBtn.innerHTML = isHidden
-          ? '💡 <span>단어·구문 팁 (' + vList.length + ')</span>'
+          ? '💡 <span>단어·구문 팁' + (vList.length ? ' (' + vList.length + ')' : '') + '</span>'
           : '💡 <span>단어·구문 팁 닫기</span>';
         feed.scrollTop = feed.scrollHeight;
       };
 
       feed.appendChild(card);
-      // 전송 직후 원어민 발음 한 번 들려주기
       replayText(targetSentence, 0.92);
     }
 
-    // 한글로 추가 질문을 했을 때 답변 처리
     async function handleFollowUpQuestion(questionText, loadingCard) {
       const feed = document.getElementById('readingFeed');
       const contextLine = lastReadSentence
@@ -1208,7 +1213,6 @@ ${contextLine}학생의 질문: "${questionText}"
       feed.scrollTop = feed.scrollHeight;
     }
 
-    // 일자별 리딩 노트 저장 및 아코디언 렌더링
     function saveReadingNoteToStorage(sentence, info) {
       const today = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
       const allNotes = JSON.parse(localStorage.getItem(KEY_NOTES) || '{}');
