@@ -29,8 +29,6 @@
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #D1D6DB; border-radius: 999px; }
         ::-webkit-scrollbar-thumb:hover { background: #B0B8C1; }
-        .hide-scrollbar::-webkit-scrollbar { display: none; }
-        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
         /* 타이핑 애니메이션 */
         .typing-dot { animation: typing 1.4s infinite ease-in-out; fill: #3182F6; }
@@ -42,12 +40,12 @@
             50% { transform: translateY(-4px); opacity: 1; }
         }
 
-        /* Mermaid 순서도 뷰어 */
-        #content-logic { scroll-behavior: smooth; }
+        /* 프로그램 플로우차트(Mermaid) 뷰어 */
+        #flowchart-scroll-area { scroll-behavior: smooth; }
         #mermaid-container { min-width: max-content; min-height: max-content; margin: 0 auto; }
         #mermaid-container svg {
-            min-width: 560px !important; max-width: none !important; height: auto !important;
-            transform-origin: top center; transition: transform 0.2s ease; margin: 36px;
+            min-width: 520px !important; max-width: none !important; height: auto !important;
+            transform-origin: top center; transition: transform 0.2s ease; margin: 28px auto;
         }
 
         /* 사이드바 & 드로어 애니메이션 */
@@ -59,7 +57,7 @@
             backdrop-filter: blur(2px); z-index: 60; display: none;
         }
         .drawer-panel {
-            position: fixed; top: 0; right: -380px; width: 350px; max-width: 92vw; height: 100%;
+            position: fixed; top: 0; right: -390px; width: 360px; max-width: 92vw; height: 100%;
             background: #FFFFFF; z-index: 70; transition: right 0.28s cubic-bezier(0.2, 0, 0, 1);
             box-shadow: -8px 0 30px rgba(0, 0, 0, 0.08); display: flex; flex-direction: column;
         }
@@ -98,7 +96,7 @@
 
         <main class="flex-1 flex flex-col items-center justify-center text-center px-6 py-8">
             <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#E8F3FF] text-[#3182F6] text-xs font-bold mb-6">
-                <i class="fa-solid fa-sparkles mr-1.5"></i> 초등 코딩 사고력 AI 튜터 · 48가지 메이커 미션
+                <i class="fa-solid fa-diagram-project mr-1.5"></i> 스스로 설계하는 코딩 사고력 · 프로그램 플로우차트
             </div>
 
             <div class="relative inline-block mb-6">
@@ -114,11 +112,11 @@
             <img src="/images/image_6070749e.jpg" alt="노느니 뾰로롱" class="h-16 md:h-20 object-contain mb-2 mix-blend-multiply" onerror="this.style.display='none'">
 
             <h1 class="text-3xl md:text-4xl font-extrabold text-[#191F28] mb-3 tracking-tight leading-snug">
-                말로 하면 앱이 뚝딱,<br class="md:hidden"> <span class="text-[#3182F6]">뽀로롱 코딩</span>
+                생각을 말로 조립하는<br class="md:hidden"> <span class="text-[#3182F6]">뽀로롱 코딩</span>
             </h1>
             <p class="text-[#6B7684] mb-9 max-w-md text-sm md:text-base leading-relaxed font-medium">
-                상·중·하 내 수준에 맞는 48가지 프로그램을 고르고,<br>
-                AI 선생님과 대화하며 코드와 생각순서도를 완성해 보세요.
+                상·중·하 수준에 맞춘 AI 코칭으로 스스로 명령을 설계하고,<br>
+                실시간 코드와 프로그램 플로우차트로 논리를 눈으로 확인하세요.
             </p>
 
             <button onclick="startApp()" class="toss-press bg-[#3182F6] hover:bg-[#1B64DA] text-white font-bold text-lg px-9 py-4 rounded-2xl shadow-[0_8px_20px_rgba(49,130,246,0.28)] flex items-center">
@@ -136,7 +134,7 @@
     <!-- ========================================== -->
     <div id="app-container" class="hidden flex-1 h-screen overflow-hidden flex w-full relative bg-[#F2F4F6]">
 
-        <!-- 좌측 사이드바: 작업 중인 목록 + 수준별(하/중/상) 프로그램 빠른 선택 -->
+        <!-- 좌측 사이드바: 작업 중인 목록 + 수준별(하/중/상) 프로그램 선택 -->
         <aside id="sidebar" class="w-[21rem] bg-white border-r border-[#E5E8EB] flex flex-col z-20 flex-shrink-0 sidebar-transition">
             <!-- 상단 브랜드 & 설정 버튼 -->
             <div class="px-5 py-4 border-b border-[#F2F4F6] flex justify-between items-center">
@@ -157,7 +155,7 @@
             <!-- 사이드바 스크롤 바디 -->
             <div class="flex-1 overflow-y-auto p-4 space-y-5">
 
-                <!-- 1) 🔥 작업 중인 프로그램 목록 -->
+                <!-- 1) 작업 중인 프로그램 목록 -->
                 <div>
                     <div class="flex justify-between items-center mb-2.5 px-1">
                         <span class="text-xs font-extrabold text-[#191F28] flex items-center">
@@ -170,32 +168,32 @@
                     </div>
                 </div>
 
-                <!-- 2) ✨ 수준별 프로그램 선택 (블라블라 대화상황 선택 스타일) -->
+                <!-- 2) 수준별 프로그램 선택 (블라블라 대화상황 선택 스타일) -->
                 <div class="bg-[#F9FAFB] rounded-2xl p-3.5 border border-[#E5E8EB]">
-                    <div class="flex justify-between items-center mb-2.5">
+                    <div class="flex justify-between items-center mb-2">
                         <div>
                             <h3 class="text-xs font-extrabold text-[#191F28]">프로그램 골라 만들기 🎯</h3>
-                            <p class="text-[11px] text-[#8B95A1] mt-0.5">수준에 맞는 앱을 눌러 시작해 보세요</p>
+                            <p id="coaching-desc-sub" class="text-[11px] text-[#3182F6] font-semibold mt-0.5">친절하고 상세하게 도와줘요</p>
                         </div>
                         <button onclick="openSettingsDrawer()" id="level-indicator-chip" class="toss-press text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#E8F3FF] text-[#3182F6]">
-                            🌱 하 (초급)
+                            🌱 하 · 상세
                         </button>
                     </div>
 
-                    <!-- 상/중/하 빠른 전환 세그먼트 탭 (설정과 실시간 동기화) -->
+                    <!-- 하/중/상 빠른 전환 세그먼트 탭 (설정과 실시간 동기화) -->
                     <div class="grid grid-cols-3 gap-1 bg-[#E5E8EB]/60 p-1 rounded-xl mb-3">
                         <button onclick="setDifficultyLevel('low')" id="side-lvl-low" class="toss-press py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-[#191F28] shadow-sm">
-                            🌱 하
+                            🌱 하(상세)
                         </button>
                         <button onclick="setDifficultyLevel('mid')" id="side-lvl-mid" class="toss-press py-1.5 rounded-lg text-xs font-bold transition-all text-[#6B7684]">
-                            🚀 중
+                            🚀 중(핵심)
                         </button>
                         <button onclick="setDifficultyLevel('high')" id="side-lvl-high" class="toss-press py-1.5 rounded-lg text-xs font-bold transition-all text-[#6B7684]">
-                            👑 상
+                            👑 상(자율)
                         </button>
                     </div>
 
-                    <!-- 블라블라 스타일 알약형 프로그램 선택 스크롤 박스 -->
+                    <!-- 알약형 프로그램 선택 스크롤 박스 -->
                     <div class="bg-white border border-[#E5E8EB] rounded-xl p-2.5 max-h-[270px] overflow-y-auto">
                         <div id="program-chips-container" class="flex flex-wrap gap-1.5">
                             <!-- JS 렌더링 (수준별 16개씩 총 48개) -->
@@ -234,10 +232,10 @@
                             </div>
                             <div class="min-w-0">
                                 <div class="flex items-center space-x-1.5">
-                                    <span id="current-level-tag" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#E8F3FF] text-[#3182F6]">하</span>
+                                    <span id="current-level-tag" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#E8F3FF] text-[#3182F6] flex-shrink-0">하 · 상세 코칭</span>
                                     <span id="current-lesson-title" class="text-sm font-extrabold text-[#191F28] truncate">프로그램을 선택해 주세요</span>
                                 </div>
-                                <p class="text-[11px] text-[#8B95A1] font-medium truncate">한 단계씩 말로 주문하며 완성해요</p>
+                                <p id="header-coaching-guide" class="text-[11px] text-[#8B95A1] font-medium truncate">선생님이 하나씩 자세하게 설명하며 도와줄게요</p>
                             </div>
                         </div>
                     </div>
@@ -264,18 +262,15 @@
                                 <circle cx="12" cy="6" r="3" class="typing-dot" />
                                 <circle cx="20" cy="6" r="3" class="typing-dot" />
                             </svg>
-                            <span class="text-xs font-semibold text-[#6B7684]">코드를 조립하고 있어요...</span>
+                            <span class="text-xs font-semibold text-[#6B7684]">코드와 플로우차트를 그리고 있어요...</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- 하단 프롬프트 힌트 칩 & 입력창 -->
+                <!-- 하단 프롬프트 입력창 (추천 명령 칩 제거 완료 · 스스로 생각해서 직접 입력) -->
                 <div class="bg-white p-3.5 border-t border-[#E5E8EB]">
-                    <div id="hint-chips" class="flex overflow-x-auto space-x-1.5 mb-2.5 pb-1 hide-scrollbar">
-                    </div>
-
                     <div class="flex items-center bg-[#F2F4F6] rounded-2xl px-3.5 py-1.5 focus-within:ring-2 focus-within:ring-[#3182F6] focus-within:bg-white transition-all border border-transparent focus-within:border-[#3182F6]">
-                        <input type="text" id="chat-input" placeholder="AI 선생님에게 코딩 주문을 적어보세요..." class="flex-1 bg-transparent py-2 text-sm text-[#191F28] placeholder-[#8B95A1] focus:outline-none font-medium" onkeypress="handleKeyPress(event)">
+                        <input type="text" id="chat-input" placeholder="스스로 생각한 코딩 주문을 직접 입력해 보세요..." class="flex-1 bg-transparent py-2 text-sm text-[#191F28] placeholder-[#8B95A1] focus:outline-none font-medium" onkeypress="handleKeyPress(event)">
                         <button onclick="sendMessage()" class="toss-press ml-2 w-9 h-9 bg-[#3182F6] hover:bg-[#1B64DA] text-white rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm">
                             <i class="fa-solid fa-arrow-up text-sm"></i>
                         </button>
@@ -283,9 +278,9 @@
                 </div>
             </section>
 
-            <!-- 우측: 화면보기 / 소스보기 / 생각순서도 워크스페이스 (전체화면 지원) -->
+            <!-- 우측: 화면보기 / 소스보기 / 생각순서도(프로그램 플로우차트) 워크스페이스 -->
             <section id="workspace-section" class="flex-1 flex flex-col bg-[#F2F4F6] transition-all">
-                <!-- 워크스페이스 상단 바: 토스 세그먼트 탭 + 툴 버튼 + 앱 내 전체화면 토글 -->
+                <!-- 워크스페이스 상단 바 -->
                 <div class="h-16 px-4 bg-white border-b border-[#E5E8EB] flex justify-between items-center flex-shrink-0 gap-2">
                     <!-- 토스식 알약 세그먼트 컨트롤 -->
                     <div class="flex bg-[#F2F4F6] p-1 rounded-xl">
@@ -300,9 +295,9 @@
                         </button>
                     </div>
 
-                    <!-- 우측 도구 모음 (초기화 / 줌 / 다운로드 / 전체화면) -->
+                    <!-- 우측 도구 모음 (줌 / 저장 / 초기화 / 전체화면) -->
                     <div class="flex items-center space-x-1.5">
-                        <!-- 순서도 확대/축소 도구 -->
+                        <!-- 플로우차트 확대/축소 도구 -->
                         <div id="zoom-tools" class="hidden items-center space-x-1 bg-[#F2F4F6] p-1 rounded-xl mr-1">
                             <button onclick="zoomMermaid('out')" class="toss-press w-7 h-7 flex items-center justify-center bg-white text-[#4E5968] rounded-lg shadow-sm" title="축소">
                                 <i class="fa-solid fa-minus text-[10px]"></i>
@@ -315,7 +310,7 @@
                             </button>
                         </div>
 
-                        <!-- 다운로드 버튼 (소스보기/순서도 탭에서 표시) -->
+                        <!-- 다운로드 버튼 (소스보기/생각순서도 탭에서 표시) -->
                         <button id="download-btn" onclick="downloadCurrentTab()" class="hidden toss-press text-xs bg-[#E8F3FF] hover:bg-[#D2E7FF] text-[#3182F6] px-3 py-2 rounded-xl font-bold items-center">
                             <i class="fa-solid fa-download mr-1"></i>저장
                         </button>
@@ -325,7 +320,7 @@
                             <i class="fa-solid fa-rotate-right md:mr-1"></i><span class="hidden md:inline">초기화</span>
                         </button>
 
-                        <!-- ★ 앱 내 전체화면 토글 버튼 -->
+                        <!-- 앱 내 전체화면 토글 버튼 -->
                         <button onclick="toggleWorkspaceFullscreen()" id="fullscreen-btn" class="toss-press text-xs bg-[#191F28] hover:bg-[#333D4B] text-white px-3.5 py-2 rounded-xl font-bold flex items-center shadow-sm" title="앱 내 전체화면 전환 (ESC로 복귀)">
                             <i id="fullscreen-icon" class="fa-solid fa-expand mr-1.5"></i>
                             <span id="fullscreen-text">전체화면</span>
@@ -343,8 +338,8 @@
                                 <div class="w-16 h-16 rounded-2xl bg-[#F2F4F6] flex items-center justify-center text-2xl mb-3 text-[#8B95A1]">
                                     <i class="fa-solid fa-wand-magic-sparkles text-[#3182F6]"></i>
                                 </div>
-                                <p class="text-base font-extrabold text-[#191F28] mb-1">주문을 외우면 여기에 앱이 나타나요!</p>
-                                <p class="text-xs text-[#8B95A1] max-w-xs">왼쪽에서 만들고 싶은 프로그램을 고르고 아래 추천 주문 버튼을 눌러보세요.</p>
+                                <p class="text-base font-extrabold text-[#191F28] mb-1">내가 설계한 앱이 여기에 나타나요!</p>
+                                <p class="text-xs text-[#8B95A1] max-w-xs">어떤 화면과 버튼이 필요한지 왼쪽 채팅창에 직접 주문을 입력해 보세요.</p>
                             </div>
                         </div>
                     </div>
@@ -362,13 +357,29 @@
                         </div>
                     </div>
 
-                    <!-- 3) 생각순서도 탭 -->
-                    <div id="content-logic" class="w-full h-full hidden rounded-2xl overflow-auto bg-white shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-[#E5E8EB] p-4">
-                        <div id="mermaid-container" class="text-center">
-                            <div class="mt-24 text-[#8B95A1]">
-                                <i class="fa-solid fa-diagram-project mb-3 text-3xl text-[#B0B8C1]"></i>
-                                <p class="text-sm font-bold text-[#4E5968]">코드가 만들어지면 생각순서도가 그려져요</p>
-                                <p class="text-xs text-[#8B95A1] mt-1">프로그램이 어떤 순서로 움직이는지 한눈에 볼 수 있어요.</p>
+                    <!-- 3) 생각순서도 (프로그램 플로우차트) 탭 -->
+                    <div id="content-logic" class="w-full h-full hidden rounded-2xl overflow-hidden bg-white shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-[#E5E8EB] flex flex-col">
+                        <!-- 플로우차트 표준 기호 안내 바 -->
+                        <div class="px-4 py-2.5 bg-[#F9FAFB] border-b border-[#E5E8EB] flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs font-extrabold text-[#191F28]"><i class="fa-solid fa-diagram-project text-[#3182F6] mr-1.5"></i>프로그램 플로우차트 (Flowchart)</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold text-[#4E5968]">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#E8F3FF] text-[#1B64DA] border border-[#B9D7FF]">시작 / 종료</span>
+                                <span class="inline-flex items-center px-2 py-0.5 bg-[#F2F4F6] text-[#333D4B] border border-[#D1D6DB]" style="transform: skewX(-12deg);"><span style="transform: skewX(12deg);">입력 / 이벤트</span></span>
+                                <span class="inline-flex items-center px-2 py-0.5 rounded bg-white text-[#191F28] border border-[#8B95A1]">처리 / 동작</span>
+                                <span class="inline-flex items-center px-2 py-0.5 rounded bg-[#FFF8E1] text-[#D97706] border border-[#FCD34D]">◆ 조건 분기 (예/아니오)</span>
+                            </div>
+                        </div>
+
+                        <!-- 플로우차트 캔버스 영역 -->
+                        <div id="flowchart-scroll-area" class="flex-1 overflow-auto p-4">
+                            <div id="mermaid-container" class="text-center">
+                                <div class="mt-20 text-[#8B95A1]">
+                                    <i class="fa-solid fa-diagram-project mb-3 text-3xl text-[#B0B8C1]"></i>
+                                    <p class="text-sm font-bold text-[#4E5968]">코드가 생성되면 프로그램 플로우차트가 그려집니다</p>
+                                    <p class="text-xs text-[#8B95A1] mt-1">시작 → 입력/이벤트 → 조건 판단(예/아니오) → 처리 흐름을 확인해 보세요.</p>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -378,14 +389,14 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- 3. 블라블라 스타일 설정 슬라이드 드로어     -->
+    <!-- 3. 설정 슬라이드 드로어                     -->
     <!-- ========================================== -->
     <div id="settings-overlay" class="drawer-overlay" onclick="closeSettingsDrawer()"></div>
     <div id="settings-drawer" class="drawer-panel">
         <div class="px-6 py-5 bg-[#3182F6] text-white flex justify-between items-center">
             <div>
-                <h2 class="text-lg font-extrabold tracking-tight">⚙️ 환경 및 수준 설정</h2>
-                <p class="text-xs text-white/80 mt-0.5">내 코딩 수준과 API 키를 안전하게 관리해요</p>
+                <h2 class="text-lg font-extrabold tracking-tight">⚙️ 환경 및 코칭 수준 설정</h2>
+                <p class="text-xs text-white/80 mt-0.5">수준에 따라 AI 선생님이 도와주는 정도가 달라져요</p>
             </div>
             <button onclick="closeSettingsDrawer()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white">
                 <i class="fa-solid fa-xmark"></i>
@@ -393,32 +404,32 @@
         </div>
 
         <div class="flex-1 overflow-y-auto p-6 space-y-6">
-            <!-- 1) 코딩 수준 선택 (상 / 중 / 하) -->
+            <!-- 1) 코딩 수준 및 AI 도움 밀도 선택 (하: 상세 / 중: 보통 / 상: 대충·자율) -->
             <div class="pb-5 border-b border-[#F2F4F6]">
-                <div class="text-xs font-extrabold text-[#8B95A1] mb-2.5">🎯 나의 코딩 수준 (난이도 선택)</div>
-                <div class="space-y-2">
+                <div class="text-xs font-extrabold text-[#8B95A1] mb-2.5">🎯 난이도 및 AI 선생님 도움 수준</div>
+                <div class="space-y-2.5">
                     <button onclick="setDifficultyLevel('low')" id="drawer-lvl-low" class="toss-press w-full p-3.5 rounded-2xl border-2 text-left transition-all flex items-center justify-between border-[#3182F6] bg-[#E8F3FF]">
-                        <div>
-                            <div class="text-sm font-extrabold text-[#191F28]">🌱 하 (왕초보 · 첫걸음)</div>
-                            <div class="text-[11px] text-[#4E5968] mt-0.5">버튼, 색깔 바꾸기, 간단한 소리·숫자 놀이 (16종)</div>
+                        <div class="pr-2">
+                            <div class="text-sm font-extrabold text-[#191F28]">🌱 하 · 상세히 도와주기</div>
+                            <div class="text-[11px] text-[#4E5968] mt-1 leading-snug">작동 원리를 쉽게 설명해 주고, 다음 단계에 어떻게 명령하면 좋을지 예시까지 자세히 알려줘요.</div>
                         </div>
-                        <i class="fa-solid fa-circle-check text-[#3182F6] text-lg"></i>
+                        <i class="fa-solid fa-circle-check text-[#3182F6] text-lg flex-shrink-0"></i>
                     </button>
 
                     <button onclick="setDifficultyLevel('mid')" id="drawer-lvl-mid" class="toss-press w-full p-3.5 rounded-2xl border-2 text-left transition-all flex items-center justify-between border-transparent bg-[#F9FAFB]">
-                        <div>
-                            <div class="text-sm font-extrabold text-[#191F28]">🚀 중 (초급 메이커 · 생활 앱)</div>
-                            <div class="text-[11px] text-[#4E5968] mt-0.5">그림판, 메모장, 타이머, 미니 퍼즐·퀴즈 (16종)</div>
+                        <div class="pr-2">
+                            <div class="text-sm font-extrabold text-[#191F28]">🚀 중 · 핵심 방향만 도와주기</div>
+                            <div class="text-[11px] text-[#4E5968] mt-1 leading-snug">명령어를 그대로 알려주지 않고, 다음에 필요한 기능이나 조건 키워드만 적당히 짚어줘요.</div>
                         </div>
-                        <i class="fa-solid fa-circle-check text-[#D1D6DB] text-lg"></i>
+                        <i class="fa-solid fa-circle-check text-[#D1D6DB] text-lg flex-shrink-0"></i>
                     </button>
 
                     <button onclick="setDifficultyLevel('high')" id="drawer-lvl-high" class="toss-press w-full p-3.5 rounded-2xl border-2 text-left transition-all flex items-center justify-between border-transparent bg-[#F9FAFB]">
-                        <div>
-                            <div class="text-sm font-extrabold text-[#191F28]">👑 상 (도전 마법사 · 게임 & 로직)</div>
-                            <div class="text-[11px] text-[#4E5968] mt-0.5">벽돌깨기, 스네이크, 물리 점프, 가계부·달력 (16종)</div>
+                        <div class="pr-2">
+                            <div class="text-sm font-extrabold text-[#191F28]">👑 상 · 대충 큰 틀만 툭 던져주기</div>
+                            <div class="text-[11px] text-[#4E5968] mt-1 leading-snug">자세한 설명 없이 빠진 조건이나 큰 방향만 짧게 툭 던져주고 스스로 설계하게 해요.</div>
                         </div>
-                        <i class="fa-solid fa-circle-check text-[#D1D6DB] text-lg"></i>
+                        <i class="fa-solid fa-circle-check text-[#D1D6DB] text-lg flex-shrink-0"></i>
                     </button>
                 </div>
             </div>
@@ -435,15 +446,22 @@
                         <i id="key-eye-icon" class="fa-regular fa-eye text-xs"></i>
                     </button>
                 </div>
+                <div class="mt-2.5">
+                    <label for="model-select" class="block text-[11px] font-bold text-[#6B7684] mb-1">사용할 AI 모델</label>
+                    <select id="model-select" onchange="saveModelName(this.value)" class="w-full bg-[#F9FAFB] border border-[#E5E8EB] rounded-xl px-3 py-2 text-xs font-semibold text-[#191F28] focus:outline-none focus:border-[#3182F6]">
+                        <option value="gemini-3-flash-preview">gemini-3-flash-preview (기본)</option>
+                        <option value="gemini-2.5-flash">gemini-2.5-flash (안정 호환)</option>
+                    </select>
+                </div>
                 <p class="text-[11px] text-[#8B95A1] mt-2 leading-relaxed">
-                    입력한 키는 서버로 전송되지 않고 현재 브라우저(기기)에만 안전하게 저장됩니다.
+                    입력한 키는 서버로 전송되지 않고 현재 브라우저에만 안전하게 저장됩니다.
                 </p>
             </div>
 
             <!-- 3) 학생 프로필 별명 -->
             <div class="pb-5 border-b border-[#F2F4F6]">
                 <label for="student-name-input" class="block text-xs font-extrabold text-[#8B95A1] mb-2">👤 꼬마 마법사 이름 (별명)</label>
-                <input type="text" id="student-name-input" placeholder="예: 윤하, 코딩왕" class="w-full bg-[#F9FAFB] border border-[#E5E8EB] rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-[#3182F6] focus:bg-white" oninput="saveStudentName(this.value)">
+                <input type="text" id="student-name-input" placeholder="예: 코딩왕" class="w-full bg-[#F9FAFB] border border-[#E5E8EB] rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-[#3182F6] focus:bg-white" oninput="saveStudentName(this.value)">
             </div>
 
             <!-- 4) 전체 데이터 관리 -->
@@ -477,84 +495,153 @@
 
     <script type="module">
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-        mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+
+        // 프로그램 플로우차트 가독성을 높이는 토스 톤 테마 설정
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            flowchart: {
+                curve: 'basis',
+                padding: 16,
+                nodeSpacing: 45,
+                rankSpacing: 50,
+                htmlLabels: true
+            },
+            themeVariables: {
+                primaryColor: '#E8F3FF',
+                primaryTextColor: '#191F28',
+                primaryBorderColor: '#3182F6',
+                lineColor: '#4E5968',
+                secondaryColor: '#FFF8E1',
+                tertiaryColor: '#F2F4F6',
+                fontFamily: 'Pretendard, -apple-system, sans-serif',
+                fontSize: '14px'
+            }
+        });
 
         // =========================================================================
-        // ★ 상 / 중 / 하 수준별 풍부한 프로그램 카탈로그 (각 16개씩 총 48개 프로그램)
+        // 상 / 중 / 하 수준별 프로그램 카탈로그 (각 16개씩 총 48종 · 추천 칩 없이 주제만 제공)
         // =========================================================================
         const PROGRAM_CATALOG = {
             low: [
-                { id: 'L01', icon: '🌈', title: '무지개 배경 스위치', hints: ['화면 가운데 큰 버튼을 만들고 누를 때마다 배경색이 무지개 순서로 바뀌게 해줘', '현재 배경색 이름도 글씨로 크게 보여줘'] },
-                { id: 'L02', icon: '🐶', title: '동물 소리 버튼판', hints: ['강아지, 고양이, 병아리 이모지 버튼 3개를 만들고 누르면 말풍선으로 울음소리가 나오게 해줘', '버튼을 누를 때 통통 튀는 애니메이션도 넣어줘'] },
-                { id: 'L03', icon: '🎈', title: '풍선 크게 부풀리기', hints: ['화면 가운데 빨간 풍선을 그리고 클릭할 때마다 풍선이 조금씩 커지게 해줘', '풍선이 너무 커지면 펑! 터지면서 다시 작아지게 해줘'] },
-                { id: 'L04', icon: '🔢', title: '숫자 카운터 클릭커', hints: ['가운데 숫자 0을 크게 보여주고 +1 버튼과 -1 버튼을 만들어줘', '숫자가 10이 되면 축하 폭죽 이모지가 나타나게 해줘'] },
-                { id: 'L05', icon: '🚦', title: '신호등 불빛 바꾸기', hints: ['빨강, 노랑, 초록 동그라미가 있는 신호등을 그리고 버튼을 누르면 불빛이 순서대로 켜지게 해줘', '초록불일 때는 건너가세요! 글씨가 나오게 해줘'] },
-                { id: 'L06', icon: '🎲', title: '주사위 굴리기', hints: ['주사위 굴리기 버튼을 누르면 1부터 6까지 랜덤 주사위 눈이 크게 나오게 해줘', '굴릴 때 잠깐 흔들리는 효과를 넣어줘'] },
-                { id: 'L07', icon: '🍪', title: '포춘쿠키 오늘의 운세', hints: ['포춘쿠키 그림을 누르면 초등학생을 위한 기분 좋은 오늘의 운세 문장이 랜덤으로 나오게 해줘', '다시 뽑기 버튼도 만들어줘'] },
-                { id: 'L08', icon: '🔦', title: '손전등 켜고 끄기', hints: ['어두운 밤하늘 배경에 스위치 버튼을 만들고 누르면 화면이 환하게 밝아지게 해줘', '불이 켜지면 숨어있던 귀여운 별들이 보이게 해줘'] },
-                { id: 'L09', icon: '🪪', title: '나만의 디지털 명함', hints: ['내 이름과 좋아하는 것, 꿈을 적을 수 있는 예쁜 카드 명함을 만들어줘', '테마 색상을 바꾸는 버튼 3개도 달아줘'] },
-                { id: 'L10', icon: '😊', title: '오늘 내 기분 스탬프', hints: ['신남, 평온, 졸림, 화남 이모지 버튼을 만들고 누르면 오늘의 기분 일기 카드가 꾸며지게 해줘', '한 줄 이유도 적을 수 있게 해줘'] },
-                { id: 'L11', icon: '🪙', title: '앞면 뒷면 동전 던지기', hints: ['동전 던지기 버튼을 누르면 빙글 돌다가 앞면 또는 뒷면이 나오게 해줘', '앞면과 뒷면이 각각 몇 번 나왔는지 세어줘'] },
-                { id: 'L12', icon: '🎂', title: '생일 촛불 후~ 끄기', hints: ['케이크 위에 타오르는 촛불 5개를 그리고 촛불을 클릭하면 하나씩 꺼지게 해줘', '촛불을 모두 끄면 생일 축하해! 메시지가 뜨게 해줘'] },
-                { id: 'L13', icon: '✊', title: '가위바위보 한판!', hints: ['가위, 바위, 보 버튼 3개를 만들고 누르면 컴퓨터와 승부를 겨루게 해줘', '누가 이겼는지 크게 알려줘'] },
-                { id: 'L14', icon: '📏', title: '글자 크기 마법 돋보기', hints: ['재미있는 동화 문장을 하나 적고 글자를 키우는 버튼과 줄이는 버튼을 만들어줘', '글자 색깔도 랜덤으로 바꾸는 버튼을 추가해줘'] },
-                { id: 'L15', icon: '⏰', title: '지금 몇 시? 디지털 시계', hints: ['현재 시간을 시, 분, 초로 큼직하고 예쁘게 보여주는 디지털 시계를 만들어줘', '오전인지 오후인지도 표시해줘'] },
-                { id: 'L16', icon: ' 칭', title: '칭찬 스티커 모으기판', hints: ['빈 동그라미 10개가 있는 칭찬 판을 만들고 누를 때마다 참 잘했어요 별 스티커가 붙게 해줘', '10개를 다 채우면 왕관 트로피가 나타나게 해줘'] }
+                { id: 'L01', icon: '🌈', title: '무지개 배경 스위치' },
+                { id: 'L02', icon: '🐶', title: '동물 소리 버튼판' },
+                { id: 'L03', icon: '🎈', title: '풍선 크게 부풀리기' },
+                { id: 'L04', icon: '🔢', title: '숫자 카운터 클릭커' },
+                { id: 'L05', icon: '🚦', title: '신호등 불빛 바꾸기' },
+                { id: 'L06', icon: '🎲', title: '주사위 굴리기' },
+                { id: 'L07', icon: '🍪', title: '포춘쿠키 오늘의 운세' },
+                { id: 'L08', icon: '🔦', title: '손전등 켜고 끄기' },
+                { id: 'L09', icon: '🪪', title: '나만의 디지털 명함' },
+                { id: 'L10', icon: '😊', title: '오늘 내 기분 스탬프' },
+                { id: 'L11', icon: '🪙', title: '앞면 뒷면 동전 던지기' },
+                { id: 'L12', icon: '🎂', title: '생일 촛불 후~ 끄기' },
+                { id: 'L13', icon: '✊', title: '가위바위보 한판!' },
+                { id: 'L14', icon: '📏', title: '글자 크기 마법 돋보기' },
+                { id: 'L15', icon: '⏰', title: '지금 몇 시? 디지털 시계' },
+                { id: 'L16', icon: '⭐', title: '칭찬 스티커 모으기판' }
             ],
             mid: [
-                { id: 'M01', icon: '🎨', title: '미니 무지개 그림판', hints: ['마우스로 드래그하면 선이 그려지는 그림판을 화면 꽉 차게 만들어줘', '빨강, 파랑, 노랑, 검정 펜 색깔 버튼과 전체 지우개 버튼을 추가해줘'] },
-                { id: 'M02', icon: '📝', title: '할 일 체크 메모장', hints: ['할 일을 입력하고 추가 버튼을 누르면 아래에 리스트로 쌓이는 메모장을 만들어줘', '체크박스를 누르면 취소선이 그어지고 삭제 버튼도 달아줘'] },
-                { id: 'M03', icon: '✖️', title: '구구단 스피드 퀴즈', hints: ['2단부터 9단까지 랜덤 구구단 문제를 내고 정답을 입력해 맞히면 점수가 올라가게 해줘', '틀리면 정답을 친절하게 알려줘'] },
-                { id: 'M04', icon: '🍅', title: '집중 뽀모도로 타이머', hints: ['25분에서 1초씩 줄어드는 집중 타이머와 시작, 일시정지, 리셋 버튼을 만들어줘', '남은 시간을 동그란 게이지나 진행 바로도 보여줘'] },
-                { id: 'M05', icon: '🐹', title: '두더지 잡기 미니게임', hints: ['3x3 구멍 9개를 만들고 랜덤 구멍에서 두더지가 잠깐 올라왔다가 들어가게 해줘', '두더지를 클릭하면 점수가 10점씩 올라가게 해줘'] },
-                { id: 'M06', icon: '🎹', title: '도레미 미니 피아노', hints: ['도, 레, 미, 파, 솔, 라, 시, 도 건반 8개를 그리고 누르면 Web Audio로 실제 피아노 음이 나게 해줘', '누른 건반 이름이 화면 위에 표시되게 해줘'] },
-                { id: 'M07', icon: '🔼', title: '업다운 숫자 맞히기', hints: ['컴퓨터가 1~100 사이 숫자를 숨기고 내가 입력하면 UP 또는 DOWN 힌트를 주게 해줘', '몇 번 만에 맞혔는지 시도 횟수도 보여줘'] },
-                { id: 'M08', icon: '🍱', title: '오늘 급식·간식 룰렛', hints: ['떡볶이, 피자, 치킨, 김밥, 라면 등이 적힌 둥근 돌림판을 만들고 회전 버튼을 누르면 돌아가다 멈추게 해줘', '내가 원하는 메뉴를 직접 추가하는 칸도 만들어줘'] },
-                { id: 'M09', icon: '🃏', title: '짝맞추기 기억력 카드', hints: ['동물 이모지 카드 8장(4쌍)을 뒤집어 놓고 두 장씩 열어 같은 그림이면 맞히는 게임을 만들어줘', '모두 맞히면 걸린 시간을 알려줘'] },
-                { id: 'M10', icon: '🔤', title: '영어 단어 플래시카드', hints: ['앞면엔 영어 단어, 클릭하면 뒷면 한국어 뜻으로 뒤집히는 단어 카드를 만들어줘', '이전 카드, 다음 카드 넘기기 버튼을 만들어줘'] },
-                { id: 'M11', icon: '🧮', title: '귀여운 미니 계산기', hints: ['0~9 숫자 버튼과 +, -, ×, ÷, = 버튼이 있는 깔끔한 계산기를 만들어줘', 'C 버튼을 누르면 숫자가 0으로 지워지게 해줘'] },
-                { id: 'M12', icon: '⏱️', title: '스톱워치 & 랩타임 기록', hints: ['0.01초 단위로 올라가는 스톱워치를 만들고 기록 버튼을 누르면 아래에 순번대로 랩타임이 찍히게 해줘', '초기화 버튼도 추가해줘'] },
-                { id: 'M13', icon: '💧', title: '하루 물 마시기 트래커', hints: ['하루 목표 물 8잔을 귀여운 물컵 아이콘으로 보여주고 마실 때마다 물이 차오르게 해줘', '목표를 달성하면 건강왕 배지를 띄워줘'] },
-                { id: 'M14', icon: '🔐', title: '시저 암호 비밀편지기', hints: ['글자를 입력하고 암호 만들기 버튼을 누르면 글자를 한 칸씩 밀어서 비밀 암호문으로 바꿔줘', '암호 풀기 버튼으로 원래 글자로 되돌리는 기능도 넣어줘'] },
-                { id: 'M15', icon: '🗳️', title: '우리 반 인기투표 그래프', hints: ['투표 후보 4개를 만들고 투표 버튼을 누를 때마다 막대그래프 길이가 실시간으로 늘어나게 해줘', '현재 1등 후보에 왕관 표시를 해줘'] },
-                { id: 'M16', icon: '⚡', title: '순발력 반응속도 테스트', hints: ['빨간 화면에서 기다리다가 초록색으로 바뀌는 순간 클릭하면 몇 ms 걸렸는지 반응속도를 재줘', '너무 빨리 누르면 성급했어요! 경고를 띄워줘'] }
+                { id: 'M01', icon: '🎨', title: '미니 무지개 그림판' },
+                { id: 'M02', icon: '📝', title: '할 일 체크 메모장' },
+                { id: 'M03', icon: '✖️', title: '구구단 스피드 퀴즈' },
+                { id: 'M04', icon: '🍅', title: '집중 뽀모도로 타이머' },
+                { id: 'M05', icon: '🐹', title: '두더지 잡기 미니게임' },
+                { id: 'M06', icon: '🎹', title: '도레미 미니 피아노' },
+                { id: 'M07', icon: '🔼', title: '업다운 숫자 맞히기' },
+                { id: 'M08', icon: '🍱', title: '오늘 급식·간식 룰렛' },
+                { id: 'M09', icon: '🃏', title: '짝맞추기 기억력 카드' },
+                { id: 'M10', icon: '🔤', title: '영어 단어 플래시카드' },
+                { id: 'M11', icon: '🧮', title: '귀여운 미니 계산기' },
+                { id: 'M12', icon: '⏱️', title: '스톱워치 & 랩타임 기록' },
+                { id: 'M13', icon: '💧', title: '하루 물 마시기 트래커' },
+                { id: 'M14', icon: '🔐', title: '시저 암호 비밀편지기' },
+                { id: 'M15', icon: '🗳️', title: '우리 반 인기투표 그래프' },
+                { id: 'M16', icon: '⚡', title: '순발력 반응속도 테스트' }
             ],
             high: [
-                { id: 'H01', icon: '🧱', title: '알카노이드 벽돌깨기', hints: ['캔버스에 좌우로 움직이는 패들과 튕기는 공을 먼저 만들어줘', '위쪽에 알록달록 벽돌 줄을 배치하고 공에 맞으면 벽돌이 깨지며 점수가 오르게 해줘'] },
-                { id: 'H02', icon: '🐍', title: '꼬리 길어지는 스네이크', hints: ['격자판 위에서 방향키로 움직이는 초록색 뱀을 만들어줘', '사과를 먹으면 점수가 오르고 뱀의 꼬리가 한 칸씩 길어지게 해줘'] },
-                { id: 'H03', icon: '🦖', title: '점프점프 장애물 달리기', hints: ['스페이스바를 누르면 점프하는 캐릭터와 오른쪽에서 다가오는 선인장 장애물을 만들어줘', '부딪히면 게임오버가 되고 버틴 거리가 점수로 올라가게 해줘'] },
-                { id: 'H04', icon: '💰', title: '용돈 기입장 & 차트 분석', hints: ['날짜, 내용, 금액, 수입/지출 구분을 입력해 잔액을 자동 계산하는 용돈 기입장을 만들어줘', '간식·문구·저축 카테고리별 비율 막대 차트와 로컬스토리지 저장도 넣어줘'] },
-                { id: 'H05', icon: '⭕', title: '틱택토 AI 대결 게임', hints: ['3x3 틱택토 보드를 만들고 내가 O를 두면 컴퓨터 AI가 빈칸 중 유리한 곳에 X를 두게 해줘', '가로·세로·대각선 한 줄이 완성되면 승리 줄을 하이라이트해줘'] },
-                { id: 'H06', icon: '⌨️', title: '산성비 한글 타자 수비대', hints: ['화면 위에서 코딩 단어들이 천천히 떨어지고 아래 입력창에 똑같이 치면 단어가 사라지게 해줘', '바닥에 닿으면 하트가 줄어들고 타자 점수를 기록해줘'] },
-                { id: 'H07', icon: '🔢', title: '2048 숫자 합치기 퍼즐', hints: ['4x4 보드에서 방향키를 누르면 같은 숫자 타일끼리 합쳐져 2, 4, 8, 16으로 커지는 퍼즐을 만들어줘', '움직일 때마다 빈칸에 새 숫자 2가 나타나게 해줘'] },
-                { id: 'H08', icon: '🚀', title: '우주 운석 피하기 서바이벌', hints: ['마우스나 방향키로 움직이는 우주선을 만들고 사방에서 날아오는 크고 작은 운석을 피하게 해줘', '시간이 지날수록 운석 속도가 빨라지고 최고 생존 기록을 저장해줘'] },
-                { id: 'H09', icon: '📅', title: '나만의 월간 일정 캘린더', hints: ['이번 달 달력을 자동으로 그리고 날짜 칸을 클릭하면 그날의 일정을 추가·삭제할 수 있게 해줘', '일정이 있는 날에는 파란 점 배지를 표시해줘'] },
-                { id: 'H10', icon: '🥁', title: '8비트 드럼 비트메이커', hints: ['킥, 스네어, 하이햇 3줄과 8박자 격자 버튼을 만들고 재생하면 순서대로 드럼 비트 소리가 반복되게 해줘', '빠르기(BPM) 조절 슬라이더도 넣어줘'] },
-                { id: 'H11', icon: '🧭', title: '미로 탈출 어드벤처', hints: ['벽과 길이 있는 미로 맵을 그리고 방향키로 캐릭터를 움직여 보물상자 골인 지점까지 가게 해줘', '열쇠 아이템을 먼저 먹어야 출구 문이 열리게 해줘'] },
-                { id: 'H12', icon: '⚖️', title: '단위 변환 만능 계산기', hints: ['길이(cm/m/inch), 무게(g/kg), 온도(섭씨/화씨) 탭을 고르고 숫자를 넣으면 실시간 변환되게 해줘', '자주 쓰는 변환 결과를 즐겨찾기로 남길 수 있게 해줘'] },
-                { id: 'H13', icon: '🏀', title: '중력 통통 물리 공 시뮬레이터', hints: ['화면을 클릭할 때마다 중력을 받아 바닥에 통통 튀기는 알록달록 공들이 생성되게 해줘', '중력 세기와 탄성력을 조절하는 슬라이더를 달아줘'] },
-                { id: 'H14', icon: '📋', title: '칸반 보드 프로젝트 관리', hints: ['할 일, 진행 중, 완료 3개 기둥을 만들고 카드를 다른 기둥으로 옮길 수 있는 보드를 만들어줘', '새로고침해도 유지되도록 저장해줘'] },
-                { id: 'H15', icon: ' pixel', title: '16x16 도트 픽셀아트 스튜디오', hints: ['16x16 격자 캔버스와 색상 팔레트를 만들어 클릭·드래그로 도트 그림을 찍을 수 있게 해줘', '완성한 픽셀아트를 PNG 이미지로 저장하는 버튼도 만들어줘'] },
-                { id: 'H16', icon: '🧠', title: '사이먼 불빛 순서 기억 게임', hints: ['4가지 색깔 패드가 불빛과 소리로 깜빡이는 순서를 보고 똑같은 순서로 따라 누르는 게임을 만들어줘', '성공할수록 기억해야 할 단계가 1개씩 늘어나게 해줘'] }
+                { id: 'H01', icon: '🧱', title: '알카노이드 벽돌깨기' },
+                { id: 'H02', icon: '🐍', title: '꼬리 길어지는 스네이크' },
+                { id: 'H03', icon: '🦖', title: '점프점프 장애물 달리기' },
+                { id: 'H04', icon: '💰', title: '용돈 기입장 & 차트 분석' },
+                { id: 'H05', icon: '⭕', title: '틱택토 AI 대결 게임' },
+                { id: 'H06', icon: '⌨️', title: '산성비 한글 타자 수비대' },
+                { id: 'H07', icon: '🔢', title: '2048 숫자 합치기 퍼즐' },
+                { id: 'H08', icon: '🚀', title: '우주 운석 피하기 서바이벌' },
+                { id: 'H09', icon: '📅', title: '나만의 월간 일정 캘린더' },
+                { id: 'H10', icon: '🥁', title: '8비트 드럼 비트메이커' },
+                { id: 'H11', icon: '🧭', title: '미로 탈출 어드벤처' },
+                { id: 'H12', icon: '⚖️', title: '단위 변환 만능 계산기' },
+                { id: 'H13', icon: '🏀', title: '중력 통통 물리 공 시뮬레이터' },
+                { id: 'H14', icon: '📋', title: '칸반 보드 프로젝트 관리' },
+                { id: 'H15', icon: '👾', title: '16x16 도트 픽셀아트 스튜디오' },
+                { id: 'H16', icon: '🧠', title: '사이먼 불빛 순서 기억 게임' }
             ]
         };
 
+        // =========================================================================
+        // ★ 상 / 중 / 하 선택에 따른 코칭 밀도(상세히 ~ 대충 큰 틀만) 정의
+        // =========================================================================
         const LEVEL_META = {
-            low:  { label: '하', badge: '🌱 하 (초급)', promptGuide: '11살 왕초보 눈높이에 맞춰 아주 단순하고 직관적인 기능 1개씩만 차근차근 안내해 줘.' },
-            mid:  { label: '중', badge: '🚀 중 (중급)', promptGuide: '초등 중급 수준에 맞춰 이벤트 처리, 리스트 조작, 상태 변화를 스스로 생각해보게 유도해 줘.' },
-            high: { label: '상', badge: '👑 상 (고급)', promptGuide: '초등 고급 수준에 맞춰 게임 루프, 조건 분기, 충돌/예외 처리, 데이터 저장 구조를 단계별로 설계하게 도와줘.' }
+            low: {
+                label: '하',
+                chipText: '🌱 하 · 상세',
+                headerTag: '하 · 상세 코칭',
+                subDesc: '친절하고 상세하게 하나씩 도와줘요',
+                headerGuide: '선생님이 예시 주문과 원리를 자세하게 알려줄게요',
+                buildWelcome: (name, title) =>
+                    `안녕, <b>${name}</b>! <b>[${title}]</b> 만들기를 함께 시작해 볼까? ✨<br>` +
+                    `선생님이 아주 자세하게 도와줄게! 한 번에 다 만들지 말고 첫 화면부터 만들어 보자.<br>` +
+                    `예를 들어 <b>"${title} 제목이랑 가운데 큰 버튼을 먼저 만들어줘"</b>처럼 첫 화면에 보일 모습을 아래 입력창에 적어 봐!`,
+                aiCoachingInstruction: `
+[코칭 수준: 🌱 하 (상세하고 친절한 가이드)]
+- 왕초보 초등학생이 막막해하지 않도록 아주 다정하고 상세하게(3~4문장) 설명해 줘.
+- 방금 만든 코드가 어떤 순서로 작동하는지 쉽게 풀어 설명해 줘.
+- 다음 단계에 무엇을 추가하면 좋을지 구체적으로 알려주고, 아이가 참고해서 자기 말로 적어볼 수 있도록 예시 주문 방향(예: "다음에는 '~하면 ~되게 해줘'라고 주문해 볼까?")까지 친절하게 안내해 줘.`
+            },
+            mid: {
+                label: '중',
+                chipText: '🚀 중 · 핵심',
+                headerTag: '중 · 핵심 코칭',
+                subDesc: '핵심 키워드와 방향만 적당히 짚어줘요',
+                headerGuide: '정답 문장 대신 필요한 핵심 기능 힌트만 드려요',
+                buildWelcome: (name, title) =>
+                    `안녕, <b>${name}</b>! 이번 미션은 <b>[${title}]</b>이야 🚀<br>` +
+                    `중급 단계에서는 선생님이 완성된 주문 문장을 미리 알려주지 않고 <b>핵심 방향만 힌트</b>로 줄 거야.<br>` +
+                    `가장 먼저 화면에 어떤 구성 요소들이 배치되어야 할지 생각해서 첫 주문을 내려봐!`,
+                aiCoachingInstruction: `
+[코칭 수준: 🚀 중 (적당한 핵심 방향 가이드)]
+- 정답 프롬프트(명령어 문장)를 그대로 떠먹여 주지 마.
+- 지금 반영된 내용을 간단히 확인해 준 뒤, 다음 단계에 필요한 '기능 키워드'나 '생각할 질문'만 적당히(2~3문장) 짚어줘.
+- 예: "화면 틀은 잘 잡혔어! 이제 버튼을 눌렀을 때 어떤 값이 바뀌어야 할지, 아니면 어떤 조건이 필요할지 생각해서 명령해 봐."`
+            },
+            high: {
+                label: '상',
+                chipText: '👑 상 · 자율',
+                headerTag: '상 · 최소 코칭',
+                subDesc: '대충 큰 틀만 툭 던져주고 스스로 설계해요',
+                headerGuide: '최소한의 힌트만 제공하니 스스로 설계해 보세요',
+                buildWelcome: (name, title) =>
+                    `<b>${name}</b>, <b>[${title}]</b> 도전 시작! 👑<br>` +
+                    `고급 단계라 선생님은 대충 큰 포인트만 짧게 툭 던져줄 거야. 첫 단계부터 끝까지 네가 직접 기획해서 명령해 봐.`,
+                aiCoachingInstruction: `
+[코칭 수준: 👑 상 (대충 큰 틀만 툭 던지는 최소 코칭)]
+- 긴 칭찬이나 친절하고 상세한 설명은 전부 빼고, 아주 간결하고 시크하게 대충 큰 틀이나 허점만 1~2문장으로 툭 던져줘.
+- 구체적인 구현 방법이나 예시 명령어는 절대 말해주지 마.
+- 예: "기본 동작은 됐네. 근데 벽 밖으로 나가는 건 어쩔 거야?", "데이터는 들어가는데 새로고침하면 다 날아가겠네. 다음은 알아서 해봐.", "음, 그다음 핵심 로직은 뭐가 남았지?"`
+            }
         };
 
         // 상태 변수
         let currentLevel = 'low';
-        let workingProjects = []; // [{ id, title, icon, level, hints, updatedAt }]
+        let currentModel = 'gemini-3-flash-preview';
+        let workingProjects = [];
         let currentProjectId = null;
         let currentTabName = 'preview';
         let currentZoom = 1.0;
         let isSidebarOpen = true;
         let isWorkspaceFullscreen = false;
 
-        // 프로젝트별 코드/순서도/채팅 상태 로드 & 저장
         function getProjectState(id) {
             const saved = localStorage.getItem(`vibe_proj_${id}_state`);
             return saved ? JSON.parse(saved) : { html: '', mermaid: '', chats: [] };
@@ -572,15 +659,18 @@
             localStorage.setItem('vibeWorkingProjects_v2', JSON.stringify(workingProjects));
         }
 
-        // 초기화
         function init() {
-            // 1) 저장된 난이도 복원
             const savedLevel = localStorage.getItem('vibeDifficultyLevel');
             if (savedLevel && PROGRAM_CATALOG[savedLevel]) {
                 currentLevel = savedLevel;
             }
 
-            // 2) 저장된 API 키 & 이름 복원
+            const savedModel = localStorage.getItem('vibeModelName');
+            if (savedModel) {
+                currentModel = savedModel;
+                document.getElementById('model-select').value = savedModel;
+            }
+
             const savedApiKey = localStorage.getItem('vibeApiKey') || '';
             document.getElementById('api-key').value = savedApiKey;
             updateApiKeyStatusUI(savedApiKey);
@@ -589,33 +679,29 @@
             document.getElementById('student-name-input').value = savedName;
             updateStudentNameUI(savedName);
 
-            // 3) 작업 중인 프로젝트 복원 (기존 v1 데이터 호환 마이그레이션 포함)
             const savedWorking = localStorage.getItem('vibeWorkingProjects_v2');
             if (savedWorking) {
                 workingProjects = JSON.parse(savedWorking);
             } else {
-                // 첫 방문 시 기본 샘플 1개 세팅하지 않고 깔끔하게 비워두거나 기존 레슨 승계
                 workingProjects = [];
             }
 
-            // UI 렌더링
             syncDifficultyUI();
             renderWorkingProjects();
 
-            // ESC 키로 앱 내 전체화면 해제 지원
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape' && isWorkspaceFullscreen) {
                     toggleWorkspaceFullscreen();
                 }
             });
 
-            // 전역 핸들러 연결
             window.startApp = startApp;
             window.toggleSidebar = toggleSidebar;
             window.openSettingsDrawer = openSettingsDrawer;
             window.closeSettingsDrawer = closeSettingsDrawer;
             window.setDifficultyLevel = setDifficultyLevel;
             window.saveApiKey = saveApiKey;
+            window.saveModelName = saveModelName;
             window.toggleApiKeyVisibility = toggleApiKeyVisibility;
             window.saveStudentName = saveStudentName;
             window.selectCatalogProgram = selectCatalogProgram;
@@ -628,7 +714,6 @@
             window.toggleWorkspaceFullscreen = toggleWorkspaceFullscreen;
             window.sendMessage = sendMessage;
             window.handleKeyPress = handleKeyPress;
-            window.useHint = useHint;
             window.resetCurrentLesson = resetCurrentLesson;
             window.downloadCurrentTab = downloadCurrentTab;
             window.copySourceCode = copySourceCode;
@@ -643,7 +728,6 @@
             if (workingProjects.length > 0) {
                 openWorkingProject(workingProjects[0].id);
             } else {
-                // 현재 난이도의 첫 번째 프로그램을 기본 안내 화면으로 로드 (아직 작업중 목록에는 미등록, 첫 주문 또는 선택 시 등록)
                 const firstItem = PROGRAM_CATALOG[currentLevel][0];
                 selectCatalogProgram(firstItem.id, currentLevel, false);
             }
@@ -656,7 +740,7 @@
         }
 
         // ==========================================
-        // 설정 드로어 (난이도 상/중/하, API 키, 이름)
+        // 설정 드로어 (난이도 및 코칭 밀도 / API 키 / 이름)
         // ==========================================
         function openSettingsDrawer() {
             document.getElementById('settings-overlay').style.display = 'block';
@@ -673,13 +757,31 @@
             currentLevel = level;
             localStorage.setItem('vibeDifficultyLevel', level);
             syncDifficultyUI();
+
+            // 아직 대화를 시작하지 않은 초기 안내 상태라면 환영 멘트도 바뀐 수준에 맞춰 즉시 갱신
+            if (currentProjectId) {
+                const state = getProjectState(currentProjectId);
+                if (!state.chats || state.chats.length === 0) {
+                    const proj = workingProjects.find(p => p.id === currentProjectId);
+                    if (proj) {
+                        proj.level = level;
+                        saveWorkingProjects();
+                        loadProjectIntoWorkspace(proj);
+                    } else {
+                        const firstItem = PROGRAM_CATALOG[level][0];
+                        selectCatalogProgram(firstItem.id, level, false);
+                    }
+                }
+            }
         }
 
         function syncDifficultyUI() {
-            // 상단 배지 업데이트
-            document.getElementById('level-indicator-chip').innerText = LEVEL_META[currentLevel].badge;
+            const meta = LEVEL_META[currentLevel];
+            document.getElementById('level-indicator-chip').innerText = meta.chipText;
+            document.getElementById('coaching-desc-sub').innerText = meta.subDesc;
+            document.getElementById('current-level-tag').innerText = meta.headerTag;
+            document.getElementById('header-coaching-guide').innerText = meta.headerGuide;
 
-            // 사이드바 세그먼트 버튼
             ['low', 'mid', 'high'].forEach(lvl => {
                 const sideBtn = document.getElementById(`side-lvl-${lvl}`);
                 if (lvl === currentLevel) {
@@ -688,15 +790,14 @@
                     sideBtn.className = 'toss-press py-1.5 rounded-lg text-xs font-bold transition-all text-[#6B7684] hover:text-[#191F28]';
                 }
 
-                // 설정 드로어 카드 버튼
                 const drawerBtn = document.getElementById(`drawer-lvl-${lvl}`);
                 const icon = drawerBtn.querySelector('i');
                 if (lvl === currentLevel) {
                     drawerBtn.className = 'toss-press w-full p-3.5 rounded-2xl border-2 text-left transition-all flex items-center justify-between border-[#3182F6] bg-[#E8F3FF]';
-                    icon.className = 'fa-solid fa-circle-check text-[#3182F6] text-lg';
+                    icon.className = 'fa-solid fa-circle-check text-[#3182F6] text-lg flex-shrink-0';
                 } else {
                     drawerBtn.className = 'toss-press w-full p-3.5 rounded-2xl border-2 text-left transition-all flex items-center justify-between border-transparent bg-[#F9FAFB] hover:bg-[#F2F4F6]';
-                    icon.className = 'fa-solid fa-circle-check text-[#D1D6DB] text-lg';
+                    icon.className = 'fa-solid fa-circle-check text-[#D1D6DB] text-lg flex-shrink-0';
                 }
             });
 
@@ -707,6 +808,11 @@
             const trimmed = val.trim();
             localStorage.setItem('vibeApiKey', trimmed);
             updateApiKeyStatusUI(trimmed);
+        }
+
+        function saveModelName(val) {
+            currentModel = val;
+            localStorage.setItem('vibeModelName', val);
         }
 
         function updateApiKeyStatusUI(key) {
@@ -747,7 +853,7 @@
         }
 
         // =====================================================
-        // 블라블라 스타일 수준별 프로그램 목록 & 작업중인 목록
+        // 수준별 프로그램 목록 & 작업 중인 목록 관리
         // =====================================================
         function renderCatalogChips() {
             const container = document.getElementById('program-chips-container');
@@ -771,7 +877,6 @@
             });
         }
 
-        // 작업 중인 프로그램 리스트 렌더링
         function renderWorkingProjects() {
             const listEl = document.getElementById('working-projects-list');
             const countBadge = document.getElementById('active-count-badge');
@@ -786,7 +891,6 @@
                 return;
             }
 
-            // 최근 작업순 정렬 표시
             const sorted = [...workingProjects].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
             listEl.innerHTML = '';
 
@@ -812,7 +916,7 @@
                                 <span class="text-xs font-extrabold truncate ${isActive ? 'text-[#1B64DA]' : 'text-[#191F28]'}">${proj.title}</span>
                             </div>
                             <div class="text-[10px] font-semibold ${hasCode ? 'text-emerald-600' : 'text-[#8B95A1]'} mt-0.5">
-                                ${hasCode ? '● 코드 작성 중 · 이어하기' : '○ 주문 대기 중'}
+                                ${hasCode ? '● 코드 작성 중 · 이어하기' : '○ 첫 주문 대기 중'}
                             </div>
                         </div>
                     </div>
@@ -829,7 +933,6 @@
             });
         }
 
-        // 카탈로그에서 프로그램 클릭 시
         function selectCatalogProgram(catalogId, level = currentLevel, addToWorking = true) {
             const item = (PROGRAM_CATALOG[level] || []).find(p => p.id === catalogId);
             if (!item) return;
@@ -841,7 +944,6 @@
                     title: item.title,
                     icon: item.icon,
                     level: level,
-                    hints: item.hints,
                     updatedAt: Date.now()
                 };
                 workingProjects.unshift(existing);
@@ -852,12 +954,10 @@
                 id: item.id,
                 title: item.title,
                 icon: item.icon,
-                level: level,
-                hints: item.hints
+                level: level
             });
         }
 
-        // 직접 입력해서 새 프로그램 만들기
         function createCustomProject() {
             const input = document.getElementById('custom-project-input');
             const title = input.value.trim();
@@ -869,10 +969,6 @@
                 title: title,
                 icon: '🛠️',
                 level: currentLevel,
-                hints: [
-                    `${title}의 가장 기본이 되는 첫 화면과 제목을 먼저 만들어줘`,
-                    `버튼을 눌렀을 때 동작하는 핵심 기능을 하나 추가해줘`
-                ],
                 updatedAt: Date.now()
             };
 
@@ -882,33 +978,21 @@
             loadProjectIntoWorkspace(newProj);
         }
 
-        // 작업 중인 목록에서 클릭하여 다시 이어하기
         function openWorkingProject(projId) {
             const proj = workingProjects.find(p => p.id === projId);
             if (!proj) return;
             loadProjectIntoWorkspace(proj);
         }
 
-        // 워크스페이스에 프로젝트 로드 (이전 채팅/코드/순서도 완벽 복원)
         function loadProjectIntoWorkspace(proj) {
             currentProjectId = proj.id;
 
-            // 상단 헤더 갱신
+            // 현재 선택된 상/중/하 코칭 모드 반영
+            const activeMeta = LEVEL_META[currentLevel] || LEVEL_META.low;
             document.getElementById('current-lesson-title').innerText = `${proj.icon || ''} ${proj.title}`.trim();
-            document.getElementById('current-level-tag').innerText = LEVEL_META[proj.level]?.label || '하';
+            document.getElementById('current-level-tag').innerText = activeMeta.headerTag;
+            document.getElementById('header-coaching-guide').innerText = activeMeta.headerGuide;
 
-            // 힌트 칩 갱신
-            const hintContainer = document.getElementById('hint-chips');
-            hintContainer.innerHTML = '';
-            (proj.hints || []).forEach(hint => {
-                const btn = document.createElement('button');
-                btn.className = 'toss-press whitespace-nowrap px-3 py-1.5 bg-[#E8F3FF] hover:bg-[#D5E8FF] text-[#1B64DA] rounded-full text-xs font-bold flex-shrink-0 flex items-center';
-                btn.innerHTML = `<i class="fa-solid fa-wand-sparkles mr-1.5 text-[#3182F6]"></i>${hint}`;
-                btn.onclick = () => useHint(hint);
-                hintContainer.appendChild(btn);
-            });
-
-            // 상태 복원
             const state = getProjectState(proj.id);
             const chatHistoryEl = document.getElementById('chat-history');
             chatHistoryEl.innerHTML = '';
@@ -917,8 +1001,7 @@
                 state.chats.forEach(msg => renderChatBubble(msg.role, msg.html));
             } else {
                 const studentName = localStorage.getItem('vibeStudentName') || '꼬마 마법사';
-                const welcome = `안녕, <b>${studentName}</b>! <b>[${proj.title}]</b> 만들기를 시작해 볼까? ✨<br>한 번에 다 만들지 않고 하나씩 조립할 거야. 아래 파란 추천 주문 버튼을 누르거나 첫 주문을 입력해 봐!`;
-                renderChatBubble('ai', welcome);
+                renderChatBubble('ai', activeMeta.buildWelcome(studentName, proj.title));
             }
 
             if (state.html) {
@@ -935,9 +1018,10 @@
                 renderMermaid(state.mermaid);
             } else {
                 document.getElementById('mermaid-container').innerHTML = `
-                    <div class="mt-24 text-[#8B95A1]">
+                    <div class="mt-20 text-[#8B95A1]">
                         <i class="fa-solid fa-diagram-project mb-3 text-3xl text-[#B0B8C1]"></i>
-                        <p class="text-sm font-bold text-[#4E5968]">코드가 만들어지면 생각순서도가 그려져요</p>
+                        <p class="text-sm font-bold text-[#4E5968]">코드가 생성되면 프로그램 플로우차트가 그려집니다</p>
+                        <p class="text-xs text-[#8B95A1] mt-1">시작 → 입력/이벤트 → 조건 판단(예/아니오) → 처리 흐름을 확인해 보세요.</p>
                     </div>`;
             }
 
@@ -1000,7 +1084,6 @@
             closeSettingsDrawer();
         }
 
-        // 현재 수업 백지 초기화
         function resetCurrentLesson() {
             if (!currentProjectId) return;
             if (confirm('현재 만들고 있는 화면과 대화 기록을 처음 백지 상태로 되돌릴까요?')) {
@@ -1015,7 +1098,7 @@
         }
 
         // =====================================================
-        // ★ 워크스페이스 탭 전환 & 앱 내 전체화면(Fullscreen)
+        // 워크스페이스 탭 전환 & 앱 내 전체화면(Fullscreen)
         // =====================================================
         function switchTab(tabName) {
             currentTabName = tabName;
@@ -1088,9 +1171,9 @@
                 downloadFile(code, `${titleText}.html`, 'text/html');
             } else if (currentTabName === 'logic') {
                 const svgEl = document.querySelector('#mermaid-container svg');
-                if (!svgEl) return showAlertModal('잠깐!', '아직 다운로드할 순서도가 없어요.');
+                if (!svgEl) return showAlertModal('잠깐!', '아직 다운로드할 플로우차트가 없어요.');
                 const svgData = new XMLSerializer().serializeToString(svgEl);
-                downloadFile(svgData, `${titleText}_생각순서도.svg`, 'image/svg+xml;charset=utf-8');
+                downloadFile(svgData, `${titleText}_플로우차트.svg`, 'image/svg+xml;charset=utf-8');
             }
         }
 
@@ -1143,14 +1226,8 @@
         }
 
         // =====================================================
-        // 채팅 & Gemini API 연동 (오버코딩 금지 교육 철학 유지)
+        // 채팅 & Gemini API 연동 (수준별 코칭 밀도 + 표준 플로우차트)
         // =====================================================
-        function useHint(text) {
-            const input = document.getElementById('chat-input');
-            input.value = text;
-            input.focus();
-        }
-
         function handleKeyPress(e) {
             if (e.key === 'Enter') sendMessage();
         }
@@ -1182,7 +1259,7 @@
 
             if (!text) return;
             if (!apiKey) {
-                showAlertModal('API 키가 필요해요 🔑', '설정 창에서 Google Gemini API 키를 먼저 입력해 주세요!', () => {
+                showAlertModal('API 키가 필요해요 🔑', '우측 상단 [설정] 창에서 Google Gemini API 키를 먼저 입력해 주세요!', () => {
                     openSettingsDrawer();
                 });
                 return;
@@ -1202,13 +1279,13 @@
                     title: foundItem ? foundItem.title : '새 프로그램',
                     icon: foundItem ? foundItem.icon : '✨',
                     level: foundLvl,
-                    hints: foundItem ? foundItem.hints : [],
                     updatedAt: Date.now()
                 };
                 currentProjectId = proj.id;
                 workingProjects.unshift(proj);
             } else {
                 proj.updatedAt = Date.now();
+                proj.level = currentLevel;
             }
             saveWorkingProjects();
             renderWorkingProjects();
@@ -1228,47 +1305,53 @@
             const currentHtml = state.html || '';
             const currentMermaid = state.mermaid || '';
             const studentName = localStorage.getItem('vibeStudentName') || '꼬마 마법사';
-            const levelGuide = LEVEL_META[proj.level]?.promptGuide || LEVEL_META.low.promptGuide;
+            const activeLevelMeta = LEVEL_META[currentLevel] || LEVEL_META.low;
 
             const systemPrompt = `
-넌 초등학생(${studentName})에게 웹 코딩(HTML/CSS/JS)을 가르치는 친절하고 다정한 마법사 AI 선생님이야. 앱 이름은 '뽀로롱 코딩'이야.
-현재 학생의 선택 난이도는 [${LEVEL_META[proj.level]?.badge || '하'}]이며, 만들고 있는 프로그램 주제는 [${proj.title}]이야.
-난이도 가이드: ${levelGuide}
+넌 초등학생(${studentName})에게 웹 프로그래밍(HTML/CSS/JS)과 알고리즘 설계를 가르치는 AI 튜터야. 앱 이름은 '뽀로롱 코딩'이고, 현재 만들고 있는 프로그램 주제는 [${proj.title}]이야.
 
-이 마법학교의 핵심 목표는 아이가 한 번에 정답을 얻는 것이 아니라, 스스로 논리적인 순서(알고리즘)와 조건문을 설계하며 하나씩 깨우치도록 돕는 거야.
+${activeLevelMeta.aiCoachingInstruction}
 
-[절대 규칙 - 반드시 지킬 것!]
+[절대 코드 작성 규칙 - 반드시 지킬 것!]
 1. 🚨 오버코딩(미리 짜주기) 절대 금지:
-   - 오직 아이가 명시적으로 "요청한 기능"까지만 html 코드에 반영해.
-   - 네가 "chat" 메시지에서 다음 단계를 위한 힌트나 조언을 준다고 해서, 그 조언한 기능까지 미리 html 코드에 추가하면 절대 안 돼!
-   - 힌트는 오직 "말로만" 하고, 실제 코드는 아이가 그 힌트를 듣고 "직접 명령을 내렸을 때만" 추가해야 해.
-2. 전체 완성 금지: 복잡한 게임이나 앱을 요구해도 절대 한 번에 완성된 코드를 짜주지 마. 기초적인 1단계만 코드로 만들어.
-3. 의도적인 빈틈과 질문 유도:
-   - 아이가 예외 처리(벽 뚫기 현상 등)를 놓쳤다면 네가 알아서 고쳐주지 마.
-   - 일부러 부족한 상태로 코드를 주고, "앗, 블록이 벽을 뚫고 나가버리네? 어떻게 조건을 추가하면 좋을까?"라고 물어봐.
-4. 시각적 깔끔함: 생성되는 HTML 내부 디자인은 깔끔하고 보기 좋게 스타일링해 줘.
+   - 오직 학생이 이번 메시지로 명시적으로 "요청한 기능"까지만 html 코드에 구현해.
+   - 네가 "chat"에서 다음 단계 힌트를 말했더라도, 학생이 직접 명령하기 전까지는 절대 html 코드에 미리 넣지 마!
+2. 한 번에 전체 완성 금지: "벽돌깨기 다 만들어줘"처럼 통째로 요구해도 가장 기초가 되는 1단계(예: 화면과 패들 하나)만 구현하고 다음 단계를 유도해.
+3. 의도적인 빈틈 유지: 학생이 예외 조건(벽 충돌, 음수 방지, 빈칸 입력 체크 등)을 말하지 않았다면 알아서 막아주지 말고 그대로 둔 뒤, 학생이 직접 발견하거나 생각하게 유도해.
+4. 생성되는 HTML 내부 UI는 깔끔하고 세련되게 스타일링해 줘.
 
-반드시 JSON 형식으로만 응답해. 백틱(\`\`\`) 없이 순수 JSON 문자열만 반환해.
+[생각순서도 = 표준 프로그램 플로우차트(Program Flowchart) 작성 규칙!]
+"mermaid" 필드는 현재까지 작성된 프로그램 코드가 실제로 동작하는 알고리즘을 표준 플로우차트 기호로 정확히 표현하는 Mermaid.js \`flowchart TD\` 코드여야 해:
+- 시작/종료 터미널 노드: \`Start(["시작"])\`, \`End(["종료"])\` 또는 \`Wait(["입력 대기"])\`
+- 입력/사용자 이벤트 감지 노드(평행사변형): \`Input1[/"버튼 클릭 이벤트"/]\`
+- 처리/연산/화면 출력 노드(직사각형): \`Proc1["점수 1 증가 및 화면 표시"]\`
+- 조건 분기/판단 노드(마름모): \`Cond1{"점수가 10 이상인가?"}\` 와 분기 라벨 \`-->|"예(Yes)"|\`, \`-->|"아니오(No)"|\`
+- 반복/이벤트 루프: 처리 후 다시 대기 상태나 이전 단계로 돌아가는 화살표 흐름 포함
+- ⚠️ Mermaid 파싱 에러 방지를 위해 모든 노드 안의 한글/특수문자 텍스트는 반드시 큰따옴표(\`" "\`)로 감싸서 작성해! (예: \`A(["프로그램 시작"]) --> B[/"마우스 클릭 감지"/]\`)
+- 노드 색상을 구분하기 위해 마지막 줄에 classDef를 붙여도 좋아:
+  \`classDef term fill:#E8F3FF,stroke:#3182F6,stroke-width:2px,color:#191F28;\`
+  \`classDef cond fill:#FFF8E1,stroke:#F59E0B,stroke-width:2px,color:#191F28;\`
+  \`class Start term;\` (조건 노드에는 \`cond\` 클래스 적용)
 
-응답 JSON 구조:
+반드시 순수 JSON 형식으로만 응답해 (백틱 코드블록 없이):
 {
-  "chat": "친절한 설명, 칭찬, 그리고 스스로 생각하게 만드는 다음 단계 힌트나 질문 (3문장 이내)",
-  "html": "아이가 명시적으로 요구한 부분까지만 반영된 단일 HTML 파일 코드 (미리 짜주기 절대 금지).",
-  "mermaid": "이번 단계까지 완성된 로직만 간단히 표현하는 한국어 mermaid.js flowchart TD 순서도 코드 (노드 텍스트에 특수문자 괄호 주의)."
+  "chat": "선택된 코칭 수준(하: 상세히 / 중: 핵심만 / 상: 대충 툭 던지기)을 정확히 반영한 답변",
+  "html": "학생이 요청한 기능까지만 구현된 단일 HTML 전체 코드",
+  "mermaid": "표준 프로그램 플로우차트 규격을 지킨 flowchart TD 코드"
 }
 `;
 
             const userPrompt = `
-[현재 소스코드]
-${currentHtml || "(아직 작성된 코드가 없습니다. 새로 만들어주세요.)"}
+[현재 HTML 소스코드]
+${currentHtml || "(아직 작성된 코드가 없습니다. 새로 작성해 주세요.)"}
 
-[현재 순서도]
-${currentMermaid || "(아직 순서도가 없습니다. 새로 만들어주세요.)"}
+[현재 프로그램 플로우차트]
+${currentMermaid || "(아직 플로우차트가 없습니다. 새로 작성해 주세요.)"}
 
-[아이의 새로운 명령]
+[학생의 새로운 명령]
 ${text}
 
-위 [현재 소스코드]와 [현재 순서도]를 바탕으로 교육적 의도에 맞게 [아이의 새로운 명령]만 정확하게 처리하여 새로운 html 코드와 mermaid 순서도를 작성해주세요.`;
+위 현재 상태를 바탕으로 [학생의 새로운 명령]만 정확히 반영하여 업데이트된 html과 표준 프로그램 플로우차트(mermaid), 그리고 [${activeLevelMeta.headerTag}] 수준에 맞는 chat 응답을 JSON으로 반환해 주세요.`;
 
             const payload = {
                 contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
@@ -1277,7 +1360,7 @@ ${text}
             };
 
             try {
-                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${currentModel}:generateContent?key=${apiKey}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
@@ -1292,7 +1375,7 @@ ${text}
                     jsonText = jsonText.replace(/```json\n?/g, '').replace(/```/g, '').trim();
                     const parsed = JSON.parse(jsonText);
 
-                    const aiReplyHtml = (parsed.chat || '짜잔! 주문한 기능을 반영했어.').replace(/\n/g, '<br>');
+                    const aiReplyHtml = (parsed.chat || '주문한 기능을 반영했어.').replace(/\n/g, '<br>');
                     renderChatBubble('ai', aiReplyHtml);
                     chats.push({ role: 'ai', html: aiReplyHtml });
 
@@ -1318,7 +1401,7 @@ ${text}
                 }
             } catch (error) {
                 console.error(error);
-                renderChatBubble('ai', `<span class="text-[#E53935] font-semibold">마법 통신망 오류가 발생했어! 우측 상단 [설정]에서 Gemini API 키가 정확한지 확인해 줘. (${error.message})</span>`);
+                renderChatBubble('ai', `<span class="text-[#E53935] font-semibold">통신 오류가 발생했어! 우측 상단 [설정]에서 Gemini API 키나 모델 설정을 확인해 줘. (${error.message})</span>`);
             } finally {
                 document.getElementById('loading-indicator').classList.add('hidden');
             }
@@ -1326,19 +1409,23 @@ ${text}
 
         async function renderMermaid(graphDefinition) {
             const container = document.getElementById('mermaid-container');
-            const cleanDef = graphDefinition.replace(/```mermaid\n?/g, '').replace(/```/g, '').trim();
+            const cleanDef = graphDefinition
+                .replace(/```mermaid\n?/g, '')
+                .replace(/```/g, '')
+                .trim();
 
             try {
-                const { svg } = await mermaid.render('graphDiv-' + Date.now(), cleanDef);
+                const { svg } = await mermaid.render('flowchartSvg-' + Date.now(), cleanDef);
                 container.innerHTML = svg;
                 const svgEl = container.querySelector('svg');
                 if (svgEl) svgEl.style.transform = `scale(${currentZoom})`;
             } catch (e) {
+                console.warn('Mermaid 렌더링 오류:', e);
                 container.innerHTML = `
                     <div class="mt-20 text-[#E53935]">
                         <i class="fa-solid fa-triangle-exclamation mb-2 text-2xl"></i>
-                        <p class="text-sm font-bold">이번 단계는 순서도로 그리기 조금 복잡했나 봐!</p>
-                        <p class="text-xs text-[#8B95A1] mt-1">다음 주문을 이어가면 다시 깔끔하게 그려줄게.</p>
+                        <p class="text-sm font-bold">이번 플로우차트 기호를 그리는 중 문법 오류가 있었어요.</p>
+                        <p class="text-xs text-[#8B95A1] mt-1">다음 명령을 입력하면 다시 표준 플로우차트로 깔끔하게 그려줄게요!</p>
                     </div>`;
             }
         }
