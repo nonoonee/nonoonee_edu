@@ -124,8 +124,9 @@
             </button>
         </main>
 
-        <footer class="w-full text-center py-5 text-xs text-[#8B95A1] bg-[#F9FAFB]">
-            &copy; 2026 nonoonee EDUTECH. All rights reserved.
+        <footer class="w-full text-center py-5 text-xs text-[#8B95A1] bg-[#F9FAFB] space-y-1">
+            <div>v2.1.0 (Toss UI &amp; Flowchart) | 뽀로롱 코딩</div>
+            <div class="text-[11px] text-[#B0B8C1]">&copy; 2026 nonoonee EDUTECH. All rights reserved.</div>
         </footer>
     </div>
 
@@ -134,9 +135,9 @@
     <!-- ========================================== -->
     <div id="app-container" class="hidden flex-1 h-screen overflow-hidden flex w-full relative bg-[#F2F4F6]">
 
-        <!-- 좌측 사이드바: 작업 중인 목록 + 수준별(하/중/상) 프로그램 선택 -->
+        <!-- 좌측 사이드바: 작업 중인 목록 + 수준별(하/중/상) 프로그램 선택 + 하단 버전 표시 -->
         <aside id="sidebar" class="w-[21rem] bg-white border-r border-[#E5E8EB] flex flex-col z-20 flex-shrink-0 sidebar-transition">
-            <!-- 상단 브랜드 & 설정 버튼 -->
+            <!-- 상단 브랜드 & 유일한 메인 설정 버튼 (API 상태 점 포함) -->
             <div class="px-5 py-4 border-b border-[#F2F4F6] flex justify-between items-center">
                 <div class="flex items-center space-x-2.5">
                     <div class="w-8 h-8 rounded-xl bg-[#E8F3FF] text-[#3182F6] flex items-center justify-center font-extrabold text-sm">
@@ -147,8 +148,9 @@
                         <div id="sidebar-student-badge" class="text-[11px] font-semibold text-[#8B95A1]">꼬마 마법사님 환영해요</div>
                     </div>
                 </div>
-                <button onclick="openSettingsDrawer()" class="toss-press w-9 h-9 rounded-xl bg-[#F2F4F6] hover:bg-[#E5E8EB] text-[#4E5968] flex items-center justify-center" title="설정 열기">
+                <button onclick="openSettingsDrawer()" class="toss-press relative w-9 h-9 rounded-xl bg-[#F2F4F6] hover:bg-[#E5E8EB] text-[#4E5968] flex items-center justify-center" title="환경 및 수준 설정">
                     <i class="fa-solid fa-gear text-sm"></i>
+                    <span id="api-status-dot" class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 border-2 border-white"></span>
                 </button>
             </div>
 
@@ -213,6 +215,11 @@
                 </div>
 
             </div>
+
+            <!-- 사이드바 하단 버전 정보 푸터 -->
+            <div class="px-4 py-2.5 border-t border-[#F2F4F6] bg-[#F9FAFB] text-center text-[11px] font-semibold text-[#B0B8C1] flex-shrink-0">
+                v2.1.0 (Toss UI &amp; Flowchart) | nonoonee
+            </div>
         </aside>
 
         <!-- 우측 메인 컨텐츠 (채팅 + 워크스페이스) -->
@@ -220,17 +227,17 @@
 
             <!-- 가운데: AI 마법사 선생님 채팅 영역 -->
             <section id="chat-section" class="flex-1 flex flex-col border-r border-[#E5E8EB] bg-[#F2F4F6] max-w-full md:max-w-[44%]">
-                <!-- 채팅 상단 헤더 -->
-                <div class="h-16 px-4 bg-white border-b border-[#E5E8EB] flex items-center justify-between flex-shrink-0">
-                    <div class="flex items-center min-w-0">
-                        <button onclick="toggleSidebar()" class="toss-press w-9 h-9 flex items-center justify-center rounded-xl bg-[#F2F4F6] hover:bg-[#E5E8EB] text-[#4E5968] mr-3 flex-shrink-0" title="목록 열기/닫기">
+                <!-- 채팅 상단 헤더 (중복 설정 버튼 제거 완료) -->
+                <div class="h-16 px-4 bg-white border-b border-[#E5E8EB] flex items-center flex-shrink-0">
+                    <div class="flex items-center min-w-0 w-full">
+                        <button onclick="toggleSidebar()" class="toss-press w-9 h-9 flex items-center justify-center rounded-xl bg-[#F2F4F6] hover:bg-[#E5E8EB] text-[#4E5968] mr-3 flex-shrink-0" title="목록 및 설정 메뉴 열기/닫기">
                             <i class="fa-solid fa-bars text-sm"></i>
                         </button>
-                        <div class="flex items-center min-w-0">
+                        <div class="flex items-center min-w-0 flex-1">
                             <div class="w-9 h-9 rounded-full mr-2.5 border border-[#E5E8EB] bg-[#E8F3FF] overflow-hidden flex-shrink-0 flex items-center justify-center">
                                 <img src="/images/image_14c5cf6f.jpg" alt="AI 쌤" class="w-full h-full object-cover mix-blend-multiply" onerror="this.style.display='none'; this.parentElement.innerHTML='🤖';">
                             </div>
-                            <div class="min-w-0">
+                            <div class="min-w-0 flex-1">
                                 <div class="flex items-center space-x-1.5">
                                     <span id="current-level-tag" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#E8F3FF] text-[#3182F6] flex-shrink-0">하 · 상세 코칭</span>
                                     <span id="current-lesson-title" class="text-sm font-extrabold text-[#191F28] truncate">프로그램을 선택해 주세요</span>
@@ -239,13 +246,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- 우측: API 상태 & 설정 버튼 -->
-                    <button onclick="openSettingsDrawer()" class="toss-press flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-[#F2F4F6] hover:bg-[#E5E8EB] text-xs font-bold text-[#4E5968] flex-shrink-0">
-                        <span id="api-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                        <span>설정</span>
-                        <i class="fa-solid fa-sliders text-[11px] ml-0.5"></i>
-                    </button>
                 </div>
 
                 <!-- 대화 내역 -->
@@ -267,7 +267,7 @@
                     </div>
                 </div>
 
-                <!-- 하단 프롬프트 입력창 (추천 명령 칩 제거 완료 · 스스로 생각해서 직접 입력) -->
+                <!-- 하단 프롬프트 입력창 -->
                 <div class="bg-white p-3.5 border-t border-[#E5E8EB]">
                     <div class="flex items-center bg-[#F2F4F6] rounded-2xl px-3.5 py-1.5 focus-within:ring-2 focus-within:ring-[#3182F6] focus-within:bg-white transition-all border border-transparent focus-within:border-[#3182F6]">
                         <input type="text" id="chat-input" placeholder="스스로 생각한 코딩 주문을 직접 입력해 보세요..." class="flex-1 bg-transparent py-2 text-sm text-[#191F28] placeholder-[#8B95A1] focus:outline-none font-medium" onkeypress="handleKeyPress(event)">
@@ -471,6 +471,11 @@
                     <i class="fa-solid fa-trash-can mr-2"></i>작업 중인 모든 기록 초기화
                 </button>
             </div>
+
+            <!-- 설정창 하단 버전 표시 -->
+            <div class="pt-2 text-center text-[11px] font-semibold text-[#B0B8C1]">
+                v2.1.0 (Toss UI &amp; Flowchart) | 뽀로롱 코딩
+            </div>
         </div>
 
         <div class="p-4 border-t border-[#F2F4F6] bg-[#F9FAFB]">
@@ -520,7 +525,7 @@
         });
 
         // =========================================================================
-        // 상 / 중 / 하 수준별 프로그램 카탈로그 (각 16개씩 총 48종 · 추천 칩 없이 주제만 제공)
+        // 상 / 중 / 하 수준별 프로그램 카탈로그 (각 16개씩 총 48종)
         // =========================================================================
         const PROGRAM_CATALOG = {
             low: [
@@ -580,7 +585,7 @@
         };
 
         // =========================================================================
-        // ★ 상 / 중 / 하 선택에 따른 코칭 밀도(상세히 ~ 대충 큰 틀만) 정의
+        // 상 / 중 / 하 선택에 따른 코칭 밀도(상세히 ~ 대충 큰 틀만) 정의
         // =========================================================================
         const LEVEL_META = {
             low: {
@@ -819,11 +824,11 @@
             const dot = document.getElementById('api-status-dot');
             const badge = document.getElementById('drawer-key-badge');
             if (key && key.length > 10) {
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+                dot.className = 'absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white';
                 badge.className = 'text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md';
                 badge.innerText = '저장됨 ✓';
             } else {
-                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                dot.className = 'absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 border-2 border-white';
                 badge.className = 'text-[11px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-md';
                 badge.innerText = '미입력';
             }
@@ -987,7 +992,6 @@
         function loadProjectIntoWorkspace(proj) {
             currentProjectId = proj.id;
 
-            // 현재 선택된 상/중/하 코칭 모드 반영
             const activeMeta = LEVEL_META[currentLevel] || LEVEL_META.low;
             document.getElementById('current-lesson-title').innerText = `${proj.icon || ''} ${proj.title}`.trim();
             document.getElementById('current-level-tag').innerText = activeMeta.headerTag;
@@ -1259,13 +1263,12 @@
 
             if (!text) return;
             if (!apiKey) {
-                showAlertModal('API 키가 필요해요 🔑', '우측 상단 [설정] 창에서 Google Gemini API 키를 먼저 입력해 주세요!', () => {
+                showAlertModal('API 키가 필요해요 🔑', '왼쪽 메뉴 상단의 [⚙️ 설정] 버튼을 눌러 Google Gemini API 키를 먼저 입력해 주세요!', () => {
                     openSettingsDrawer();
                 });
                 return;
             }
 
-            // 아직 작업 중 목록에 등록되지 않은 카탈로그 항목이면 자동 등록
             let proj = workingProjects.find(p => p.id === currentProjectId);
             if (!proj) {
                 let foundItem = null;
@@ -1401,7 +1404,7 @@ ${text}
                 }
             } catch (error) {
                 console.error(error);
-                renderChatBubble('ai', `<span class="text-[#E53935] font-semibold">통신 오류가 발생했어! 우측 상단 [설정]에서 Gemini API 키나 모델 설정을 확인해 줘. (${error.message})</span>`);
+                renderChatBubble('ai', `<span class="text-[#E53935] font-semibold">통신 오류가 발생했어! 왼쪽 메뉴 상단 [⚙️ 설정]에서 Gemini API 키나 모델 설정을 확인해 줘. (${error.message})</span>`);
             } finally {
                 document.getElementById('loading-indicator').classList.add('hidden');
             }
