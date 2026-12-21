@@ -24,14 +24,14 @@
             transform: scale(0.96);
         }
 
-        /* ========================================================= */
-        /* ★ 넷플릭스 스타일 '두-둥(Tudum)' 시네마 인트로 애니메이션 */
-        /* ========================================================= */
+        /* =============================================================== */
+        /* ★ 넷플릭스 스타일 '로고 이미지 줌인 + 두-둥(Tudum)' 시네마 인트로 */
+        /* =============================================================== */
         #netflix-intro {
             position: fixed;
             inset: 0;
             z-index: 100;
-            background-color: #050508;
+            background: radial-gradient(circle at center, #111625 0%, #050508 70%);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -45,130 +45,133 @@
             pointer-events: none;
         }
 
-        /* N 리본 컨테이너 줌인 */
         .nf-stage {
             position: relative;
+            z-index: 5;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
         }
-        #netflix-intro.playing .nf-logo-wrap {
-            animation: nfZoomThrough 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        }
 
-        /* 노느니 'N' 3획 리본 구조 */
-        .nf-n-box {
+        /* 로고 이미지 카드 래퍼 (초기 등장 -> 빛남 -> 카메라 앞으로 거대하게 줌인) */
+        .nf-image-card {
             position: relative;
-            width: 96px;
-            height: 148px;
-        }
-        .nf-bar-left, .nf-bar-right {
-            position: absolute;
-            bottom: 0;
-            width: 28px;
-            height: 0%;
-            border-radius: 3px;
-            background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
-        }
-        .nf-bar-left {
-            left: 0;
-            box-shadow: 0 0 25px rgba(49, 130, 246, 0.35);
-        }
-        .nf-bar-right {
-            right: 0;
-            box-shadow: 0 0 25px rgba(49, 130, 246, 0.35);
-        }
-        /* 가운데 대각선 리본 */
-        .nf-bar-diag-wrap {
-            position: absolute;
-            inset: 0;
-            overflow: visible;
-            z-index: 2;
-        }
-        .nf-bar-diag {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 29px;
-            height: 0%;
-            transform-origin: top left;
-            transform: skewX(24.8deg);
-            border-radius: 3px;
-            background: linear-gradient(180deg, #60A5FA 0%, #3182F6 50%, #E11D48 100%);
-            box-shadow: 8px 0 24px rgba(0, 0, 0, 0.75), 0 0 35px rgba(49, 130, 246, 0.55);
+            padding: 20px 32px;
+            border-radius: 32px;
+            background: #FFFFFF;
+            box-shadow: 0 0 50px rgba(49, 130, 246, 0.45), 0 0 110px rgba(225, 29, 72, 0.22);
+            opacity: 0;
+            transform: scale(0.72);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
         }
 
-        #netflix-intro.playing .nf-bar-left {
-            animation: nfFillUp 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s forwards;
-        }
-        #netflix-intro.playing .nf-bar-diag {
-            animation: nfFillDown 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) 0.34s forwards;
-        }
-        #netflix-intro.playing .nf-bar-right {
-            animation: nfFillUp 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) 0.64s forwards;
+        /* 이미지 위를 스쳐 지나가는 시네마틱 광택(Sheen) 효과 */
+        .nf-image-card::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -120%;
+            width: 70%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+            transform: rotate(22deg);
         }
 
-        /* 하단 타이틀 글로우 */
+        #netflix-intro.playing .nf-image-card {
+            animation: nfImageRevealAndZoom 2.55s cubic-bezier(0.32, 0, 0.18, 1) forwards;
+        }
+        #netflix-intro.playing .nf-image-card::after {
+            animation: nfSheenSweep 0.85s ease 0.35s forwards;
+        }
+
+        /* 하단 캡션 */
         .nf-caption {
             margin-top: 24px;
             opacity: 0;
             text-align: center;
-            letter-spacing: 0.24em;
         }
         #netflix-intro.playing .nf-caption {
-            animation: nfCaptionFade 1.2s ease 0.45s forwards;
+            animation: nfCaptionFade 1.25s ease 0.25s forwards;
         }
 
-        /* 프리즘 스펙트럼 광선 (넷플릭스 특유의 컬러 빛줄기 폭발) */
+        /* 프리즘 스펙트럼 광선 (이미지 줌인 순간 폭발하는 컬러 빛줄기) */
         .nf-spectrum {
             position: absolute;
             inset: -20vh -30vw;
+            z-index: 6;
             pointer-events: none;
             opacity: 0;
             background: repeating-linear-gradient(
                 90deg,
                 transparent 0%,
-                rgba(49, 130, 246, 0.85) 3.5%,
+                rgba(49, 130, 246, 0.88) 3.5%,
                 rgba(229, 9, 20, 0.85) 6%,
                 transparent 8.5%,
-                rgba(139, 92, 246, 0.8) 12%,
+                rgba(139, 92, 246, 0.82) 12%,
                 rgba(6, 182, 212, 0.9) 15%,
-                rgba(245, 158, 11, 0.75) 17.5%,
+                rgba(245, 158, 11, 0.78) 17.5%,
                 transparent 21%
             );
-            filter: blur(5px) brightness(1.35);
-            transform: scaleX(0.08) scaleY(1.2);
+            filter: blur(6px) brightness(1.35);
+            transform: scaleX(0.06) scaleY(1.2);
         }
         #netflix-intro.playing .nf-spectrum {
-            animation: nfSpectrumBurst 1.25s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
+            animation: nfSpectrumBurst 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
         }
 
-        @keyframes nfFillUp {
-            0% { height: 0%; }
-            100% { height: 100%; }
+        @keyframes nfImageRevealAndZoom {
+            0% {
+                opacity: 0;
+                transform: scale(0.68);
+                filter: blur(6px) brightness(0.8);
+            }
+            20% {
+                opacity: 1;
+                transform: scale(1.0);
+                filter: blur(0px) brightness(1);
+            }
+            46% {
+                opacity: 1;
+                transform: scale(1.05);
+                filter: blur(0px) brightness(1.05);
+            }
+            54% {
+                opacity: 1;
+                transform: scale(0.97);
+            }
+            88% {
+                opacity: 0.85;
+                transform: scale(11);
+                filter: blur(3px) brightness(1.3);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(20);
+                filter: blur(10px) brightness(1.6);
+            }
         }
-        @keyframes nfFillDown {
-            0% { height: 0%; }
-            100% { height: 100%; }
+
+        @keyframes nfSheenSweep {
+            0% { left: -120%; }
+            100% { left: 180%; }
         }
+
         @keyframes nfCaptionFade {
-            0% { opacity: 0; transform: translateY(8px); }
-            35% { opacity: 1; transform: translateY(0); }
+            0% { opacity: 0; transform: translateY(10px); }
+            30% { opacity: 1; transform: translateY(0); }
             78% { opacity: 1; transform: translateY(0); }
             100% { opacity: 0; transform: scale(1.15); }
         }
-        @keyframes nfZoomThrough {
-            0%, 46% { transform: scale(1); opacity: 1; filter: blur(0px); }
-            54% { transform: scale(0.94); opacity: 1; }
-            88% { transform: scale(14); opacity: 0.85; filter: blur(2px); }
-            100% { transform: scale(24); opacity: 0; filter: blur(8px); }
-        }
+
         @keyframes nfSpectrumBurst {
-            0% { opacity: 0; transform: scaleX(0.04) scaleY(0.8); }
-            25% { opacity: 0.95; transform: scaleX(0.45) scaleY(1.2); }
-            75% { opacity: 0.85; transform: scaleX(1.6) scaleY(1.5); }
-            100% { opacity: 0; transform: scaleX(2.4) scaleY(1.8); }
+            0% { opacity: 0; transform: scaleX(0.05) scaleY(0.85); }
+            28% { opacity: 0.95; transform: scaleX(0.5) scaleY(1.2); }
+            75% { opacity: 0.85; transform: scaleX(1.65) scaleY(1.5); }
+            100% { opacity: 0; transform: scaleX(2.5) scaleY(1.85); }
         }
 
         /* 스크롤바 커스텀 */
@@ -223,34 +226,41 @@
 </head>
 <body class="h-screen flex flex-col">
 
-    <!-- ========================================================== -->
-    <!-- 0. 넷플릭스 스타일 '두-둥(Tudum)' 오프닝 스플래시 레이어     -->
-    <!-- ========================================================== -->
+    <!-- ================================================================ -->
+    <!-- 0. 넷플릭스 스타일 '로고 이미지 줌인 + 두-둥' 오프닝 스플래시     -->
+    <!-- ================================================================ -->
     <div id="netflix-intro" onclick="unlockAndPlayTudum()">
         <div class="nf-spectrum"></div>
 
         <div class="nf-stage">
-            <div class="nf-logo-wrap flex flex-col items-center">
-                <div class="nf-n-box">
-                    <div class="nf-bar-left"></div>
-                    <div class="nf-bar-diag-wrap">
-                        <div class="nf-bar-diag"></div>
+            <!-- 줌인되는 이미지 카드 영역 -->
+            <div class="nf-image-card">
+                <!-- 1순위: 뽀로롱 코딩 타이틀 로고 -> 없을 시 노느니 CI -> 없을 시 텍스트 배지 폴백 -->
+                <img id="intro-logo-img"
+                     src="/images/image_6070749e.jpg"
+                     alt="노느니 뽀로롱 코딩"
+                     class="h-24 md:h-32 w-auto object-contain select-none"
+                     onerror="if(!this.dataset.triedCi){this.dataset.triedCi='1'; this.src='/images/nonoonee_ci2.jpg';}else{this.style.display='none'; document.getElementById('intro-fallback-logo').classList.remove('hidden');}">
+                <div id="intro-fallback-logo" class="hidden flex items-center space-x-3 px-3 py-2">
+                    <span class="text-4xl">🤖</span>
+                    <div class="text-left">
+                        <div class="text-2xl md:text-3xl font-extrabold text-[#191F28] tracking-tight"><span class="text-[#3182F6]">뽀로롱</span> 코딩</div>
+                        <div class="text-xs font-bold text-[#6B7684] tracking-widest">nonoonee EDUTECH</div>
                     </div>
-                    <div class="nf-bar-right"></div>
                 </div>
             </div>
+
             <div class="nf-caption">
-                <div class="text-white font-extrabold text-sm md:text-base tracking-[0.28em]">뽀로롱 코딩</div>
-                <div class="text-[#60A5FA] font-bold text-[10px] tracking-[0.35em] mt-1">NONOONEE ORIGINAL</div>
+                <div class="text-[#60A5FA] font-extrabold text-xs tracking-[0.36em]">NONOONEE EDUTECH</div>
             </div>
         </div>
 
         <!-- 사운드 안내 & 건너뛰기 -->
-        <div class="absolute bottom-7 inset-x-0 flex justify-center items-center space-x-3 px-6">
-            <span id="intro-sound-hint" class="text-[11px] text-white/50 font-medium">
+        <div class="absolute bottom-7 inset-x-0 z-10 flex justify-center items-center space-x-3 px-6">
+            <span id="intro-sound-hint" class="text-[11px] text-white/55 font-medium">
                 <i class="fa-solid fa-volume-high mr-1"></i>화면을 터치하면 '두-둥' 사운드가 울립니다
             </span>
-            <button onclick="skipNetflixIntro(event)" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white/80 text-[11px] font-bold border border-white/15">
+            <button onclick="skipNetflixIntro(event)" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white/85 text-[11px] font-bold border border-white/15">
                 건너뛰기
             </button>
         </div>
@@ -266,7 +276,7 @@
                 <span class="hidden font-extrabold text-lg text-[#191F28] tracking-tight"><span class="text-[#3182F6]">노느니</span> 에듀테크</span>
             </div>
             <nav class="space-x-3 md:space-x-5 text-sm font-semibold text-[#4E5968] flex items-center">
-                <button onclick="replayNetflixIntro()" class="px-3.5 py-1.5 rounded-full bg-[#191F28] hover:bg-[#333D4B] text-white text-xs font-bold toss-press flex items-center shadow-xs" title="두둥 사운드와 함께 오프닝 다시보기">
+                <button onclick="replayNetflixIntro()" class="px-3.5 py-1.5 rounded-full bg-[#191F28] hover:bg-[#333D4B] text-white text-xs font-bold toss-press flex items-center shadow-xs" title="두둥 사운드와 함께 이미지 줌인 오프닝 다시보기">
                     <i class="fa-solid fa-film mr-1.5 text-[#60A5FA]"></i>두둥 인트로 재생
                 </button>
                 <button onclick="openSettingsDrawer()" class="px-3.5 py-1.5 rounded-full bg-[#E8F3FF] text-[#3182F6] text-xs font-bold toss-press">
@@ -306,7 +316,7 @@
         </main>
 
         <footer class="w-full text-center py-5 text-xs text-[#8B95A1] bg-[#F9FAFB] space-y-1">
-            <div>v2.2.0 (Netflix Intro &amp; Toss UI) | 뽀로롱 코딩</div>
+            <div>v2.2.1 (Image Zoom Intro &amp; Toss UI) | 뽀로롱 코딩</div>
             <div class="text-[11px] text-[#B0B8C1]">&copy; 2026 nonoonee EDUTECH. All rights reserved.</div>
         </footer>
     </div>
@@ -399,7 +409,7 @@
 
             <!-- 사이드바 하단 버전 정보 푸터 -->
             <div class="px-4 py-2.5 border-t border-[#F2F4F6] bg-[#F9FAFB] text-center text-[11px] font-semibold text-[#B0B8C1] flex-shrink-0">
-                v2.2.0 (Netflix Intro &amp; Toss UI) | nonoonee
+                v2.2.1 (Image Zoom Intro &amp; Toss UI) | nonoonee
             </div>
         </aside>
 
@@ -463,7 +473,6 @@
             <section id="workspace-section" class="flex-1 flex flex-col bg-[#F2F4F6] transition-all">
                 <!-- 워크스페이스 상단 바 -->
                 <div class="h-16 px-4 bg-white border-b border-[#E5E8EB] flex justify-between items-center flex-shrink-0 gap-2">
-                    <!-- 토스식 알약 세그먼트 컨트롤 -->
                     <div class="flex bg-[#F2F4F6] p-1 rounded-xl">
                         <button onclick="switchTab('preview')" id="tab-preview" class="toss-press px-3.5 py-1.5 text-xs md:text-sm font-bold rounded-lg transition-all bg-white text-[#191F28] shadow-sm">
                             <i class="fa-solid fa-play mr-1.5 text-[#3182F6]"></i>화면보기
@@ -476,9 +485,7 @@
                         </button>
                     </div>
 
-                    <!-- 우측 도구 모음 (줌 / 저장 / 초기화 / 전체화면) -->
                     <div class="flex items-center space-x-1.5">
-                        <!-- 플로우차트 확대/축소 도구 -->
                         <div id="zoom-tools" class="hidden items-center space-x-1 bg-[#F2F4F6] p-1 rounded-xl mr-1">
                             <button onclick="zoomMermaid('out')" class="toss-press w-7 h-7 flex items-center justify-center bg-white text-[#4E5968] rounded-lg shadow-sm" title="축소">
                                 <i class="fa-solid fa-minus text-[10px]"></i>
@@ -491,17 +498,14 @@
                             </button>
                         </div>
 
-                        <!-- 다운로드 버튼 -->
                         <button id="download-btn" onclick="downloadCurrentTab()" class="hidden toss-press text-xs bg-[#E8F3FF] hover:bg-[#D2E7FF] text-[#3182F6] px-3 py-2 rounded-xl font-bold items-center">
                             <i class="fa-solid fa-download mr-1"></i>저장
                         </button>
 
-                        <!-- 현재 프로그램 백지 초기화 -->
                         <button onclick="resetCurrentLesson()" class="toss-press text-xs bg-[#FFF0F0] hover:bg-[#FFE0E0] text-[#E53935] px-3 py-2 rounded-xl font-bold flex items-center" title="현재 작업 초기화">
                             <i class="fa-solid fa-rotate-right md:mr-1"></i><span class="hidden md:inline">초기화</span>
                         </button>
 
-                        <!-- 앱 내 전체화면 토글 버튼 -->
                         <button onclick="toggleWorkspaceFullscreen()" id="fullscreen-btn" class="toss-press text-xs bg-[#191F28] hover:bg-[#333D4B] text-white px-3.5 py-2 rounded-xl font-bold flex items-center shadow-sm" title="앱 내 전체화면 전환 (ESC로 복귀)">
                             <i id="fullscreen-icon" class="fa-solid fa-expand mr-1.5"></i>
                             <span id="fullscreen-text">전체화면</span>
@@ -651,9 +655,8 @@
                 </button>
             </div>
 
-            <!-- 설정창 하단 버전 표시 -->
             <div class="pt-2 text-center text-[11px] font-semibold text-[#B0B8C1]">
-                v2.2.0 (Netflix Intro &amp; Toss UI) | 뽀로롱 코딩
+                v2.2.1 (Image Zoom Intro &amp; Toss UI) | 뽀로롱 코딩
             </div>
         </div>
 
@@ -703,7 +706,7 @@
         });
 
         // =========================================================================
-        // ★ 넷플릭스 스타일 '두-둥!(Tudum)' Web Audio 합성 사운드 & 인트로 제어
+        // ★ 넷플릭스 스타일 '두-둥!(Tudum)' Web Audio 합성 사운드 & 이미지 줌인 인트로 제어
         // =========================================================================
         let introAudioCtx = null;
         let introTimer = null;
@@ -783,7 +786,6 @@
                 hintEl.innerHTML = '<i class="fa-solid fa-volume-high mr-1"></i>화면을 터치하면 \'두-둥\' 사운드가 울립니다';
             }
 
-            // 애니메이션 리셋 후 재시작
             introEl.classList.remove('intro-hidden', 'playing');
             void introEl.offsetWidth;
             introEl.classList.add('playing');
@@ -791,7 +793,6 @@
             if (withSound) {
                 playTudumSound(true);
             } else {
-                // 자동 재생 허용된 환경이면 즉시 재생 시도
                 playTudumSound(false);
             }
 
@@ -927,7 +928,6 @@
             }
         };
 
-        // 상태 변수
         let currentLevel = 'low';
         let currentModel = 'gemini-3-flash-preview';
         let workingProjects = [];
@@ -1018,12 +1018,11 @@
             window.zoomMermaid = zoomMermaid;
             window.closeModal = closeModal;
 
-            // 첫 페이지 로드 시 넷플릭스 스타일 인트로 자동 실행
+            // 첫 페이지 로드 시 로고 이미지 줌인 인트로 자동 실행
             runNetflixIntro(false);
         }
 
         function startApp() {
-            // 시작하기 버튼 클릭 시에도 경쾌하게 두-둥! 사운드 재생 후 입장
             playTudumSound(true);
             document.getElementById('landing-page').style.display = 'none';
             document.getElementById('app-container').classList.remove('hidden');
@@ -1042,9 +1041,6 @@
             sidebar.classList.toggle('sidebar-closed', !isSidebarOpen);
         }
 
-        // ==========================================
-        // 설정 드로어 (난이도 및 코칭 밀도 / API 키 / 이름)
-        // ==========================================
         function openSettingsDrawer() {
             document.getElementById('settings-overlay').style.display = 'block';
             setTimeout(() => document.getElementById('settings-drawer').classList.add('open'), 10);
@@ -1154,9 +1150,6 @@
             el.innerText = name ? `${name} 마법사님 환영해요 ✨` : '꼬마 마법사님 환영해요';
         }
 
-        // =====================================================
-        // 수준별 프로그램 목록 & 작업 중인 목록 관리
-        // =====================================================
         function renderCatalogChips() {
             const container = document.getElementById('program-chips-container');
             container.innerHTML = '';
@@ -1398,9 +1391,6 @@
             }
         }
 
-        // =====================================================
-        // 워크스페이스 탭 전환 & 앱 내 전체화면(Fullscreen)
-        // =====================================================
         function switchTab(tabName) {
             currentTabName = tabName;
 
@@ -1490,9 +1480,6 @@
             URL.revokeObjectURL(url);
         }
 
-        // =====================================================
-        // 모달 헬퍼
-        // =====================================================
         function showAlertModal(title, desc, onConfirm = null) {
             document.getElementById('modal-title').innerText = title;
             document.getElementById('modal-desc').innerText = desc;
@@ -1526,9 +1513,6 @@
             document.getElementById('custom-modal').classList.add('hidden');
         }
 
-        // =====================================================
-        // 채팅 & Gemini API 연동 (수준별 코칭 밀도 + 표준 플로우차트)
-        // =====================================================
         function handleKeyPress(e) {
             if (e.key === 'Enter') sendMessage();
         }
