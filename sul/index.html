@@ -334,7 +334,7 @@
     </div>
 
     <div class="px-5 py-3 border-t border-slate-100 text-center text-[11px] text-slate-400">
-      <span class="app-version-label">v2.2.0</span> · Nonene Sulsulsul
+      <span class="app-version-label">v2.2.1</span> · Nonene Sulsulsul
     </div>
   </aside>
 
@@ -405,7 +405,7 @@
       </div>
 
       <footer class="pt-4 text-center text-[11px] text-slate-400 shrink-0">
-        <span class="app-version-label">v2.2.0</span> · 노느니 술술술 리딩
+        <span class="app-version-label">v2.2.1</span> · 노느니 술술술 리딩
       </footer>
     </section>
 
@@ -484,7 +484,7 @@
           <div id="studiedBooksList" class="flex-1 overflow-y-auto custom-scroll divide-y divide-slate-100"></div>
 
           <div class="px-4 py-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 bg-slate-50/40">
-            <span><span class="app-version-label">v2.2.0</span> · ⚡ 초고속</span>
+            <span><span class="app-version-label">v2.2.1</span> · ⚡ 초고속</span>
             <span id="mobileHeartFallback" class="sm:hidden font-semibold text-slate-600"></span>
           </div>
         </aside>
@@ -801,7 +801,7 @@
 
   <!-- 메인 스크립트 -->
   <script>
-    const APP_VERSION = 'v2.2.0';
+    const APP_VERSION = 'v2.2.1';
     const GEMINI_MODEL_NAME = 'gemini-3.8-flash';
 
     const KEY_GEMINI = 'nonene_sul_gemini_key';
@@ -909,6 +909,48 @@
     }
 
     // ============================================================
+    // 피드 내 스마트 가시성 스크롤 헬퍼 (설명 펼침 · 질문 등록 · 실시간 답변 추적)
+    // ============================================================
+    function scrollIntoFeedView(targetEl, options) {
+      const feed = document.getElementById('readingFeed');
+      if (!feed || !targetEl) return;
+
+      const opts = options || {};
+      const preferBottomWhenTall = Boolean(opts.preferBottomWhenTall);
+      const behavior = opts.smooth === false ? 'auto' : 'smooth';
+      const pad = typeof opts.padding === 'number' ? opts.padding : 16;
+
+      requestAnimationFrame(function () {
+        if (!targetEl.isConnected) return;
+        const feedRect = feed.getBoundingClientRect();
+        const elRect = targetEl.getBoundingClientRect();
+        if (feedRect.height <= 0) return;
+
+        const availableHeight = Math.max(40, feedRect.height - pad * 2);
+        let delta = 0;
+
+        if (elRect.height > availableHeight) {
+          if (preferBottomWhenTall) {
+            delta = elRect.bottom - (feedRect.bottom - pad);
+          } else {
+            delta = elRect.top - (feedRect.top + pad);
+          }
+        } else if (elRect.bottom > feedRect.bottom - pad) {
+          delta = elRect.bottom - (feedRect.bottom - pad);
+        } else if (elRect.top < feedRect.top + pad) {
+          delta = elRect.top - (feedRect.top + pad);
+        }
+
+        if (Math.abs(delta) > 2) {
+          feed.scrollTo({
+            top: Math.max(0, feed.scrollTop + delta),
+            behavior: behavior
+          });
+        }
+      });
+    }
+
+    // ============================================================
     // 한 줄 스마트 책 입력 파서 (예: "Wonder Ch.2 p.12~15", "영어 교과서 3단원 24쪽")
     // ============================================================
     function parseSmartBookInput(raw) {
@@ -983,7 +1025,6 @@
       const finalPg = optPg || parsed.page;
       const finalTitle = parsed.title || (raw || finalCh || finalPg ? '자유 영어 독서' : '');
 
-      // 챕터/페이지/작가가 감지되었거나 기존 서재에 동일 책이 있을 때만 깔끔하게 표시
       const shelf = loadBookshelf();
       const matchedExisting = finalTitle ? shelf[makeBookId(finalTitle)] : null;
 
@@ -1263,7 +1304,7 @@
       const cleanSentence = targetLog.info?.correctedSentence || targetLog.sentence;
 
       setActiveQuestionTarget(targetLog.logId, cleanSentence, cardEl, false);
-      cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      scrollIntoFeedView(cardEl, { smooth: true });
 
       cardEl.classList.remove('coach-card-duplicate-flash');
       void cardEl.offsetWidth;
@@ -1390,6 +1431,15 @@
         inputEl.placeholder = '질문을 적고 우측 ↑ 버튼을 눌러주세요 (새 영어 문장을 읽어도 자동 인식)...';
         if (focusInput) {
           inputEl.focus();
+          if (cardEl) {
+            scrollIntoFeedView(cardEl, { smooth: true });
+            // 모바일·태블릿에서 가상 키보드가 올라온 직후에도 카드가 가려지지 않도록 한 번 더 보정
+            setTimeout(function () {
+              if (activeQuestionTarget && activeQuestionTarget.cardEl === cardEl) {
+                scrollIntoFeedView(cardEl, { smooth: true });
+              }
+            }, 280);
+          }
         }
       }
     }
@@ -2289,7 +2339,6 @@
         page: pageVal
       });
 
-      // 챕터나 페이지를 지정했으면 해당 파트로, 제목만 적었는데 기존 기록이 있으면 통합 뷰로 바로 진입
       if (!chapterVal && !pageVal && existing && Array.isArray(existing.logs) && existing.logs.length > 0) {
         openBookUnifiedView(bookObj);
       } else {
@@ -2757,7 +2806,6 @@
 
       micBtn.blur();
 
-      // 이전 세션 잔여 인스턴스가 있다면 완전히 폐기
       if (browserRecognizer) {
         try {
           browserRecognizer.onresult = null;
@@ -2795,7 +2843,6 @@
         };
 
         recognizer.onresult = function (event) {
-          // 녹음 종료 플래그가 켜진 순간부터 뒤늦게 도착하는 주변 소음 패킷은 100% 폐기
           if (!isRecording || userStoppedBrowserStt || browserRecognizer !== recognizer) return;
 
           let interimText = '';
@@ -2845,7 +2892,6 @@
 
       if (rec) {
         try {
-          // 핸들러를 먼저 끊고 abort()를 호출해 종료 직후 주변 소리 유입을 즉시 차단
           rec.onresult = null;
           rec.onend = null;
           rec.onerror = null;
@@ -3009,7 +3055,6 @@
         const inputEl = document.getElementById('readingInput');
         const statusHint = document.getElementById('sttModeStatusHint');
 
-        // 오디오 트랙부터 즉시 정지하여 종료 이후 주변 소리 녹음 차단
         mediaRecorder.stream.getTracks().forEach(function (track) { track.stop(); });
         mediaRecorder.stop();
 
@@ -3051,7 +3096,6 @@
         }
         updateSttModeUI();
         if (data.text) {
-          // 사용자가 이미 직접 다른 문장을 붙여넣거나 입력 중이면 덮어쓰지 않음
           if (!inputEl.value.trim()) {
             inputEl.value = data.text.trim();
           }
@@ -3086,7 +3130,6 @@
       if (e.isComposing || e.keyCode === 229) return;
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
-        // 녹음 중 엔터를 쳤다면 전송하지 않고 마이크만 안전하게 종료
         if (isRecording) {
           stopRecording();
         }
@@ -3099,7 +3142,7 @@
     }
 
     // ============================================================
-    // 통합 분석 결과 파서 ([VOCAB], [GRAMMAR], [SV], [EASY_EN], [EASY_NOTE] 일괄 추출)
+    // 통합 분석 결과 파서 ([NATURAL_KO], [VOCAB], [GRAMMAR], [SV], [EASY_EN], [EASY_NOTE] 일괄 추출)
     // ============================================================
     function parseReadingAnalysisText(rawText, fallbackSentence) {
       const cleaned = String(rawText || '').replace(/```\w*/g, '').replace(/```/g, '').trim();
@@ -3156,10 +3199,19 @@
       };
     }
 
-    // [💡 설명] 통합 패널 HTML 빌더 — 각 항목을 소제목으로 깔끔하게 구분
+    // [💡 설명] 통합 패널 HTML 빌더 — 최상단에 [전체 해석] 배치 후 세부 항목을 소제목으로 구분
     function buildUnifiedExplanationHtml(info) {
       const vList = Array.isArray(info.vocabTips) ? info.vocabTips : [];
       const sections = [];
+
+      if (info.naturalKo && info.naturalKo.trim()) {
+        sections.push(
+          '<div>' +
+            '<div class="text-[11px] font-extrabold text-emerald-700 tracking-tight mb-1">전체 해석</div>' +
+            '<div class="text-sm sm:text-[15px] font-bold text-slate-900 leading-relaxed word-keep">' + escapeHtml(info.naturalKo) + '</div>' +
+          '</div>'
+        );
+      }
 
       if (vList.length > 0) {
         const vocabItems = vList.map(function (v) {
@@ -3258,7 +3310,6 @@
       if (CURRENT_HEARTS <= 0) return;
 
       const inputEl = document.getElementById('readingInput');
-      // 전송 버튼 클릭 시 먼저 텍스트를 확보하고 마이크가 켜져 있었다면 즉시 폐기 종료
       const userText = inputEl.value.trim();
       if (isRecording) {
         whisperAborted = true;
@@ -3268,7 +3319,6 @@
 
       if (!userText) return;
 
-      // 1글자짜리 무의미한 잡음 오인식("a", "." 등) 방지 가드
       const alphaOrKor = userText.replace(/[^A-Za-z가-힣0-9]/g, '');
       if (alphaOrKor.length < 2) {
         showAppToast('문장이 너무 짧아요. 다시 읽거나 확인 후 ↑ 버튼을 눌러주세요.', '⚠️');
@@ -3336,7 +3386,7 @@
         };
 
         feed.appendChild(standaloneWrap);
-        feed.scrollTop = feed.scrollHeight;
+        scrollIntoFeedView(standaloneWrap, { smooth: true });
 
         await handleGeneralQuestionWithoutTarget(userText, standaloneWrap);
         return;
@@ -3353,7 +3403,7 @@
           escapeHtml(userText) +
         '</div>';
       feed.appendChild(loadingCard);
-      feed.scrollTop = feed.scrollHeight;
+      scrollIntoFeedView(loadingCard, { smooth: true });
 
       await handleEnglishReadingAnalysis(userText, loadingCard);
     }
@@ -3372,7 +3422,9 @@
         targetObj.logId,
         newQaId
       );
-      cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      // 질문이 등록되는 즉시 해당 Q&A 박스가 화면에 잘 보이도록 스크롤
+      scrollIntoFeedView(rendered.itemEl, { smooth: true });
 
       const promptText = `출처: ${formatBookMetaLine(currentBookMeta)}
 대상 문장: "${targetObj.sentence}"
@@ -3388,6 +3440,8 @@
           function (_, accumulated) {
             if (rendered.itemEl.isConnected) {
               ansBody.innerHTML = escapeHtml(accumulated).replace(/\n/g, '<br>');
+              // 실시간 스트리밍으로 답변이 길어질 때도 하단이 가려지지 않게 따라감
+              scrollIntoFeedView(rendered.itemEl, { preferBottomWhenTall: true, smooth: false });
             }
           }
         );
@@ -3395,16 +3449,17 @@
         if (rendered.itemEl.isConnected) {
           ansBody.innerHTML = escapeHtml(finalAnswer).replace(/\n/g, '<br>');
           appendQnaToBookLog(currentBookMeta.bookId, targetObj.logId, newQaId, 'custom', questionText, finalAnswer);
+          scrollIntoFeedView(rendered.itemEl, { smooth: true });
         }
       } catch (err) {
         if (rendered.itemEl.isConnected) {
           ansBody.innerHTML = '<span class="text-rose-500 font-semibold">답변을 불러오지 못했습니다. 우측 ✕로 닫고 다시 시도해 주세요.</span>';
+          scrollIntoFeedView(rendered.itemEl, { smooth: true });
         }
       }
     }
 
     async function handleGeneralQuestionWithoutTarget(questionText, wrapperEl) {
-      const feed = document.getElementById('readingFeed');
       const promptText = `출처: ${formatBookMetaLine(currentBookMeta)}
 질문: "${questionText}"
 규칙: 인사말, 호칭(이름 부르기), 칭찬이나 서론 없이 질문에 대한 핵심 답변만 쉬운 한국어 2~4문장으로 담백하게 바로 답하세요.`;
@@ -3419,24 +3474,24 @@
             if (wrapperEl.isConnected) {
               ansEl.className = 'standalone-ans text-xs sm:text-sm text-slate-600 leading-relaxed word-keep';
               ansEl.innerHTML = escapeHtml(accumulated).replace(/\n/g, '<br>');
-              feed.scrollTop = feed.scrollHeight;
+              scrollIntoFeedView(wrapperEl, { preferBottomWhenTall: true, smooth: false });
             }
           }
         );
         if (wrapperEl.isConnected) {
           ansEl.innerHTML = escapeHtml(finalAnswer).replace(/\n/g, '<br>');
+          scrollIntoFeedView(wrapperEl, { smooth: true });
         }
       } catch (err) {
         if (wrapperEl.isConnected) {
           ansEl.innerHTML = '<span class="text-rose-500 font-semibold">답변을 불러오지 못했습니다.</span>';
+          scrollIntoFeedView(wrapperEl, { smooth: true });
         }
       }
-      feed.scrollTop = feed.scrollHeight;
     }
 
-    // ⚡ [핵심 고속 엔진] 1회 스트리밍으로 뭉터기 + 단어·구문 팁 + 주어·동사 구조 + 쉬운 영어까지 한 번에 분석!
+    // ⚡ [핵심 고속 엔진] 1회 스트리밍으로 뭉터기 + 전체 해석 + 단어·구문 팁 + 주어·동사 구조 + 쉬운 영어까지 한 번에 분석!
     async function handleEnglishReadingAnalysis(sentence, loadingCard) {
-      const feed = document.getElementById('readingFeed');
       const metaDesc = formatBookMetaLine(currentBookMeta);
 
       const promptText = `Role: Concise, matter-of-fact Korean English reading analyzer for (${metaDesc}).
@@ -3445,6 +3500,7 @@ Rules: Output ONLY the tags below in exact order. No greetings, no student names
 - Restore natural punctuation/capitalization in [CORRECTED]. If a spoken word was clearly misheard given the book context, fix the word in [CORRECTED] and state it objectively in 1 short Korean sentence in [PRON_TIP]; otherwise write 없음 in [PRON_TIP].
 - Split [CHUNK_EN] into reading chunks with " / ".
 - [CHUNK_KO] MUST have the exact same number of " / " chunks in 1:1 literal Korean order.
+- [NATURAL_KO]: 1 natural, accurate full Korean translation of [CORRECTED].
 - [SV]: Identify the main Subject(S), Verb(V), and key modifiers concisely in 1~2 Korean sentences.
 - [EASY_EN]: Rewrite the sentence into 1 simpler, easier English sentence (no quotes).
 - [EASY_NOTE]: 1 short Korean sentence comparing EASY_EN with the original sentence.
@@ -3491,6 +3547,7 @@ Rules: Output ONLY the tags below in exact order. No greetings, no student names
                 if (statusLbl) {
                   statusLbl.innerText = '⚡ 직독직해와 종합 설명을 정리하고 있어요...';
                 }
+                scrollIntoFeedView(loadingCard, { smooth: false });
               }
             }
           }
@@ -3522,6 +3579,7 @@ Rules: Output ONLY the tags below in exact order. No greetings, no student names
 
         saveSentenceToBookAndDailyNote(newLogId, cleanSentence, parsed);
         setActiveQuestionTarget(newLogId, cleanSentence, newCardEl, false);
+        scrollIntoFeedView(newCardEl, { smooth: true });
       } catch (err) {
         console.error(err);
         loadingCard.innerHTML =
@@ -3529,19 +3587,21 @@ Rules: Output ONLY the tags below in exact order. No greetings, no student names
             '<span class="text-rose-500 font-semibold text-xs sm:text-sm">문장 분석 중 오류가 발생했어요: ' + escapeHtml(err.message || '다시 전송해 주세요.') + '</span>' +
             '<button type="button" onclick="this.closest(\'div.bg-white\').remove()" class="px-2.5 py-1 rounded-lg border border-slate-200 text-slate-500 text-xs font-semibold shrink-0">닫기</button>' +
           '</div>';
+        scrollIntoFeedView(loadingCard, { smooth: true });
       }
-      feed.scrollTop = feed.scrollHeight;
     }
 
     async function backfillLegacyExplanationIfNeeded(cardLogId, targetSentence, infoObj, tipsBoxEl) {
-      if (infoObj.svStructure && infoObj.easyEn) return;
+      if (infoObj.naturalKo && infoObj.svStructure && infoObj.easyEn) return;
       const loadingRow = document.createElement('div');
       loadingRow.className = 'pt-3 border-t border-slate-200/75 flex items-center gap-2 text-xs text-slate-400';
-      loadingRow.innerHTML = '<span class="spinner" style="width:13px;height:13px;border-width:2px;"></span><span>주어·동사 구조와 쉬운 영어 표현을 보충하고 있어요...</span>';
+      loadingRow.innerHTML = '<span class="spinner" style="width:13px;height:13px;border-width:2px;"></span><span>전체 해석과 구문 설명을 보충하고 있어요...</span>';
       tipsBoxEl.appendChild(loadingRow);
+      scrollIntoFeedView(tipsBoxEl, { smooth: true });
 
       const prompt = `Sentence: "${targetSentence}"
 Output ONLY the tags below concisely without greetings or names:
+[NATURAL_KO]: (1 natural full Korean translation of the sentence)
 [GRAMMAR]: (1 concise Korean sentence on key grammar/structure)
 [SV]: (main Subject, Verb, and modifiers in 1~2 Korean sentences)
 [EASY_EN]: (1 simpler English sentence, no quotes)
@@ -3549,8 +3609,9 @@ Output ONLY the tags below concisely without greetings or names:
 [VOCAB]: (if none provided yet, 2 key words as "- word | Korean meaning | short tip")`;
 
       try {
-        const raw = await fastGenerateText([{ parts: [{ text: prompt }] }], 340);
+        const raw = await fastGenerateText([{ parts: [{ text: prompt }] }], 380);
         const extra = parseReadingAnalysisText(raw, targetSentence);
+        if (!infoObj.naturalKo && extra.naturalKo) infoObj.naturalKo = extra.naturalKo;
         if (!infoObj.grammarPoint && extra.grammarPoint) infoObj.grammarPoint = extra.grammarPoint;
         if (!infoObj.svStructure && extra.svStructure) infoObj.svStructure = extra.svStructure;
         if (!infoObj.easyEn && extra.easyEn) infoObj.easyEn = extra.easyEn;
@@ -3560,6 +3621,9 @@ Output ONLY the tags below concisely without greetings or names:
         }
         updateBookLogInfoFields(currentBookMeta.bookId, cardLogId, infoObj);
         tipsBoxEl.innerHTML = buildUnifiedExplanationHtml(infoObj);
+        if (!tipsBoxEl.classList.contains('hidden')) {
+          scrollIntoFeedView(tipsBoxEl, { smooth: true });
+        }
       } catch (_) {
         if (loadingRow.isConnected) loadingRow.remove();
       }
@@ -3644,9 +3708,13 @@ Output ONLY the tags below concisely without greetings or names:
           ? 'btn-toggle-explain px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors flex items-center gap-1'
           : 'btn-toggle-explain px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-900 text-white text-xs font-semibold transition-colors flex items-center gap-1';
 
-        if (!isHidden && !legacyChecked) {
-          legacyChecked = true;
-          backfillLegacyExplanationIfNeeded(cardLogId, targetSentence, info, explainBox);
+        if (!isHidden) {
+          // 펼쳐진 설명 패널이 화면 아래로 잘리지 않도록 즉시 스크롤 보정
+          scrollIntoFeedView(explainBox, { smooth: true });
+          if (!legacyChecked) {
+            legacyChecked = true;
+            backfillLegacyExplanationIfNeeded(cardLogId, targetSentence, info, explainBox);
+          }
         }
       };
 
@@ -4106,6 +4174,7 @@ Output ONLY the tags below concisely without greetings or names:
             '<div class="en-reading-font text-base font-bold text-slate-900 leading-relaxed flex flex-wrap items-center">' +
               buildChunkGroupsHtml(rawSent, note.chunkedKo || '', note.sentence, note.naturalKo || '') +
             '</div>' +
+            (note.naturalKo ? '<div class="text-xs font-semibold text-slate-700 leading-relaxed word-keep">' + escapeHtml(note.naturalKo) + '</div>' : '') +
             (note.vocabSummary ? '<div class="text-xs text-slate-500 pt-1 border-t border-slate-100">핵심어휘 · ' + escapeHtml(note.vocabSummary) + '</div>' : '');
 
           card.querySelector('.note-tts').onclick = function () {
