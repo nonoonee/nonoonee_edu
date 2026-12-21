@@ -24,6 +24,153 @@
             transform: scale(0.96);
         }
 
+        /* ========================================================= */
+        /* ★ 넷플릭스 스타일 '두-둥(Tudum)' 시네마 인트로 애니메이션 */
+        /* ========================================================= */
+        #netflix-intro {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background-color: #050508;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+        #netflix-intro.intro-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* N 리본 컨테이너 줌인 */
+        .nf-stage {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        #netflix-intro.playing .nf-logo-wrap {
+            animation: nfZoomThrough 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* 노느니 'N' 3획 리본 구조 */
+        .nf-n-box {
+            position: relative;
+            width: 96px;
+            height: 148px;
+        }
+        .nf-bar-left, .nf-bar-right {
+            position: absolute;
+            bottom: 0;
+            width: 28px;
+            height: 0%;
+            border-radius: 3px;
+            background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+        }
+        .nf-bar-left {
+            left: 0;
+            box-shadow: 0 0 25px rgba(49, 130, 246, 0.35);
+        }
+        .nf-bar-right {
+            right: 0;
+            box-shadow: 0 0 25px rgba(49, 130, 246, 0.35);
+        }
+        /* 가운데 대각선 리본 */
+        .nf-bar-diag-wrap {
+            position: absolute;
+            inset: 0;
+            overflow: visible;
+            z-index: 2;
+        }
+        .nf-bar-diag {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 29px;
+            height: 0%;
+            transform-origin: top left;
+            transform: skewX(24.8deg);
+            border-radius: 3px;
+            background: linear-gradient(180deg, #60A5FA 0%, #3182F6 50%, #E11D48 100%);
+            box-shadow: 8px 0 24px rgba(0, 0, 0, 0.75), 0 0 35px rgba(49, 130, 246, 0.55);
+        }
+
+        #netflix-intro.playing .nf-bar-left {
+            animation: nfFillUp 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s forwards;
+        }
+        #netflix-intro.playing .nf-bar-diag {
+            animation: nfFillDown 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) 0.34s forwards;
+        }
+        #netflix-intro.playing .nf-bar-right {
+            animation: nfFillUp 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) 0.64s forwards;
+        }
+
+        /* 하단 타이틀 글로우 */
+        .nf-caption {
+            margin-top: 24px;
+            opacity: 0;
+            text-align: center;
+            letter-spacing: 0.24em;
+        }
+        #netflix-intro.playing .nf-caption {
+            animation: nfCaptionFade 1.2s ease 0.45s forwards;
+        }
+
+        /* 프리즘 스펙트럼 광선 (넷플릭스 특유의 컬러 빛줄기 폭발) */
+        .nf-spectrum {
+            position: absolute;
+            inset: -20vh -30vw;
+            pointer-events: none;
+            opacity: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(49, 130, 246, 0.85) 3.5%,
+                rgba(229, 9, 20, 0.85) 6%,
+                transparent 8.5%,
+                rgba(139, 92, 246, 0.8) 12%,
+                rgba(6, 182, 212, 0.9) 15%,
+                rgba(245, 158, 11, 0.75) 17.5%,
+                transparent 21%
+            );
+            filter: blur(5px) brightness(1.35);
+            transform: scaleX(0.08) scaleY(1.2);
+        }
+        #netflix-intro.playing .nf-spectrum {
+            animation: nfSpectrumBurst 1.25s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
+        }
+
+        @keyframes nfFillUp {
+            0% { height: 0%; }
+            100% { height: 100%; }
+        }
+        @keyframes nfFillDown {
+            0% { height: 0%; }
+            100% { height: 100%; }
+        }
+        @keyframes nfCaptionFade {
+            0% { opacity: 0; transform: translateY(8px); }
+            35% { opacity: 1; transform: translateY(0); }
+            78% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: scale(1.15); }
+        }
+        @keyframes nfZoomThrough {
+            0%, 46% { transform: scale(1); opacity: 1; filter: blur(0px); }
+            54% { transform: scale(0.94); opacity: 1; }
+            88% { transform: scale(14); opacity: 0.85; filter: blur(2px); }
+            100% { transform: scale(24); opacity: 0; filter: blur(8px); }
+        }
+        @keyframes nfSpectrumBurst {
+            0% { opacity: 0; transform: scaleX(0.04) scaleY(0.8); }
+            25% { opacity: 0.95; transform: scaleX(0.45) scaleY(1.2); }
+            75% { opacity: 0.85; transform: scaleX(1.6) scaleY(1.5); }
+            100% { opacity: 0; transform: scaleX(2.4) scaleY(1.8); }
+        }
+
         /* 스크롤바 커스텀 */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
@@ -76,6 +223,39 @@
 </head>
 <body class="h-screen flex flex-col">
 
+    <!-- ========================================================== -->
+    <!-- 0. 넷플릭스 스타일 '두-둥(Tudum)' 오프닝 스플래시 레이어     -->
+    <!-- ========================================================== -->
+    <div id="netflix-intro" onclick="unlockAndPlayTudum()">
+        <div class="nf-spectrum"></div>
+
+        <div class="nf-stage">
+            <div class="nf-logo-wrap flex flex-col items-center">
+                <div class="nf-n-box">
+                    <div class="nf-bar-left"></div>
+                    <div class="nf-bar-diag-wrap">
+                        <div class="nf-bar-diag"></div>
+                    </div>
+                    <div class="nf-bar-right"></div>
+                </div>
+            </div>
+            <div class="nf-caption">
+                <div class="text-white font-extrabold text-sm md:text-base tracking-[0.28em]">뽀로롱 코딩</div>
+                <div class="text-[#60A5FA] font-bold text-[10px] tracking-[0.35em] mt-1">NONOONEE ORIGINAL</div>
+            </div>
+        </div>
+
+        <!-- 사운드 안내 & 건너뛰기 -->
+        <div class="absolute bottom-7 inset-x-0 flex justify-center items-center space-x-3 px-6">
+            <span id="intro-sound-hint" class="text-[11px] text-white/50 font-medium">
+                <i class="fa-solid fa-volume-high mr-1"></i>화면을 터치하면 '두-둥' 사운드가 울립니다
+            </span>
+            <button onclick="skipNetflixIntro(event)" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white/80 text-[11px] font-bold border border-white/15">
+                건너뛰기
+            </button>
+        </div>
+    </div>
+
     <!-- ========================================== -->
     <!-- 1. 랜딩 페이지 영역 (토스 스타일 초기 화면) -->
     <!-- ========================================== -->
@@ -85,9 +265,10 @@
                 <img src="/images/nonoonee_ci2.jpg" alt="노느니 에듀테크" class="h-8 object-contain mix-blend-multiply" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
                 <span class="hidden font-extrabold text-lg text-[#191F28] tracking-tight"><span class="text-[#3182F6]">노느니</span> 에듀테크</span>
             </div>
-            <nav class="space-x-7 text-sm font-semibold text-[#4E5968] hidden md:flex items-center">
-                <a href="#" onclick="return false;" class="hover:text-[#3182F6] transition-colors">서비스 소개</a>
-                <a href="#" onclick="return false;" class="hover:text-[#3182F6] transition-colors">수준별 커리큘럼</a>
+            <nav class="space-x-3 md:space-x-5 text-sm font-semibold text-[#4E5968] flex items-center">
+                <button onclick="replayNetflixIntro()" class="px-3.5 py-1.5 rounded-full bg-[#191F28] hover:bg-[#333D4B] text-white text-xs font-bold toss-press flex items-center shadow-xs" title="두둥 사운드와 함께 오프닝 다시보기">
+                    <i class="fa-solid fa-film mr-1.5 text-[#60A5FA]"></i>두둥 인트로 재생
+                </button>
                 <button onclick="openSettingsDrawer()" class="px-3.5 py-1.5 rounded-full bg-[#E8F3FF] text-[#3182F6] text-xs font-bold toss-press">
                     <i class="fa-solid fa-gear mr-1"></i>설정
                 </button>
@@ -125,7 +306,7 @@
         </main>
 
         <footer class="w-full text-center py-5 text-xs text-[#8B95A1] bg-[#F9FAFB] space-y-1">
-            <div>v2.1.0 (Toss UI &amp; Flowchart) | 뽀로롱 코딩</div>
+            <div>v2.2.0 (Netflix Intro &amp; Toss UI) | 뽀로롱 코딩</div>
             <div class="text-[11px] text-[#B0B8C1]">&copy; 2026 nonoonee EDUTECH. All rights reserved.</div>
         </footer>
     </div>
@@ -170,7 +351,7 @@
                     </div>
                 </div>
 
-                <!-- 2) 수준별 프로그램 선택 (블라블라 대화상황 선택 스타일) -->
+                <!-- 2) 수준별 프로그램 선택 -->
                 <div class="bg-[#F9FAFB] rounded-2xl p-3.5 border border-[#E5E8EB]">
                     <div class="flex justify-between items-center mb-2">
                         <div>
@@ -182,7 +363,7 @@
                         </button>
                     </div>
 
-                    <!-- 하/중/상 빠른 전환 세그먼트 탭 (설정과 실시간 동기화) -->
+                    <!-- 하/중/상 빠른 전환 세그먼트 탭 -->
                     <div class="grid grid-cols-3 gap-1 bg-[#E5E8EB]/60 p-1 rounded-xl mb-3">
                         <button onclick="setDifficultyLevel('low')" id="side-lvl-low" class="toss-press py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-[#191F28] shadow-sm">
                             🌱 하(상세)
@@ -218,7 +399,7 @@
 
             <!-- 사이드바 하단 버전 정보 푸터 -->
             <div class="px-4 py-2.5 border-t border-[#F2F4F6] bg-[#F9FAFB] text-center text-[11px] font-semibold text-[#B0B8C1] flex-shrink-0">
-                v2.1.0 (Toss UI &amp; Flowchart) | nonoonee
+                v2.2.0 (Netflix Intro &amp; Toss UI) | nonoonee
             </div>
         </aside>
 
@@ -227,7 +408,7 @@
 
             <!-- 가운데: AI 마법사 선생님 채팅 영역 -->
             <section id="chat-section" class="flex-1 flex flex-col border-r border-[#E5E8EB] bg-[#F2F4F6] max-w-full md:max-w-[44%]">
-                <!-- 채팅 상단 헤더 (중복 설정 버튼 제거 완료) -->
+                <!-- 채팅 상단 헤더 (중복 설정 버튼 없음) -->
                 <div class="h-16 px-4 bg-white border-b border-[#E5E8EB] flex items-center flex-shrink-0">
                     <div class="flex items-center min-w-0 w-full">
                         <button onclick="toggleSidebar()" class="toss-press w-9 h-9 flex items-center justify-center rounded-xl bg-[#F2F4F6] hover:bg-[#E5E8EB] text-[#4E5968] mr-3 flex-shrink-0" title="목록 및 설정 메뉴 열기/닫기">
@@ -310,7 +491,7 @@
                             </button>
                         </div>
 
-                        <!-- 다운로드 버튼 (소스보기/생각순서도 탭에서 표시) -->
+                        <!-- 다운로드 버튼 -->
                         <button id="download-btn" onclick="downloadCurrentTab()" class="hidden toss-press text-xs bg-[#E8F3FF] hover:bg-[#D2E7FF] text-[#3182F6] px-3 py-2 rounded-xl font-bold items-center">
                             <i class="fa-solid fa-download mr-1"></i>저장
                         </button>
@@ -359,7 +540,6 @@
 
                     <!-- 3) 생각순서도 (프로그램 플로우차트) 탭 -->
                     <div id="content-logic" class="w-full h-full hidden rounded-2xl overflow-hidden bg-white shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-[#E5E8EB] flex flex-col">
-                        <!-- 플로우차트 표준 기호 안내 바 -->
                         <div class="px-4 py-2.5 bg-[#F9FAFB] border-b border-[#E5E8EB] flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
                             <div class="flex items-center space-x-2">
                                 <span class="text-xs font-extrabold text-[#191F28]"><i class="fa-solid fa-diagram-project text-[#3182F6] mr-1.5"></i>프로그램 플로우차트 (Flowchart)</span>
@@ -372,7 +552,6 @@
                             </div>
                         </div>
 
-                        <!-- 플로우차트 캔버스 영역 -->
                         <div id="flowchart-scroll-area" class="flex-1 overflow-auto p-4">
                             <div id="mermaid-container" class="text-center">
                                 <div class="mt-20 text-[#8B95A1]">
@@ -404,7 +583,7 @@
         </div>
 
         <div class="flex-1 overflow-y-auto p-6 space-y-6">
-            <!-- 1) 코딩 수준 및 AI 도움 밀도 선택 (하: 상세 / 중: 보통 / 상: 대충·자율) -->
+            <!-- 1) 코딩 수준 및 AI 도움 밀도 선택 -->
             <div class="pb-5 border-b border-[#F2F4F6]">
                 <div class="text-xs font-extrabold text-[#8B95A1] mb-2.5">🎯 난이도 및 AI 선생님 도움 수준</div>
                 <div class="space-y-2.5">
@@ -474,7 +653,7 @@
 
             <!-- 설정창 하단 버전 표시 -->
             <div class="pt-2 text-center text-[11px] font-semibold text-[#B0B8C1]">
-                v2.1.0 (Toss UI &amp; Flowchart) | 뽀로롱 코딩
+                v2.2.0 (Netflix Intro &amp; Toss UI) | 뽀로롱 코딩
             </div>
         </div>
 
@@ -501,7 +680,6 @@
     <script type="module">
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
 
-        // 프로그램 플로우차트 가독성을 높이는 토스 톤 테마 설정
         mermaid.initialize({
             startOnLoad: false,
             theme: 'base',
@@ -523,6 +701,118 @@
                 fontSize: '14px'
             }
         });
+
+        // =========================================================================
+        // ★ 넷플릭스 스타일 '두-둥!(Tudum)' Web Audio 합성 사운드 & 인트로 제어
+        // =========================================================================
+        let introAudioCtx = null;
+        let introTimer = null;
+        let tudumPlayedInCurrentIntro = false;
+
+        function playTudumSound(forcePlay = false) {
+            if (tudumPlayedInCurrentIntro && !forcePlay) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!introAudioCtx) introAudioCtx = new AudioCtx();
+
+                if (introAudioCtx.state === 'suspended') {
+                    introAudioCtx.resume();
+                }
+                if (introAudioCtx.state !== 'running') return;
+
+                tudumPlayedInCurrentIntro = true;
+                const hintEl = document.getElementById('intro-sound-hint');
+                if (hintEl) hintEl.innerHTML = '<i class="fa-solid fa-volume-high mr-1 text-[#60A5FA]"></i>두-둥! 사운드 재생 중';
+
+                const now = introAudioCtx.currentTime;
+
+                // 1타: "두-" (묵직한 어택 킥/탐 베이스)
+                const osc1 = introAudioCtx.createOscillator();
+                const gain1 = introAudioCtx.createGain();
+                osc1.type = 'triangle';
+                osc1.frequency.setValueAtTime(125, now);
+                osc1.frequency.exponentialRampToValueAtTime(42, now + 0.24);
+                gain1.gain.setValueAtTime(0.001, now);
+                gain1.gain.linearRampToValueAtTime(0.55, now + 0.015);
+                gain1.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
+                osc1.connect(gain1);
+                gain1.connect(introAudioCtx.destination);
+                osc1.start(now);
+                osc1.stop(now + 0.34);
+
+                // 2타: "둥~~~" (0.24초 뒤 울리는 웅장한 시네마틱 화음 + 깊은 잔향)
+                const hit2 = now + 0.24;
+                const chordFreqs = [65.41, 130.81, 196.00, 329.63]; // C2, C3, G3, E4
+                const masterFilter = introAudioCtx.createBiquadFilter();
+                masterFilter.type = 'lowpass';
+                masterFilter.frequency.setValueAtTime(1600, hit2);
+                masterFilter.frequency.exponentialRampToValueAtTime(280, hit2 + 1.65);
+                masterFilter.connect(introAudioCtx.destination);
+
+                chordFreqs.forEach((freq, idx) => {
+                    const osc = introAudioCtx.createOscillator();
+                    const g = introAudioCtx.createGain();
+                    osc.type = idx === 0 ? 'sine' : 'sawtooth';
+                    osc.frequency.setValueAtTime(freq * 1.015, hit2);
+                    osc.frequency.exponentialRampToValueAtTime(freq, hit2 + 0.08);
+
+                    const peak = idx === 0 ? 0.5 : 0.16 / idx;
+                    g.gain.setValueAtTime(0.001, hit2);
+                    g.gain.linearRampToValueAtTime(peak, hit2 + 0.02);
+                    g.gain.exponentialRampToValueAtTime(0.0008, hit2 + 1.75);
+
+                    osc.connect(g);
+                    g.connect(masterFilter);
+                    osc.start(hit2);
+                    osc.stop(hit2 + 1.8);
+                });
+            } catch (e) {
+                console.warn('Tudum 오디오 재생 제한:', e);
+            }
+        }
+
+        function runNetflixIntro(withSound = false) {
+            const introEl = document.getElementById('netflix-intro');
+            if (!introEl) return;
+
+            clearTimeout(introTimer);
+            tudumPlayedInCurrentIntro = false;
+
+            const hintEl = document.getElementById('intro-sound-hint');
+            if (hintEl) {
+                hintEl.innerHTML = '<i class="fa-solid fa-volume-high mr-1"></i>화면을 터치하면 \'두-둥\' 사운드가 울립니다';
+            }
+
+            // 애니메이션 리셋 후 재시작
+            introEl.classList.remove('intro-hidden', 'playing');
+            void introEl.offsetWidth;
+            introEl.classList.add('playing');
+
+            if (withSound) {
+                playTudumSound(true);
+            } else {
+                // 자동 재생 허용된 환경이면 즉시 재생 시도
+                playTudumSound(false);
+            }
+
+            introTimer = setTimeout(() => {
+                introEl.classList.add('intro-hidden');
+            }, 2600);
+        }
+
+        function unlockAndPlayTudum() {
+            playTudumSound(false);
+        }
+
+        function skipNetflixIntro(event) {
+            if (event) event.stopPropagation();
+            clearTimeout(introTimer);
+            document.getElementById('netflix-intro').classList.add('intro-hidden');
+        }
+
+        function replayNetflixIntro() {
+            runNetflixIntro(true);
+        }
 
         // =========================================================================
         // 상 / 중 / 하 수준별 프로그램 카탈로그 (각 16개씩 총 48종)
@@ -701,6 +991,9 @@
             });
 
             window.startApp = startApp;
+            window.unlockAndPlayTudum = unlockAndPlayTudum;
+            window.skipNetflixIntro = skipNetflixIntro;
+            window.replayNetflixIntro = replayNetflixIntro;
             window.toggleSidebar = toggleSidebar;
             window.openSettingsDrawer = openSettingsDrawer;
             window.closeSettingsDrawer = closeSettingsDrawer;
@@ -724,9 +1017,14 @@
             window.copySourceCode = copySourceCode;
             window.zoomMermaid = zoomMermaid;
             window.closeModal = closeModal;
+
+            // 첫 페이지 로드 시 넷플릭스 스타일 인트로 자동 실행
+            runNetflixIntro(false);
         }
 
         function startApp() {
+            // 시작하기 버튼 클릭 시에도 경쾌하게 두-둥! 사운드 재생 후 입장
+            playTudumSound(true);
             document.getElementById('landing-page').style.display = 'none';
             document.getElementById('app-container').classList.remove('hidden');
 
@@ -763,7 +1061,6 @@
             localStorage.setItem('vibeDifficultyLevel', level);
             syncDifficultyUI();
 
-            // 아직 대화를 시작하지 않은 초기 안내 상태라면 환영 멘트도 바뀐 수준에 맞춰 즉시 갱신
             if (currentProjectId) {
                 const state = getProjectState(currentProjectId);
                 if (!state.chats || state.chats.length === 0) {
