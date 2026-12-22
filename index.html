@@ -238,7 +238,6 @@
             100% { opacity: 1; clip-path: inset(0 0% 0 0); }
         }
 
-        /* 스플래시 내 3대 앱 PNG 위성 등장 (큐브 폭 아래 정방형에 가까운 단정한 구도) */
         .splash-app-item {
             position: absolute;
             width: 104px;
@@ -529,15 +528,6 @@
         }
         a:hover .nav-ci-svg .ci-yellow-tilt {
             transform: rotate(-16deg) translateY(-2px) scale(1.06);
-        }
-
-        @keyframes modalShake {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-6px); }
-            40%, 80% { transform: translateX(6px); }
-        }
-        .shake-error {
-            animation: modalShake 0.34s ease-in-out;
         }
 
         @media (max-width: 720px) {
@@ -898,7 +888,7 @@
                         주요 프로그램 체험하기
                         <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                     </a>
-                    <button type="button" onclick="openBetaGateModal('blah')" id="hero-secondary-btn" class="inline-flex items-center justify-center px-7 py-3.5 rounded-2xl bg-white border border-gray-200 hover:border-brand-blah text-brand-dark font-extrabold text-[15px] sm:text-[16px] shadow-sm transition-all hover:-translate-y-0.5">
+                    <button type="button" onclick="openComingSoonModal('blah')" id="hero-secondary-btn" class="inline-flex items-center justify-center px-7 py-3.5 rounded-2xl bg-white border border-gray-200 hover:border-brand-blah text-brand-dark font-extrabold text-[15px] sm:text-[16px] shadow-sm transition-all hover:-translate-y-0.5">
                         <span>블라블라 토크 바로가기</span>
                         <span class="ml-2 px-2 py-0.5 rounded-full bg-blue-50 text-brand-blah text-[11px] font-extrabold">오픈준비중</span>
                     </button>
@@ -1046,9 +1036,9 @@
                         <p class="text-lg sm:text-2xl text-gray-300 font-medium mb-6">
                             AI 원어민 튜터와 함께하는 나만의 맞춤형 실전 화상 영어
                         </p>
-                        <button type="button" onclick="openBetaGateModal('blah')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-blah hover:bg-blue-500 text-white font-bold text-sm transition-colors">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                            <span>블라블라 토크 서비스 열기 (사전 테스트)</span>
+                        <button type="button" onclick="openComingSoonModal('blah')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-blah hover:bg-blue-500 text-white font-bold text-sm transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>블라블라 토크 서비스 (오픈 준비 중)</span>
                         </button>
                     </div>
                 </div>
@@ -1126,9 +1116,9 @@
                         <p class="text-lg sm:text-2xl text-gray-500 font-medium mb-6">
                             생성형 AI 시대에 맞춘 새로운 바이브 프롬프트 코딩 교육
                         </p>
-                        <button type="button" onclick="openBetaGateModal('poro')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-poro hover:bg-indigo-600 text-white font-bold text-sm transition-colors shadow-md shadow-purple-500/20">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                            <span>뽀로롱 코딩 서비스 열기 (사전 테스트)</span>
+                        <button type="button" onclick="openComingSoonModal('poro')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-poro hover:bg-indigo-600 text-white font-bold text-sm transition-colors shadow-md shadow-purple-500/20">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>뽀로롱 코딩 서비스 (오픈 준비 중)</span>
                         </button>
                     </div>
                 </div>
@@ -1423,7 +1413,7 @@ button.innerText = "파란 마법 버튼";</pre>
                                         </div>
 
                                         <div class="sulsul-leaf-face sulsul-leaf-back">
-                                            <svg viewBox="340 0 340 540" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                                            <svg viewBox="0 0 340 540" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
                                                 <defs>
                                                     <linearGradient id="homeLeafBackSurface" x1="0%" y1="18%" x2="100%" y2="20%">
                                                         <stop offset="0%" stop-color="#EBDAC0" /><stop offset="14%" stop-color="#FFFDF9" />
@@ -1468,9 +1458,9 @@ button.innerText = "파란 마법 버튼";</pre>
                         <p class="text-lg sm:text-2xl text-gray-300 font-medium mb-6">
                             스스로 원서를 읽고 깊이 토론하며 에세이로 완성하는 입체적 영어 독서
                         </p>
-                        <button type="button" onclick="openBetaGateModal('sul')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-sul hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition-colors shadow-md shadow-emerald-500/20">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                            <span>술술술 리딩 서비스 열기 (사전 테스트)</span>
+                        <button type="button" onclick="openComingSoonModal('sul')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-sul hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition-colors shadow-md shadow-emerald-500/20">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>술술술 리딩 서비스 (오픈 준비 중)</span>
                         </button>
                     </div>
                 </div>
@@ -1577,12 +1567,6 @@ button.innerText = "파란 마법 버튼";</pre>
         </div>
     </footer>
 
-    <!-- 커스텀 토스트 알림창 -->
-    <div id="toast-box" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-gray-900 text-white text-sm font-bold shadow-2xl border border-white/10">
-        <span class="w-2.5 h-2.5 rounded-full bg-brand-sul"></span>
-        <span id="toast-message">복사되었습니다.</span>
-    </div>
-
     <!-- 약관/개인정보처리방침 안내 모달 -->
     <div id="policy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-7 sm:p-8 shadow-2xl">
@@ -1599,45 +1583,29 @@ button.innerText = "파란 마법 버튼";</pre>
         </div>
     </div>
 
-    <!-- 정식 오픈 준비 중 · 사전 테스터 비밀번호(211024) 입장 모달 -->
-    <div id="beta-gate-modal" onclick="if(event.target===this) closeBetaGateModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-        <div id="beta-gate-card" class="bg-white rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-gray-100">
+    <!-- 정식 오픈 준비 중 안내 모달 -->
+    <div id="coming-soon-modal" onclick="if(event.target===this) closeComingSoonModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-gray-100">
             <div class="flex items-center justify-between mb-4">
-                <span id="beta-gate-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-brand-blah text-xs font-extrabold">
-                    🔒 정식 오픈 준비 중
+                <span id="coming-soon-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-brand-blah text-xs font-extrabold">
+                    ✨ 정식 오픈 준비 중
                 </span>
-                <button type="button" onclick="closeBetaGateModal()" class="p-1.5 rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition" aria-label="닫기">
+                <button type="button" onclick="closeComingSoonModal()" class="p-1.5 rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition" aria-label="닫기">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
 
-            <h3 id="beta-gate-title" class="text-xl sm:text-2xl font-black text-brand-dark tracking-tight mb-2">
+            <h3 id="coming-soon-title" class="text-xl sm:text-2xl font-black text-brand-dark tracking-tight mb-2.5">
                 블라블라 토크 오픈 준비 중입니다
             </h3>
-            <p class="text-sm text-gray-500 leading-relaxed mb-6">
-                더 완성도 높은 AI 학습 환경을 위해 마무리 점검을 진행하고 있습니다.<br>
-                관계자 및 사전 테스터는 아래에 <strong class="text-gray-700">입장 비밀번호</strong>를 입력해 주세요.
+            <p class="text-sm text-gray-500 leading-relaxed mb-7">
+                더 완성도 높은 AI 학습 환경을 제공하기 위해 마무리 점검을 진행하고 있습니다.<br>
+                곧 정식 서비스로 찾아뵙겠습니다. 감사합니다!
             </p>
 
-            <form onsubmit="submitBetaGatePassword(event)" class="space-y-3">
-                <div>
-                    <input type="password" id="beta-gate-input" inputmode="numeric" autocomplete="off" placeholder="사전 테스터 비밀번호 입력"
-                           oninput="document.getElementById('beta-gate-error').classList.add('hidden')"
-                           class="w-full px-4 py-3.5 rounded-2xl bg-gray-100 focus:bg-white border border-transparent focus:border-brand-blah focus:ring-4 focus:ring-blue-500/10 text-brand-dark font-bold text-sm placeholder-gray-400 focus:outline-none transition-all" />
-                    <p id="beta-gate-error" class="hidden mt-2 text-xs font-bold text-red-500 pl-1">
-                        비밀번호가 일치하지 않습니다. 다시 확인해 주세요.
-                    </p>
-                </div>
-
-                <div class="flex gap-2.5 pt-2">
-                    <button type="button" onclick="closeBetaGateModal()" class="flex-1 py-3.5 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-extrabold transition">
-                        닫기
-                    </button>
-                    <button id="beta-gate-submit" type="submit" class="flex-1 py-3.5 rounded-2xl bg-brand-blah hover:bg-blue-700 text-white text-sm font-extrabold shadow-lg shadow-blue-600/20 transition">
-                        확인 후 이동
-                    </button>
-                </div>
-            </form>
+            <button id="coming-soon-confirm" type="button" onclick="closeComingSoonModal()" class="w-full py-3.5 rounded-2xl bg-brand-blah hover:bg-blue-700 text-white text-sm font-extrabold shadow-lg shadow-blue-600/20 transition">
+                확인
+            </button>
         </div>
     </div>
 
@@ -2150,20 +2118,6 @@ button.innerText = "파란 마법 버튼";</pre>
             }
         }
 
-        let toastTimer = null;
-        function showToast(msg) {
-            const box = document.getElementById('toast-box');
-            const label = document.getElementById('toast-message');
-            label.textContent = msg;
-            box.classList.remove('hidden');
-            box.classList.add('flex');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                box.classList.add('hidden');
-                box.classList.remove('flex');
-            }, 2600);
-        }
-
         function openPolicyModal(type) {
             const modal = document.getElementById('policy-modal');
             const title = document.getElementById('policy-modal-title');
@@ -2190,90 +2144,51 @@ button.innerText = "파란 마법 버튼";</pre>
             modal.classList.remove('flex');
         }
 
-        // 5. 정식 오픈 전 사전 테스터 비밀번호 잠금 모달 (비밀번호: 211024)
-        let currentBetaTarget = 'blah';
-        const BETA_TARGETS = {
+        // 정식 오픈 준비 중 안내 모달
+        const COMING_SOON_INFO = {
             blah: {
                 title: '블라블라 토크 오픈 준비 중입니다',
-                encodedUrl: 'aHR0cHM6Ly9ub25vb25lZS5jb20vaGkv',
                 badgeClass: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-brand-blah text-xs font-extrabold',
-                submitClass: 'flex-1 py-3.5 rounded-2xl bg-brand-blah hover:bg-blue-700 text-white text-sm font-extrabold shadow-lg shadow-blue-600/20 transition'
+                btnClass: 'w-full py-3.5 rounded-2xl bg-brand-blah hover:bg-blue-700 text-white text-sm font-extrabold shadow-lg shadow-blue-600/20 transition'
             },
             poro: {
                 title: '뽀로롱 코딩 오픈 준비 중입니다',
-                encodedUrl: 'aHR0cHM6Ly9ub25vb25lZS5jb20vdmliZS9pbmRleC5odG1s',
                 badgeClass: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 text-brand-poro text-xs font-extrabold',
-                submitClass: 'flex-1 py-3.5 rounded-2xl bg-brand-poro hover:bg-indigo-600 text-white text-sm font-extrabold shadow-lg shadow-purple-600/20 transition'
+                btnClass: 'w-full py-3.5 rounded-2xl bg-brand-poro hover:bg-indigo-600 text-white text-sm font-extrabold shadow-lg shadow-purple-600/20 transition'
             },
             sul: {
                 title: '술술술 리딩 오픈 준비 중입니다',
-                encodedUrl: 'aHR0cHM6Ly9ub25vb25lZS5jb20vc3VsL2luZGV4Lmh0bWw=',
                 badgeClass: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-xs font-extrabold',
-                submitClass: 'flex-1 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-lg shadow-emerald-600/20 transition'
+                btnClass: 'w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-lg shadow-emerald-600/20 transition'
             }
         };
 
-        function openBetaGateModal(appKey = 'blah') {
-            currentBetaTarget = BETA_TARGETS[appKey] ? appKey : 'blah';
-            const target = BETA_TARGETS[currentBetaTarget];
-            const modal = document.getElementById('beta-gate-modal');
-            const titleEl = document.getElementById('beta-gate-title');
-            const badgeEl = document.getElementById('beta-gate-badge');
-            const submitEl = document.getElementById('beta-gate-submit');
-            const inputEl = document.getElementById('beta-gate-input');
-            const errEl = document.getElementById('beta-gate-error');
+        function openComingSoonModal(appKey = 'blah') {
+            const info = COMING_SOON_INFO[appKey] || COMING_SOON_INFO.blah;
+            const modal = document.getElementById('coming-soon-modal');
+            const titleEl = document.getElementById('coming-soon-title');
+            const badgeEl = document.getElementById('coming-soon-badge');
+            const confirmEl = document.getElementById('coming-soon-confirm');
 
-            if (target && titleEl) titleEl.textContent = target.title;
-            if (target && badgeEl) badgeEl.className = target.badgeClass;
-            if (target && submitEl) submitEl.className = target.submitClass;
-            if (inputEl) inputEl.value = '';
-            if (errEl) errEl.classList.add('hidden');
+            if (titleEl) titleEl.textContent = info.title;
+            if (badgeEl) badgeEl.className = info.badgeClass;
+            if (confirmEl) confirmEl.className = info.btnClass;
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            setTimeout(() => {
-                if (inputEl) inputEl.focus();
-            }, 80);
         }
 
-        function closeBetaGateModal() {
-            const modal = document.getElementById('beta-gate-modal');
+        function closeComingSoonModal() {
+            const modal = document.getElementById('coming-soon-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
 
-        function submitBetaGatePassword(event) {
-            if (event) event.preventDefault();
-            const inputEl = document.getElementById('beta-gate-input');
-            const errEl = document.getElementById('beta-gate-error');
-            const cardEl = document.getElementById('beta-gate-card');
-            const val = (inputEl?.value || '').trim();
-
-            if (btoa(val) === 'MjExMDI0') {
-                const target = BETA_TARGETS[currentBetaTarget] || BETA_TARGETS.blah;
-                const destUrl = atob(target.encodedUrl);
-                closeBetaGateModal();
-                showToast('인증되었습니다! 사전 테스트 페이지로 이동합니다.');
-                window.open(destUrl, '_blank', 'noopener,noreferrer');
-            } else {
-                if (errEl) errEl.classList.remove('hidden');
-                if (cardEl) {
-                    cardEl.classList.remove('shake-error');
-                    void cardEl.offsetWidth;
-                    cardEl.classList.add('shake-error');
-                }
-                if (inputEl) {
-                    inputEl.value = '';
-                    inputEl.focus();
-                }
-            }
-        }
-
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                const betaModal = document.getElementById('beta-gate-modal');
-                if (betaModal && !betaModal.classList.contains('hidden')) {
-                    closeBetaGateModal();
+                const csModal = document.getElementById('coming-soon-modal');
+                if (csModal && !csModal.classList.contains('hidden')) {
+                    closeComingSoonModal();
                 }
             }
         });
