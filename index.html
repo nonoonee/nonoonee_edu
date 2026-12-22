@@ -411,7 +411,6 @@
         .sulsul-leaf-back  { transform: rotateY(180deg) translateZ(0.7px); }
         .sulsul-leaf-bend-shade { opacity: 0; }
 
-        /* 화면에 보일 때만 작동하는 연속 책장 넘김 모드 */
         .sulsul-book-3d-widget.mode-flip .sulsul-turning-leaf {
             animation: realisticLeafTurnLoop 3.5s cubic-bezier(0.42, 0, 0.22, 1) infinite;
         }
@@ -433,7 +432,6 @@
             animation: baseLeftCoveredLoop 3.5s ease-in-out infinite;
         }
 
-        /* 클릭 시 즉시 1회 책장 넘김 */
         .sulsul-book-3d-widget.flipping .sulsul-turning-leaf {
             animation: homeBookLeafFlip 1.32s cubic-bezier(0.38, 0.04, 0.20, 1) forwards !important;
         }
@@ -524,7 +522,6 @@
             94%, 100% { opacity: 1; }
         }
 
-        /* 네비게이션 미니 CI 호버 시 노란 포인트 블록 까딱임 */
         .nav-ci-svg .ci-yellow-tilt {
             transform-box: fill-box;
             transform-origin: center center;
@@ -534,7 +531,6 @@
             transform: rotate(-16deg) translateY(-2px) scale(1.06);
         }
 
-        /* 비밀번호 오류 시 부드러운 흔들림 피드백 */
         @keyframes modalShake {
             0%, 100% { transform: translateX(0); }
             20%, 60% { transform: translateX(-6px); }
@@ -579,7 +575,6 @@
          ========================================================= -->
     <svg width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden; pointer-events:none;" aria-hidden="true">
         <defs>
-            <!-- 공식 3x3 컬러 블록 CI 심볼 -->
             <g id="nonoonee-ci-grid">
                 <rect x="2" y="8" width="32" height="32" rx="1.8" fill="#1A73E8"/>
                 <text x="18" y="31" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="800" font-family="Nunito, Pretendard, sans-serif">n</text>
@@ -612,7 +607,6 @@
                 <text x="90" y="103" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="800" font-family="Nunito, Pretendard, sans-serif">e</text>
             </g>
 
-            <!-- 히어로 3D 크림 클레이 로고 심볼용 그라데이션 & 필터 -->
             <linearGradient id="sulOuterCover" x1="12%" y1="8%" x2="88%" y2="94%">
                 <stop offset="0%" stop-color="#F9ECDA" />
                 <stop offset="50%" stop-color="#EFE0C6" />
@@ -666,7 +660,6 @@
                 <stop offset="100%" stop-color="#DF9F17"/>
             </radialGradient>
 
-            <!-- 심볼 1: 블라블라 3D 클레이 말풍선 -->
             <g id="hero-clay-blah">
                 <path d="M264 34 C394 34,476 100,476 195 C476 290,392 350,266 350 C229 350,198 345,171 336 C145 358,111 374,86 377 C72 378,68 368,77 355 C92 336,104 315,107 295 C69 268,46 233,46 195 C46 100,134 34,264 34 Z" fill="url(#heroBubbleDome)" stroke="#FFFDF9" stroke-width="3"/>
                 <text x="108" y="148" fill="#352F2C" font-family="Pretendard,sans-serif" font-size="31" font-weight="800">노느니</text>
@@ -690,7 +683,6 @@
                 <rect x="438" y="241" width="30" height="8.5" rx="4" fill="#E8BF42"/>
             </g>
 
-            <!-- 심볼 2: 뽀로롱 코딩 3D 클레이 윈도우 -->
             <g id="hero-clay-poro">
                 <rect x="54" y="62" width="596" height="432" rx="68" fill="url(#heroWinBody)" stroke="#FFFDF9" stroke-width="3"/>
                 <circle cx="122" cy="118" r="11" fill="#E04F3E"/>
@@ -725,7 +717,6 @@
                 <circle cx="582" cy="52" r="9" fill="url(#heroStarGold)"/>
             </g>
 
-            <!-- 심볼 3: 술술술 리딩 3D 클레이 오픈 북 -->
             <g id="hero-clay-sul">
                 <path d="M94 82 C166 78,264 79,312 88 C328 91,352 91,368 88 C416 79,514 78,586 82 C618 84,634 102,634 136 L634 410 C634 442,616 460,582 460 L400 460 C378 460,372 482,340 482 C308 482,302 460,280 460 L98 460 C64 460,46 442,46 410 L46 136 C46 102,62 84,94 82 Z" fill="url(#sulOuterCover)"/>
                 <path d="M88 114 L74 128 L74 408 C74 430,90 441,114 439 C180 432,274 435,328 453 C335 455,345 455,352 453 C406 435,500 432,566 439 C590 441,606 430,606 408 L606 128 L592 114 Z" fill="url(#sulStackWall)"/>
@@ -757,10 +748,8 @@
          ========================================================= -->
     <div id="intro-splash-overlay" class="hidden-completely" onclick="dismissIntroSplash()">
         <div id="splashStage" class="splash-3d-stage">
-            <!-- 3x3 노느니 3D 알파벳 큐브 클러스터 -->
             <div class="splash-cube-cluster">
                 <div class="cube-grid-3d">
-                    <!-- 1행: 파랑 n, 빨강 o, -8도 노란 포인트 블록 -->
                     <div class="cube-slot">
                         <div class="cube-3d c-blue" style="--sx:-140px; --sy:-76px; --sz:125px; --mx1:-106px; --my1:-88px; --mz1:145px; --rx:74deg; --ry:92deg; --rz:-64deg; --delay:0.05s;">
                             <div class="c-face front"><span>n</span></div><div class="c-face back"></div><div class="c-face right"></div><div class="c-face left"></div><div class="c-face top"></div><div class="c-face bottom"></div>
@@ -777,7 +766,6 @@
                         </div>
                     </div>
 
-                    <!-- 2행: 노랑 n, 초록 o, 파랑 o -->
                     <div class="cube-slot">
                         <div class="cube-3d c-yellow" style="--sx:-126px; --sy:-14px; --sz:100px; --mx1:-100px; --my1:-24px; --mz1:120px; --rx:60deg; --ry:104deg; --rz:-50deg; --delay:0.09s;">
                             <div class="c-face front"><span>n</span></div><div class="c-face back"></div><div class="c-face right"></div><div class="c-face left"></div><div class="c-face top"></div><div class="c-face bottom"></div>
@@ -794,7 +782,6 @@
                         </div>
                     </div>
 
-                    <!-- 3행: 초록 n, 빨강 e, 노랑 e -->
                     <div class="cube-slot">
                         <div class="cube-3d c-green" style="--sx:-156px; --sy:64px; --sz:145px; --mx1:-122px; --my1:44px; --mz1:164px; --rx:-90deg; --ry:80deg; --rz:68deg; --delay:0.21s;">
                             <div class="c-face front"><span>n</span></div><div class="c-face back"></div><div class="c-face right"></div><div class="c-face left"></div><div class="c-face top"><span>o</span></div><div class="c-face bottom"></div>
@@ -816,7 +803,6 @@
                 </div>
             </div>
 
-            <!-- 3대 플래그십 앱 로고 PNG 위성 스월 -->
             <div class="splash-app-item sp-blah">
                 <img class="brand-png-asset" data-app="blah" alt="블라블라 토크">
             </div>
@@ -839,7 +825,6 @@
     <header id="main-header" class="glass-nav-light fixed top-0 w-full z-50 border-b border-black/5 transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16 md:h-20">
-                <!-- 공식 3x3 CI + 워드마크 -->
                 <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
                     <svg viewBox="0 0 112 116" class="nav-ci-svg w-10 h-10 md:w-11 md:h-11 flex-shrink-0 transition-transform duration-300 group-hover:scale-105" aria-label="노느니에듀테크 로고">
                         <use href="#nonoonee-ci-grid"></use>
@@ -850,14 +835,12 @@
                     </div>
                 </a>
 
-                <!-- 데스크톱 네비게이션 메뉴 -->
                 <nav id="nav-links" class="hidden md:flex items-center space-x-8 text-[15px] font-bold text-gray-700">
                     <a href="#about" class="hover:text-brand-blah transition-colors">회사소개</a>
                     <a href="#programs" class="hover:text-brand-blah transition-colors">주요 프로그램</a>
                     <a href="#sub-tools" class="hover:text-brand-poro transition-colors">기초 학습 도구</a>
                 </nav>
 
-                <!-- 우측 액션: 3D 오프닝 다시보기 & 라이트/다크 배너 토글 & 모바일 햄버거 -->
                 <div class="flex items-center gap-2 sm:gap-2.5">
                     <button type="button" onclick="playIntroSplash(true)" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-extrabold bg-blue-50 text-brand-blah hover:bg-blue-100 border border-blue-200/70 transition-all">
                         <span>🧊 3D 오프닝</span>
@@ -877,7 +860,6 @@
             </div>
         </div>
 
-        <!-- 모바일 드롭다운 메뉴 -->
         <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-xl border-b border-gray-200 px-6 py-5 space-y-3 text-[15px] font-bold text-gray-800">
             <a href="#about" onclick="toggleMobileMenu()" class="block py-2 hover:text-brand-blah">회사소개</a>
             <a href="#programs" onclick="toggleMobileMenu()" class="block py-2 hover:text-brand-blah">주요 교육 프로그램 (미니 체험)</a>
@@ -916,7 +898,6 @@
                         주요 프로그램 체험하기
                         <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                     </a>
-                    <!-- 오픈 전 비밀번호(211024) 인증 모달 트리거 버튼 -->
                     <button type="button" onclick="openBetaGateModal('blah')" id="hero-secondary-btn" class="inline-flex items-center justify-center px-7 py-3.5 rounded-2xl bg-white border border-gray-200 hover:border-brand-blah text-brand-dark font-extrabold text-[15px] sm:text-[16px] shadow-sm transition-all hover:-translate-y-0.5">
                         <span>블라블라 토크 바로가기</span>
                         <span class="ml-2 px-2 py-0.5 rounded-full bg-blue-50 text-brand-blah text-[11px] font-extrabold">오픈준비중</span>
@@ -924,10 +905,7 @@
                 </div>
             </div>
 
-            <!-- 3열 대칭형 플래그십 3D 클레이 쇼케이스 카드 -->
             <div id="hero-showcase-panel" class="grid grid-cols-1 md:grid-cols-3 gap-5">
-
-                <!-- 쇼케이스 카드 1: 블라블라 토크 -->
                 <a href="#card-blah" onmouseenter="triggerBlahJelly('hero-blah-logo', false)" class="hero-app-card group rounded-[28px] bg-white border border-gray-200/80 hover:border-blue-300 p-6 shadow-[0_12px_36px_-12px_rgba(25,31,40,0.07)] hover:shadow-[0_18px_40px_-12px_rgba(37,99,235,0.18)] transition-all duration-300 hover:-translate-y-1 flex flex-col">
                     <div class="flex items-center justify-between mb-4">
                         <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-[11px] font-extrabold tracking-wider">01 · 실전 AI 화상영어</span>
@@ -946,7 +924,6 @@
                     <p class="hero-card-desc text-sm text-gray-500 leading-relaxed">관심사 주제로 신나게 대화하고 상처 없이 배우는 AI 원어민 튜터</p>
                 </a>
 
-                <!-- 쇼케이스 카드 2: 뽀로롱 코딩 -->
                 <a href="#card-poro" onmouseenter="triggerPoroMagic('hero-poro-logo', false)" class="hero-app-card group rounded-[28px] bg-white border border-gray-200/80 hover:border-purple-300 p-6 shadow-[0_12px_36px_-12px_rgba(25,31,40,0.07)] hover:shadow-[0_18px_40px_-12px_rgba(104,87,245,0.18)] transition-all duration-300 hover:-translate-y-1 flex flex-col">
                     <div class="flex items-center justify-between mb-4">
                         <span class="px-3 py-1 rounded-full bg-purple-50 text-brand-poro text-[11px] font-extrabold tracking-wider">02 · 바이브 프롬프트 코딩</span>
@@ -968,7 +945,6 @@
                     <p class="hero-card-desc text-sm text-gray-500 leading-relaxed">일상어로 주문하며 코드와 프로그램 플로우차트를 스스로 설계</p>
                 </a>
 
-                <!-- 쇼케이스 카드 3: 술술술 리딩 -->
                 <a href="#card-sul" onmouseenter="triggerBlahJelly('hero-sul-logo', false)" class="hero-app-card group rounded-[28px] bg-white border border-gray-200/80 hover:border-emerald-300 p-6 shadow-[0_12px_36px_-12px_rgba(25,31,40,0.07)] hover:shadow-[0_18px_40px_-12px_rgba(16,185,129,0.18)] transition-all duration-300 hover:-translate-y-1 flex flex-col">
                     <div class="flex items-center justify-between mb-4">
                         <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-[11px] font-extrabold tracking-wider">03 · 입체적 영어 원서독서</span>
@@ -986,7 +962,6 @@
                     <h3 class="hero-card-title text-xl font-black text-gray-900 tracking-tight mb-1.5">술술술 리딩</h3>
                     <p class="hero-card-desc text-sm text-gray-500 leading-relaxed">구문 가이드로 원서를 읽고 AI 영어 토론과 논리적 에세이까지 완성</p>
                 </a>
-
             </div>
         </div>
     </section>
@@ -1071,7 +1046,6 @@
                         <p class="text-lg sm:text-2xl text-gray-300 font-medium mb-6">
                             AI 원어민 튜터와 함께하는 나만의 맞춤형 실전 화상 영어
                         </p>
-                        <!-- 오픈 전 비밀번호(211024) 인증 모달 트리거 버튼 -->
                         <button type="button" onclick="openBetaGateModal('blah')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-blah hover:bg-blue-500 text-white font-bold text-sm transition-colors">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                             <span>블라블라 토크 서비스 열기 (사전 테스트)</span>
@@ -1149,9 +1123,13 @@
                             <span class="text-purple-600 text-xs font-bold">생성형 AI 바이브 코딩</span>
                         </div>
                         <h3 class="text-4xl sm:text-6xl font-black tracking-tight mb-4 text-gray-900">뽀로롱 코딩</h3>
-                        <p class="text-lg sm:text-2xl text-gray-500 font-medium">
+                        <p class="text-lg sm:text-2xl text-gray-500 font-medium mb-6">
                             생성형 AI 시대에 맞춘 새로운 바이브 프롬프트 코딩 교육
                         </p>
+                        <button type="button" onclick="openBetaGateModal('poro')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-poro hover:bg-indigo-600 text-white font-bold text-sm transition-colors shadow-md shadow-purple-500/20">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            <span>뽀로롱 코딩 서비스 열기 (사전 테스트)</span>
+                        </button>
                     </div>
                 </div>
 
@@ -1213,7 +1191,6 @@ button.innerText = "파란 마법 버튼";</pre>
 
                             <div id="sulsul-3d-book" class="sulsul-book-3d-widget" onclick="triggerSulsulPageFlip(true)" title="클릭하면 펼쳐진 책에서 오른쪽 페이지가 한 장 넘어가요!">
                                 <div class="sulsul-book-rig">
-                                    <!-- Layer A: 바닥에 항상 펼쳐져 있는 두툼한 다층 3D 클레이 책 본체 -->
                                     <div class="sulsul-base-layer">
                                         <svg viewBox="0 0 680 540" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
                                             <defs>
@@ -1391,7 +1368,6 @@ button.innerText = "파란 마법 버튼";</pre>
                                         </svg>
                                     </div>
 
-                                    <!-- Layer B: 스윕 그림자 -->
                                     <div class="sulsul-shadow-layer" aria-hidden="true">
                                         <svg viewBox="0 0 680 540" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                                             <defs>
@@ -1416,7 +1392,6 @@ button.innerText = "파란 마법 버튼";</pre>
                                         </svg>
                                     </div>
 
-                                    <!-- Layer C: 회전하는 양면 3D 낱장 페이지 -->
                                     <div class="sulsul-turning-leaf" aria-hidden="true">
                                         <div class="sulsul-leaf-face sulsul-leaf-front">
                                             <svg viewBox="340 0 340 540" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
@@ -1448,7 +1423,7 @@ button.innerText = "파란 마법 버튼";</pre>
                                         </div>
 
                                         <div class="sulsul-leaf-face sulsul-leaf-back">
-                                            <svg viewBox="0 0 340 540" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                                            <svg viewBox="340 0 340 540" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
                                                 <defs>
                                                     <linearGradient id="homeLeafBackSurface" x1="0%" y1="18%" x2="100%" y2="20%">
                                                         <stop offset="0%" stop-color="#EBDAC0" /><stop offset="14%" stop-color="#FFFDF9" />
@@ -1490,9 +1465,13 @@ button.innerText = "파란 마법 버튼";</pre>
                             <span class="text-emerald-400 text-xs font-bold">원서 독서 · AI 토론 · 에세이</span>
                         </div>
                         <h3 class="text-4xl sm:text-6xl font-black tracking-tight mb-4">술술술 리딩</h3>
-                        <p class="text-lg sm:text-2xl text-gray-300 font-medium">
+                        <p class="text-lg sm:text-2xl text-gray-300 font-medium mb-6">
                             스스로 원서를 읽고 깊이 토론하며 에세이로 완성하는 입체적 영어 독서
                         </p>
+                        <button type="button" onclick="openBetaGateModal('sul')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-sul hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition-colors shadow-md shadow-emerald-500/20">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            <span>술술술 리딩 서비스 열기 (사전 테스트)</span>
+                        </button>
                     </div>
                 </div>
 
@@ -1624,7 +1603,7 @@ button.innerText = "파란 마법 버튼";</pre>
     <div id="beta-gate-modal" onclick="if(event.target===this) closeBetaGateModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
         <div id="beta-gate-card" class="bg-white rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-gray-100">
             <div class="flex items-center justify-between mb-4">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-brand-blah text-xs font-extrabold">
+                <span id="beta-gate-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-brand-blah text-xs font-extrabold">
                     🔒 정식 오픈 준비 중
                 </span>
                 <button type="button" onclick="closeBetaGateModal()" class="p-1.5 rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition" aria-label="닫기">
@@ -1654,7 +1633,7 @@ button.innerText = "파란 마법 버튼";</pre>
                     <button type="button" onclick="closeBetaGateModal()" class="flex-1 py-3.5 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-extrabold transition">
                         닫기
                     </button>
-                    <button type="submit" class="flex-1 py-3.5 rounded-2xl bg-brand-blah hover:bg-blue-700 text-white text-sm font-extrabold shadow-lg shadow-blue-600/20 transition">
+                    <button id="beta-gate-submit" type="submit" class="flex-1 py-3.5 rounded-2xl bg-brand-blah hover:bg-blue-700 text-white text-sm font-extrabold shadow-lg shadow-blue-600/20 transition">
                         확인 후 이동
                     </button>
                 </div>
@@ -1666,7 +1645,6 @@ button.innerText = "파란 마법 버튼";</pre>
          통합 인터랙션 & 다운로드 PNG 스마트 로더 스크립트
          ========================================================= -->
     <script>
-        // 1. 투명 PNG 우선 로드 + 내장 3D 클레이 폴백
         const ASSET_CANDIDATES = {
             blah: [
                 './nonoonee_blah_bubble.png',
@@ -1815,7 +1793,6 @@ button.innerText = "파란 마법 버튼";</pre>
             });
         }
 
-        // 2. Web Audio 효과음 합성
         let audioCtx = null;
         function ensureAudio() {
             const AC = window.AudioContext || window.webkitAudioContext;
@@ -1906,7 +1883,6 @@ button.innerText = "파란 마법 버튼";</pre>
             } catch (e) {}
         }
 
-        // 3. 3D 오프닝 스플래시 & 앱별 1회 모션 트리거
         let splashAutoTimer = null;
         let splashHideTimer = null;
 
@@ -2008,7 +1984,6 @@ button.innerText = "파란 마법 버튼";</pre>
             }
         });
 
-        // 4. 공식 홈페이지 UI 인터랙션
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
             menu.classList.toggle('hidden');
@@ -2220,21 +2195,37 @@ button.innerText = "파란 마법 버튼";</pre>
         const BETA_TARGETS = {
             blah: {
                 title: '블라블라 토크 오픈 준비 중입니다',
-                // HTML 태그에 직접 URL이 노출되지 않도록 Base64 인코딩 보관 (https://nonoonee.com/hi/)
-                encodedUrl: 'aHR0cHM6Ly9ub25vb25lZS5jb20vaGkv'
+                encodedUrl: 'aHR0cHM6Ly9ub25vb25lZS5jb20vaGkv',
+                badgeClass: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-brand-blah text-xs font-extrabold',
+                submitClass: 'flex-1 py-3.5 rounded-2xl bg-brand-blah hover:bg-blue-700 text-white text-sm font-extrabold shadow-lg shadow-blue-600/20 transition'
+            },
+            poro: {
+                title: '뽀로롱 코딩 오픈 준비 중입니다',
+                encodedUrl: 'aHR0cHM6Ly9ub25vb25lZS5jb20vdmliZS9pbmRleC5odG1s',
+                badgeClass: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 text-brand-poro text-xs font-extrabold',
+                submitClass: 'flex-1 py-3.5 rounded-2xl bg-brand-poro hover:bg-indigo-600 text-white text-sm font-extrabold shadow-lg shadow-purple-600/20 transition'
+            },
+            sul: {
+                title: '술술술 리딩 오픈 준비 중입니다',
+                encodedUrl: 'aHR0cHM6Ly9ub25vb25lZS5jb20vc3VsL2luZGV4Lmh0bWw=',
+                badgeClass: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-xs font-extrabold',
+                submitClass: 'flex-1 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-lg shadow-emerald-600/20 transition'
             }
         };
 
         function openBetaGateModal(appKey = 'blah') {
-            currentBetaTarget = appKey;
+            currentBetaTarget = BETA_TARGETS[appKey] ? appKey : 'blah';
+            const target = BETA_TARGETS[currentBetaTarget];
             const modal = document.getElementById('beta-gate-modal');
             const titleEl = document.getElementById('beta-gate-title');
+            const badgeEl = document.getElementById('beta-gate-badge');
+            const submitEl = document.getElementById('beta-gate-submit');
             const inputEl = document.getElementById('beta-gate-input');
             const errEl = document.getElementById('beta-gate-error');
 
-            if (BETA_TARGETS[appKey] && titleEl) {
-                titleEl.textContent = BETA_TARGETS[appKey].title;
-            }
+            if (target && titleEl) titleEl.textContent = target.title;
+            if (target && badgeEl) badgeEl.className = target.badgeClass;
+            if (target && submitEl) submitEl.className = target.submitClass;
             if (inputEl) inputEl.value = '';
             if (errEl) errEl.classList.add('hidden');
 
@@ -2258,7 +2249,6 @@ button.innerText = "파란 마법 버튼";</pre>
             const cardEl = document.getElementById('beta-gate-card');
             const val = (inputEl?.value || '').trim();
 
-            // 비밀번호 검증 (211024)
             if (btoa(val) === 'MjExMDI0') {
                 const target = BETA_TARGETS[currentBetaTarget] || BETA_TARGETS.blah;
                 const destUrl = atob(target.encodedUrl);
