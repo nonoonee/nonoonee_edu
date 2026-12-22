@@ -1,289 +1,2269 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>노느니에듀테크</title>
-    <!-- Tailwind CSS (CDN) -->
+    <title>노느니에듀테크 | 스스로 깨우치는 즐거운 배움</title>
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Pretendard Font -->
+    <!-- Web Fonts: Pretendard, NanumSquareRound, Fredoka, Nunito, Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/innks/NanumSquareRound@master/nanumsquareround.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#FBFBFD',
+                            dark: '#1D1D1F',
+                            blue: '#3B73B9',
+                            red: '#EE5A52',
+                            yellow: '#FCC425',
+                            green: '#5BB86D',
+                            blah: '#2563EB',
+                            poro: '#6857F5',
+                            sul: '#10B981'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', 'Noto Sans KR', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
     <style>
-        body { 
-            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; 
-            background-color: #fbfbfd; 
-            color: #1d1d1f; 
+        /* =========================================================
+           1. 기본 페이지 스타일 & 글래스모피즘 네비게이션
+           ========================================================= */
+        :root {
+            --cube-size: 92px;
+            --cube-half: 46px;
+            --grid-gap: 8px;
         }
-        /* 애플 스타일 글래스모피즘 네비게이션 */
-        .glass-nav { 
-            background: rgba(255, 255, 255, 0.72); 
-            backdrop-filter: saturate(180%) blur(20px); 
-            -webkit-backdrop-filter: saturate(180%) blur(20px); 
+
+        body {
+            background-color: #FBFBFD;
+            color: #1D1D1F;
+            word-break: keep-all;
         }
-        /* 벤토 카드 기본 스타일 및 애니메이션 */
-        .bento-card { 
-            border-radius: 32px; 
-            overflow: hidden; 
-            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease; 
+
+        .glass-nav-light {
+            background: rgba(251, 251, 253, 0.80);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
         }
-        .bento-card:hover { 
-            transform: scale(1.01); 
+        .glass-nav-dark {
+            background: rgba(29, 29, 31, 0.84);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
         }
-        /* 앱 아이콘 스타일 */
-        .app-icon { 
-            border-radius: 22.5%; 
+
+        .bento-card {
+            border-radius: 32px;
+            transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.35s ease;
         }
-        /* 유튜브 영상 반응형 컨테이너 */
-        .video-container { 
-            position: relative; 
-            padding-bottom: 56.25%; /* 16:9 비율 */
-            height: 0; 
-            overflow: hidden; 
-            border-radius: 32px; 
-            background-color: #000;
+        .bento-card:hover {
+            transform: translateY(-4px);
         }
-        .video-container iframe { 
-            position: absolute; 
-            top: 0; 
-            left: 0; 
-            width: 100%; 
-            height: 100%; 
-            pointer-events: none; /* 클릭 방지 */
+
+        .card-paper {
+            background: linear-gradient(145deg, #FFFFFF 0%, #F7F6F2 100%);
         }
-        .word-break-keep { word-break: keep-all; }
+
+        /* =========================================================
+           2. [오프닝 스플래시] 노느니 3D 알파벳 큐브 × 3대 앱 PNG 인트로
+              (재생 완료 후 display:none으로 완전히 꺼져 본페이지 속도 저하 0%)
+           ========================================================= */
+        #intro-splash-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F2F4F6 66%, #E5E9EE 100%);
+            perspective: 1200px;
+            overflow: hidden;
+            opacity: 1;
+            transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #intro-splash-overlay.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #intro-splash-overlay.hidden-completely {
+            display: none !important;
+        }
+
+        .splash-3d-stage {
+            position: relative;
+            width: 560px;
+            height: 520px;
+            max-width: 96vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+        }
+
+        .splash-cube-cluster {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform-style: preserve-3d;
+        }
+        .splash-playing .splash-cube-cluster {
+            animation: splashClusterRise 4.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes splashClusterRise {
+            0%, 60% { transform: translate3d(0, 0px, 0) scale(1); }
+            100%    { transform: translate3d(0, -52px, 0) scale(0.98); }
+        }
+
+        /* 3x3 3D 정육면체 큐브 그리드 */
+        .cube-grid-3d {
+            display: grid;
+            grid-template-columns: repeat(3, var(--cube-size));
+            grid-template-rows: repeat(3, var(--cube-size));
+            gap: var(--grid-gap);
+            transform-style: preserve-3d;
+        }
+        .cube-slot {
+            width: var(--cube-size);
+            height: var(--cube-size);
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        .cube-3d {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: translate3d(var(--sx), var(--sy), var(--sz))
+                       rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
+        }
+        .splash-playing .cube-3d {
+            animation: assembleCubeFluid 2.95s both;
+            animation-delay: var(--delay, 0s);
+        }
+        .splash-playing .cube-3d.accent-yellow {
+            animation: assembleAccentYellowFluid 3.45s both;
+            animation-delay: 0.08s;
+        }
+
+        .c-face {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Nunito', sans-serif;
+            font-size: 58px;
+            font-weight: 800;
+            color: #FFFFFF;
+            border-radius: 4.5px;
+            backface-visibility: hidden;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+        }
+        .c-face span { transform: translateY(-3px); }
+        .c-face.front  { transform: rotateY(0deg)   translateZ(var(--cube-half)); }
+        .c-face.back   { transform: rotateY(180deg) translateZ(var(--cube-half)); }
+        .c-face.right  { transform: rotateY(90deg)  translateZ(var(--cube-half)); }
+        .c-face.left   { transform: rotateY(-90deg) translateZ(var(--cube-half)); }
+        .c-face.top    { transform: rotateX(90deg)  translateZ(var(--cube-half)); }
+        .c-face.bottom { transform: rotateX(-90deg) translateZ(var(--cube-half)); }
+
+        .c-blue .front  { background: #1A73E8; } .c-blue .top { background: #428DF5; } .c-blue .left { background: #2B7DE9; } .c-blue .right { background: #1558B8; } .c-blue .bottom { background: #0E428C; } .c-blue .back { background: #134FA3; }
+        .c-red .front   { background: #E94B3C; } .c-red .top  { background: #F46D5F; } .c-red .left  { background: #ED5B4D; } .c-red .right  { background: #C53628; } .c-red .bottom  { background: #9E281C; } .c-red .back  { background: #B53023; }
+        .c-yellow .front{ background: #F5B400; } .c-yellow .top{ background: #FFCA2C; } .c-yellow .left{ background: #FBC014; } .c-yellow .right{ background: #D49A00; } .c-yellow .bottom{ background: #AD7D00; } .c-yellow .back{ background: #C28C00; }
+        .c-green .front { background: #49A25E; } .c-green .top { background: #66BA7A; } .c-green .left { background: #56AE6B; } .c-green .right { background: #378349; } .c-green .bottom { background: #276436; } .c-green .back { background: #307540; }
+
+        .edutech-sweep {
+            width: calc(var(--cube-size) * 3 + var(--grid-gap) * 2);
+            margin-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 2px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 27px;
+            font-weight: 600;
+            color: #22262C;
+            opacity: 0;
+            clip-path: inset(0 100% 0 0);
+        }
+        .splash-playing .edutech-sweep {
+            animation: revealEdutechText 0.85s cubic-bezier(0.25, 0.8, 0.25, 1) 2.75s forwards;
+        }
+
+        @keyframes assembleCubeFluid {
+            0% {
+                transform: translate3d(var(--sx), var(--sy), var(--sz))
+                           rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
+                animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+            }
+            36% {
+                transform: translate3d(var(--mx1), var(--my1), var(--mz1))
+                           rotateX(calc(var(--rx) * 0.6 + 22deg))
+                           rotateY(calc(var(--ry) * 0.6 - 26deg))
+                           rotateZ(calc(var(--rz) * 0.55 + 12deg));
+                animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            100% {
+                transform: translate3d(0px, 0px, calc(var(--cube-half) * -1))
+                           rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+            }
+        }
+        @keyframes assembleAccentYellowFluid {
+            0% {
+                transform: translate3d(var(--sx), var(--sy), var(--sz))
+                           rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
+                animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+            }
+            42% {
+                transform: translate3d(88px, -118px, 130px) rotateX(60deg) rotateY(-54deg) rotateZ(52deg);
+                animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            100% {
+                transform: translate3d(4px, -4px, calc(var(--cube-half) * -1))
+                           rotateX(0deg) rotateY(0deg) rotateZ(-8deg);
+            }
+        }
+        @keyframes revealEdutechText {
+            0%   { opacity: 1; clip-path: inset(0 100% 0 0); }
+            100% { opacity: 1; clip-path: inset(0 0% 0 0); }
+        }
+
+        /* 스플래시 내 3대 앱 PNG 위성 등장 (큐브 폭에 맞춰 아담하고 단정한 사각 블록 구도로 정렬) */
+        .splash-app-item {
+            position: absolute;
+            width: 104px;
+            height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+        }
+        .splash-app-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 16px rgba(72, 48, 26, 0.16));
+        }
+        .splash-playing .sp-blah {
+            animation: spSwirlBlah 4.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .splash-playing .sp-sul {
+            animation: spSwirlSul 4.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .splash-playing .sp-poro {
+            animation: spSwirlPoro 4.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes spSwirlBlah {
+            0%   { opacity: 0; transform: translate3d(-240px, -110px, -200px) rotateY(34deg) scale(0.52); }
+            35%  { opacity: 0.95; transform: translate3d(-175px, 20px, 110px) rotateY(14deg) rotateZ(-5deg) scale(0.92); }
+            100% { opacity: 1; transform: translate3d(-104px, 156px, 0px) rotateY(0deg) scale(1); }
+        }
+        @keyframes spSwirlSul {
+            0%   { opacity: 0; transform: translate3d(20px, -210px, -220px) rotateX(24deg) scale(0.52); }
+            38%  { opacity: 0.95; transform: translate3d(110px, -60px, 110px) rotateY(-12deg) rotateZ(5deg) scale(0.92); }
+            100% { opacity: 1; transform: translate3d(0px, 156px, 0px) rotateY(0deg) scale(1); }
+        }
+        @keyframes spSwirlPoro {
+            0%   { opacity: 0; transform: translate3d(240px, -100px, -200px) rotateY(-34deg) scale(0.52); }
+            40%  { opacity: 0.95; transform: translate3d(175px, 28px, 110px) rotateY(-14deg) rotateZ(5deg) scale(0.92); }
+            100% { opacity: 1; transform: translate3d(104px, 156px, 0px) rotateY(0deg) scale(1); }
+        }
+
+        /* =========================================================
+           3. 홈페이지 본문 내 앱별 시그니처 모션 (클릭/호버 1회 트리거 - CPU 0%)
+           ========================================================= */
+        .clay-shadow-blue {
+            filter: drop-shadow(0 20px 32px rgba(37, 99, 235, 0.34));
+        }
+        .clay-shadow-purple {
+            filter: drop-shadow(0 20px 32px rgba(104, 87, 245, 0.28));
+        }
+        .clay-shadow-emerald {
+            filter: drop-shadow(0 20px 32px rgba(16, 185, 129, 0.34));
+        }
+
+        /* (1) 블라블라 말풍선: 통통 젤리 팝 모션 */
+        .blah-jelly-target {
+            cursor: pointer;
+            transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .blah-jelly-target:hover {
+            transform: translateY(-5px) scale(1.03);
+        }
+        .blah-jelly-target.popping {
+            animation: jellyBubblePop 0.76s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+        @keyframes jellyBubblePop {
+            0%   { transform: scale(0.82) translateY(10px); }
+            38%  { transform: scale(1.10, 0.92) translateY(-7px); }
+            62%  { transform: scale(0.96, 1.05) translateY(2px); }
+            82%  { transform: scale(1.02, 0.99) translateY(-1px); }
+            100% { transform: scale(1, 1) translateY(0); }
+        }
+
+        /* (2) 뽀로롱 코딩: 뾰로롱 마법 반짝이 & 파티클 1회 시전 모션 */
+        .poro-magic-stage {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .poro-magic-stage:hover {
+            transform: translateY(-5px) scale(1.03);
+        }
+        .poro-magic-stage.casting {
+            animation: poroWindowBounce 0.85s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+        .poro-particle {
+            position: absolute;
+            font-weight: 900;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .poro-magic-stage.casting .p-code1 {
+            animation: floatMagicBadge 0.95s ease-out forwards;
+        }
+        .poro-magic-stage.casting .p-star {
+            animation: floatMagicBadge 0.95s ease-out 0.1s forwards;
+        }
+        .poro-magic-stage.casting .p-code2 {
+            animation: floatMagicBadge 0.95s ease-out 0.18s forwards;
+        }
+        @keyframes poroWindowBounce {
+            0%   { transform: scale(0.93) translateY(6px); }
+            45%  { transform: scale(1.06) translateY(-6px); }
+            75%  { transform: scale(0.98) translateY(1px); }
+            100% { transform: scale(1) translateY(0); }
+        }
+        @keyframes floatMagicBadge {
+            0%   { opacity: 0; transform: translateY(10px) scale(0.5) rotate(-12deg); }
+            40%  { opacity: 1; transform: translateY(-16px) scale(1.15) rotate(8deg); }
+            100% { opacity: 0; transform: translateY(-34px) scale(0.7) rotate(18deg); }
+        }
+
+        /* (3) 술술술 리딩: 바닥에 펼쳐진 두툼한 3D 클레이 오픈 북 + 오른쪽 낱장 넘김 모션 */
+        .sulsul-book-3d-widget {
+            position: relative;
+            width: 276px;
+            height: 220px;
+            perspective: 900px;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .sulsul-book-rig {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transform: rotateX(6deg);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .sulsul-book-3d-widget:hover .sulsul-book-rig {
+            transform: rotateX(8deg) rotateY(-6deg) translateY(-4px);
+        }
+        .sulsul-base-layer {
+            position: absolute;
+            inset: 0;
+            transform: translateZ(0px);
+            transform-style: preserve-3d;
+            filter:
+                drop-shadow(0 20px 26px rgba(10, 20, 18, 0.42))
+                drop-shadow(0 6px 12px rgba(16, 185, 129, 0.22));
+        }
+        .sulsul-shadow-layer {
+            position: absolute;
+            inset: 0;
+            transform: translateZ(1.5px);
+            pointer-events: none;
+        }
+        .sulsul-peel-shadow, .sulsul-land-shadow {
+            opacity: 0;
+            transform-origin: 340px 265px;
+        }
+        .sulsul-turning-leaf {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            transform-origin: 0% 50%;
+            transform-style: preserve-3d;
+            transform: translateZ(3.5px) rotateY(0deg) rotateZ(0deg);
+            opacity: 0;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+        .sulsul-leaf-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transform-style: preserve-3d;
+        }
+        .sulsul-leaf-front { transform: rotateY(0deg) translateZ(0.7px); }
+        .sulsul-leaf-back  { transform: rotateY(180deg) translateZ(0.7px); }
+        .sulsul-leaf-bend-shade { opacity: 0; }
+
+        /* 어제 만든 연속 리얼 책장 넘김 모드 (화면에 보일 때만 자동 실행되어 배터리 절약) */
+        .sulsul-book-3d-widget.mode-flip .sulsul-turning-leaf {
+            animation: realisticLeafTurnLoop 3.5s cubic-bezier(0.42, 0, 0.22, 1) infinite;
+        }
+        .sulsul-book-3d-widget.mode-flip .sulsul-leaf-bend-shade {
+            animation: leafBendShadeLoop 3.5s ease-in-out infinite;
+        }
+        .sulsul-book-3d-widget.mode-flip .sulsul-peel-shadow {
+            animation: rightShadowSweepLoop 3.5s ease-in-out infinite;
+        }
+        .sulsul-book-3d-widget.mode-flip .sulsul-land-shadow {
+            animation: leftShadowSweepLoop 3.5s ease-in-out infinite;
+        }
+        .sulsul-book-3d-widget.mode-flip .sulsul-base-right-text {
+            animation: baseRightFreshRevealLoop 3.5s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+            transform-box: fill-box;
+            transform-origin: center center;
+        }
+        .sulsul-book-3d-widget.mode-flip .sulsul-base-left-text {
+            animation: baseLeftCoveredLoop 3.5s ease-in-out infinite;
+        }
+
+        /* 클릭 시 즉시 1회 쾌속 책장 넘김 */
+        .sulsul-book-3d-widget.flipping .sulsul-turning-leaf {
+            animation: homeBookLeafFlip 1.32s cubic-bezier(0.38, 0.04, 0.20, 1) forwards !important;
+        }
+        .sulsul-book-3d-widget.flipping .sulsul-leaf-bend-shade {
+            animation: homeBookBendShade 1.32s ease-in-out forwards !important;
+        }
+        .sulsul-book-3d-widget.flipping .sulsul-peel-shadow {
+            animation: homeBookRightShadow 1.32s ease-in-out forwards !important;
+        }
+        .sulsul-book-3d-widget.flipping .sulsul-land-shadow {
+            animation: homeBookLeftShadow 1.32s ease-in-out forwards !important;
+        }
+        .sulsul-book-3d-widget.flipping .sulsul-base-right-text {
+            animation: homeBookRightReveal 1.32s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+            transform-box: fill-box;
+            transform-origin: center center;
+        }
+        .sulsul-book-3d-widget.flipping .sulsul-base-left-text {
+            animation: homeBookLeftCover 1.32s ease-in-out forwards !important;
+        }
+
+        @keyframes realisticLeafTurnLoop {
+            0%, 8%    { opacity: 1; transform: translateZ(3.5px) rotateY(0deg) rotateZ(0deg); }
+            24%       { opacity: 1; transform: translateZ(5px) rotateY(-42deg) rotateZ(-2.6deg); }
+            42%       { opacity: 1; transform: translateZ(7px) rotateY(-92deg) rotateZ(-3.2deg); }
+            60%       { opacity: 1; transform: translateZ(5px) rotateY(-146deg) rotateZ(-1.5deg); }
+            74%, 88%  { opacity: 1; transform: translateZ(3.5px) rotateY(-180deg) rotateZ(0deg); }
+            88.1%,100%{ opacity: 0; transform: translateZ(3.5px) rotateY(0deg) rotateZ(0deg); }
+        }
+        @keyframes leafBendShadeLoop {
+            0%, 10%, 74%, 100% { opacity: 0; }
+            38%, 48%           { opacity: 0.55; }
+        }
+        @keyframes rightShadowSweepLoop {
+            0%, 8%    { opacity: 0; transform: scaleX(1); }
+            18%       { opacity: 0.44; transform: scaleX(0.96); }
+            34%       { opacity: 0.30; transform: scaleX(0.45); }
+            43%, 100% { opacity: 0; transform: scaleX(0.05); }
+        }
+        @keyframes leftShadowSweepLoop {
+            0%, 41%   { opacity: 0; transform: scaleX(0.08); }
+            52%       { opacity: 0.32; transform: scaleX(0.58); }
+            66%       { opacity: 0.45; transform: scaleX(0.96); }
+            74%, 100% { opacity: 0; transform: scaleX(1); }
+        }
+        @keyframes baseRightFreshRevealLoop {
+            0%, 7%     { opacity: 1; transform: translateY(0) scale(1); }
+            8.1%, 35%  { opacity: 0; transform: translateY(5px) scale(0.94); }
+            62%, 100%  { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes baseLeftCoveredLoop {
+            0%, 50%    { opacity: 1; }
+            68%, 87.9% { opacity: 0; }
+            88%, 100%  { opacity: 1; }
+        }
+
+        @keyframes homeBookLeafFlip {
+            0%   { opacity: 1; transform: translateZ(3.5px) rotateY(0deg) rotateZ(0deg); }
+            28%  { opacity: 1; transform: translateZ(5.5px) rotateY(-46deg) rotateZ(-2.8deg); }
+            52%  { opacity: 1; transform: translateZ(7.5px) rotateY(-92deg) rotateZ(-3.2deg); }
+            78%  { opacity: 1; transform: translateZ(5px) rotateY(-152deg) rotateZ(-1.4deg); }
+            94%  { opacity: 1; transform: translateZ(3.5px) rotateY(-180deg) rotateZ(0deg); }
+            100% { opacity: 0; transform: translateZ(3.5px) rotateY(-180deg) rotateZ(0deg); }
+        }
+        @keyframes homeBookBendShade {
+            0%, 94%, 100% { opacity: 0; }
+            48%           { opacity: 0.58; }
+        }
+        @keyframes homeBookRightShadow {
+            0%        { opacity: 0; transform: scaleX(1); }
+            20%       { opacity: 0.44; transform: scaleX(0.95); }
+            42%       { opacity: 0.28; transform: scaleX(0.42); }
+            53%, 100% { opacity: 0; transform: scaleX(0.05); }
+        }
+        @keyframes homeBookLeftShadow {
+            0%, 50%   { opacity: 0; transform: scaleX(0.08); }
+            65%       { opacity: 0.34; transform: scaleX(0.62); }
+            84%       { opacity: 0.45; transform: scaleX(0.97); }
+            95%, 100% { opacity: 0; transform: scaleX(1); }
+        }
+        @keyframes homeBookRightReveal {
+            0%, 38%   { opacity: 0; transform: translateY(5px) scale(0.94); }
+            78%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes homeBookLeftCover {
+            0%, 54%   { opacity: 1; }
+            76%, 93%  { opacity: 0; }
+            94%, 100% { opacity: 1; }
+        }
+
+        /* 네비게이션 미니 CI 호버 시 노란 포인트 블록 까딱임 */
+        .nav-ci-svg .ci-yellow-tilt {
+            transform-box: fill-box;
+            transform-origin: center center;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        a:hover .nav-ci-svg .ci-yellow-tilt {
+            transform: rotate(-16deg) translateY(-2px) scale(1.06);
+        }
+
+        @media (max-width: 720px) {
+            :root {
+                --cube-size: 70px;
+                --cube-half: 35px;
+                --grid-gap: 6px;
+            }
+            .c-face { font-size: 44px; }
+            .edutech-sweep { font-size: 20px; margin-top: 11px; }
+            .splash-app-item { width: 78px; height: 62px; }
+            @keyframes splashClusterRise {
+                0%, 60% { transform: translate3d(0, 0px, 0) scale(1); }
+                100%    { transform: translate3d(0, -40px, 0) scale(0.98); }
+            }
+            @keyframes spSwirlBlah {
+                0%   { opacity: 0; transform: translate3d(-160px, -95px, -160px) scale(0.5); }
+                100% { opacity: 1; transform: translate3d(-80px, 122px, 0px) scale(1); }
+            }
+            @keyframes spSwirlSul {
+                0%   { opacity: 0; transform: translate3d(15px, -155px, -160px) scale(0.5); }
+                100% { opacity: 1; transform: translate3d(0px, 122px, 0px) scale(1); }
+            }
+            @keyframes spSwirlPoro {
+                0%   { opacity: 0; transform: translate3d(160px, -95px, -160px) scale(0.5); }
+                100% { opacity: 1; transform: translate3d(80px, 122px, 0px) scale(1); }
+            }
+        }
     </style>
 </head>
-<body class="antialiased">
+<body class="antialiased selection:bg-brand-blah selection:text-white">
 
-    <!-- 상단 네비게이션 바 -->
-    <header class="glass-nav fixed top-0 w-full z-50 border-b border-black/5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <!-- 로고 -->
-                <div class="flex-shrink-0 flex items-center">
-                    <a href="/"><img class="h-10 w-auto" src="/images/nonoonee_ci2.jpg" alt="노느니에듀테크 로고"></a>
+    <!-- =========================================================
+         0. 공용 SVG 심볼 정의 (display:none 대신 0x0 절대위치로 그라데이션·필터 깨짐 방지)
+         ========================================================= -->
+    <svg width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden; pointer-events:none;" aria-hidden="true">
+        <defs>
+            <!-- 공식 3x3 컬러 블록 CI 심볼 -->
+            <g id="nonoonee-ci-grid">
+                <!-- 1행: 파랑 n, 코랄레드 o, 8도 기울어진 빈 노랑 블록 -->
+                <rect x="2" y="8" width="32" height="32" rx="1.8" fill="#1A73E8"/>
+                <text x="18" y="31" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="800" font-family="Nunito, Pretendard, sans-serif">n</text>
+
+                <rect x="38" y="8" width="32" height="32" rx="1.8" fill="#E94B3C"/>
+                <text x="54" y="31" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="800" font-family="Nunito, Pretendard, sans-serif">o</text>
+
+                <g class="ci-yellow-tilt">
+                    <g transform="rotate(-8 91 22)">
+                        <rect x="75" y="6" width="32" height="32" rx="1.8" fill="#F5B400"/>
+                    </g>
+                </g>
+
+                <!-- 2행: 노랑 n, 초록 o, 파랑 o -->
+                <rect x="2" y="44" width="32" height="32" rx="1.8" fill="#F5B400"/>
+                <text x="18" y="67" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="800" font-family="Nunito, Pretendard, sans-serif">n</text>
+
+                <rect x="38" y="44" width="32" height="32" rx="1.8" fill="#49A25E"/>
+                <text x="54" y="67" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="800" font-family="Nunito, Pretendard, sans-serif">o</text>
+
+                <rect x="74" y="44" width="32" height="32" rx="1.8" fill="#1A73E8"/>
+                <text x="90" y="67" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="800" font-family="Nunito, Pretendard, sans-serif">o</text>
+
+                <!-- 3행: 초록 n, 코랄레드 e, 노랑 e -->
+                <rect x="2" y="80" width="32" height="32" rx="1.8" fill="#49A25E"/>
+                <text x="18" y="103" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="800" font-family="Nunito, Pretendard, sans-serif">n</text>
+
+                <rect x="38" y="80" width="32" height="32" rx="1.8" fill="#E94B3C"/>
+                <text x="54" y="103" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="800" font-family="Nunito, Pretendard, sans-serif">e</text>
+
+                <rect x="74" y="80" width="32" height="32" rx="1.8" fill="#F5B400"/>
+                <text x="90" y="103" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="800" font-family="Nunito, Pretendard, sans-serif">e</text>
+            </g>
+
+            <!-- 술술술 리딩 3D 오픈 북 전용 그라데이션 & 클레이 음각 필터 -->
+            <linearGradient id="sulOuterCover" x1="12%" y1="8%" x2="88%" y2="94%">
+                <stop offset="0%" stop-color="#F9ECDA" />
+                <stop offset="50%" stop-color="#EFE0C6" />
+                <stop offset="100%" stop-color="#DBC09A" />
+            </linearGradient>
+            <linearGradient id="sulStackWall" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#DEC49F" />
+                <stop offset="22%" stop-color="#F2E3CA" />
+                <stop offset="50%" stop-color="#B9946B" />
+                <stop offset="78%" stop-color="#F2E3CA" />
+                <stop offset="100%" stop-color="#D4B790" />
+            </linearGradient>
+            <linearGradient id="sulLeftPage" x1="0%" y1="15%" x2="100%" y2="20%">
+                <stop offset="0%" stop-color="#F6EAD7" />
+                <stop offset="18%" stop-color="#FFFDF8" />
+                <stop offset="88%" stop-color="#F6E8D3" />
+                <stop offset="100%" stop-color="#D2B590" />
+            </linearGradient>
+            <linearGradient id="sulRightPage" x1="0%" y1="20%" x2="100%" y2="15%">
+                <stop offset="0%" stop-color="#CCA980" />
+                <stop offset="14%" stop-color="#F6E8D3" />
+                <stop offset="84%" stop-color="#FFFDF8" />
+                <stop offset="100%" stop-color="#F3E4CC" />
+            </linearGradient>
+            <linearGradient id="sulSkyText" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#36AAE6" />
+                <stop offset="100%" stop-color="#1D7FBF" />
+            </linearGradient>
+            <linearGradient id="sulCoralText" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F3713E" />
+                <stop offset="100%" stop-color="#D54E20" />
+            </linearGradient>
+            <filter id="sulClayDeboss" x="-18%" y="-22%" width="136%" height="145%">
+                <feDropShadow dx="0" dy="1.6" stdDeviation="0.6" flood-color="#FFFDF9" flood-opacity="0.92" />
+            </filter>
+
+            <!-- 히어로 섹션 전용 고해상도 3D 크림 클레이 로고 심볼 3종 (외부 이미지 깨짐·검은 배경 원천 차단) -->
+            <radialGradient id="heroBubbleDome" cx="32%" cy="25%" r="74%">
+                <stop offset="0%" stop-color="#FFFDF9"/>
+                <stop offset="44%" stop-color="#FBF2E4"/>
+                <stop offset="82%" stop-color="#EFE0C9"/>
+                <stop offset="100%" stop-color="#DDC2A3"/>
+            </radialGradient>
+            <radialGradient id="heroWinBody" cx="28%" cy="22%" r="82%">
+                <stop offset="0%" stop-color="#FFFDF9"/>
+                <stop offset="48%" stop-color="#F7EADA"/>
+                <stop offset="100%" stop-color="#DEC29E"/>
+            </radialGradient>
+            <radialGradient id="heroStarGold" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#FFFDF5"/>
+                <stop offset="45%" stop-color="#FFE38A"/>
+                <stop offset="100%" stop-color="#DF9F17"/>
+            </radialGradient>
+
+            <!-- 심볼 1: 블라블라 3D 클레이 말풍선 -->
+            <g id="hero-clay-blah">
+                <path d="M264 34 C394 34,476 100,476 195 C476 290,392 350,266 350 C229 350,198 345,171 336 C145 358,111 374,86 377 C72 378,68 368,77 355 C92 336,104 315,107 295 C69 268,46 233,46 195 C46 100,134 34,264 34 Z" fill="url(#heroBubbleDome)" stroke="#FFFDF9" stroke-width="3"/>
+                <text x="108" y="148" fill="#352F2C" font-family="Pretendard,sans-serif" font-size="31" font-weight="800">노느니</text>
+                <g font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="82" fill="#21468E" filter="url(#sulClayDeboss)">
+                    <text x="106" y="221">b</text><text x="155" y="221">l</text>
+                    <g transform="translate(201,204) rotate(-15)"><text x="0" y="21" text-anchor="middle">a</text></g>
+                    <text x="226" y="221">h</text>
+                </g>
+                <g font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="82" fill="#DF5626" filter="url(#sulClayDeboss)">
+                    <text x="284" y="221">b</text><text x="333" y="221">l</text><text x="357" y="221">a</text><text x="404" y="221">h</text>
+                    <text x="448" y="212" font-size="66">~</text>
+                </g>
+                <rect x="109" y="241" width="32" height="8.5" rx="4" fill="#4689C8"/>
+                <rect x="147" y="241" width="31" height="8.5" rx="4" fill="#D2483B"/>
+                <g transform="translate(201,245) rotate(-22)"><rect x="-17" y="-4.2" width="34" height="8.5" rx="4" fill="#E8BF42"/></g>
+                <rect x="225" y="241" width="32" height="8.5" rx="4" fill="#E58838"/>
+                <rect x="286" y="241" width="32" height="8.5" rx="4" fill="#59A86F"/>
+                <rect x="324" y="241" width="31" height="8.5" rx="4" fill="#4689C8"/>
+                <rect x="361" y="241" width="32" height="8.5" rx="4" fill="#59A86F"/>
+                <rect x="399" y="241" width="32" height="8.5" rx="4" fill="#D2483B"/>
+                <rect x="438" y="241" width="30" height="8.5" rx="4" fill="#E8BF42"/>
+            </g>
+
+            <!-- 심볼 2: 뽀로롱 코딩 3D 클레이 윈도우 -->
+            <g id="hero-clay-poro">
+                <rect x="54" y="62" width="596" height="432" rx="68" fill="url(#heroWinBody)" stroke="#FFFDF9" stroke-width="3"/>
+                <circle cx="122" cy="118" r="11" fill="#E04F3E"/>
+                <circle cx="155" cy="118" r="11" fill="#F2BE24"/>
+                <circle cx="188" cy="118" r="11" fill="#4BA363"/>
+                <rect x="224" y="100" width="340" height="36" rx="18" fill="#EADAC2"/>
+                <rect x="248" y="113" width="4.5" height="10" rx="2.2" fill="#5847E8"/>
+                <rect x="256" y="109" width="4.5" height="18" rx="2.2" fill="#EA5E2B"/>
+                <rect x="264" y="112" width="4.5" height="12" rx="2.2" fill="#4696C8"/>
+                <rect x="272" y="114" width="4.5" height="8" rx="2.2" fill="#52A56B"/>
+                <rect x="290" y="115" width="98" height="6" rx="3" fill="#B69D82"/>
+                <text x="504" y="125" fill="#957D63" font-family="Nunito,sans-serif" font-size="21" font-weight="900">&lt;/&gt;</text>
+                <rect x="92" y="156" width="522" height="302" rx="44" fill="#FCF6EC" stroke="#FFFDF9" stroke-width="2"/>
+                <text x="132" y="250" fill="#36302D" font-family="NanumSquareRound,Pretendard,sans-serif" font-size="35" font-weight="800">노느니</text>
+                <g font-family="NanumSquareRound,Pretendard,sans-serif" font-size="72" font-weight="800" fill="#5645E8" filter="url(#sulClayDeboss)">
+                    <text x="130" y="334">뽀</text>
+                    <g transform="translate(234,310) rotate(-6)"><text x="0" y="25" text-anchor="middle">로</text></g>
+                    <text x="272" y="334">롱</text>
+                </g>
+                <g font-family="NanumSquareRound,Pretendard,sans-serif" font-size="72" font-weight="800" fill="#EA5E2B" filter="url(#sulClayDeboss)">
+                    <text x="374" y="334">코</text><text x="444" y="334">딩</text>
+                    <path d="M521 311 C529 301,540 301,548 310 C556 319,567 319,575 309" fill="none" stroke="#EA5E2B" stroke-width="13" stroke-linecap="round"/>
+                </g>
+                <rect x="134" y="362" width="44" height="9.5" rx="4.7" fill="#4796CB"/>
+                <rect x="187" y="362" width="44" height="9.5" rx="4.7" fill="#D84C3E"/>
+                <g transform="translate(262,366) rotate(-22)"><rect x="-23" y="-4.7" width="46" height="9.5" rx="4.7" fill="#F0C23E"/></g>
+                <rect x="294" y="362" width="44" height="9.5" rx="4.7" fill="#E88A31"/>
+                <rect x="376" y="362" width="58" height="9.5" rx="4.7" fill="#51A56A"/>
+                <rect x="446" y="362" width="58" height="9.5" rx="4.7" fill="#4796CB"/>
+                <rect x="516" y="362" width="58" height="9.5" rx="4.7" fill="#F0C23E"/>
+                <path d="M632 36 C638 36,642 68,649 75 C656 82,686 84,686 90 C686 96,656 98,649 105 C642 112,638 144,632 144 C626 144,622 112,615 105 C608 98,578 96,578 90 C578 84,608 82,615 75 C622 68,626 36,632 36 Z" fill="url(#heroStarGold)"/>
+                <circle cx="582" cy="52" r="9" fill="url(#heroStarGold)"/>
+            </g>
+
+            <!-- 심볼 3: 술술술 리딩 3D 클레이 오픈 북 -->
+            <g id="hero-clay-sul">
+                <path d="M94 82 C166 78,264 79,312 88 C328 91,352 91,368 88 C416 79,514 78,586 82 C618 84,634 102,634 136 L634 410 C634 442,616 460,582 460 L400 460 C378 460,372 482,340 482 C308 482,302 460,280 460 L98 460 C64 460,46 442,46 410 L46 136 C46 102,62 84,94 82 Z" fill="url(#sulOuterCover)"/>
+                <path d="M88 114 L74 128 L74 408 C74 430,90 441,114 439 C180 432,274 435,328 453 C335 455,345 455,352 453 C406 435,500 432,566 439 C590 441,606 430,606 408 L606 128 L592 114 Z" fill="url(#sulStackWall)"/>
+                <path d="M340 112 C288 89,184 87,124 96 C103 99,92 113,92 136 L92 392 C92 413,106 423,128 421 C190 414,282 417,340 437 Z" fill="url(#sulLeftPage)" stroke="#FFFDF9" stroke-width="2"/>
+                <path d="M340 112 C392 89,496 87,556 96 C577 99,588 113,588 136 L588 392 C588 413,574 423,552 421 C490 414,398 417,340 437 Z" fill="url(#sulRightPage)" stroke="#FFFDF9" stroke-width="2"/>
+                <line x1="340" y1="112" x2="340" y2="437" stroke="#A68056" stroke-width="2.4"/>
+                <text x="124" y="224" fill="#3E3530" font-family="NanumSquareRound,Pretendard,sans-serif" font-size="35" font-weight="800">노느니</text>
+                <g font-family="NanumSquareRound,Pretendard,sans-serif" font-size="64" font-weight="800" fill="url(#sulSkyText)" filter="url(#sulClayDeboss)">
+                    <text x="121" y="296">술</text><text x="188" y="296">술</text><text x="255" y="296">술</text>
+                </g>
+                <g font-family="NanumSquareRound,Pretendard,sans-serif" font-size="66" font-weight="800" fill="url(#sulCoralText)" filter="url(#sulClayDeboss)">
+                    <text x="362" y="296">리</text><text x="429" y="296">딩</text>
+                    <path d="M501 275 C508 266,518 266,525 274 C532 282,541 282,548 273" fill="none" stroke="url(#sulCoralText)" stroke-width="12" stroke-linecap="round"/>
+                </g>
+                <rect x="124" y="316" width="39" height="8.8" rx="4.4" fill="#EDBE3B"/>
+                <rect x="173" y="316" width="39" height="8.8" rx="4.4" fill="#D54937"/>
+                <g transform="translate(241,320) rotate(-22)"><rect x="-20" y="-4.4" width="40" height="8.8" rx="4.4" fill="#EDBE3B"/></g>
+                <rect x="270" y="316" width="39" height="8.8" rx="4.4" fill="#D54937"/>
+                <rect x="365" y="316" width="39" height="8.8" rx="4.4" fill="#4FA4C8"/>
+                <rect x="413" y="316" width="39" height="8.8" rx="4.4" fill="#4D9E66"/>
+                <rect x="461" y="316" width="39" height="8.8" rx="4.4" fill="#D54937"/>
+                <rect x="509" y="316" width="39" height="8.8" rx="4.4" fill="#E2872B"/>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- =========================================================
+         0-1. 3D 알파벳 큐브 × 3대 앱 PNG 오프닝 스플래시 오버레이
+         ========================================================= -->
+    <div id="intro-splash-overlay" class="hidden-completely" onclick="dismissIntroSplash()">
+        <div id="splashStage" class="splash-3d-stage">
+            <!-- 3x3 노느니 3D 알파벳 큐브 클러스터 -->
+            <div class="splash-cube-cluster">
+                <div class="cube-grid-3d">
+                    <!-- 1행: 파랑 n, 빨강 o, -8도 노란 포인트 블록 -->
+                    <div class="cube-slot">
+                        <div class="cube-3d c-blue" style="--sx:-140px; --sy:-76px; --sz:125px; --mx1:-106px; --my1:-88px; --mz1:145px; --rx:74deg; --ry:92deg; --rz:-64deg; --delay:0.05s;">
+                            <div class="c-face front"><span>n</span></div><div class="c-face back"></div><div class="c-face right"></div><div class="c-face left"></div><div class="c-face top"></div><div class="c-face bottom"></div>
+                        </div>
+                    </div>
+                    <div class="cube-slot">
+                        <div class="cube-3d c-red" style="--sx:22px; --sy:-118px; --sz:155px; --mx1:32px; --my1:-100px; --mz1:170px; --rx:-80deg; --ry:-72deg; --rz:60deg; --delay:0.12s;">
+                            <div class="c-face front"><span>o</span></div><div class="c-face back"></div><div class="c-face right"></div><div class="c-face left"></div><div class="c-face top"></div><div class="c-face bottom"></div>
+                        </div>
+                    </div>
+                    <div class="cube-slot">
+                        <div class="cube-3d c-yellow accent-yellow" style="--sx:112px; --sy:-138px; --sz:118px; --rx:90deg; --ry:-104deg; --rz:78deg;">
+                            <div class="c-face front"></div><div class="c-face back"></div><div class="c-face right"></div><div class="c-face left"></div><div class="c-face top"></div><div class="c-face bottom"></div>
+                        </div>
+                    </div>
+
+                    <!-- 2행: 노랑 n, 초록 o, 파랑 o -->
+                    <div class="cube-slot">
+                        <div class="cube-3d c-yellow" style="--sx:-126px; --sy:-14px; --sz:100px; --mx1:-100px; --my1:-24px; --mz1:120px; --rx:60deg; --ry:104deg; --rz:-50deg; --delay:0.09s;">
+                            <div class="c-face front"><span>n</span></div><div class="c-face back"></div><div class="c-face right"></div><div class="c-face left"></div><div class="c-face top"></div><div class="c-face bottom"></div>
+                        </div>
+                    </div>
+                    <div class="cube-slot">
+                        <div class="cube-3d c-green" style="--sx:12px; --sy:-10px; --sz:140px; --mx1:-8px; --my1:-20px; --mz1:156px; --rx:68deg; --ry:-84deg; --rz:-58deg; --delay:0s;">
+                            <div class="c-face front"><span>o</span></div><div class="c-face back"></div><div class="c-face right"></div><div class="c-face left"></div><div class="c-face top"></div><div class="c-face bottom"></div>
+                        </div>
+                    </div>
+                    <div class="cube-slot">
+                        <div class="cube-3d c-blue" style="--sx:152px; --sy:-24px; --sz:122px; --mx1:126px; --my1:-38px; --mz1:142px; --rx:38deg; --ry:116deg; --rz:-28deg; --delay:0.17s;">
+                            <div class="c-face front"><span>o</span></div><div class="c-face back"></div><div class="c-face right"></div><div class="c-face left"><span>e</span></div><div class="c-face top"></div><div class="c-face bottom"></div>
+                        </div>
+                    </div>
+
+                    <!-- 3행: 초록 n, 빨강 e, 노랑 e -->
+                    <div class="cube-slot">
+                        <div class="cube-3d c-green" style="--sx:-156px; --sy:64px; --sz:145px; --mx1:-122px; --my1:44px; --mz1:164px; --rx:-90deg; --ry:80deg; --rz:68deg; --delay:0.21s;">
+                            <div class="c-face front"><span>n</span></div><div class="c-face back"></div><div class="c-face right"></div><div class="c-face left"></div><div class="c-face top"><span>o</span></div><div class="c-face bottom"></div>
+                        </div>
+                    </div>
+                    <div class="cube-slot">
+                        <div class="cube-3d c-red" style="--sx:-16px; --sy:108px; --sz:130px; --mx1:-24px; --my1:88px; --mz1:150px; --rx:82deg; --ry:70deg; --rz:-72deg; --delay:0.15s;">
+                            <div class="c-face front"><span>e</span></div><div class="c-face back"></div><div class="c-face right"></div><div class="c-face left"></div><div class="c-face top"></div><div class="c-face bottom"></div>
+                        </div>
+                    </div>
+                    <div class="cube-slot">
+                        <div class="cube-3d c-yellow" style="--sx:142px; --sy:76px; --sz:158px; --mx1:116px; --my1:58px; --mz1:176px; --rx:72deg; --ry:-98deg; --rz:80deg; --delay:0.25s;">
+                            <div class="c-face front"><span>e</span></div><div class="c-face back"></div><div class="c-face right"></div><div class="c-face left"></div><div class="c-face top"></div><div class="c-face bottom"></div>
+                        </div>
+                    </div>
                 </div>
-                <nav class="hidden md:flex space-x-8 text-[15px] font-semibold text-gray-800 items-center">
-                    <a href="#" class="hover:text-black transition-colors">회사소개</a>
-                    <a href="#" class="hover:text-black transition-colors">교육 프로그램</a>
-                    <a href="/vibe/index.html" class="hover:text-black transition-colors">뽀로롱 코딩</a>
-                    <a href="https://nonoonee.com/hi/" class="text-blue-600 hover:text-blue-700 transition-colors">블라블라 토크</a>
-                    <a href="/sul/index.html" class="text-emerald-600 hover:text-emerald-700 transition-colors">술술술 리딩</a>
-                    <a href="#" class="hover:text-black transition-colors">고객센터</a>
-                </nav>
+                <div class="edutech-sweep" aria-label="EDUTECH">
+                    <span>E</span><span>D</span><span>U</span><span>T</span><span>E</span><span>C</span><span>H</span>
+                </div>
             </div>
+
+            <!-- 3대 플래그십 앱 로고 PNG 위성 스월 -->
+            <div class="splash-app-item sp-blah">
+                <img class="brand-png-asset" data-app="blah" alt="블라블라 토크">
+            </div>
+            <div class="splash-app-item sp-sul">
+                <img class="brand-png-asset" data-app="sul" alt="술술술 리딩">
+            </div>
+            <div class="splash-app-item sp-poro">
+                <img class="brand-png-asset" data-app="coding" alt="뽀로롱 코딩">
+            </div>
+        </div>
+
+        <button type="button" onclick="event.stopPropagation(); dismissIntroSplash();" class="fixed bottom-8 px-5 py-2.5 rounded-full bg-white/90 hover:bg-white text-gray-700 text-xs font-extrabold border border-gray-200 shadow-md transition">
+            오프닝 건너뛰기 ✕
+        </button>
+    </div>
+
+    <!-- =========================================================
+         0-2. 상단 고정 글래스모피즘 네비게이션 바
+         ========================================================= -->
+    <header id="main-header" class="glass-nav-light fixed top-0 w-full z-50 border-b border-black/5 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- 공식 3x3 CI + 워드마크 -->
+                <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+                    <svg viewBox="0 0 112 116" class="nav-ci-svg w-10 h-10 md:w-11 md:h-11 flex-shrink-0 transition-transform duration-300 group-hover:scale-105" aria-label="노느니에듀테크 로고">
+                        <use href="#nonoonee-ci-grid"></use>
+                    </svg>
+                    <div class="flex flex-col">
+                        <span id="nav-brand-ko" class="text-[17px] md:text-[19px] font-extrabold tracking-tight text-brand-dark leading-none transition-colors">노느니에듀테크</span>
+                        <span id="nav-brand-en" class="text-[11px] font-medium tracking-wide text-gray-500 mt-1 leading-none">nonoonee edutech</span>
+                    </div>
+                </a>
+
+                <!-- 데스크톱 네비게이션 메뉴 -->
+                <nav id="nav-links" class="hidden md:flex items-center space-x-8 text-[15px] font-bold text-gray-700">
+                    <a href="#about" class="hover:text-brand-blah transition-colors">회사소개</a>
+                    <a href="#programs" class="hover:text-brand-blah transition-colors">주요 프로그램</a>
+                    <a href="#sub-tools" class="hover:text-brand-poro transition-colors">기초 학습 도구</a>
+                </nav>
+
+                <!-- 우측 액션: 3D 오프닝 다시보기 & 라이트/다크 배너 토글 & 모바일 햄버거 -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <button type="button" onclick="playIntroSplash(true)" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-extrabold bg-blue-50 text-brand-blah hover:bg-blue-100 border border-blue-200/70 transition-all">
+                        <span>🧊 3D 오프닝</span>
+                    </button>
+
+                    <button id="theme-toggle-btn" type="button" onclick="toggleHeroTheme()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-bold bg-gray-900 text-white hover:bg-gray-800 transition-all shadow-sm" aria-label="히어로 배너 라이트 다크 테마 전환">
+                        <span id="theme-toggle-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                        <span id="theme-toggle-label">다크 배너 보기</span>
+                    </button>
+
+                    <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-gray-600 hover:bg-black/5 focus:outline-none" aria-label="모바일 메뉴 열기">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-xl border-b border-gray-200 px-6 py-5 space-y-3 text-[15px] font-bold text-gray-800">
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-2 hover:text-brand-blah">회사소개</a>
+            <a href="#programs" onclick="toggleMobileMenu()" class="block py-2 hover:text-brand-blah">주요 교육 프로그램 (미니 체험)</a>
+            <a href="#sub-tools" onclick="toggleMobileMenu()" class="block py-2 hover:text-brand-poro">초등 기초 학습 도구</a>
+            <button type="button" onclick="toggleMobileMenu(); playIntroSplash(true);" class="w-full text-left py-2 text-brand-blah font-extrabold">🧊 3D 큐브 오프닝 재생</button>
         </div>
     </header>
 
-    <!-- 히어로 섹션 -->
-    <section class="pt-40 pb-24 px-4 text-center max-w-5xl mx-auto">
-        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter mb-6 text-black leading-tight">
-            스스로 깨우치는<br>즐거운 배움.
-        </h1>
-        <p class="text-xl md:text-2xl text-gray-500 font-medium">
-            우리 아이들의 올바른 성장을 이끄는 스마트 교육 도구, 노느니에듀테크가 함께합니다.
-        </p>
+    <!-- =========================================================
+         1. 히어로 배너 섹션 (시원한 중앙 헤드라인 + 3열 대칭 3D 클레이 쇼케이스)
+         ========================================================= -->
+    <section id="hero" class="relative pt-28 md:pt-36 pb-16 md:pb-24 bg-brand-light text-brand-dark transition-colors duration-500 overflow-hidden">
+        <!-- 상단 중앙 소프트 글로우 배경 -->
+        <div class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-gradient-to-r from-blue-400/12 via-purple-400/10 to-emerald-400/12 blur-3xl"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 중앙 집중형 헤드라인 & CTA -->
+            <div class="text-center max-w-3xl mx-auto mb-12 md:mb-14">
+                <div id="hero-badge-pill" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-gray-200/90 shadow-xs mb-6">
+                    <span class="w-2.5 h-2.5 rounded-[2.5px] bg-[#1A73E8] inline-block"></span>
+                    <span class="w-2.5 h-2.5 rounded-[2.5px] bg-[#E94B3C] inline-block"></span>
+                    <span class="w-2.5 h-2.5 rounded-[2.5px] bg-[#F5B400] inline-block"></span>
+                    <span class="w-2.5 h-2.5 rounded-[2.5px] bg-[#49A25E] inline-block"></span>
+                    <span id="hero-eyebrow" class="ml-1 text-xs font-extrabold tracking-wide text-gray-600 transition-colors">초등 자기주도 AI 에듀테크</span>
+                </div>
+
+                <h1 id="hero-title" class="text-4xl sm:text-5xl md:text-[58px] font-black tracking-tight leading-[1.2] mb-5 transition-colors">
+                    스스로 깨우치는 <span class="text-brand-blah">즐거운 배움.</span>
+                </h1>
+
+                <p id="hero-subtitle" class="text-base sm:text-xl text-gray-600 font-medium leading-relaxed mb-8 transition-colors">
+                    주입식 암기가 아닌 아이 스스로 묻고 설계하며 깨우치는 힘,<br class="hidden sm:inline">
+                    우리 아이의 성장을 이끄는 노느니에듀테크 스마트 교육 도구를 만나보세요.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-3.5">
+                    <a href="#programs" class="inline-flex items-center justify-center px-7 py-3.5 rounded-2xl bg-brand-blah hover:bg-blue-700 text-white font-extrabold text-[15px] sm:text-[16px] shadow-lg shadow-blue-600/25 transition-all hover:-translate-y-0.5">
+                        주요 프로그램 체험하기
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <a href="https://nonoonee.com/hi/" target="_blank" rel="noopener noreferrer" id="hero-secondary-btn" class="inline-flex items-center justify-center px-7 py-3.5 rounded-2xl bg-white border border-gray-200 hover:border-brand-blah text-brand-dark font-extrabold text-[15px] sm:text-[16px] shadow-sm transition-all hover:-translate-y-0.5">
+                        블라블라 토크 바로가기
+                        <svg class="w-4 h-4 ml-2 text-brand-blah" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3열 대칭형 플래그십 3D 클레이 쇼케이스 카드 -->
+            <div id="hero-showcase-panel" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+                <!-- 쇼케이스 카드 1: 블라블라 토크 -->
+                <a href="#card-blah" onmouseenter="triggerBlahJelly('hero-blah-logo', false)" class="hero-app-card group rounded-[28px] bg-white border border-gray-200/80 hover:border-blue-300 p-6 shadow-[0_12px_36px_-12px_rgba(25,31,40,0.07)] hover:shadow-[0_18px_40px_-12px_rgba(37,99,235,0.18)] transition-all duration-300 hover:-translate-y-1 flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-[11px] font-extrabold tracking-wider">01 · 실전 AI 화상영어</span>
+                        <span class="w-7 h-7 rounded-full bg-gray-100 group-hover:bg-brand-blah text-gray-400 group-hover:text-white flex items-center justify-center transition-colors">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </span>
+                    </div>
+                    <div class="hero-logo-pedestal h-36 sm:h-40 rounded-2xl bg-gradient-to-b from-blue-50/70 to-slate-50/40 border border-blue-100/60 flex items-center justify-center p-3 mb-5">
+                        <div id="hero-blah-logo" class="blah-jelly-target w-44 h-36 flex items-center justify-center">
+                            <svg viewBox="0 0 520 410" class="w-full h-full drop-shadow-md">
+                                <use href="#hero-clay-blah"></use>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="hero-card-title text-xl font-black text-gray-900 tracking-tight mb-1.5">블라블라 토크</h3>
+                    <p class="hero-card-desc text-sm text-gray-500 leading-relaxed">관심사 주제로 신나게 대화하고 상처 없이 배우는 AI 원어민 튜터</p>
+                </a>
+
+                <!-- 쇼케이스 카드 2: 뽀로롱 코딩 -->
+                <a href="#card-poro" onmouseenter="triggerPoroMagic('hero-poro-logo', false)" class="hero-app-card group rounded-[28px] bg-white border border-gray-200/80 hover:border-purple-300 p-6 shadow-[0_12px_36px_-12px_rgba(25,31,40,0.07)] hover:shadow-[0_18px_40px_-12px_rgba(104,87,245,0.18)] transition-all duration-300 hover:-translate-y-1 flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-purple-50 text-brand-poro text-[11px] font-extrabold tracking-wider">02 · 바이브 프롬프트 코딩</span>
+                        <span class="w-7 h-7 rounded-full bg-gray-100 group-hover:bg-brand-poro text-gray-400 group-hover:text-white flex items-center justify-center transition-colors">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </span>
+                    </div>
+                    <div class="hero-logo-pedestal h-36 sm:h-40 rounded-2xl bg-gradient-to-b from-purple-50/70 to-slate-50/40 border border-purple-100/60 flex items-center justify-center p-3 mb-5">
+                        <div id="hero-poro-logo" class="poro-magic-stage w-44 h-36 flex items-center justify-center">
+                            <svg viewBox="0 0 720 560" class="w-full h-full drop-shadow-md">
+                                <use href="#hero-clay-poro"></use>
+                            </svg>
+                            <span class="poro-particle p-code1 text-indigo-600 text-xs top-1 left-2">&lt;/&gt;</span>
+                            <span class="poro-particle p-star text-amber-400 text-base top-0 right-4">✦</span>
+                            <span class="poro-particle p-code2 text-orange-500 text-xs top-2 right-1">{ }</span>
+                        </div>
+                    </div>
+                    <h3 class="hero-card-title text-xl font-black text-gray-900 tracking-tight mb-1.5">뽀로롱 코딩</h3>
+                    <p class="hero-card-desc text-sm text-gray-500 leading-relaxed">일상어로 주문하며 코드와 프로그램 플로우차트를 스스로 설계</p>
+                </a>
+
+                <!-- 쇼케이스 카드 3: 술술술 리딩 -->
+                <a href="#card-sul" onmouseenter="triggerBlahJelly('hero-sul-logo', false)" class="hero-app-card group rounded-[28px] bg-white border border-gray-200/80 hover:border-emerald-300 p-6 shadow-[0_12px_36px_-12px_rgba(25,31,40,0.07)] hover:shadow-[0_18px_40px_-12px_rgba(16,185,129,0.18)] transition-all duration-300 hover:-translate-y-1 flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-[11px] font-extrabold tracking-wider">03 · 입체적 영어 원서독서</span>
+                        <span class="w-7 h-7 rounded-full bg-gray-100 group-hover:bg-emerald-500 text-gray-400 group-hover:text-white flex items-center justify-center transition-colors">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </span>
+                    </div>
+                    <div class="hero-logo-pedestal h-36 sm:h-40 rounded-2xl bg-gradient-to-b from-emerald-50/70 to-slate-50/40 border border-emerald-100/60 flex items-center justify-center p-3 mb-5">
+                        <div id="hero-sul-logo" class="blah-jelly-target w-44 h-36 flex items-center justify-center">
+                            <svg viewBox="0 0 680 540" class="w-full h-full drop-shadow-md">
+                                <use href="#hero-clay-sul"></use>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="hero-card-title text-xl font-black text-gray-900 tracking-tight mb-1.5">술술술 리딩</h3>
+                    <p class="hero-card-desc text-sm text-gray-500 leading-relaxed">구문 가이드로 원서를 읽고 AI 영어 토론과 논리적 에세이까지 완성</p>
+                </a>
+
+            </div>
+        </div>
     </section>
 
-    <!-- About Us 영상 섹션 -->
-    <section class="max-w-6xl mx-auto px-4 mb-32">
-        <div class="video-container shadow-2xl">
-            <!-- 유튜브 배경 자동 재생 -->
-            <iframe src="https://www.youtube.com/embed/O2QWkDTQsIs?autoplay=1&mute=1&loop=1&playlist=O2QWkDTQsIs&controls=0&showinfo=0&rel=0&modestbranding=1" frameborder="0" allow="autoplay; fullscreen"></iframe>
-        </div>
-        <div class="mt-16 text-center max-w-3xl mx-auto">
-            <h3 class="text-2xl font-bold mb-5 text-gray-900 tracking-tight">노느니에듀테크 소개</h3>
-            <p class="text-gray-500 text-lg leading-relaxed word-break-keep">
-                노느니에듀테크는 아이들이 주도적으로 참여하며 원리를 습득할 수 있도록 돕는 에듀테크(EdTech) 기업입니다.<br>
-                초등 교육 전문가들과 IT 개발자들이 모여, 단순한 흥미를 넘어 아이들의 실질적인 학습 능력을 키워주는 최적화된 스마트 학습 도구를 만듭니다.
-            </p>
+    <!-- =========================================================
+         2. 노느니에듀테크 브랜드 철학 (간결하고 정돈된 벤토 컨테이너)
+         ========================================================= -->
+    <section id="about" class="pb-20 md:pb-24 pt-6 px-4 max-w-6xl mx-auto">
+        <div class="rounded-[36px] bg-[#F3F5F8] border border-gray-200/70 p-7 sm:p-11 md:p-14">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="inline-block text-xs font-extrabold tracking-widest text-brand-blah uppercase mb-2.5">OUR PHILOSOPHY</span>
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-brand-dark leading-snug">
+                        단순한 흥미를 넘어, 스스로 생각하는 힘을 키웁니다
+                    </h2>
+                </div>
+                <p class="text-gray-600 text-sm sm:text-[15px] leading-relaxed lg:max-w-md">
+                    초등 교육 전문가와 IT 개발진이 함께 아이들이 주도적으로 원리를 깨우치는 최적화된 AI 학습 도구를 설계합니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="rounded-2xl bg-white border border-gray-200/60 p-6 shadow-xs">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-brand-blah flex items-center justify-center font-black text-sm mb-4">01</div>
+                    <h3 class="text-lg font-extrabold text-gray-900 mb-2">자기주도 참여형 설계</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">일방적 강의 대신 아이가 직접 관심사를 말하고 주문을 입력하며 능동적으로 학습을 이끕니다.</p>
+                </div>
+                <div class="rounded-2xl bg-white border border-gray-200/60 p-6 shadow-xs">
+                    <div class="w-10 h-10 rounded-xl bg-purple-50 text-brand-poro flex items-center justify-center font-black text-sm mb-4">02</div>
+                    <h3 class="text-lg font-extrabold text-gray-900 mb-2">상처받지 않는 긍정 피드백</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">빨간펜 지적 대신 AI 튜터가 맥락을 먼저 칭찬하고, 원할 때만 힌트와 교정 팁을 열어봅니다.</p>
+                </div>
+                <div class="rounded-2xl bg-white border border-gray-200/60 p-6 shadow-xs">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-brand-sul flex items-center justify-center font-black text-sm mb-4">03</div>
+                    <h3 class="text-lg font-extrabold text-gray-900 mb-2">초등 교육 × 생성형 AI</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">초등 발달 단계 커리큘럼에 음성 인식·플로우차트·독서 토론 AI를 결합해 사고력을 넓힙니다.</p>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- 서비스 벤토(Bento) 레이아웃 -->
-    <section class="max-w-6xl mx-auto px-4 mb-32">
-        <h2 class="text-4xl font-bold text-center mb-16 tracking-tight text-black">주요 교육 프로그램</h2>
-        
-        <!-- 메인 앱 세로형 배치 (히어로 텍스트 스타일 적용) -->
-        <div class="flex flex-col gap-12 mb-12">
-            
-            <!-- 블라블라 토크 (다크 테마) -->
-            <a href="https://nonoonee.com/hi/" target="_blank" class="block group">
-                <div class="bento-card bg-gray-900 hover:shadow-2xl hover:shadow-blue-900/20 text-white p-12 md:p-20 flex flex-col w-full text-center">
-                    
-                    <div class="mb-10">
-                        <span class="inline-block bg-blue-600 text-white text-xs font-extrabold px-4 py-1.5 rounded-full tracking-widest">BEST</span>
-                    </div>
-                    
-                    <!-- 대형 아이콘 + 블루 후광 효과 -->
-                    <div class="relative mx-auto mb-12 w-40 h-40 md:w-56 md:h-56 flex items-center justify-center">
-                        <div class="absolute inset-0 bg-blue-500/35 blur-3xl rounded-full scale-110 group-hover:scale-125 transition-transform duration-500"></div>
-                        <img src="/images/blahblah_icon.jpg" alt="블라블라 토크 아이콘" class="relative w-full h-full app-icon object-cover ring-1 ring-white/15 shadow-[0_25px_60px_-15px_rgba(59,130,246,0.6)] transition-all duration-500 group-hover:scale-105 group-hover:-translate-y-2">
-                    </div>
-                    
-                    <h3 class="text-5xl md:text-7xl font-extrabold tracking-tighter mb-6 text-white leading-tight">
-                        블라블라 토크
-                    </h3>
-                    <p class="text-xl md:text-2xl text-gray-400 font-medium mb-16 word-break-keep max-w-2xl mx-auto">
-                        AI 원어민 튜터와 함께하는 나만의 맞춤형 실전 화상 영어
-                    </p>
-
-                    <!-- 세부 기능 리스트 -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-left mt-4 border-t border-gray-800 pt-16">
-                        <div>
-                            <h4 class="text-white text-xl font-bold mb-4 tracking-tight">찰떡같은 음성 인식</h4>
-                            <p class="text-gray-400 text-[17px] word-break-keep leading-relaxed">최고 수준의 AI(Whisper)가 한국식 콩글리시 억양도 완벽하게 문맥을 파악해 텍스트로 적어줍니다.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-white text-xl font-bold mb-4 tracking-tight">상처받지 않는 숨김형 교정</h4>
-                            <p class="text-gray-400 text-[17px] word-break-keep leading-relaxed">빨간펜 지적은 그만! 궁금할 때만 팁을 열어 폭풍 칭찬과 함께 자연스러운 원어민 표현을 스르륵 배웁니다.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-white text-xl font-bold mb-4 tracking-tight">좋아하는 주제로 맞춤형 대화</h4>
-                            <p class="text-gray-400 text-[17px] word-break-keep leading-relaxed">떡볶이, 주말 영화, 게임 등 내가 직접 입력한 관심사 주제로 나만의 스몰토크 대본을 만들어줍니다.</p>
-                        </div>
-                    </div>
+    <!-- =========================================================
+         3. 주요 교육 프로그램 벤토(Bento) 섹션
+            (각 카드의 3D 클레이 로고 클릭 시 맞춤 모션 & 효과음 + 하단 미니 체험 위젯)
+         ========================================================= -->
+    <section id="programs" class="max-w-6xl mx-auto px-4 pb-28">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+            <div>
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-brand-blah"></span>
+                    <span class="w-2.5 h-2.5 rounded-sm bg-brand-poro"></span>
+                    <span class="w-2.5 h-2.5 rounded-sm bg-brand-sul"></span>
+                    <span class="text-xs font-extrabold tracking-widest text-gray-500 uppercase ml-1">Flagship Programs</span>
                 </div>
-            </a>
-
-            <!-- 뽀로롱 코딩 (라이트 테마) -->
-            <a href="/vibe/index.html" class="block group">
-                <div class="bento-card bg-white border border-gray-100 hover:shadow-2xl hover:shadow-purple-900/10 p-12 md:p-20 flex flex-col w-full text-center">
-                    
-                    <div class="mb-10">
-                        <span class="inline-block bg-purple-100 text-purple-700 text-xs font-extrabold px-4 py-1.5 rounded-full tracking-widest">HOT</span>
-                    </div>
-                    
-                    <!-- 대형 아이콘 + 퍼플 후광 효과 -->
-                    <div class="relative mx-auto mb-12 w-40 h-40 md:w-56 md:h-56 flex items-center justify-center">
-                        <div class="absolute inset-0 bg-purple-400/30 blur-3xl rounded-full scale-110 group-hover:scale-125 transition-transform duration-500"></div>
-                        <img src="/images/bbyorong_icon.jpg" alt="뽀로롱 코딩 아이콘" class="relative w-full h-full app-icon object-cover ring-1 ring-black/5 shadow-[0_25px_60px_-15px_rgba(147,51,234,0.35)] transition-all duration-500 group-hover:scale-105 group-hover:-translate-y-2">
-                    </div>
-                    
-                    <h3 class="text-5xl md:text-7xl font-extrabold tracking-tighter mb-6 text-black leading-tight">
-                        뽀로롱 코딩
-                    </h3>
-                    <p class="text-xl md:text-2xl text-gray-500 font-medium mb-16 word-break-keep max-w-2xl mx-auto">
-                        생성형 AI 시대에 맞춘 새로운 프롬프트 코딩 교육
-                    </p>
-
-                    <!-- 세부 기능 리스트 -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-left mt-4 border-t border-gray-100 pt-16">
-                        <div>
-                            <h4 class="text-gray-900 text-xl font-bold mb-4 tracking-tight">주문을 외우면 마법처럼</h4>
-                            <p class="text-gray-500 text-[17px] word-break-keep leading-relaxed">"버튼을 파란색으로 바꿔줘"라고 일상 언어로 말하면, 내 생각대로 결과 화면이 바로 만들어집니다.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-gray-900 text-xl font-bold mb-4 tracking-tight">생각의 흐름이 한눈에</h4>
-                            <p class="text-gray-500 text-[17px] word-break-keep leading-relaxed">코드가 짜여지는 논리 과정을 다이어그램(순서도)으로 쪼개서 보여주어 컴퓨팅 사고력을 쑥쑥 키워줍니다.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-gray-900 text-xl font-bold mb-4 tracking-tight">코드와 화면을 동시에</h4>
-                            <p class="text-gray-500 text-[17px] word-break-keep leading-relaxed">복잡한 영어 명령어 암기 없이, 눈에 보이는 결과 화면과 소스 코드를 비교하며 자연스럽게 원리를 터득합니다.</p>
-                        </div>
-                    </div>
-                </div>
-            </a>
-
-            <!-- 술술술 리딩 (다크 테마) -->
-            <a href="/sul/index.html" class="block group">
-                <div class="bento-card bg-slate-900 hover:shadow-2xl hover:shadow-emerald-900/20 text-white p-12 md:p-20 flex flex-col w-full text-center">
-                    
-                    <div class="mb-10">
-                        <span class="inline-block bg-emerald-500 text-slate-950 text-xs font-extrabold px-4 py-1.5 rounded-full tracking-widest">NEW</span>
-                    </div>
-                    
-                    <!-- 대형 아이콘 + 에메랄드 후광 효과 -->
-                    <div class="relative mx-auto mb-12 w-40 h-40 md:w-56 md:h-56 flex items-center justify-center">
-                        <div class="absolute inset-0 bg-emerald-500/35 blur-3xl rounded-full scale-110 group-hover:scale-125 transition-transform duration-500"></div>
-                        <img src="/images/sulsulsul_icon.png" alt="술술술 리딩 아이콘" class="relative w-full h-full app-icon bg-white/5 object-contain ring-1 ring-white/15 shadow-[0_25px_60px_-15px_rgba(16,185,129,0.55)] transition-all duration-500 group-hover:scale-105 group-hover:-translate-y-2">
-                    </div>
-                    
-                    <h3 class="text-5xl md:text-7xl font-extrabold tracking-tighter mb-6 text-white leading-tight">
-                        술술술 리딩
-                    </h3>
-                    <p class="text-xl md:text-2xl text-gray-400 font-medium mb-16 word-break-keep max-w-2xl mx-auto">
-                        스스로 원서를 읽고 깊이 토론하며 에세이로 완성하는 입체적 영어 독서
-                    </p>
-
-                    <!-- 세부 기능 리스트 -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-left mt-4 border-t border-slate-800 pt-16">
-                        <div>
-                            <h4 class="text-white text-xl font-bold mb-4 tracking-tight">막힘없이 읽히는 구문 가이드</h4>
-                            <p class="text-gray-400 text-[17px] word-break-keep leading-relaxed">전체 번역본에 기대지 않고, 문맥 속 다의어와 까다로운 구문 힌트만 필요할 때 확인하며 원서 호흡을 이어갑니다.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-white text-xl font-bold mb-4 tracking-tight">생각을 깨우는 퀴즈와 AI 토론</h4>
-                            <p class="text-gray-400 text-[17px] word-break-keep leading-relaxed">챕터별 핵심 이해도 퀴즈를 통과한 뒤, AI 튜터와 작품 속 주제에 대해 영어로 대화를 나누며 사고력을 넓힙니다.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-white text-xl font-bold mb-4 tracking-tight">읽기를 완성하는 논리적 에세이</h4>
-                            <p class="text-gray-400 text-[17px] word-break-keep leading-relaxed">독서와 토론에서 정리된 나만의 생각을 에세이로 작성하고, 체계적인 피드백을 통해 깊이 있는 글쓰기를 완성합니다.</p>
-                        </div>
-                    </div>
-                </div>
-            </a>
-
+                <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-brand-dark">주요 교육 프로그램</h2>
+            </div>
+            <p class="text-gray-500 font-medium text-sm sm:text-base">각 프로그램의 <strong class="text-gray-800">3D 로고와 미니 체험 위젯</strong>을 직접 클릭해 보세요.</p>
         </div>
 
-        <!-- 서브 프로그램 3개 Grid (아이콘 제거, 텍스트 중심 미니멀라이징) -->
+        <div class="flex flex-col gap-12">
+
+            <!-- [01 BEST] 블라블라 토크 (클릭 시 통통 말풍선 젤리 모션 + 숨김형 교정 체험) -->
+            <article id="card-blah" class="bento-card bg-[#16181D] text-white p-8 sm:p-14 md:p-16 shadow-2xl shadow-blue-950/20 border border-white/10">
+                <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-14 mb-12">
+                    <!-- 다운로드한 블라블라 말풍선 PNG + 클릭 통통 모션 -->
+                    <div class="relative flex flex-col items-center flex-shrink-0">
+                        <div class="relative w-56 h-44 sm:w-64 sm:h-52 flex items-center justify-center">
+                            <div class="absolute inset-0 bg-blue-500/35 blur-3xl rounded-full pointer-events-none"></div>
+                            <div id="main-blah-logo" onclick="triggerBlahJelly('main-blah-logo', true)" class="blah-jelly-target relative w-full h-full flex items-center justify-center" title="클릭하면 말풍선이 통통 튀어요!">
+                                <img class="brand-png-asset w-full h-full object-contain clay-shadow-blue" data-app="blah" alt="노느니 blah blah~">
+                            </div>
+                        </div>
+                        <button type="button" onclick="triggerBlahJelly('main-blah-logo', true)" class="mt-2 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-blue-300 text-[11px] font-bold transition">
+                            💬 말풍선 통통 터치해보기
+                        </button>
+                    </div>
+
+                    <!-- 타이틀 & 설명 -->
+                    <div class="flex-1 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 mb-4">
+                            <span class="bg-brand-blah text-white text-xs font-extrabold px-4 py-1.5 rounded-full tracking-widest">01 BEST</span>
+                            <span class="text-blue-400 text-xs font-bold">실전 AI 화상 영어</span>
+                        </div>
+                        <h3 class="text-4xl sm:text-6xl font-black tracking-tight mb-4">블라블라 토크</h3>
+                        <p class="text-lg sm:text-2xl text-gray-300 font-medium mb-6">
+                            AI 원어민 튜터와 함께하는 나만의 맞춤형 실전 화상 영어
+                        </p>
+                        <a href="https://nonoonee.com/hi/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-blah hover:bg-blue-500 text-white font-bold text-sm transition-colors">
+                            블라블라 토크 서비스 열기
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3대 특징 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-white/10 pt-10 mb-10">
+                    <div>
+                        <h4 class="text-white text-lg font-extrabold mb-2.5">찰떡같은 음성 인식</h4>
+                        <p class="text-gray-400 text-[15px] leading-relaxed">최고 수준의 AI(Whisper)가 한국식 콩글리시 억양도 문맥을 정확히 파악해 텍스트로 적어줍니다.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-white text-lg font-extrabold mb-2.5">상처받지 않는 숨김형 교정</h4>
+                        <p class="text-gray-400 text-[15px] leading-relaxed">빨간펜 지적은 그만! 궁금할 때만 팁을 열어 폭풍 칭찬과 함께 자연스러운 원어민 표현을 배웁니다.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-white text-lg font-extrabold mb-2.5">좋아하는 주제로 맞춤형 대화</h4>
+                        <p class="text-gray-400 text-[15px] leading-relaxed">떡볶이, 주말 영화, 게임 등 내가 직접 입력한 관심사 주제로 나만의 스몰토크 대본을 만들어줍니다.</p>
+                    </div>
+                </div>
+
+                <!-- 인터랙티브 미니 체험: 숨김형 교정 데모 -->
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-5 sm:p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-400">미니 체험 · 관심사 주제 & 숨김형 원어민 교정</span>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="setBlahTopic('tteokbokki')" id="topic-btn-tteokbokki" class="px-3 py-1 rounded-lg text-xs font-bold bg-brand-blah text-white transition">떡볶이 주제</button>
+                            <button type="button" onclick="setBlahTopic('game')" id="topic-btn-game" class="px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-gray-300 hover:bg-white/20 transition">주말 게임 주제</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-sm sm:text-[15px]">
+                        <div class="flex items-start gap-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/10 text-xs font-bold text-gray-300 flex-shrink-0 mt-0.5">아이 발화</span>
+                            <p id="blah-child-line" class="text-gray-200 font-medium">"Yesterday I eat spicy tteokbokki with my friend! Very delicious!"</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-500/20 text-xs font-bold text-blue-300 flex-shrink-0 mt-0.5">AI 튜터</span>
+                            <div class="flex-1">
+                                <p id="blah-ai-praise" class="text-white font-semibold">"Wow, spicy tteokbokki with your friend sounds awesome! Did you add cheese too?"</p>
+                                <button type="button" onclick="toggleBlahTip()" class="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 text-blue-300 text-xs font-extrabold transition">
+                                    <span id="blah-tip-btn-text">💡 숨김형 원어민 표현 팁 열어보기</span>
+                                </button>
+                                <div id="blah-hidden-tip" class="hidden mt-3 p-4 rounded-xl bg-blue-950/60 border border-blue-400/30 text-blue-100 text-xs sm:text-sm leading-relaxed">
+                                    어제 있었던 일을 말할 때는 <strong class="text-white underline">ate</strong>를 쓰면 더 자연스러워요! <br>
+                                    원어민 표현 추천: <strong class="text-amber-300">"Yesterday, I had spicy tteokbokki with my friend. It was super tasty!"</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- [02 HOT] 뽀로롱 코딩 (클릭 시 뾰로롱 마법 차임 & 코드 파티클 + 프롬프트 실시간 변환 체험) -->
+            <article id="card-poro" class="bento-card bg-white text-brand-dark p-8 sm:p-14 md:p-16 shadow-xl shadow-purple-950/5 border border-gray-200/80">
+                <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-14 mb-12">
+                    <!-- 다운로드한 뽀로롱 코딩 PNG + 1회 마법 시전 모션 -->
+                    <div class="relative flex flex-col items-center flex-shrink-0">
+                        <div class="relative w-56 h-44 sm:w-64 sm:h-52 flex items-center justify-center">
+                            <div class="absolute inset-0 bg-purple-400/25 blur-3xl rounded-full pointer-events-none"></div>
+                            <div id="main-poro-logo" onclick="triggerPoroMagic('main-poro-logo', true)" class="poro-magic-stage relative w-full h-full flex items-center justify-center" title="클릭하면 뾰로롱~ 마법 차임이 울려요!">
+                                <img class="brand-png-asset w-full h-full object-contain clay-shadow-purple" data-app="coding" alt="노느니 뽀로롱 코딩~">
+                                <span class="poro-particle p-code1 text-indigo-600 text-base top-2 left-4">&lt;/&gt;</span>
+                                <span class="poro-particle p-star text-amber-400 text-xl top-0 right-12">✦</span>
+                                <span class="poro-particle p-code2 text-orange-500 text-base top-4 right-3">{ }</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="triggerPoroMagic('main-poro-logo', true)" class="mt-2 px-3 py-1 rounded-full bg-purple-50 hover:bg-purple-100 text-purple-700 text-[11px] font-extrabold transition">
+                            ✨ 뾰로롱 마법 주문 터치해보기
+                        </button>
+                    </div>
+
+                    <!-- 타이틀 & 설명 -->
+                    <div class="flex-1 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 mb-4">
+                            <span class="bg-purple-100 text-purple-700 text-xs font-extrabold px-4 py-1.5 rounded-full tracking-widest">02 HOT</span>
+                            <span class="text-purple-600 text-xs font-bold">생성형 AI 바이브 코딩</span>
+                        </div>
+                        <h3 class="text-4xl sm:text-6xl font-black tracking-tight mb-4 text-gray-900">뽀로롱 코딩</h3>
+                        <p class="text-lg sm:text-2xl text-gray-500 font-medium">
+                            생성형 AI 시대에 맞춘 새로운 바이브 프롬프트 코딩 교육
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3대 특징 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-gray-100 pt-10 mb-10">
+                    <div>
+                        <h4 class="text-gray-900 text-lg font-extrabold mb-2.5">주문을 외우면 마법처럼</h4>
+                        <p class="text-gray-500 text-[15px] leading-relaxed">"버튼을 파란색으로 바꿔줘"라고 일상 언어로 말하면, 내 생각대로 결과 화면이 바로 만들어집니다.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-gray-900 text-lg font-extrabold mb-2.5">프로그램 플로우차트 시각화</h4>
+                        <p class="text-gray-500 text-[15px] leading-relaxed">코드가 작동하는 논리 과정을 표준 플로우차트(순서도)로 그려주어 알고리즘 사고력을 키워줍니다.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-gray-900 text-lg font-extrabold mb-2.5">수준별 맞춤 스스로 설계</h4>
+                        <p class="text-gray-500 text-[15px] leading-relaxed">상·중·하 수준에 맞춘 AI 코칭과 화면·소스 동시 비교를 통해 복잡한 문법 암기 없이 원리를 터득합니다.</p>
+                    </div>
+                </div>
+
+                <!-- 인터랙티브 미니 체험: 일상어 프롬프트 코딩 시뮬레이터 -->
+                <div class="rounded-2xl bg-[#F8F7FC] border border-purple-200/70 p-5 sm:p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-poro">미니 체험 · 일상어 프롬프트 주문을 눌러보세요</span>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="applyPoroPrompt('blue')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-brand-blah text-white shadow-sm hover:opacity-90 transition">"버튼을 파란색으로 바꿔줘"</button>
+                            <button type="button" onclick="applyPoroPrompt('sparkle')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-brand-poro text-white shadow-sm hover:opacity-90 transition">"반짝이 별 효과를 켜줘"</button>
+                            <button type="button" onclick="applyPoroPrompt('round')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-white shadow-sm hover:opacity-90 transition">"둥근 캡슐 모양으로 만들어줘"</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+                        <div class="rounded-xl bg-white p-4 border border-gray-200/80 flex flex-col justify-between">
+                            <span class="text-[11px] font-extrabold text-gray-400 uppercase mb-2">1. 프로그램 플로우차트</span>
+                            <div id="poro-flow-box" class="text-xs font-bold text-gray-700 space-y-1.5">
+                                <div class="px-3 py-1.5 rounded-lg bg-purple-50 text-purple-800">입력: "버튼을 파란색으로 바꿔줘"</div>
+                                <div class="text-center text-gray-400">↓</div>
+                                <div class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-800">처리: 배경색 속성 → #2563EB</div>
+                            </div>
+                        </div>
+                        <div class="rounded-xl bg-gray-900 p-4 text-gray-100 font-mono text-xs flex flex-col justify-between">
+                            <span class="text-[11px] font-sans font-extrabold text-gray-400 uppercase mb-2">2. 생성된 코드</span>
+                            <pre id="poro-code-box" class="overflow-x-auto text-emerald-300 leading-relaxed">button.style.background = "#2563EB";
+button.innerText = "파란 마법 버튼";</pre>
+                        </div>
+                        <div class="rounded-xl bg-white p-4 border border-gray-200/80 flex flex-col items-center justify-center min-h-[110px]">
+                            <span class="text-[11px] font-extrabold text-gray-400 uppercase mb-3">3. 실시간 결과 화면</span>
+                            <button id="poro-preview-btn" type="button" class="px-6 py-2.5 rounded-xl bg-brand-blah text-white font-extrabold text-sm shadow-md transition-all duration-300">
+                                파란 마법 버튼
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- [03 NEW] 술술술 리딩 (바닥 고정 두툼한 3D 클레이 오픈 북 + 실제 오른쪽 책장 넘김 모션 탑재!) -->
+            <article id="card-sul" class="bento-card bg-[#111C1A] text-white p-8 sm:p-14 md:p-16 shadow-2xl shadow-emerald-950/20 border border-emerald-400/15">
+                <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-14 mb-12">
+                    <!-- 어제 완성한 3D 크림 클레이 오픈 북 (바닥 두툼한 책 + 스윕 그림자 + 양면 낱장 회전) -->
+                    <div class="relative flex flex-col items-center flex-shrink-0">
+                        <div class="relative flex items-center justify-center">
+                            <div class="absolute inset-0 bg-emerald-500/30 blur-3xl rounded-full pointer-events-none"></div>
+
+                            <div id="sulsul-3d-book" class="sulsul-book-3d-widget" onclick="triggerSulsulPageFlip(true)" title="클릭하면 펼쳐진 책에서 오른쪽 페이지가 한 장 넘어가요!">
+                                <div class="sulsul-book-rig">
+                                    <!-- Layer A: 바닥에 항상 펼쳐져 있는 두툼한 다층 3D 클레이 책 본체 -->
+                                    <div class="sulsul-base-layer">
+                                        <svg viewBox="0 0 680 540" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                                            <defs>
+                                                <linearGradient id="homeOuterCoverGrad" x1="12%" y1="8%" x2="88%" y2="94%">
+                                                    <stop offset="0%"   stop-color="#F9ECDA" />
+                                                    <stop offset="48%"  stop-color="#EFE0C6" />
+                                                    <stop offset="100%" stop-color="#DBC09A" />
+                                                </linearGradient>
+                                                <filter id="homeClayCoverBevel" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+                                                    <feComponentTransfer in="SourceAlpha" result="invA"><feFuncA type="table" tableValues="1 0" /></feComponentTransfer>
+                                                    <feGaussianBlur in="invA" stdDeviation="8" result="blurDark" />
+                                                    <feOffset in="blurDark" dx="-6" dy="-8" result="offDark" />
+                                                    <feFlood flood-color="#A9855B" flood-opacity="0.58" result="colDark" />
+                                                    <feComposite in="colDark" in2="offDark" operator="in" result="inDark" />
+                                                    <feComposite in="inDark" in2="SourceAlpha" operator="in" result="clipDark" />
+                                                    <feGaussianBlur in="invA" stdDeviation="6" result="blurLight" />
+                                                    <feOffset in="blurLight" dx="6" dy="7" result="offLight" />
+                                                    <feFlood flood-color="#FFFDF9" flood-opacity="0.92" result="colLight" />
+                                                    <feComposite in="colLight" in2="offLight" operator="in" result="inLight" />
+                                                    <feComposite in="inLight" in2="SourceAlpha" operator="in" result="clipLight" />
+                                                    <feMerge>
+                                                        <feMergeNode in="SourceGraphic" />
+                                                        <feMergeNode in="clipDark" />
+                                                        <feMergeNode in="clipLight" />
+                                                    </feMerge>
+                                                </filter>
+                                                <linearGradient id="homePageStackWallGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                    <stop offset="0%"   stop-color="#DEC49F" />
+                                                    <stop offset="22%"  stop-color="#F2E3CA" />
+                                                    <stop offset="47%"  stop-color="#EFE0C6" />
+                                                    <stop offset="50%"  stop-color="#B9946B" />
+                                                    <stop offset="53%"  stop-color="#EFE0C6" />
+                                                    <stop offset="78%"  stop-color="#F2E3CA" />
+                                                    <stop offset="100%" stop-color="#D4B790" />
+                                                </linearGradient>
+                                                <filter id="homeStackDropOnCover" x="-8%" y="-8%" width="116%" height="120%">
+                                                    <feDropShadow dx="0" dy="8" stdDeviation="5.5" flood-color="#7D5B36" flood-opacity="0.28" />
+                                                </filter>
+                                                <linearGradient id="homeLeftOpenPageGrad" x1="0%" y1="15%" x2="100%" y2="20%">
+                                                    <stop offset="0%"   stop-color="#F6EAD7" />
+                                                    <stop offset="16%"  stop-color="#FFFDF8" />
+                                                    <stop offset="82%"  stop-color="#FAF0E1" />
+                                                    <stop offset="95%"  stop-color="#EAD8BE" />
+                                                    <stop offset="100%" stop-color="#D2B590" />
+                                                </linearGradient>
+                                                <linearGradient id="homeRightOpenPageGrad" x1="0%" y1="20%" x2="100%" y2="15%">
+                                                    <stop offset="0%"   stop-color="#CCA980" />
+                                                    <stop offset="6%"   stop-color="#EAD8BE" />
+                                                    <stop offset="20%"  stop-color="#FAF0E1" />
+                                                    <stop offset="84%"  stop-color="#FFFDF8" />
+                                                    <stop offset="100%" stop-color="#F3E4CC" />
+                                                </linearGradient>
+                                                <linearGradient id="homePageDomeOverlay" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                    <stop offset="0%"   stop-color="#FFFFFF" stop-opacity="0.55" />
+                                                    <stop offset="22%"  stop-color="#FFFFFF" stop-opacity="0" />
+                                                    <stop offset="82%"  stop-color="#DFC6A5" stop-opacity="0" />
+                                                    <stop offset="100%" stop-color="#C9AA84" stop-opacity="0.42" />
+                                                </linearGradient>
+                                                <linearGradient id="homeCenterSpineValley" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                    <stop offset="0%"   stop-color="#C8A67D" stop-opacity="0" />
+                                                    <stop offset="38%"  stop-color="#B38D62" stop-opacity="0.34" />
+                                                    <stop offset="50%"  stop-color="#8B663E" stop-opacity="0.62" />
+                                                    <stop offset="62%"  stop-color="#B38D62" stop-opacity="0.30" />
+                                                    <stop offset="100%" stop-color="#C8A67D" stop-opacity="0" />
+                                                </linearGradient>
+                                                <filter id="homePlumpPageFilter" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+                                                    <feComponentTransfer in="SourceAlpha" result="invP"><feFuncA type="table" tableValues="1 0" /></feComponentTransfer>
+                                                    <feGaussianBlur in="invP" stdDeviation="4.5" result="bLight" />
+                                                    <feOffset in="bLight" dx="3" dy="4.5" result="oLight" />
+                                                    <feFlood flood-color="#FFFFFF" flood-opacity="0.92" result="cLight" />
+                                                    <feComposite in="cLight" in2="oLight" operator="in" result="iLight" />
+                                                    <feComposite in="iLight" in2="SourceAlpha" operator="in" result="clipPLight" />
+                                                    <feGaussianBlur in="invP" stdDeviation="5" result="bShade" />
+                                                    <feOffset in="bShade" dx="-3" dy="-5" result="oShade" />
+                                                    <feFlood flood-color="#C2A27B" flood-opacity="0.40" result="cShade" />
+                                                    <feComposite in="cShade" in2="oShade" operator="in" result="iShade" />
+                                                    <feComposite in="iShade" in2="SourceAlpha" operator="in" result="clipPShade" />
+                                                    <feMerge>
+                                                        <feMergeNode in="SourceGraphic" />
+                                                        <feMergeNode in="clipPShade" />
+                                                        <feMergeNode in="clipPLight" />
+                                                    </feMerge>
+                                                </filter>
+                                                <filter id="homeDebossIntoClayPage" x="-22%" y="-28%" width="144%" height="160%" color-interpolation-filters="sRGB">
+                                                    <feDropShadow dx="0" dy="1.9" stdDeviation="0.65" flood-color="#FFFDF9" flood-opacity="0.95" result="bottomRim" />
+                                                    <feComponentTransfer in="SourceAlpha" result="invG"><feFuncA type="table" tableValues="1 0" /></feComponentTransfer>
+                                                    <feGaussianBlur in="invG" stdDeviation="1.35" result="gBlur" />
+                                                    <feOffset in="gBlur" dx="0.4" dy="1.8" result="gOff" />
+                                                    <feFlood flood-color="#1A110A" flood-opacity="0.38" result="gDark" />
+                                                    <feComposite in="gDark" in2="gOff" operator="in" result="inGroove" />
+                                                    <feComposite in="inGroove" in2="SourceAlpha" operator="in" result="clipGroove" />
+                                                    <feMerge>
+                                                        <feMergeNode in="bottomRim" />
+                                                        <feMergeNode in="clipGroove" />
+                                                    </feMerge>
+                                                </filter>
+                                                <linearGradient id="homeKrTitleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                    <stop offset="0%" stop-color="#3E3530" /><stop offset="100%" stop-color="#524740" />
+                                                </linearGradient>
+                                                <linearGradient id="homeSulsulSkyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                    <stop offset="0%" stop-color="#36AAE6" /><stop offset="50%" stop-color="#2896D4" /><stop offset="100%" stop-color="#1D7FBF" />
+                                                </linearGradient>
+                                                <linearGradient id="homeReadingCoralGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                    <stop offset="0%" stop-color="#F3713E" /><stop offset="50%" stop-color="#E8602E" /><stop offset="100%" stop-color="#D54E20" />
+                                                </linearGradient>
+                                                <linearGradient id="homeUBarYellow" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E5B732" /><stop offset="100%" stop-color="#F5CA48" /></linearGradient>
+                                                <linearGradient id="homeUBarRed" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#C7402E" /><stop offset="100%" stop-color="#DF523F" /></linearGradient>
+                                                <linearGradient id="homeUBarSky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4598BC" /><stop offset="100%" stop-color="#5AB0D4" /></linearGradient>
+                                                <linearGradient id="homeUBarGreen" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#42925B" /><stop offset="100%" stop-color="#54A86E" /></linearGradient>
+                                                <linearGradient id="homeUBarOrange" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#D47B21" /><stop offset="100%" stop-color="#EB9234" /></linearGradient>
+                                            </defs>
+
+                                            <!-- [1] 외곽 하드커버 (겉표지) -->
+                                            <path d="M 102 88 C 172 84, 266 85, 312 94 C 328 97, 352 97, 368 94 C 414 85, 508 84, 578 88 C 610 90, 626 108, 626 140 L 626 406 C 626 438, 608 456, 574 456 L 400 456 C 378 456, 372 477, 340 477 C 308 477, 302 456, 280 456 L 106 456 C 72 456, 54 438, 54 406 L 54 140 C 54 108, 70 90, 102 88 Z"
+                                                  fill="url(#homeOuterCoverGrad)"
+                                                  filter="url(#homeClayCoverBevel)" />
+
+                                            <!-- [2] 4단 계단식 두툼한 책장 두께 단면 -->
+                                            <g filter="url(#homeStackDropOnCover)">
+                                                <path d="M 96 116 L 80 130 L 80 404 C 80 426, 95 437, 118 435 C 182 428, 274 431, 328 449 C 335 451.5, 345 451.5, 352 449 C 406 431, 498 428, 562 435 C 585 437, 600 426, 600 404 L 600 130 L 584 116 Z"
+                                                      fill="url(#homePageStackWallGrad)" />
+                                                <path d="M 84 134 L 84 404 C 84 422, 98 431, 119 429 C 182 423, 274 426, 329 444" fill="none" stroke="#C5A279" stroke-width="1.4" stroke-opacity="0.7" />
+                                                <path d="M 88 128 L 88 400 C 88 418, 101 427, 121 425 C 184 419, 275 422, 331 440" fill="none" stroke="#FFFDF9" stroke-width="1.3" stroke-opacity="0.78" />
+                                                <path d="M 91 123 L 91 396 C 91 414, 104 423, 123 421 C 186 415, 276 418, 333 436" fill="none" stroke="#C5A279" stroke-width="1.3" stroke-opacity="0.65" />
+                                                <path d="M 94 119 L 94 392 C 94 410, 106 419, 125 417 C 188 411, 278 414, 335 432" fill="none" stroke="#FFFDF9" stroke-width="1.3" stroke-opacity="0.82" />
+
+                                                <path d="M 596 134 L 596 404 C 596 422, 582 431, 561 429 C 498 423, 406 426, 351 444" fill="none" stroke="#B9946A" stroke-width="1.4" stroke-opacity="0.72" />
+                                                <path d="M 592 128 L 592 400 C 592 418, 579 427, 559 425 C 496 419, 405 422, 349 440" fill="none" stroke="#FFFDF9" stroke-width="1.3" stroke-opacity="0.75" />
+                                                <path d="M 589 123 L 589 396 C 589 414, 576 423, 557 421 C 494 415, 404 418, 347 436" fill="none" stroke="#B9946A" stroke-width="1.3" stroke-opacity="0.66" />
+                                                <path d="M 586 119 L 586 392 C 586 410, 574 419, 555 417 C 492 411, 402 414, 345 432" fill="none" stroke="#FFFDF9" stroke-width="1.3" stroke-opacity="0.80" />
+
+                                                <!-- [3] 바닥 왼쪽 페이지 -->
+                                                <path d="M 340 116 C 290 93, 186 91, 128 100 C 107 103, 96 117, 96 140 L 96 388 C 96 409, 110 419, 132 417 C 192 410, 282 413, 340 433 Z"
+                                                      fill="url(#homeLeftOpenPageGrad)"
+                                                      filter="url(#homePlumpPageFilter)" />
+                                                <path d="M 340 116 C 290 93, 186 91, 128 100 C 107 103, 96 117, 96 140 L 96 388 C 96 409, 110 419, 132 417 C 192 410, 282 413, 340 433 Z"
+                                                      fill="url(#homePageDomeOverlay)" />
+                                                <g opacity="0.36">
+                                                    <rect x="130" y="152" width="90" height="6" rx="3" fill="#EADAC0" />
+                                                    <rect x="130" y="346" width="165" height="6" rx="3" fill="#EADAC0" />
+                                                </g>
+                                                <g class="sulsul-base-left-text" filter="url(#homeDebossIntoClayPage)">
+                                                    <text x="128" y="226" fill="url(#homeKrTitleGrad)" stroke="#4A403A" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke fill" font-family="'NanumSquareRound', Pretendard, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.6">노느니</text>
+                                                    <g font-family="'NanumSquareRound', Pretendard, sans-serif" font-size="64" font-weight="800" fill="url(#homeSulsulSkyGrad)" stroke="url(#homeSulsulSkyGrad)" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke fill">
+                                                        <text x="125" y="296">술</text><text x="191" y="296">술</text><text x="257" y="296">술</text>
+                                                    </g>
+                                                    <rect x="128" y="316" width="39" height="8.6" rx="4.3" fill="url(#homeUBarYellow)" />
+                                                    <rect x="176" y="316" width="39" height="8.6" rx="4.3" fill="url(#homeUBarRed)" />
+                                                    <g transform="translate(243, 320) rotate(-22)"><rect x="-20" y="-4.3" width="40" height="8.6" rx="4.3" fill="url(#homeUBarYellow)" /></g>
+                                                    <rect x="272" y="316" width="39" height="8.6" rx="4.3" fill="url(#homeUBarRed)" />
+                                                </g>
+
+                                                <!-- [4] 바닥 오른쪽 페이지 -->
+                                                <path d="M 340 116 C 390 93, 494 91, 552 100 C 573 103, 584 117, 584 140 L 584 388 C 584 409, 570 419, 548 417 C 488 410, 398 413, 340 433 Z"
+                                                      fill="url(#homeRightOpenPageGrad)"
+                                                      filter="url(#homePlumpPageFilter)" />
+                                                <path d="M 340 116 C 390 93, 494 91, 552 100 C 573 103, 584 117, 584 140 L 584 388 C 584 409, 570 419, 548 417 C 488 410, 398 413, 340 433 Z"
+                                                      fill="url(#homePageDomeOverlay)" />
+                                                <g opacity="0.36">
+                                                    <rect x="366" y="156" width="142" height="6.5" rx="3.25" fill="#EAD9BF" />
+                                                    <rect x="366" y="174" width="176" height="6.5" rx="3.25" fill="#EFE0C6" />
+                                                    <rect x="366" y="346" width="154" height="6.5" rx="3.25" fill="#EAD9BF" />
+                                                </g>
+                                                <g class="sulsul-base-right-text" filter="url(#homeDebossIntoClayPage)">
+                                                    <g font-family="'NanumSquareRound', Pretendard, sans-serif" font-size="66" font-weight="800" fill="url(#homeReadingCoralGrad)" stroke="url(#homeReadingCoralGrad)" stroke-width="2.7" stroke-linejoin="round" paint-order="stroke fill">
+                                                        <text x="362" y="296">리</text><text x="429" y="296">딩</text>
+                                                        <path d="M 501 275 C 508 266, 518 266, 525 274 C 532 282, 541 282, 548 273" fill="none" stroke="url(#homeReadingCoralGrad)" stroke-width="11.5" stroke-linecap="round" />
+                                                    </g>
+                                                    <rect x="365" y="316" width="39" height="8.6" rx="4.3" fill="url(#homeUBarSky)" />
+                                                    <rect x="413" y="316" width="39" height="8.6" rx="4.3" fill="url(#homeUBarGreen)" />
+                                                    <rect x="461" y="316" width="39" height="8.6" rx="4.3" fill="url(#homeUBarRed)" />
+                                                    <rect x="509" y="316" width="39" height="8.6" rx="4.3" fill="url(#homeUBarOrange)" />
+                                                </g>
+
+                                                <!-- [5] 중앙 책등 골짜기 접힘선 -->
+                                                <rect x="326" y="115" width="28" height="319" fill="url(#homeCenterSpineValley)" />
+                                                <line x1="340" y1="116" x2="340" y2="433" stroke="#9B754C" stroke-width="1.6" stroke-opacity="0.65" stroke-linecap="round" />
+                                                <line x1="341.6" y1="117" x2="341.6" y2="432" stroke="#FFFDF9" stroke-width="1.2" stroke-opacity="0.72" stroke-linecap="round" />
+                                            </g>
+                                        </svg>
+                                    </div>
+
+                                    <!-- Layer B: 바닥에 펼쳐진 책 위로 드리우는 다이나믹 스윕 그림자 -->
+                                    <div class="sulsul-shadow-layer" aria-hidden="true">
+                                        <svg viewBox="0 0 680 540" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                            <defs>
+                                                <clipPath id="homeOpenPagesClip">
+                                                    <path d="M 340 116 C 290 93, 186 91, 128 100 C 107 103, 96 117, 96 140 L 96 388 C 96 409, 110 419, 132 417 C 192 410, 282 413, 340 433 C 398 413, 488 410, 548 417 C 570 419, 584 409, 584 388 L 584 140 C 584 117, 573 103, 552 100 C 494 91, 390 93, 340 116 Z" />
+                                                </clipPath>
+                                                <linearGradient id="homeRightLiftShadowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                    <stop offset="0%" stop-color="#5C3D1E" stop-opacity="0.58" />
+                                                    <stop offset="65%" stop-color="#7D5832" stop-opacity="0.26" />
+                                                    <stop offset="100%" stop-color="#7D5832" stop-opacity="0" />
+                                                </linearGradient>
+                                                <linearGradient id="homeLeftLandShadowGrad" x1="100%" y1="0%" x2="0%" y2="0%">
+                                                    <stop offset="0%" stop-color="#5C3D1E" stop-opacity="0.58" />
+                                                    <stop offset="65%" stop-color="#7D5832" stop-opacity="0.26" />
+                                                    <stop offset="100%" stop-color="#7D5832" stop-opacity="0" />
+                                                </linearGradient>
+                                            </defs>
+                                            <g clip-path="url(#homeOpenPagesClip)">
+                                                <rect class="sulsul-peel-shadow" x="340" y="88" width="248" height="355" fill="url(#homeRightLiftShadowGrad)" style="filter:blur(8px);" />
+                                                <rect class="sulsul-land-shadow" x="92" y="88" width="248" height="355" fill="url(#homeLeftLandShadowGrad)" style="filter:blur(8px);" />
+                                            </g>
+                                        </svg>
+                                    </div>
+
+                                    <!-- Layer C: 중앙 책등에서 아치를 그리며 들려 넘어가는 양면 3D 낱장 페이지 -->
+                                    <div class="sulsul-turning-leaf" aria-hidden="true">
+                                        <!-- 앞면: 오른쪽 페이지 -->
+                                        <div class="sulsul-leaf-face sulsul-leaf-front">
+                                            <svg viewBox="340 0 340 540" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                                                <defs>
+                                                    <linearGradient id="homeLeafFrontSurface" x1="0%" y1="20%" x2="100%" y2="18%">
+                                                        <stop offset="0%" stop-color="#D7B892" /><stop offset="8%" stop-color="#F2E4CE" />
+                                                        <stop offset="26%" stop-color="#FFFDF9" /><stop offset="88%" stop-color="#FAF0E1" /><stop offset="100%" stop-color="#EBDAC0" />
+                                                    </linearGradient>
+                                                    <linearGradient id="homeLeafFrontArchShade" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                        <stop offset="0%" stop-color="#8C6740" stop-opacity="0.28" />
+                                                        <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.35" />
+                                                        <stop offset="100%" stop-color="#B59168" stop-opacity="0.32" />
+                                                    </linearGradient>
+                                                </defs>
+                                                <path d="M 340 116 C 390 93, 494 91, 552 100 C 573 103, 584 117, 584 140 L 584 388 C 584 409, 570 419, 548 417 C 488 410, 398 413, 340 433 Z"
+                                                      fill="url(#homeLeafFrontSurface)" stroke="#FFFDF9" stroke-width="1.6" />
+                                                <g filter="url(#homeDebossIntoClayPage)">
+                                                    <g font-family="'NanumSquareRound', Pretendard, sans-serif" font-size="66" font-weight="800" fill="url(#homeReadingCoralGrad)" stroke="url(#homeReadingCoralGrad)" stroke-width="2.7" stroke-linejoin="round" paint-order="stroke fill">
+                                                        <text x="362" y="296">리</text><text x="429" y="296">딩</text>
+                                                        <path d="M 501 275 C 508 266, 518 266, 525 274 C 532 282, 541 282, 548 273" fill="none" stroke="url(#homeReadingCoralGrad)" stroke-width="11.5" stroke-linecap="round" />
+                                                    </g>
+                                                    <rect x="365" y="316" width="39" height="8.6" rx="4.3" fill="url(#homeUBarSky)" />
+                                                    <rect x="413" y="316" width="39" height="8.6" rx="4.3" fill="url(#homeUBarGreen)" />
+                                                    <rect x="461" y="316" width="39" height="8.6" rx="4.3" fill="url(#homeUBarRed)" />
+                                                    <rect x="509" y="316" width="39" height="8.6" rx="4.3" fill="url(#homeUBarOrange)" />
+                                                </g>
+                                                <path class="sulsul-leaf-bend-shade" d="M 340 116 C 390 93, 494 91, 552 100 C 573 103, 584 117, 584 140 L 584 388 C 584 409, 570 419, 548 417 C 488 410, 398 413, 340 433 Z" fill="url(#homeLeafFrontArchShade)" />
+                                            </svg>
+                                        </div>
+
+                                        <!-- 뒷면: 왼쪽 페이지로 넘어와 일치 착지 -->
+                                        <div class="sulsul-leaf-face sulsul-leaf-back">
+                                            <svg viewBox="0 0 340 540" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                                                <defs>
+                                                    <linearGradient id="homeLeafBackSurface" x1="0%" y1="18%" x2="100%" y2="20%">
+                                                        <stop offset="0%" stop-color="#EBDAC0" /><stop offset="14%" stop-color="#FFFDF9" />
+                                                        <stop offset="76%" stop-color="#FAF0E1" /><stop offset="93%" stop-color="#EAD8BE" /><stop offset="100%" stop-color="#D2B590" />
+                                                    </linearGradient>
+                                                    <linearGradient id="homeLeafBackArchShade" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                        <stop offset="0%" stop-color="#B59168" stop-opacity="0.30" />
+                                                        <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.35" />
+                                                        <stop offset="100%" stop-color="#8C6740" stop-opacity="0.26" />
+                                                    </linearGradient>
+                                                </defs>
+                                                <path d="M 340 116 C 290 93, 186 91, 128 100 C 107 103, 96 117, 96 140 L 96 388 C 96 409, 110 419, 132 417 C 192 410, 282 413, 340 433 Z"
+                                                      fill="url(#homeLeafBackSurface)" stroke="#FFFDF9" stroke-width="1.6" />
+                                                <g filter="url(#homeDebossIntoClayPage)">
+                                                    <text x="128" y="226" fill="url(#homeKrTitleGrad)" stroke="#4A403A" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke fill" font-family="'NanumSquareRound', Pretendard, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.6">노느니</text>
+                                                    <g font-family="'NanumSquareRound', Pretendard, sans-serif" font-size="64" font-weight="800" fill="url(#homeSulsulSkyGrad)" stroke="url(#homeSulsulSkyGrad)" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke fill">
+                                                        <text x="125" y="296">술</text><text x="191" y="296">술</text><text x="257" y="296">술</text>
+                                                    </g>
+                                                    <rect x="128" y="316" width="39" height="8.6" rx="4.3" fill="url(#homeUBarYellow)" />
+                                                    <rect x="176" y="316" width="39" height="8.6" rx="4.3" fill="url(#homeUBarRed)" />
+                                                    <g transform="translate(243, 320) rotate(-22)"><rect x="-20" y="-4.3" width="40" height="8.6" rx="4.3" fill="url(#homeUBarYellow)" /></g>
+                                                    <rect x="272" y="316" width="39" height="8.6" rx="4.3" fill="url(#homeUBarRed)" />
+                                                </g>
+                                                <path class="sulsul-leaf-bend-shade" d="M 340 116 C 290 93, 186 91, 128 100 C 107 103, 96 117, 96 140 L 96 388 C 96 409, 110 419, 132 417 C 192 410, 282 413, 340 433 Z" fill="url(#homeLeafBackArchShade)" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="triggerSulsulPageFlip(true)" class="mt-2 px-3 py-1 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[11px] font-bold transition">
+                            📖 책장 한 장 넘겨보기
+                        </button>
+                    </div>
+
+                    <!-- 타이틀 & 설명 -->
+                    <div class="flex-1 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 mb-4">
+                            <span class="bg-brand-sul text-slate-950 text-xs font-extrabold px-4 py-1.5 rounded-full tracking-widest">03 NEW</span>
+                            <span class="text-emerald-400 text-xs font-bold">원서 독서 · AI 토론 · 에세이</span>
+                        </div>
+                        <h3 class="text-4xl sm:text-6xl font-black tracking-tight mb-4">술술술 리딩</h3>
+                        <p class="text-lg sm:text-2xl text-gray-300 font-medium">
+                            스스로 원서를 읽고 깊이 토론하며 에세이로 완성하는 입체적 영어 독서
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3대 특징 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-white/10 pt-10 mb-10">
+                    <div>
+                        <h4 class="text-white text-lg font-extrabold mb-2.5">막힘없이 읽히는 구문 가이드</h4>
+                        <p class="text-gray-400 text-[15px] leading-relaxed">전체 번역본에 기대지 않고, 문맥 속 다의어와 까다로운 구문 힌트만 필요할 때 확인하며 원서 호흡을 이어갑니다.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-white text-lg font-extrabold mb-2.5">생각을 깨우는 퀴즈와 AI 토론</h4>
+                        <p class="text-gray-400 text-[15px] leading-relaxed">챕터별 핵심 이해도 퀴즈를 통과한 뒤, AI 튜터와 작품 속 주제에 대해 영어로 대화를 나누며 사고력을 넓힙니다.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-white text-lg font-extrabold mb-2.5">읽기를 완성하는 논리적 에세이</h4>
+                        <p class="text-gray-400 text-[15px] leading-relaxed">독서와 토론에서 정리된 나만의 생각을 에세이로 작성하고, 체계적인 피드백을 통해 깊이 있는 글쓰기를 완성합니다.</p>
+                    </div>
+                </div>
+
+                <!-- 인터랙티브 미니 체험: 원서 구문 힌트 & 토론 질문 -->
+                <div class="rounded-2xl bg-white/5 border border-emerald-300/15 p-5 sm:p-7">
+                    <span class="block text-xs font-extrabold uppercase tracking-wider text-emerald-400 mb-3">미니 체험 · 밑줄 친 영어 구문을 눌러 문맥 힌트를 확인해 보세요</span>
+                    <p class="text-base sm:text-lg text-gray-100 leading-relaxed font-serif mb-4">
+                        "Even though the trail grew steep, Mina
+                        <button type="button" onclick="showSulHint('kept_her_chin_up')" class="px-2 py-0.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/40 text-emerald-300 underline decoration-emerald-400 font-sans font-bold transition">kept her chin up</button>
+                        and
+                        <button type="button" onclick="showSulHint('figured_out')" class="px-2 py-0.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/40 text-emerald-300 underline decoration-emerald-400 font-sans font-bold transition">figured out</button>
+                        where the hidden map pointed."
+                    </p>
+                    <div id="sul-hint-panel" class="p-4 rounded-xl bg-emerald-950/70 border border-emerald-400/30 text-xs sm:text-sm text-emerald-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <strong class="text-amber-300">[구문 힌트] kept her chin up:</strong> 힘들거나 어려운 상황에서도 기운을 잃지 않고 당당히 용기를 내다
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-white/10 text-emerald-200 text-xs font-bold flex-shrink-0">AI 토론 질문: 미나가 포기하지 않은 이유는 무엇일까요?</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         4. 초등 기초 학습 서브 프로그램 3단 그리드
+         ========================================================= -->
+    <section id="sub-tools" class="max-w-6xl mx-auto px-4 pb-28">
+        <div class="text-center mb-12">
+            <h3 class="text-2xl sm:text-3xl font-black tracking-tight text-brand-dark mb-3">초등 기초 역량 학습 도구</h3>
+            <p class="text-gray-500 text-base">교과 기초 체력이 되는 연산 · 어학 · 문해력을 탄탄하게 다져줍니다.</p>
+        </div>
+
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bento-card bg-white border border-gray-100 p-10 text-center shadow-sm hover:shadow-md transition-shadow flex flex-col justify-center items-center h-56">
-                <h4 class="text-2xl font-bold mb-4 text-gray-900 tracking-tight">초등 연산 도구</h4>
-                <p class="text-gray-500 text-[16px] word-break-keep">게임형 학습 설계를 통해 스스로 사칙연산의 원리를 터득합니다.</p>
+            <div class="bento-card bg-white border border-gray-200/80 p-9 text-center shadow-sm hover:shadow-md flex flex-col justify-center items-center min-h-[210px]">
+                <span class="w-8 h-1.5 rounded-full bg-brand-blue mb-5"></span>
+                <h4 class="text-2xl font-extrabold mb-3 text-gray-900 tracking-tight">초등 연산 도구</h4>
+                <p class="text-gray-500 text-[15px] leading-relaxed">게임형 학습 설계를 통해 지루함 없이 스스로 사칙연산의 원리와 수 감각을 터득합니다.</p>
             </div>
-            <div class="bento-card bg-white border border-gray-100 p-10 text-center shadow-sm hover:shadow-md transition-shadow flex flex-col justify-center items-center h-56">
-                <h4 class="text-2xl font-bold mb-4 text-gray-900 tracking-tight">초등 어학 도구</h4>
-                <p class="text-gray-500 text-[16px] word-break-keep">상황별 반복 훈련으로 올바른 언어 습관과 어학 능력을 기릅니다.</p>
+            <div class="bento-card bg-white border border-gray-200/80 p-9 text-center shadow-sm hover:shadow-md flex flex-col justify-center items-center min-h-[210px]">
+                <span class="w-8 h-1.5 rounded-full bg-brand-red mb-5"></span>
+                <h4 class="text-2xl font-extrabold mb-3 text-gray-900 tracking-tight">초등 어학 도구</h4>
+                <p class="text-gray-500 text-[15px] leading-relaxed">상황별 반복 훈련과 소리 노출로 올바른 언어 습관과 실용 어학 능력을 기릅니다.</p>
             </div>
-            <div class="bento-card bg-white border border-gray-100 p-10 text-center shadow-sm hover:shadow-md transition-shadow flex flex-col justify-center items-center h-56">
-                <h4 class="text-2xl font-bold mb-4 text-gray-900 tracking-tight">초등 문해력 도구</h4>
-                <p class="text-gray-500 text-[16px] word-break-keep">단계별 지문 독해 훈련을 통해 아이들의 논리적 사고력을 키웁니다.</p>
+            <div class="bento-card bg-white border border-gray-200/80 p-9 text-center shadow-sm hover:shadow-md flex flex-col justify-center items-center min-h-[210px]">
+                <span class="w-8 h-1.5 rounded-full bg-brand-green mb-5"></span>
+                <h4 class="text-2xl font-extrabold mb-3 text-gray-900 tracking-tight">초등 문해력 도구</h4>
+                <p class="text-gray-500 text-[15px] leading-relaxed">단계별 지문 독해와 어휘 맥락 추론 훈련을 통해 아이들의 논리적 사고력을 키웁니다.</p>
             </div>
         </div>
     </section>
 
-    <!-- 하단 푸터 -->
-    <footer class="bg-[#f5f5f7] pt-16 pb-24 text-[13px] text-gray-500">
+    <!-- =========================================================
+         5. 하단 공식 푸터
+         ========================================================= -->
+    <footer class="bg-[#1D1D1F] text-gray-400 pt-16 pb-20 text-[13px]">
         <div class="max-w-6xl mx-auto px-4">
-            <!-- 푸터 링크 -->
-            <div class="flex flex-col md:flex-row justify-between border-b border-gray-300 pb-8 mb-8">
-                <nav class="flex flex-wrap gap-x-6 gap-y-2 font-semibold text-gray-700">
-                    <a href="/" class="hover:text-black transition">회사소개</a>
-                    <a href="/terms.html" class="hover:text-black transition">이용약관</a>
-                    <a href="/finance-terms.html" class="hover:text-black transition">전자금융거래이용약관</a>
-                    <a href="/privacy.html" class="text-black font-extrabold hover:underline">개인정보처리방침</a>
-                    <a href="#" class="hover:text-black transition">제휴문의</a>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-white/10 pb-8 mb-8 gap-4">
+                <div class="flex items-center gap-3">
+                    <svg viewBox="0 0 112 116" class="w-8 h-8">
+                        <use href="#nonoonee-ci-grid"></use>
+                    </svg>
+                    <span class="text-white font-extrabold text-base tracking-tight">노느니에듀테크</span>
+                </div>
+                <nav class="flex flex-wrap gap-x-6 gap-y-2 font-semibold text-gray-300">
+                    <a href="#about" class="hover:text-white transition">회사소개</a>
+                    <button type="button" onclick="openPolicyModal('terms')" class="hover:text-white transition">이용약관</button>
+                    <button type="button" onclick="openPolicyModal('finance')" class="hover:text-white transition">전자금융거래이용약관</button>
+                    <button type="button" onclick="openPolicyModal('privacy')" class="text-white font-extrabold hover:underline">개인정보처리방침</button>
                 </nav>
             </div>
-            
-            <!-- 회사 정보 및 인증 정보 -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-                <div class="leading-relaxed">
-                    <h2 class="text-[15px] font-extrabold text-gray-800 mb-4 tracking-tight">노느니에듀테크</h2>
-                    <p>상호명 : 노느니에듀테크 <span class="mx-2 text-gray-300">|</span> 대표자 : 정성옥 <span class="mx-2 text-gray-300">|</span> 개인정보관리책임자 : 정성옥</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 leading-relaxed">
+                <div>
+                    <p>상호명 : 노느니에듀테크 <span class="mx-2 text-gray-600">|</span> 대표자 : 정성옥 <span class="mx-2 text-gray-600">|</span> 개인정보관리책임자 : 정성옥</p>
                     <p>사업자등록번호 : 864-16-01893</p>
                     <p>주소 : [32216] 충청남도 홍성군 홍성읍 소향길 30-17</p>
-                    <p class="mt-3">
-                        고객센터 : 070-7604-1984 <span class="mx-2 text-gray-300">|</span> 
-                        팩스 : 02-6716-1984 <span class="mx-2 text-gray-300">|</span> 
-                        이메일 : <a href="mailto:nonooneee@gmail.com" class="hover:text-black">nonooneee@gmail.com</a>
+                    <p class="mt-2">
+                        고객센터 : 070-7604-1984 <span class="mx-2 text-gray-600">|</span>
+                        팩스 : 02-6716-1984 <span class="mx-2 text-gray-600">|</span>
+                        이메일 : <a href="mailto:nonooneee@gmail.com" class="text-gray-200 hover:underline">nonooneee@gmail.com</a>
                     </p>
                 </div>
-                
-                <div class="space-y-2 text-gray-400 text-xs flex flex-col justify-end">
-                    <p><strong class="text-gray-500 font-semibold mr-2">PG</strong> 전자지급결제대행업 00-000-00000</p>
-                    <p><strong class="text-gray-500 font-semibold mr-2">ESCROW</strong> 결제대금예치업 00-000-0000</p>
-                    <p><strong class="text-gray-500 font-semibold mr-2">통신과금서비스제공업</strong> 등록번호 000</p>
-                    <p><strong class="text-gray-500 font-semibold mr-2">ISMS</strong> 정보보호 관리체계 인증 00-00</p>
+                <div class="md:text-right flex flex-col justify-end text-gray-500 text-xs space-y-1.5">
+                    <p>스스로 깨우치는 즐거운 배움 · 초등 맞춤형 AI 스마트 교육 도구</p>
+                    <p class="font-semibold text-gray-400">COPYRIGHT © 2012-2026 NONOONEE EDUTECH. ALL RIGHTS RESERVED.</p>
                 </div>
-            </div>
-            
-            <div class="mt-12 text-gray-400 font-medium">
-                <p>COPYRIGHT © 2012 NONOONEE EDUTECH. ALL RIGHTS RESERVED.</p>
             </div>
         </div>
     </footer>
 
+    <!-- 커스텀 토스트 알림창 -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-gray-900 text-white text-sm font-bold shadow-2xl border border-white/10">
+        <span class="w-2.5 h-2.5 rounded-full bg-brand-sul"></span>
+        <span id="toast-message">복사되었습니다.</span>
+    </div>
+
+    <!-- 약관/개인정보처리방침 안내 모달 -->
+    <div id="policy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-7 sm:p-8 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="policy-modal-title" class="text-xl font-black text-brand-dark">안내</h3>
+                <button type="button" onclick="closePolicyModal()" class="p-1.5 rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="policy-modal-body" class="text-sm text-gray-600 leading-relaxed max-h-72 overflow-y-auto space-y-2"></div>
+            <div class="mt-6 text-right">
+                <button type="button" onclick="closePolicyModal()" class="px-5 py-2.5 rounded-xl bg-brand-dark text-white text-sm font-extrabold hover:bg-black transition">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         통합 인터랙션 & 다운로드 PNG 스마트 로더 스크립트
+         ========================================================= -->
+    <script>
+        // =========================================================
+        // 1. 다운로드하신 투명 PNG 우선 로드 + 정밀 3D 클레이 폴백 (검은 배경 JPG 오작동 방지)
+        // =========================================================
+        const ASSET_CANDIDATES = {
+            blah: [
+                './nonoonee_blah_bubble.png',
+                './images/nonoonee_blah_bubble.png'
+            ],
+            coding: [
+                './nonoonee_pororong_coding.png',
+                './nonoonee_pyororong_coding.png',
+                './images/nonoonee_pororong_coding.png',
+                './images/nonoonee_pyororong_coding.png'
+            ],
+            sul: [
+                './nonoonee_sulsulsul_book_1200x960.png',
+                './nonoonee_sulsulsul_openbook_1200x960.png',
+                './images/nonoonee_sulsulsul_book_1200x960.png'
+            ]
+        };
+
+        function buildClayFallbackUri(type) {
+            let svg = '';
+            if (type === 'blah') {
+                svg = `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="410" viewBox="0 0 520 410">
+                    <defs>
+                        <radialGradient id="bD" cx="32%" cy="25%" r="74%">
+                            <stop offset="0%" stop-color="#FFFDF9"/><stop offset="44%" stop-color="#FBF2E4"/>
+                            <stop offset="82%" stop-color="#F0DEC8"/><stop offset="100%" stop-color="#DEC4A6"/>
+                        </radialGradient>
+                    </defs>
+                    <path d="M264 38 C394 38,474 103,474 196 C474 289,392 348,266 348 C229 348,198 343,171 334 C146 355,112 371,87 374 C73 375,69 365,78 353 C93 334,105 314,108 294 C70 267,48 233,48 196 C48 103,134 38,264 38 Z" fill="url(#bD)" stroke="#FFFDF9" stroke-width="2.5"/>
+                    <text x="108" y="148" fill="#352F2C" font-family="Pretendard,sans-serif" font-size="31" font-weight="700">노느니</text>
+                    <g font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="82" fill="#21468E">
+                        <text x="106" y="221">b</text><text x="155" y="221">l</text>
+                        <g transform="translate(201,204) rotate(-15)"><text x="0" y="21" text-anchor="middle">a</text></g>
+                        <text x="226" y="221">h</text>
+                    </g>
+                    <g font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="82" fill="#DF5626">
+                        <text x="284" y="221">b</text><text x="333" y="221">l</text><text x="357" y="221">a</text><text x="404" y="221">h</text>
+                        <text x="448" y="212" font-size="66">~</text>
+                    </g>
+                    <rect x="109" y="241" width="32" height="8" rx="3.8" fill="#4689C8"/>
+                    <rect x="147" y="241" width="31" height="8" rx="3.8" fill="#D2483B"/>
+                    <g transform="translate(201,245) rotate(-22)"><rect x="-17" y="-4" width="34" height="8" rx="3.8" fill="#E8BF42"/></g>
+                    <rect x="225" y="241" width="32" height="8" rx="3.8" fill="#E58838"/>
+                    <rect x="286" y="241" width="32" height="8" rx="3.8" fill="#59A86F"/>
+                    <rect x="324" y="241" width="31" height="8" rx="3.8" fill="#4689C8"/>
+                    <rect x="361" y="241" width="32" height="8" rx="3.8" fill="#59A86F"/>
+                    <rect x="399" y="241" width="32" height="8" rx="3.8" fill="#D2483B"/>
+                    <rect x="438" y="241" width="30" height="8" rx="3.8" fill="#E8BF42"/>
+                </svg>`;
+            } else if (type === 'sul') {
+                svg = `<svg xmlns="http://www.w3.org/2000/svg" width="680" height="540" viewBox="0 0 680 540">
+                    <defs>
+                        <linearGradient id="cG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F8EBDA"/><stop offset="100%" stop-color="#DAC09B"/></linearGradient>
+                        <linearGradient id="pL" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#F7EBD8"/><stop offset="20%" stop-color="#FFFDF9"/><stop offset="92%" stop-color="#F3E5CE"/><stop offset="100%" stop-color="#D4B792"/></linearGradient>
+                        <linearGradient id="pR" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#CFAF86"/><stop offset="10%" stop-color="#F3E5CE"/><stop offset="82%" stop-color="#FFFDF9"/><stop offset="100%" stop-color="#F5E7D0"/></linearGradient>
+                    </defs>
+                    <path d="M102 88 C172 84,266 85,312 94 C328 97,352 97,368 94 C414 85,508 84,578 88 C610 90,626 108,626 140 L626 406 C626 438,608 456,574 456 L400 456 C378 456,372 477,340 477 C308 477,302 456,280 456 L106 456 C72 456,54 438,54 406 L54 140 C54 108,70 90,102 88 Z" fill="url(#cG)"/>
+                    <path d="M340 116 C290 93,186 91,128 100 C107 103,96 117,96 140 L96 392 C96 413,110 423,132 421 C192 414,282 417,340 436 Z" fill="url(#pL)" stroke="#FFFDF9" stroke-width="2"/>
+                    <path d="M340 116 C390 93,494 91,552 100 C573 103,584 117,584 140 L584 392 C584 413,570 423,548 421 C488 414,398 417,340 436 Z" fill="url(#pR)" stroke="#FFFDF9" stroke-width="2"/>
+                    <line x1="340" y1="116" x2="340" y2="436" stroke="#A68056" stroke-width="2.2"/>
+                    <text x="128" y="226" fill="#3E3530" font-family="NanumSquareRound,Pretendard,sans-serif" font-size="34" font-weight="800">노느니</text>
+                    <g font-family="NanumSquareRound,Pretendard,sans-serif" font-size="63" font-weight="800" fill="#2996D4">
+                        <text x="125" y="296">술</text><text x="191" y="296">술</text><text x="257" y="296">술</text>
+                    </g>
+                    <g font-family="NanumSquareRound,Pretendard,sans-serif" font-size="65" font-weight="800" fill="#E8602E">
+                        <text x="362" y="296">리</text><text x="429" y="296">딩</text>
+                        <path d="M501 275 C508 266,518 266,525 274 C532 282,541 282,548 273" fill="none" stroke="#E8602E" stroke-width="11.5" stroke-linecap="round"/>
+                    </g>
+                    <rect x="128" y="316" width="39" height="8.6" rx="4.3" fill="#EDBE3B"/>
+                    <rect x="176" y="316" width="39" height="8.6" rx="4.3" fill="#D54937"/>
+                    <g transform="translate(243,320) rotate(-22)"><rect x="-20" y="-4.3" width="40" height="8.6" rx="4.3" fill="#EDBE3B"/></g>
+                    <rect x="272" y="316" width="39" height="8.6" rx="4.3" fill="#D54937"/>
+                    <rect x="365" y="316" width="39" height="8.6" rx="4.3" fill="#4FA4C8"/>
+                    <rect x="413" y="316" width="39" height="8.6" rx="4.3" fill="#4D9E66"/>
+                    <rect x="461" y="316" width="39" height="8.6" rx="4.3" fill="#D54937"/>
+                    <rect x="509" y="316" width="39" height="8.6" rx="4.3" fill="#E2872B"/>
+                </svg>`;
+            } else {
+                svg = `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560">
+                    <defs>
+                        <radialGradient id="wB" cx="28%" cy="22%" r="82%"><stop offset="0%" stop-color="#FFFDF9"/><stop offset="48%" stop-color="#F7EADA"/><stop offset="100%" stop-color="#DEC29E"/></radialGradient>
+                        <radialGradient id="sG" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#FFFDF5"/><stop offset="45%" stop-color="#FFE38A"/><stop offset="100%" stop-color="#DF9F17"/></radialGradient>
+                    </defs>
+                    <rect x="64" y="68" width="584" height="424" rx="68" fill="url(#wB)" stroke="#FFFDF9" stroke-width="2.5"/>
+                    <circle cx="128" cy="122" r="10.5" fill="#E04F3E"/>
+                    <circle cx="160" cy="122" r="10.5" fill="#F2BE24"/>
+                    <circle cx="192" cy="122" r="10.5" fill="#4BA363"/>
+                    <rect x="228" y="104" width="332" height="36" rx="18" fill="#EADAC2"/>
+                    <rect x="250" y="117" width="4.5" height="10" rx="2.2" fill="#5847E8"/>
+                    <rect x="258" y="113" width="4.5" height="18" rx="2.2" fill="#EA5E2B"/>
+                    <rect x="266" y="116" width="4.5" height="12" rx="2.2" fill="#4696C8"/>
+                    <rect x="274" y="118" width="4.5" height="8" rx="2.2" fill="#52A56B"/>
+                    <rect x="292" y="119" width="96" height="6" rx="3" fill="#B69D82"/>
+                    <text x="498" y="128" fill="#957D63" font-family="Nunito,sans-serif" font-size="20" font-weight="900">&lt;/&gt;</text>
+                    <rect x="98" y="160" width="516" height="296" rx="44" fill="#FCF6EC" stroke="#FFFDF9" stroke-width="2"/>
+                    <text x="136" y="252" fill="#36302D" font-family="NanumSquareRound,Pretendard,sans-serif" font-size="34" font-weight="800">노느니</text>
+                    <g font-family="NanumSquareRound,Pretendard,sans-serif" font-size="71" font-weight="800" fill="#5645E8">
+                        <text x="133" y="334">뽀</text>
+                        <g transform="translate(236,310) rotate(-6)"><text x="0" y="25" text-anchor="middle">로</text></g>
+                        <text x="273" y="334">롱</text>
+                    </g>
+                    <g font-family="NanumSquareRound,Pretendard,sans-serif" font-size="71" font-weight="800" fill="#EA5E2B">
+                        <text x="374" y="334">코</text><text x="444" y="334">딩</text>
+                        <path d="M521 311 C529 301,540 301,548 310 C556 319,567 319,575 309" fill="none" stroke="#EA5E2B" stroke-width="12.5" stroke-linecap="round"/>
+                    </g>
+                    <rect x="136" y="362" width="44" height="9.5" rx="4.7" fill="#4796CB"/>
+                    <rect x="189" y="362" width="44" height="9.5" rx="4.7" fill="#D84C3E"/>
+                    <g transform="translate(264,366) rotate(-22)"><rect x="-23" y="-4.7" width="46" height="9.5" rx="4.7" fill="#F0C23E"/></g>
+                    <rect x="296" y="362" width="44" height="9.5" rx="4.7" fill="#E88A31"/>
+                    <rect x="378" y="362" width="58" height="9.5" rx="4.7" fill="#51A56A"/>
+                    <rect x="448" y="362" width="58" height="9.5" rx="4.7" fill="#4796CB"/>
+                    <rect x="518" y="362" width="58" height="9.5" rx="4.7" fill="#F0C23E"/>
+                    <path d="M626 42 C632 42,636 74,643 81 C650 88,680 90,680 96 C680 102,650 104,643 111 C636 118,632 150,626 150 C620 150,616 118,609 111 C602 104,572 102,572 96 C572 90,602 88,609 81 C616 74,620 42,626 42 Z" fill="url(#sG)"/>
+                    <circle cx="576" cy="56" r="8.5" fill="url(#sG)"/>
+                </svg>`;
+            }
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        // 혹시 검은 배경으로 저장된 .jpg 파일이 로드되었을 때 외곽 검은 배경만 투명화
+        function autoCleanBlackJpg(imgEl) {
+            if (imgEl.dataset.cleaned) return;
+            try {
+                const w = imgEl.naturalWidth;
+                const h = imgEl.naturalHeight;
+                if (!w || !h) return;
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(imgEl, 0, 0);
+                const imgData = ctx.getImageData(0, 0, w, h);
+                const d = imgData.data;
+                if (d[3] < 30 || (d[0] + d[1] + d[2]) / 3 > 45) return;
+
+                const visited = new Uint8Array(w * h);
+                const stack = [0, w - 1, (h - 1) * w, h * w - 1];
+                while (stack.length > 0) {
+                    const idx = stack.pop();
+                    if (idx < 0 || idx >= w * h || visited[idx]) continue;
+                    visited[idx] = 1;
+                    const p = idx * 4;
+                    const maxCh = Math.max(d[p], d[p + 1], d[p + 2]);
+                    if (maxCh < 58) {
+                        d[p + 3] = maxCh < 24 ? 0 : Math.round(((maxCh - 24) / 34) * 180);
+                        const x = idx % w, y = (idx / w) | 0;
+                        if (x > 0) stack.push(idx - 1);
+                        if (x < w - 1) stack.push(idx + 1);
+                        if (y > 0) stack.push(idx - w);
+                        if (y < h - 1) stack.push(idx + w);
+                    }
+                }
+                ctx.putImageData(imgData, 0, 0);
+                imgEl.dataset.cleaned = '1';
+                imgEl.src = canvas.toDataURL('image/png');
+            } catch (e) {}
+        }
+
+        function hydrateAllBrandPngs() {
+            const isBlobPreview = window.location.protocol === 'blob:';
+            const fallbackCache = {
+                blah: buildClayFallbackUri('blah'),
+                sul: buildClayFallbackUri('sul'),
+                coding: buildClayFallbackUri('coding')
+            };
+
+            document.querySelectorAll('img.brand-png-asset').forEach(img => {
+                const key = img.dataset.app || 'blah';
+                if (isBlobPreview) {
+                    img.src = fallbackCache[key];
+                    return;
+                }
+                const list = ASSET_CANDIDATES[key] || [];
+                let idx = 0;
+                img.onload = () => {
+                    if (img.src.endsWith('.jpg') || img.src.endsWith('.jpeg')) {
+                        autoCleanBlackJpg(img);
+                    }
+                };
+                img.onerror = () => {
+                    idx++;
+                    if (idx < list.length) {
+                        img.src = list[idx];
+                    } else {
+                        img.onerror = null;
+                        img.src = fallbackCache[key];
+                    }
+                };
+                img.src = list[0];
+            });
+        }
+
+        // =========================================================
+        // 2. Web Audio 효과음 합성 (말풍선 팝 / 뾰로롱 차임 / 책장 바스락 / 큐브 마림바)
+        // =========================================================
+        let audioCtx = null;
+        function ensureAudio() {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!audioCtx) audioCtx = new AC();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playTone(freq, delay = 0, dur = 0.28, vol = 0.12, type = 'sine') {
+            if (!audioCtx) return;
+            const t = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(vol, t + 0.014);
+            gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + dur + 0.02);
+        }
+
+        function playBubbleSound() {
+            try {
+                ensureAudio();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(260, now);
+                osc.frequency.exponentialRampToValueAtTime(640, now + 0.09);
+                g.gain.setValueAtTime(0.001, now);
+                g.gain.linearRampToValueAtTime(0.15, now + 0.015);
+                g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                osc.connect(g);
+                g.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.16);
+            } catch (e) {}
+        }
+
+        function playPyororongSound() {
+            try {
+                ensureAudio();
+                [1046.5, 1318.5, 1568.0, 1975.5, 2093.0].forEach((f, i) => {
+                    playTone(f, i * 0.055, 0.30, i === 4 ? 0.13 : 0.09, i === 4 ? 'triangle' : 'sine');
+                });
+            } catch (e) {}
+        }
+
+        function playBookRustleSound() {
+            try {
+                ensureAudio();
+                const dur = 0.26;
+                const len = Math.floor(audioCtx.sampleRate * dur);
+                const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+                const d = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) {
+                    d[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+                }
+                const src = audioCtx.createBufferSource();
+                src.buffer = buf;
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(860, audioCtx.currentTime);
+                filter.frequency.exponentialRampToValueAtTime(2300, audioCtx.currentTime + dur);
+                filter.Q.value = 1.4;
+                const g = audioCtx.createGain();
+                g.gain.setValueAtTime(0.11, audioCtx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+                src.connect(filter);
+                filter.connect(g);
+                g.connect(audioCtx.destination);
+                src.start();
+            } catch (e) {}
+        }
+
+        function playSplashIntroSound() {
+            try {
+                ensureAudio();
+                playTone(523.25, 2.15, 0.28, 0.11, 'sine');
+                playTone(659.25, 2.30, 0.28, 0.12, 'sine');
+                playTone(783.99, 2.45, 0.30, 0.13, 'sine');
+                playTone(1046.50, 3.05, 0.35, 0.15, 'triangle');
+                playTone(1318.51, 3.45, 0.35, 0.11, 'sine');
+                playTone(1567.98, 3.60, 0.40, 0.13, 'triangle');
+            } catch (e) {}
+        }
+
+        // =========================================================
+        // 3. 3D 오프닝 스플래시 제어 & 앱별 1회 모션 트리거 (성능 최적화)
+        // =========================================================
+        let splashAutoTimer = null;
+        let splashHideTimer = null;
+
+        function playIntroSplash(withSound = false) {
+            const overlay = document.getElementById('intro-splash-overlay');
+            const stage = document.getElementById('splashStage');
+            if (!overlay || !stage) return;
+
+            clearTimeout(splashAutoTimer);
+            clearTimeout(splashHideTimer);
+
+            overlay.classList.remove('hidden-completely', 'fade-out');
+            stage.classList.remove('splash-playing');
+            void stage.offsetWidth;
+            stage.classList.add('splash-playing');
+
+            if (withSound) playSplashIntroSound();
+
+            // 4.8초 뒤 부드럽게 페이드아웃 후 display:none으로 완전히 제거 (CPU 0%)
+            splashAutoTimer = setTimeout(() => {
+                dismissIntroSplash();
+            }, 4850);
+        }
+
+        function dismissIntroSplash() {
+            clearTimeout(splashAutoTimer);
+            const overlay = document.getElementById('intro-splash-overlay');
+            const stage = document.getElementById('splashStage');
+            if (!overlay) return;
+
+            overlay.classList.add('fade-out');
+            try { sessionStorage.setItem('nonoonee_intro_seen', '1'); } catch (e) {}
+            splashHideTimer = setTimeout(() => {
+                overlay.classList.add('hidden-completely');
+                if (stage) stage.classList.remove('splash-playing');
+            }, 560);
+        }
+
+        function triggerBlahJelly(elId, withSound = true) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.classList.remove('popping');
+            void el.offsetWidth;
+            el.classList.add('popping');
+            if (withSound) playBubbleSound();
+        }
+
+        function triggerPoroMagic(elId, withSound = true) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.classList.remove('casting');
+            void el.offsetWidth;
+            el.classList.add('casting');
+            if (withSound) playPyororongSound();
+        }
+
+        let bookFlipTimer = null;
+        let isSulBookInView = false;
+
+        function triggerSulsulPageFlip(withSound = true) {
+            const book = document.getElementById('sulsul-3d-book');
+            if (!book) return;
+            clearTimeout(bookFlipTimer);
+            book.classList.remove('mode-flip', 'flipping');
+            void book.offsetWidth;
+            book.classList.add('flipping');
+            if (withSound) playBookRustleSound();
+            bookFlipTimer = setTimeout(() => {
+                book.classList.remove('flipping');
+                if (isSulBookInView) {
+                    book.classList.add('mode-flip');
+                }
+            }, 1350);
+        }
+
+        // 초기 로드: 이미지 연결 + 세션당 첫 방문 시 1회 3D 오프닝 실행 + 스크롤 진입 시 술술술 리얼 책장 넘김 자동 작동
+        window.addEventListener('DOMContentLoaded', () => {
+            hydrateAllBrandPngs();
+
+            let alreadySeen = false;
+            try { alreadySeen = sessionStorage.getItem('nonoonee_intro_seen') === '1'; } catch (e) {}
+            if (!alreadySeen) {
+                playIntroSplash(false);
+            }
+
+            // 술술술 리딩 카드가 화면에 보일 때만 어제 만든 연속 책장 넘김 모션(mode-flip)을 실행하고, 화면 밖으로 나가면 멈춰 모바일 부하 방지
+            const sulBook = document.getElementById('sulsul-3d-book');
+            if (sulBook && 'IntersectionObserver' in window) {
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        isSulBookInView = entry.isIntersecting;
+                        if (entry.isIntersecting) {
+                            if (!sulBook.classList.contains('flipping')) {
+                                sulBook.classList.add('mode-flip');
+                            }
+                        } else {
+                            sulBook.classList.remove('mode-flip', 'flipping');
+                        }
+                    });
+                }, { threshold: 0.25 });
+                obs.observe(sulBook);
+            }
+        });
+
+        // =========================================================
+        // 4. 공식 홈페이지 기존 UI 인터랙션 (모바일 메뉴 / 배너 테마 / 미니 체험 / 클립보드 / 약관 모달)
+        // =========================================================
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        let isHeroDark = false;
+        function toggleHeroTheme() {
+            isHeroDark = !isHeroDark;
+            const hero = document.getElementById('hero');
+            const header = document.getElementById('main-header');
+            const navKo = document.getElementById('nav-brand-ko');
+            const navLinks = document.getElementById('nav-links');
+            const subtitle = document.getElementById('hero-subtitle');
+            const eyebrow = document.getElementById('hero-eyebrow');
+            const badgePill = document.getElementById('hero-badge-pill');
+            const heroCards = document.querySelectorAll('.hero-app-card');
+            const heroPedestals = document.querySelectorAll('.hero-logo-pedestal');
+            const heroCardTitles = document.querySelectorAll('.hero-card-title');
+            const heroCardDescs = document.querySelectorAll('.hero-card-desc');
+            const secondaryBtn = document.getElementById('hero-secondary-btn');
+            const toggleBtn = document.getElementById('theme-toggle-btn');
+            const toggleLabel = document.getElementById('theme-toggle-label');
+            const toggleDot = document.getElementById('theme-toggle-dot');
+
+            if (isHeroDark) {
+                hero.classList.remove('bg-brand-light', 'text-brand-dark');
+                hero.classList.add('bg-brand-dark', 'text-white');
+                header.classList.remove('glass-nav-light', 'border-black/5');
+                header.classList.add('glass-nav-dark', 'border-white/10');
+                navKo.classList.replace('text-brand-dark', 'text-white');
+                navLinks.classList.replace('text-gray-700', 'text-gray-200');
+                subtitle.classList.replace('text-gray-600', 'text-gray-300');
+                eyebrow.classList.replace('text-gray-600', 'text-gray-300');
+                badgePill.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 mb-6';
+                heroCards.forEach(c => {
+                    c.classList.remove('bg-white', 'border-gray-200/80');
+                    c.classList.add('bg-[#24262D]', 'border-white/10');
+                });
+                heroPedestals.forEach(p => {
+                    p.style.background = 'rgba(255, 255, 255, 0.04)';
+                    p.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+                });
+                heroCardTitles.forEach(t => t.classList.replace('text-gray-900', 'text-white'));
+                heroCardDescs.forEach(d => d.classList.replace('text-gray-500', 'text-gray-400'));
+                secondaryBtn.className = 'inline-flex items-center justify-center px-7 py-3.5 rounded-2xl bg-white/10 border border-white/20 hover:border-blue-400 text-white font-extrabold text-[15px] sm:text-[16px] transition-all hover:-translate-y-0.5';
+                toggleBtn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-bold bg-white text-gray-900 hover:bg-gray-100 transition-all shadow-sm';
+                toggleLabel.textContent = '라이트 배너 보기';
+                toggleDot.className = 'w-2.5 h-2.5 rounded-full bg-brand-blah';
+            } else {
+                hero.classList.remove('bg-brand-dark', 'text-white');
+                hero.classList.add('bg-brand-light', 'text-brand-dark');
+                header.classList.remove('glass-nav-dark', 'border-white/10');
+                header.classList.add('glass-nav-light', 'border-black/5');
+                navKo.classList.replace('text-white', 'text-brand-dark');
+                navLinks.classList.replace('text-gray-200', 'text-gray-700');
+                subtitle.classList.replace('text-gray-300', 'text-gray-600');
+                eyebrow.classList.replace('text-gray-300', 'text-gray-600');
+                badgePill.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-gray-200/90 shadow-xs mb-6';
+                heroCards.forEach(c => {
+                    c.classList.remove('bg-[#24262D]', 'border-white/10');
+                    c.classList.add('bg-white', 'border-gray-200/80');
+                });
+                heroPedestals.forEach(p => {
+                    p.style.background = '';
+                    p.style.borderColor = '';
+                });
+                heroCardTitles.forEach(t => t.classList.replace('text-white', 'text-gray-900'));
+                heroCardDescs.forEach(d => d.classList.replace('text-gray-400', 'text-gray-500'));
+                secondaryBtn.className = 'inline-flex items-center justify-center px-7 py-3.5 rounded-2xl bg-white border border-gray-200 hover:border-brand-blah text-brand-dark font-extrabold text-[15px] sm:text-[16px] shadow-sm transition-all hover:-translate-y-0.5';
+                toggleBtn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-bold bg-gray-900 text-white hover:bg-gray-800 transition-all shadow-sm';
+                toggleLabel.textContent = '다크 배너 보기';
+                toggleDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+            }
+        }
+
+        function setBlahTopic(topic) {
+            const childLine = document.getElementById('blah-child-line');
+            const aiPraise = document.getElementById('blah-ai-praise');
+            const tipBox = document.getElementById('blah-hidden-tip');
+            const btnTteok = document.getElementById('topic-btn-tteokbokki');
+            const btnGame = document.getElementById('topic-btn-game');
+
+            triggerBlahJelly('main-blah-logo', true);
+
+            if (topic === 'game') {
+                childLine.textContent = '"Weekend I play block build game! My castle is super big!"';
+                aiPraise.textContent = '"A huge castle in a block building game? That is so cool! How many floors did you build?"';
+                tipBox.innerHTML = '주말에 했던 일을 말할 때는 <strong class="text-white underline">On the weekend, I played...</strong>로 시작하면 더 멋져요!<br>원어민 표현 추천: <strong class="text-amber-300">"Over the weekend, I played a block-building game and built a huge castle!"</strong>';
+                btnGame.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-brand-blah text-white transition';
+                btnTteok.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-gray-300 hover:bg-white/20 transition';
+            } else {
+                childLine.textContent = '"Yesterday I eat spicy tteokbokki with my friend! Very delicious!"';
+                aiPraise.textContent = '"Wow, spicy tteokbokki with your friend sounds awesome! Did you add cheese too?"';
+                tipBox.innerHTML = '어제 있었던 일을 말할 때는 <strong class="text-white underline">ate</strong>를 쓰면 더 자연스러워요!<br>원어민 표현 추천: <strong class="text-amber-300">"Yesterday, I had spicy tteokbokki with my friend. It was super tasty!"</strong>';
+                btnTteok.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-brand-blah text-white transition';
+                btnGame.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-gray-300 hover:bg-white/20 transition';
+            }
+        }
+
+        function toggleBlahTip() {
+            const tip = document.getElementById('blah-hidden-tip');
+            const btnText = document.getElementById('blah-tip-btn-text');
+            tip.classList.toggle('hidden');
+            btnText.textContent = tip.classList.contains('hidden')
+                ? '💡 숨김형 원어민 표현 팁 열어보기'
+                : '✨ 원어민 표현 팁 접어두기';
+        }
+
+        function applyPoroPrompt(mode) {
+            const flowBox = document.getElementById('poro-flow-box');
+            const codeBox = document.getElementById('poro-code-box');
+            const previewBtn = document.getElementById('poro-preview-btn');
+
+            triggerPoroMagic('main-poro-logo', true);
+
+            if (mode === 'blue') {
+                flowBox.innerHTML = `
+                    <div class="px-3 py-1.5 rounded-lg bg-purple-50 text-purple-800">입력: "버튼을 파란색으로 바꿔줘"</div>
+                    <div class="text-center text-gray-400">↓</div>
+                    <div class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-800">처리: 배경색 속성 → #2563EB</div>
+                `;
+                codeBox.textContent = 'button.style.background = "#2563EB";\nbutton.innerText = "파란 마법 버튼";';
+                previewBtn.className = 'px-6 py-2.5 rounded-xl bg-brand-blah text-white font-extrabold text-sm shadow-md transition-all duration-300';
+                previewBtn.textContent = '파란 마법 버튼';
+            } else if (mode === 'sparkle') {
+                flowBox.innerHTML = `
+                    <div class="px-3 py-1.5 rounded-lg bg-purple-50 text-purple-800">입력: "반짝이 별 효과를 켜줘"</div>
+                    <div class="text-center text-gray-400">↓</div>
+                    <div class="px-3 py-1.5 rounded-lg bg-purple-100 text-purple-900">애니메이션: 별 아이콘 + 바이올렛 후광</div>
+                `;
+                codeBox.textContent = 'button.style.background = "#6857F5";\nbutton.classList.add("sparkle-glow");';
+                previewBtn.className = 'px-6 py-2.5 rounded-xl bg-brand-poro text-white font-extrabold text-sm shadow-lg shadow-indigo-500/40 scale-105 transition-all duration-300';
+                previewBtn.textContent = '✨ 반짝반짝 코딩 버튼 ✨';
+            } else if (mode === 'round') {
+                flowBox.innerHTML = `
+                    <div class="px-3 py-1.5 rounded-lg bg-purple-50 text-purple-800">입력: "둥근 캡슐 모양으로 만들어줘"</div>
+                    <div class="text-center text-gray-400">↓</div>
+                    <div class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800">테두리 반경: borderRadius → 999px</div>
+                `;
+                codeBox.textContent = 'button.style.borderRadius = "9999px";\nbutton.style.background = "#F59E0B";';
+                previewBtn.className = 'px-8 py-2.5 rounded-full bg-amber-500 text-white font-extrabold text-sm shadow-md transition-all duration-300';
+                previewBtn.textContent = '말랑 둥근 캡슐 버튼';
+            }
+        }
+
+        function showSulHint(key) {
+            const panel = document.getElementById('sul-hint-panel');
+            triggerSulsulPageFlip(true);
+
+            if (key === 'figured_out') {
+                panel.innerHTML = `
+                    <div>
+                        <strong class="text-amber-300">[구문 힌트] figured out:</strong> 곰곰이 생각하거나 단서를 살펴서 스스로 답·방법을 알아내다
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-white/10 text-emerald-200 text-xs font-bold flex-shrink-0">에세이 연결: 내가 스스로 문제를 해결했던 경험을 써 볼까요?</span>
+                `;
+            } else {
+                panel.innerHTML = `
+                    <div>
+                        <strong class="text-amber-300">[구문 힌트] kept her chin up:</strong> 힘들거나 어려운 상황에서도 기운을 잃지 않고 당당히 용기를 내다
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-white/10 text-emerald-200 text-xs font-bold flex-shrink-0">AI 토론 질문: 미나가 포기하지 않은 이유는 무엇일까요?</span>
+                `;
+            }
+        }
+
+        let toastTimer = null;
+        function copyContactInfo(text, message) {
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast(message);
+            } catch (err) {
+                showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+            }
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const label = document.getElementById('toast-message');
+            label.textContent = msg;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 2600);
+        }
+
+        function openPolicyModal(type) {
+            const modal = document.getElementById('policy-modal');
+            const title = document.getElementById('policy-modal-title');
+            const body = document.getElementById('policy-modal-body');
+
+            if (type === 'privacy') {
+                title.textContent = '개인정보처리방침 요약';
+                body.innerHTML = '<p>노느니에듀테크(대표 정성옥)는 학습자 및 학부모의 개인정보를 소중히 보호하며 관련 법령을 준수합니다.</p><p><strong>개인정보관리책임자:</strong> 정성옥 (nonooneee@gmail.com / 070-7604-1984)</p><p>수집된 학습 이력 및 음성·텍스트 데이터는 맞춤형 AI 학습 피드백 제공 목적으로만 안전하게 처리됩니다.</p>';
+            } else if (type === 'finance') {
+                title.textContent = '전자금융거래이용약관 안내';
+                body.innerHTML = '<p>노느니에듀테크의 유료 교육 프로그램 결제 및 환불은 전자상거래 등에서의 소비자보호에 관한 법률 및 표준 약관을 따릅니다.</p><p>결제 및 이용 관련 문의는 고객센터(070-7604-1984)로 연락해 주시면 신속히 안내해 드립니다.</p>';
+            } else {
+                title.textContent = '서비스 이용약관 안내';
+                body.innerHTML = '<p>본 약관은 노느니에듀테크가 제공하는 블라블라 토크, 뽀로롱 코딩, 술술술 리딩 및 초등 기초 학습 도구의 이용 조건과 절차를 규정합니다.</p><p>모든 교육 콘텐츠의 저작권은 노느니에듀테크에 귀속됩니다.</p>';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePolicyModal() {
+            const modal = document.getElementById('policy-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
 </body>
 </html>
