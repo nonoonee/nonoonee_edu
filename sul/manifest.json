@@ -1,0 +1,25 @@
+{
+  "name": "노느니 술술술 리딩",
+  "short_name": "술술술리딩",
+  "description": "스스로 원서를 읽고 AI 토론과 에세이로 완성하는 입체적 영어 독서",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#10B981",
+  "theme_color": "#f8fafc",
+  "icons": [
+    {
+      "src": "./ic_sul_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./ic_sul_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
