@@ -1,0 +1,25 @@
+{
+  "name": "노느니 뾰로롱 코딩",
+  "short_name": "뾰로롱코딩",
+  "description": "일상 언어로 주문하며 원리와 플로우차트를 깨우치는 AI 바이브 코딩",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#6857F5",
+  "theme_color": "#f8fafc",
+  "icons": [
+    {
+      "src": "./ic_pyo_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./ic_pyo_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
