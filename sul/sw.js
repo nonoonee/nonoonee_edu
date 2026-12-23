@@ -4,7 +4,8 @@ const urlsToCache = [
   './index.html',
   './manifest.json',
   './ic_sul_192.png',
-  './ic_sul_512.png'
+  './ic_sul_512.png',
+  './logo_sul_text.png'
 ];
 
 self.addEventListener('install', event => {
