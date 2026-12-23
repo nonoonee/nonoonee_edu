@@ -523,12 +523,12 @@
             100% { opacity: 0; transform: translateY(-34px) scale(0.7) rotate(18deg); }
         }
 
-        /* (3) 술술술 리딩: 바닥에 펼쳐진 두툼한 3D 클레이 오픈 북 + 오른쪽 낱장 넘김 모션 */
+        /* (3) 술술술 리딩: 바닥에 펼쳐진 두툼한 3D 클레이 오픈 북 + 초슬릭(Ultra-Smooth) 낱장 넘김 모션 */
         .sulsul-book-3d-widget {
             position: relative;
             width: 276px;
             height: 220px;
-            perspective: 900px;
+            perspective: 1100px;
             transform-style: preserve-3d;
             cursor: pointer;
         }
@@ -538,10 +538,11 @@
             height: 100%;
             transform-style: preserve-3d;
             transform: rotateX(6deg);
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
         }
         .sulsul-book-3d-widget:hover .sulsul-book-rig {
-            transform: rotateX(8deg) rotateY(-6deg) translateY(-4px);
+            transform: rotateX(8deg) rotateY(-5deg) translateY(-4px);
         }
         .sulsul-base-layer {
             position: absolute;
@@ -561,6 +562,7 @@
         .sulsul-peel-shadow, .sulsul-land-shadow {
             opacity: 0;
             transform-origin: 340px 265px;
+            will-change: transform, opacity;
         }
         .sulsul-turning-leaf {
             position: absolute;
@@ -570,7 +572,7 @@
             height: 100%;
             transform-origin: 0% 50%;
             transform-style: preserve-3d;
-            transform: translateZ(3.5px) rotateY(0deg) rotateZ(0deg);
+            transform: translate3d(0, 0, 2.5px) rotateY(0deg);
             opacity: 0;
             pointer-events: none;
             will-change: transform, opacity;
@@ -582,119 +584,132 @@
             -webkit-backface-visibility: hidden;
             transform-style: preserve-3d;
         }
-        .sulsul-leaf-front { transform: rotateY(0deg) translateZ(0.7px); }
-        .sulsul-leaf-back  { transform: rotateY(180deg) translateZ(0.7px); }
-        .sulsul-leaf-bend-shade { opacity: 0; }
+        .sulsul-leaf-front { transform: rotateY(0deg) translateZ(0.6px); }
+        .sulsul-leaf-back  { transform: rotateY(180deg) translateZ(0.6px); }
+        .sulsul-leaf-bend-shade {
+            opacity: 0;
+            will-change: opacity;
+        }
+        .sulsul-base-right-text {
+            transform-box: fill-box;
+            transform-origin: center center;
+            will-change: transform, opacity;
+        }
 
+        /* 자동 반복 루프: 중간 경유 키프레임을 없애고 단일 S-커브 베지어로 끊김 없이 매끄럽게 회전 */
         .sulsul-book-3d-widget.mode-flip .sulsul-turning-leaf {
-            animation: realisticLeafTurnLoop 3.5s cubic-bezier(0.42, 0, 0.22, 1) infinite;
+            animation: smoothLeafTurnLoop 4.2s infinite;
         }
         .sulsul-book-3d-widget.mode-flip .sulsul-leaf-bend-shade {
-            animation: leafBendShadeLoop 3.5s ease-in-out infinite;
+            animation: smoothLeafBendShadeLoop 4.2s ease-in-out infinite;
         }
         .sulsul-book-3d-widget.mode-flip .sulsul-peel-shadow {
-            animation: rightShadowSweepLoop 3.5s ease-in-out infinite;
+            animation: smoothRightShadowLoop 4.2s ease-in-out infinite;
         }
         .sulsul-book-3d-widget.mode-flip .sulsul-land-shadow {
-            animation: leftShadowSweepLoop 3.5s ease-in-out infinite;
+            animation: smoothLeftShadowLoop 4.2s ease-in-out infinite;
         }
         .sulsul-book-3d-widget.mode-flip .sulsul-base-right-text {
-            animation: baseRightFreshRevealLoop 3.5s cubic-bezier(0.25, 1, 0.5, 1) infinite;
-            transform-box: fill-box;
-            transform-origin: center center;
-        }
-        .sulsul-book-3d-widget.mode-flip .sulsul-base-left-text {
-            animation: baseLeftCoveredLoop 3.5s ease-in-out infinite;
+            animation: smoothRightTextRevealLoop 4.2s ease-out infinite;
         }
 
+        /* 클릭 시 1회 즉시 넘김: 동일하게 부드러운 단일 S-커브 베지어 적용 */
         .sulsul-book-3d-widget.flipping .sulsul-turning-leaf {
-            animation: homeBookLeafFlip 1.32s cubic-bezier(0.38, 0.04, 0.20, 1) forwards !important;
+            animation: smoothLeafTurnOnce 1.45s forwards !important;
         }
         .sulsul-book-3d-widget.flipping .sulsul-leaf-bend-shade {
-            animation: homeBookBendShade 1.32s ease-in-out forwards !important;
+            animation: smoothLeafBendShadeOnce 1.45s ease-in-out forwards !important;
         }
         .sulsul-book-3d-widget.flipping .sulsul-peel-shadow {
-            animation: homeBookRightShadow 1.32s ease-in-out forwards !important;
+            animation: smoothRightShadowOnce 1.45s ease-in-out forwards !important;
         }
         .sulsul-book-3d-widget.flipping .sulsul-land-shadow {
-            animation: homeBookLeftShadow 1.32s ease-in-out forwards !important;
+            animation: smoothLeftShadowOnce 1.45s ease-in-out forwards !important;
         }
         .sulsul-book-3d-widget.flipping .sulsul-base-right-text {
-            animation: homeBookRightReveal 1.32s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
-            transform-box: fill-box;
-            transform-origin: center center;
-        }
-        .sulsul-book-3d-widget.flipping .sulsul-base-left-text {
-            animation: homeBookLeftCover 1.32s ease-in-out forwards !important;
+            animation: smoothRightTextRevealOnce 1.45s ease-out forwards !important;
         }
 
-        @keyframes realisticLeafTurnLoop {
-            0%, 8%    { opacity: 1; transform: translateZ(3.5px) rotateY(0deg) rotateZ(0deg); }
-            24%       { opacity: 1; transform: translateZ(5px) rotateY(-42deg) rotateZ(-2.6deg); }
-            42%       { opacity: 1; transform: translateZ(7px) rotateY(-92deg) rotateZ(-3.2deg); }
-            60%       { opacity: 1; transform: translateZ(5px) rotateY(-146deg) rotateZ(-1.5deg); }
-            74%, 88%  { opacity: 1; transform: translateZ(3.5px) rotateY(-180deg) rotateZ(0deg); }
-            88.1%,100%{ opacity: 0; transform: translateZ(3.5px) rotateY(0deg) rotateZ(0deg); }
+        /* ----- 자동 루프 키프레임 (4.2s 주기) ----- */
+        @keyframes smoothLeafTurnLoop {
+            0%, 10% {
+                opacity: 0;
+                transform: translate3d(0, 0, 2.5px) rotateY(0deg) rotateZ(0deg);
+            }
+            14% {
+                opacity: 1;
+                transform: translate3d(0, 0, 2.5px) rotateY(0deg) rotateZ(0deg);
+                animation-timing-function: cubic-bezier(0.45, 0.05, 0.22, 1);
+            }
+            72% {
+                opacity: 1;
+                transform: translate3d(0, 0, 2.5px) rotateY(-180deg) rotateZ(0deg);
+            }
+            84% {
+                /* 왼쪽 바닥 페이지와 완벽히 포개진 상태에서 자연스럽게 페이드아웃 (깜빡임 제로) */
+                opacity: 0;
+                transform: translate3d(0, 0, 2.5px) rotateY(-180deg) rotateZ(0deg);
+            }
+            84.1%, 100% {
+                opacity: 0;
+                transform: translate3d(0, 0, 2.5px) rotateY(0deg) rotateZ(0deg);
+            }
         }
-        @keyframes leafBendShadeLoop {
-            0%, 10%, 74%, 100% { opacity: 0; }
-            38%, 48%           { opacity: 0.55; }
+        @keyframes smoothLeafBendShadeLoop {
+            0%, 14%   { opacity: 0; }
+            43%       { opacity: 0.52; }
+            72%, 100% { opacity: 0; }
         }
-        @keyframes rightShadowSweepLoop {
-            0%, 8%    { opacity: 0; transform: scaleX(1); }
-            18%       { opacity: 0.44; transform: scaleX(0.96); }
-            34%       { opacity: 0.30; transform: scaleX(0.45); }
-            43%, 100% { opacity: 0; transform: scaleX(0.05); }
+        @keyframes smoothRightShadowLoop {
+            0%, 14%   { opacity: 0; transform: scaleX(0.98); }
+            24%       { opacity: 0.38; transform: scaleX(0.88); }
+            44%, 100% { opacity: 0; transform: scaleX(0.08); }
         }
-        @keyframes leftShadowSweepLoop {
-            0%, 41%   { opacity: 0; transform: scaleX(0.08); }
-            52%       { opacity: 0.32; transform: scaleX(0.58); }
-            66%       { opacity: 0.45; transform: scaleX(0.96); }
-            74%, 100% { opacity: 0; transform: scaleX(1); }
+        @keyframes smoothLeftShadowLoop {
+            0%, 42%   { opacity: 0; transform: scaleX(0.08); }
+            58%       { opacity: 0.38; transform: scaleX(0.88); }
+            72%, 100% { opacity: 0; transform: scaleX(1); }
         }
-        @keyframes baseRightFreshRevealLoop {
-            0%, 7%     { opacity: 1; transform: translateY(0) scale(1); }
-            8.1%, 35%  { opacity: 0; transform: translateY(5px) scale(0.94); }
-            62%, 100%  { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @keyframes baseLeftCoveredLoop {
-            0%, 50%    { opacity: 1; }
-            68%, 87.9% { opacity: 0; }
-            88%, 100%  { opacity: 1; }
+        @keyframes smoothRightTextRevealLoop {
+            0%, 13.5% { opacity: 1; transform: translateY(0) scale(1); }
+            15%, 24%  { opacity: 0.18; transform: translateY(2px) scale(0.98); }
+            54%, 100% { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        @keyframes homeBookLeafFlip {
-            0%   { opacity: 1; transform: translateZ(3.5px) rotateY(0deg) rotateZ(0deg); }
-            28%  { opacity: 1; transform: translateZ(5.5px) rotateY(-46deg) rotateZ(-2.8deg); }
-            52%  { opacity: 1; transform: translateZ(7.5px) rotateY(-92deg) rotateZ(-3.2deg); }
-            78%  { opacity: 1; transform: translateZ(5px) rotateY(-152deg) rotateZ(-1.4deg); }
-            94%  { opacity: 1; transform: translateZ(3.5px) rotateY(-180deg) rotateZ(0deg); }
-            100% { opacity: 0; transform: translateZ(3.5px) rotateY(-180deg) rotateZ(0deg); }
+        /* ----- 클릭 1회 키프레임 (1.45s) ----- */
+        @keyframes smoothLeafTurnOnce {
+            0% {
+                opacity: 1;
+                transform: translate3d(0, 0, 2.5px) rotateY(0deg) rotateZ(0deg);
+                animation-timing-function: cubic-bezier(0.42, 0.04, 0.20, 1);
+            }
+            84% {
+                opacity: 1;
+                transform: translate3d(0, 0, 2.5px) rotateY(-180deg) rotateZ(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(0, 0, 2.5px) rotateY(-180deg) rotateZ(0deg);
+            }
         }
-        @keyframes homeBookBendShade {
-            0%, 94%, 100% { opacity: 0; }
-            48%           { opacity: 0.58; }
+        @keyframes smoothLeafBendShadeOnce {
+            0%        { opacity: 0; }
+            42%       { opacity: 0.55; }
+            84%, 100% { opacity: 0; }
         }
-        @keyframes homeBookRightShadow {
-            0%        { opacity: 0; transform: scaleX(1); }
-            20%       { opacity: 0.44; transform: scaleX(0.95); }
-            42%       { opacity: 0.28; transform: scaleX(0.42); }
-            53%, 100% { opacity: 0; transform: scaleX(0.05); }
+        @keyframes smoothRightShadowOnce {
+            0%        { opacity: 0; transform: scaleX(0.98); }
+            18%       { opacity: 0.40; transform: scaleX(0.88); }
+            45%, 100% { opacity: 0; transform: scaleX(0.08); }
         }
-        @keyframes homeBookLeftShadow {
-            0%, 50%   { opacity: 0; transform: scaleX(0.08); }
-            65%       { opacity: 0.34; transform: scaleX(0.62); }
-            84%       { opacity: 0.45; transform: scaleX(0.97); }
-            95%, 100% { opacity: 0; transform: scaleX(1); }
+        @keyframes smoothLeftShadowOnce {
+            0%, 40%   { opacity: 0; transform: scaleX(0.08); }
+            64%       { opacity: 0.40; transform: scaleX(0.88); }
+            85%, 100% { opacity: 0; transform: scaleX(1); }
         }
-        @keyframes homeBookRightReveal {
-            0%, 38%   { opacity: 0; transform: translateY(5px) scale(0.94); }
-            78%, 100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @keyframes homeBookLeftCover {
-            0%, 54%   { opacity: 1; }
-            76%, 93%  { opacity: 0; }
-            94%, 100% { opacity: 1; }
+        @keyframes smoothRightTextRevealOnce {
+            0%, 14%   { opacity: 0.18; transform: translateY(2px) scale(0.98); }
+            58%, 100% { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .nav-ci-svg .ci-yellow-tilt {
@@ -1399,14 +1414,14 @@ button.innerText = "파란 마법 버튼";</pre>
                 </div>
             </article>
 
-            <!-- [03 NEW] 술술술 리딩 (3D 클레이 오픈 북 + 오른쪽 낱장 넘김 모션) -->
+            <!-- [03 NEW] 술술술 리딩 (3D 클레이 오픈 북 + 초슬릭 오른쪽 낱장 넘김 모션) -->
             <article id="card-sul" class="bento-card bg-[#111C1A] text-white p-8 sm:p-14 md:p-16 shadow-2xl shadow-emerald-950/20 border border-emerald-400/15">
                 <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-14 mb-12">
                     <div class="relative flex flex-col items-center flex-shrink-0">
                         <div class="relative flex items-center justify-center">
                             <div class="absolute inset-0 bg-emerald-500/30 blur-3xl rounded-full pointer-events-none"></div>
 
-                            <div id="sulsul-3d-book" class="sulsul-book-3d-widget" onclick="triggerSulsulPageFlip(true)" title="클릭하면 펼쳐진 책에서 오른쪽 페이지가 한 장 넘어가요!">
+                            <div id="sulsul-3d-book" class="sulsul-book-3d-widget" onclick="triggerSulsulPageFlip(true)" title="클릭하면 펼쳐진 책에서 오른쪽 페이지가 부드럽게 한 장 넘어가요!">
                                 <div class="sulsul-book-rig">
                                     <div class="sulsul-base-layer">
                                         <svg viewBox="0 0 680 540" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
@@ -1592,19 +1607,21 @@ button.innerText = "파란 마법 버튼";</pre>
                                                     <path d="M 340 116 C 290 93, 186 91, 128 100 C 107 103, 96 117, 96 140 L 96 388 C 96 409, 110 419, 132 417 C 192 410, 282 413, 340 433 C 398 413, 488 410, 548 417 C 570 419, 584 409, 584 388 L 584 140 C 584 117, 573 103, 552 100 C 494 91, 390 93, 340 116 Z" />
                                                 </clipPath>
                                                 <linearGradient id="homeRightLiftShadowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                                    <stop offset="0%" stop-color="#5C3D1E" stop-opacity="0.58" />
-                                                    <stop offset="65%" stop-color="#7D5832" stop-opacity="0.26" />
+                                                    <stop offset="0%" stop-color="#5C3D1E" stop-opacity="0.52" />
+                                                    <stop offset="45%" stop-color="#7D5832" stop-opacity="0.24" />
+                                                    <stop offset="85%" stop-color="#7D5832" stop-opacity="0.06" />
                                                     <stop offset="100%" stop-color="#7D5832" stop-opacity="0" />
                                                 </linearGradient>
                                                 <linearGradient id="homeLeftLandShadowGrad" x1="100%" y1="0%" x2="0%" y2="0%">
-                                                    <stop offset="0%" stop-color="#5C3D1E" stop-opacity="0.58" />
-                                                    <stop offset="65%" stop-color="#7D5832" stop-opacity="0.26" />
+                                                    <stop offset="0%" stop-color="#5C3D1E" stop-opacity="0.52" />
+                                                    <stop offset="45%" stop-color="#7D5832" stop-opacity="0.24" />
+                                                    <stop offset="85%" stop-color="#7D5832" stop-opacity="0.06" />
                                                     <stop offset="100%" stop-color="#7D5832" stop-opacity="0" />
                                                 </linearGradient>
                                             </defs>
                                             <g clip-path="url(#homeOpenPagesClip)">
-                                                <rect class="sulsul-peel-shadow" x="340" y="88" width="248" height="355" fill="url(#homeRightLiftShadowGrad)" style="filter:blur(8px);" />
-                                                <rect class="sulsul-land-shadow" x="92" y="88" width="248" height="355" fill="url(#homeLeftLandShadowGrad)" style="filter:blur(8px);" />
+                                                <rect class="sulsul-peel-shadow" x="340" y="88" width="248" height="355" fill="url(#homeRightLiftShadowGrad)" />
+                                                <rect class="sulsul-land-shadow" x="92" y="88" width="248" height="355" fill="url(#homeLeftLandShadowGrad)" />
                                             </g>
                                         </svg>
                                     </div>
@@ -1625,6 +1642,11 @@ button.innerText = "파란 마법 버튼";</pre>
                                                 </defs>
                                                 <path d="M 340 116 C 390 93, 494 91, 552 100 C 573 103, 584 117, 584 140 L 584 388 C 584 409, 570 419, 548 417 C 488 410, 398 413, 340 433 Z"
                                                       fill="url(#homeLeafFrontSurface)" stroke="#FFFDF9" stroke-width="1.6" />
+                                                <g opacity="0.36">
+                                                    <rect x="366" y="156" width="142" height="6.5" rx="3.25" fill="#EAD9BF" />
+                                                    <rect x="366" y="174" width="176" height="6.5" rx="3.25" fill="#EFE0C6" />
+                                                    <rect x="366" y="346" width="154" height="6.5" rx="3.25" fill="#EAD9BF" />
+                                                </g>
                                                 <g filter="url(#homeDebossIntoClayPage)">
                                                     <g font-family="'NanumSquareRound', Pretendard, sans-serif" font-size="66" font-weight="800" fill="url(#homeReadingCoralGrad)" stroke="url(#homeReadingCoralGrad)" stroke-width="2.7" stroke-linejoin="round" paint-order="stroke fill">
                                                         <text x="362" y="296">리</text><text x="429" y="296">딩</text>
@@ -1654,6 +1676,10 @@ button.innerText = "파란 마법 버튼";</pre>
                                                 </defs>
                                                 <path d="M 340 116 C 290 93, 186 91, 128 100 C 107 103, 96 117, 96 140 L 96 388 C 96 409, 110 419, 132 417 C 192 410, 282 413, 340 433 Z"
                                                       fill="url(#homeLeafBackSurface)" stroke="#FFFDF9" stroke-width="1.6" />
+                                                <g opacity="0.36">
+                                                    <rect x="130" y="152" width="90" height="6" rx="3" fill="#EADAC0" />
+                                                    <rect x="130" y="346" width="165" height="6" rx="3" fill="#EADAC0" />
+                                                </g>
                                                 <g filter="url(#homeDebossIntoClayPage)">
                                                     <text x="128" y="226" fill="url(#homeKrTitleGrad)" stroke="#4A403A" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke fill" font-family="'NanumSquareRound', Pretendard, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.6">노느니</text>
                                                     <g font-family="'NanumSquareRound', Pretendard, sans-serif" font-size="64" font-weight="800" fill="url(#homeSulsulSkyGrad)" stroke="url(#homeSulsulSkyGrad)" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke fill">
@@ -2323,7 +2349,7 @@ button.innerText = "파란 마법 버튼";</pre>
                 if (isSulBookInView) {
                     book.classList.add('mode-flip');
                 }
-            }, 1350);
+            }, 1480);
         }
 
         window.addEventListener('DOMContentLoaded', () => {
