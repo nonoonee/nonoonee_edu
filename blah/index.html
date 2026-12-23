@@ -558,7 +558,7 @@
     }
 
     /* ============================================================ */
-    /* 2. 블라블라 토크 본 서비스 스타일 (기존 app.html 100% 보존)     */
+    /* 2. 블라블라 토크 본 서비스 스타일                            */
     /* ============================================================ */
     .app-icon {
       border-radius: 22.5%;
@@ -857,7 +857,7 @@
         </div>
       </div>
 
-      <!-- [2] 큐브 버스트 후 블라블라 단독 등장 (기존 ./nonoonee_blah_bubble.png 사용) -->
+      <!-- [2] 큐브 버스트 후 블라블라 단독 등장 (./nonoonee_blah_bubble.png 사용) -->
       <div class="intro-blah-hero-layer">
         <div class="intro-blah-card" onclick="dismissIntroSplash(true)" title="클릭하면 블라블라 토크로 들어갑니다">
           <div class="intro-blah-inner">
@@ -878,16 +878,16 @@
   </div>
 
   <!-- ============================================================ -->
-  <!-- 환경 설정 슬라이드 드로어 (앱 내부 이미지는 기존 icon-192.png 유지) -->
+  <!-- 환경 설정 슬라이드 드로어 (홈 이동 링크 완전 제거)              -->
   <!-- ============================================================ -->
   <div id="drawerOverlay" onclick="closeMenu()" class="fixed inset-0 bg-slate-900/25 backdrop-blur-[1px] z-50 hidden transition-opacity"></div>
   <aside id="drawerMenu" class="fixed top-0 left-0 -translate-x-full w-80 max-w-[85vw] h-full bg-white z-50 border-r border-slate-200 transition-transform duration-300 flex flex-col">
     <div class="px-6 py-5 border-b border-slate-200 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <img src="icon-192.png" alt="블라블라" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./nonoonee_blah_bubble.png';}else{this.style.display='none';}" class="w-9 h-9 app-icon border border-slate-200 object-contain">
+        <img src="./ic_blah_192.png" alt="블라블라" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./nonoonee_blah_bubble.png';}else{this.style.display='none';}" class="w-9 h-9 app-icon border border-slate-200 object-contain">
         <div>
           <h2 class="text-base font-extrabold text-slate-900 tracking-tight leading-tight">환경 설정</h2>
-          <a href="/" class="text-[11px] font-medium text-slate-400 hover:text-amber-600 transition-colors">노느니에듀테크 홈 →</a>
+          <div class="text-[11px] font-medium text-slate-400">대화 수준 · 마이크 · 목소리</div>
         </div>
       </div>
       <button type="button" onclick="closeMenu()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center text-sm">✕</button>
@@ -950,11 +950,11 @@
       <div class="border-b border-slate-100 pb-5 space-y-2">
         <div class="text-[11px] font-semibold text-slate-400 mb-2">회화 리포트 &amp; 교정 노트</div>
         <button type="button" onclick="openNoteSection('stats')" class="w-full py-2.5 px-3.5 rounded-xl bg-slate-50 hover:bg-amber-50/60 border border-slate-200/80 text-slate-800 font-semibold text-xs flex items-center justify-between transition-colors">
-          <span>📊 회화 통계 대시보드</span>
+          <span>📊 회화 통계 &amp; 완성도 분석</span>
           <span class="text-slate-400">→</span>
         </button>
         <button type="button" onclick="openNoteSection('notes')" class="w-full py-2.5 px-3.5 rounded-xl bg-slate-50 hover:bg-amber-50/60 border border-slate-200/80 text-slate-800 font-semibold text-xs flex items-center justify-between transition-colors">
-          <span>📝 일자별 교정 노트</span>
+          <span>📝 일자별 채점 · 교정 노트</span>
           <span class="text-slate-400">→</span>
         </button>
         <div class="flex items-center justify-between bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200/60 text-xs">
@@ -975,7 +975,7 @@
     </div>
 
     <div class="px-5 py-3 border-t border-slate-100 text-center text-[11px] text-slate-400">
-      <span class="app-version-label">v9.5.0</span> · Nonene BlahBlah Talk
+      <span class="app-version-label">v9.6.0</span> · Nonene BlahBlah Talk
     </div>
   </aside>
 
@@ -983,20 +983,18 @@
   <div class="h-[100dvh] w-full flex flex-col box-border">
 
     <!-- ========================================================== -->
-    <!-- STEP 0: 초기 API & 프로필 설정                              -->
+    <!-- STEP 0: 초기 API & 프로필 설정 (홈 이동 링크 완전 제거)       -->
     <!-- ========================================================== -->
     <section id="step0" class="flex-1 overflow-y-auto custom-scroll py-6 px-4 flex flex-col items-center justify-between">
       <div class="w-full max-w-md bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 my-auto">
         <div class="flex items-center justify-between mb-6">
-          <a href="/" class="text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors">
-            ← 홈으로
-          </a>
+          <span class="text-xs font-bold text-amber-600">💬 노느니 AI 스몰토크</span>
           <span class="text-[11px] font-medium text-slate-400">초기 1회 설정</span>
         </div>
 
         <div class="text-center mb-7">
           <div class="w-16 h-16 mx-auto app-icon bg-amber-400/20 border border-amber-300/60 flex items-center justify-center mb-3.5 overflow-hidden">
-            <img src="icon-192.png" alt="블라블라 아이콘" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./nonoonee_blah_bubble.png';}else{this.outerHTML='<span class=\'text-2xl\'>💬</span>';}" class="w-full h-full object-contain">
+            <img src="./ic_blah_192.png" alt="블라블라 아이콘" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./nonoonee_blah_bubble.png';}else{this.outerHTML='<span class=\'text-2xl\'>💬</span>';}" class="w-full h-full object-contain">
           </div>
           <h1 class="text-2xl font-black text-slate-900 tracking-tight">노느니 블라블라 토크</h1>
           <p class="text-xs sm:text-sm font-normal text-slate-500 mt-1.5 word-keep leading-relaxed">
@@ -1055,7 +1053,7 @@
       </div>
 
       <footer class="pt-4 text-center text-[11px] text-slate-400 shrink-0">
-        <span class="app-version-label">v9.5.0</span> · 노느니 블라블라 토크
+        <span class="app-version-label">v9.6.0</span> · 노느니 블라블라 토크
       </footer>
     </section>
 
@@ -1064,18 +1062,17 @@
     <!-- ========================================================== -->
     <section id="workspaceSection" class="hidden flex-1 overflow-hidden flex-col">
 
-      <!-- 상단 풀와이드 화이트 네비게이션 바 -->
+      <!-- 상단 풀와이드 화이트 네비게이션 바 (클릭 이동 없는 순수 타이틀 이미지) -->
       <header class="w-full bg-white border-b border-slate-200 shrink-0">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
-            <a href="#" title="노느니에듀테크 홈" class="flex items-center min-w-0 shrink-0 group">
+            <div class="flex items-center min-w-0 shrink-0">
               <img src="./logo_blah_text.png"
                    alt="노느니 블라블라 토크"
                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                    class="h-7 sm:h-[34px] w-auto max-w-[140px] sm:max-w-[195px] object-contain select-none" />
               <h1 class="hidden text-base sm:text-xl font-black text-slate-900 tracking-tight truncate">노느니 블라블라 토크</h1>
-            </a>
-
+            </div>
 
             <span id="headerStudentBadge" class="hidden md:inline-flex px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-medium shrink-0"></span>
             <button
@@ -1216,7 +1213,7 @@
           </div>
 
           <div class="px-5 py-2.5 border-t border-slate-100 text-center text-[11px] text-slate-400 bg-slate-50/40 shrink-0">
-            <span class="app-version-label">v9.5.0</span> · ⚡ 초고속 스트리밍
+            <span class="app-version-label">v9.6.0</span> · ⚡ 초고속 스트리밍
           </div>
         </aside>
 
@@ -1273,13 +1270,13 @@
             <div id="mobileScriptBox"></div>
           </div>
 
-          <!-- 메신저형 대화 말풍선 피드 -->
+          <!-- 메신저형 대화 말풍선 피드 (대화 중에는 점수가 일절 노출되지 않음) -->
           <div id="chatBox" class="flex-1 overflow-y-auto custom-scroll px-1 sm:px-2 py-2 space-y-4">
             <div id="desktopEmptyChatGuide" class="h-full min-h-[260px] bg-white rounded-2xl border border-slate-200 p-8 flex flex-col items-center justify-center text-center">
               <div class="w-12 h-12 rounded-full bg-amber-50 border border-amber-200/70 flex items-center justify-center text-xl mb-3">⚡</div>
               <h3 class="text-base font-extrabold text-slate-900 mb-1">초고속 실시간 스몰토크 준비 완료</h3>
               <p class="text-xs text-slate-400 max-w-sm leading-relaxed word-keep">
-                왼쪽에서 대화 상황을 고른 뒤 <strong class="text-slate-600">대본 먼저 짜기</strong> 또는 <strong class="text-slate-600">바로 프리토킹</strong>을 누르면 스트리밍으로 지연 없이 대화가 진행됩니다.
+                왼쪽에서 대화 상황을 고른 뒤 <strong class="text-slate-600">대본 먼저 짜기</strong> 또는 <strong class="text-slate-600">바로 프리토킹</strong>을 누르면 부담 없이 대화가 진행되며, 완성도 분석은 <strong class="text-slate-600">📊 회화 통계</strong>에 자동 기록됩니다.
               </p>
             </div>
           </div>
@@ -1468,7 +1465,6 @@
     function initIntroSplash() {
       const heroImg = document.getElementById('introBlahHeroImg');
       if (heroImg) {
-        // 기존 3D 파일과 동일한 투명 클레이 말풍선 경로 우선 로드 (디바이스용 192/512 아이콘 제외)
         const fallbackCandidates = ['../nonoonee_blah_bubble.png', './images/nonoonee_blah_bubble.png'];
         let fbIdx = 0;
         if (window.location.protocol === 'blob:') {
@@ -1486,7 +1482,6 @@
         }
       }
 
-      // 말풍선이 등장해 안착하는 시점(약 4.83s)에 캡션과 하단 설명·시작 버튼 표시
       introSettledTimer = setTimeout(function () {
         const orbit = document.getElementById('introCameraOrbit');
         if (orbit) orbit.classList.add('settled');
@@ -1514,9 +1509,9 @@
     }
 
     // ============================================================
-    // 1. 블라블라 토크 본 서비스 로직
+    // 1. 블라블라 토크 본 서비스 & 백그라운드 회화 품질 평가 로직
     // ============================================================
-    const APP_VERSION = 'v9.5.0';
+    const APP_VERSION = 'v9.6.0';
     const GEMINI_MODEL_NAME = 'gemini-3.8-flash';
 
     const KEY_GEMINI = 'gemini_tutor_api_key';
@@ -1529,6 +1524,7 @@
     const KEY_NOTES = 'gemini_tutor_daily_notes';
     const KEY_STT_MODE = 'gemini_tutor_stt_mode';
     const KEY_LEVEL = 'gemini_tutor_chat_level';
+    const KEY_AI_REPORT = 'gemini_tutor_ai_quality_report_v1';
 
     const SUL_GEMINI = 'nonene_sul_gemini_key';
     const SUL_OPENAI = 'nonene_sul_openai_key';
@@ -1608,6 +1604,17 @@
     let activeChatAbortCtrl = null;
     let thinkingZeroSupported = true;
     let activeSpeechSessionId = 0;
+
+    // 대화창에는 표시하지 않고 백그라운드에서만 추적하는 턴별 도움(듣기/지문보기/힌트) 스냅샷
+    let currentTurnAssistState = {
+      tutorQuestion: '',
+      usedShowText: false,
+      usedHint: false,
+      hintReplies: []
+    };
+    let statsChartMetric = 'count'; // 'count' | 'score'
+    let notesFilterMode = 'all';    // 'all' | 'review'
+    let isGeneratingAiReport = false;
 
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     const audioCtx = AudioContextClass ? new AudioContextClass() : null;
@@ -1965,6 +1972,10 @@ ${lv.tutorRule}
       const r2En = pickTag('R2_EN');
       const r2Ko = pickTag('R2_KO');
 
+      if (r1En || r2En) {
+        currentTurnAssistState.hintReplies = [r1En, r2En].filter(Boolean);
+      }
+
       if (koMeaning || r1En) {
         let html = '<div class="space-y-3">';
 
@@ -2032,6 +2043,16 @@ ${lv.tutorRule}
       const betterEn = pickTag('BETTER_EN');
       const betterKo = pickTag('BETTER_KO');
       const tip = pickTag('TIP');
+      const baseScoreRaw = pickTag('BASE_SCORE') || pickTag('SCORE');
+      const scoreReason = pickTag('SCORE_REASON');
+
+      let parsedBaseScore = null;
+      if (baseScoreRaw) {
+        const numMatch = baseScoreRaw.match(/\d+/);
+        if (numMatch) {
+          parsedBaseScore = Math.max(20, Math.min(100, parseInt(numMatch[0], 10)));
+        }
+      }
 
       return {
         isStructured: Boolean(checkComment || betterEn),
@@ -2039,10 +2060,149 @@ ${lv.tutorRule}
         betterEn: betterEn,
         betterKo: betterKo,
         tip: tip,
+        baseScore: parsedBaseScore,
+        scoreReason: scoreReason,
         rawCleaned: cleaned
       };
     }
 
+    function normalizeForCompare(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s']/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function isNearlyIdenticalToHint(userText, hintReplies) {
+      if (!Array.isArray(hintReplies) || hintReplies.length === 0) return false;
+      const normUser = normalizeForCompare(userText);
+      if (!normUser) return false;
+      const userWords = normUser.split(' ').filter(Boolean);
+
+      for (let i = 0; i < hintReplies.length; i++) {
+        const normHint = normalizeForCompare(hintReplies[i]);
+        if (!normHint) continue;
+        if (normUser === normHint) return true;
+        const hintWords = normHint.split(' ').filter(Boolean);
+        if (hintWords.length >= 3 && userWords.length >= 3) {
+          const hintSet = {};
+          hintWords.forEach(function (w) { hintSet[w] = true; });
+          let overlap = 0;
+          userWords.forEach(function (w) { if (hintSet[w]) overlap++; });
+          const ratio = overlap / Math.max(userWords.length, hintWords.length);
+          if (ratio >= 0.85) return true;
+        }
+      }
+      return false;
+    }
+
+    // 대화의 질(AI 문장 완성도 + 리스닝/힌트 행동 + 문장 길이 + 프리토킹 모드) 점수 및 서술형 산출 근거 생성기
+    function evaluateTurnQuality(userText, feedbackRawText, turnSnap) {
+      const parsed = parseCorrectionFeedback(feedbackRawText);
+      const snap = turnSnap || {
+        usedShowText: false,
+        usedHint: false,
+        hintReplies: [],
+        chatMode: currentChatMode,
+        chatLevel: currentChatLevel,
+        wordCount: countEnglishWords(userText)
+      };
+
+      const isNaturalClean = /자연스럽고\s*정확/.test(parsed.checkComment || '');
+      let baseScore = typeof parsed.baseScore === 'number'
+        ? parsed.baseScore
+        : (isNaturalClean ? 90 : 78);
+
+      let aiReason = (parsed.scoreReason || '').trim();
+      if (!aiReason) {
+        aiReason = isNaturalClean
+          ? '질문 맥락에 맞고 문법과 어휘가 자연스러워 기본 ' + baseScore + '점으로 평가되었습니다.'
+          : (parsed.checkComment
+              ? ('문장 점검(' + parsed.checkComment.replace(/\.$/, '') + ')을 반영해 기본 ' + baseScore + '점으로 평가되었습니다.')
+              : ('의미 전달과 문장 완성도를 기준으로 기본 ' + baseScore + '점으로 평가되었습니다.'));
+      }
+
+      let assistType = 'listen';
+      let assistBadge = '👂 듣기 자력';
+      let assistDelta = 0;
+      let assistDesc = '';
+      const copiedHint = snap.usedHint && isNearlyIdenticalToHint(userText, snap.hintReplies);
+
+      if (!snap.usedHint && !snap.usedShowText) {
+        assistType = 'listen';
+        assistBadge = '👂 듣기 자력';
+        assistDelta = 8;
+        assistDesc = '영문 지문이나 힌트 없이 귀로만 듣고 스스로 답변(+8점)';
+      } else if (!snap.usedHint && snap.usedShowText) {
+        assistType = 'text';
+        assistBadge = '👁️ 영문 확인';
+        assistDelta = 0;
+        assistDesc = '추천 답변 힌트 없이 튜터 영문만 확인 후 답변(±0점)';
+      } else if (copiedHint) {
+        assistType = 'hint_copy';
+        assistBadge = '💬 힌트 그대로 활용';
+        assistDelta = -15;
+        assistDesc = '해석·추천 답변 힌트를 열람해 제시된 문장대로 발화(-15점, 최대 78점 제한)';
+      } else {
+        assistType = 'hint';
+        assistBadge = '💬 힌트 참고 응용';
+        assistDelta = -10;
+        assistDesc = '해석·답변 힌트를 참고한 뒤 내 단어로 응용해 답변(-10점)';
+      }
+
+      const targetWordsMap = { low: 4, mid: 8, high: 12 };
+      const targetWords = targetWordsMap[snap.chatLevel] || 4;
+      const wc = typeof snap.wordCount === 'number' ? snap.wordCount : countEnglishWords(userText);
+
+      let lengthDelta = 0;
+      let lengthDesc = '';
+      if (wc >= targetWords) {
+        lengthDelta = 4;
+        lengthDesc = '권장 문장 길이(' + wc + '단어) 충족(+4점)';
+      } else if (wc <= 2) {
+        lengthDelta = -5;
+        lengthDesc = '짧은 단답형 발화(' + wc + '단어, -5점)';
+      }
+
+      let modeDelta = 0;
+      let modeDesc = '';
+      if (snap.chatMode === 'free') {
+        modeDelta = 3;
+        modeDesc = '대본 없는 실전 프리토킹 도전(+3점)';
+      }
+
+      let rawTotal = baseScore + assistDelta + lengthDelta + modeDelta;
+      if (copiedHint) {
+        rawTotal = Math.min(rawTotal, 78);
+      }
+      const finalScore = Math.max(20, Math.min(100, Math.round(rawTotal)));
+
+      const factorParts = [assistDesc];
+      if (lengthDesc) factorParts.push(lengthDesc);
+      if (modeDesc) factorParts.push(modeDesc);
+
+      const narrative =
+        '기본 문장 평가(' + baseScore + '점): ' + aiReason + ' ' +
+        '여기에 ' + factorParts.join(', ') + ' 요인이 합산되어 최종 ' + finalScore + '점으로 기록되었습니다.';
+
+      return {
+        score: finalScore,
+        baseScore: baseScore,
+        assistType: assistType,
+        assistBadge: assistBadge,
+        assistDelta: assistDelta,
+        lengthDelta: lengthDelta,
+        modeDelta: modeDelta,
+        chatMode: snap.chatMode || 'script',
+        chatLevel: snap.chatLevel || 'low',
+        wordCount: wc,
+        scoreReason: aiReason,
+        scoreNarrative: narrative
+      };
+    }
+
+    // 대화창 말풍선 뒷면에는 점수를 일절 노출하지 않고 순수 교정 팁만 깔끔하게 표시
     function buildFormattedFeedbackHtml(rawText) {
       const parsed = parseCorrectionFeedback(rawText);
 
@@ -2518,7 +2678,7 @@ ${lv.tutorRule}
 
     function resetApiKey() {
       if (confirm('블라블라 토크에 저장된 설정과 교정 노트를 초기화하시겠습니까?')) {
-        [KEY_GEMINI, KEY_OPENAI, KEY_NAME, KEY_HAND, KEY_PLAN, KEY_HEARTS, KEY_LAST_DATE, KEY_NOTES, KEY_STT_MODE, KEY_LEVEL].forEach(function (k) {
+        [KEY_GEMINI, KEY_OPENAI, KEY_NAME, KEY_HAND, KEY_PLAN, KEY_HEARTS, KEY_LAST_DATE, KEY_NOTES, KEY_STT_MODE, KEY_LEVEL, KEY_AI_REPORT].forEach(function (k) {
           localStorage.removeItem(k);
         });
         location.reload();
@@ -2744,6 +2904,15 @@ ${lv.tutorRule}
       const chatBox = document.getElementById('chatBox');
       let currentFullText = initialText || '';
 
+      // 새 튜터 질문이 생성될 때마다 이번 턴의 도움 사용 기록 초기화
+      const turnRef = {
+        tutorQuestion: currentFullText,
+        usedShowText: false,
+        usedHint: false,
+        hintReplies: []
+      };
+      currentTurnAssistState = turnRef;
+
       const rowWrap = document.createElement('div');
       rowWrap.className = 'flex items-start gap-2.5 sm:gap-3 animate-slide-down';
 
@@ -2799,6 +2968,10 @@ ${lv.tutorRule}
           frontBody.classList.remove('blurred-text');
           showBtn.innerHTML = '🙈 <span>숨기기</span>';
           isBlurred = false;
+          turnRef.usedShowText = true;
+          if (currentTurnAssistState === turnRef) {
+            currentTurnAssistState.usedShowText = true;
+          }
         } else {
           frontBody.classList.add('blurred-text');
           showBtn.innerHTML = '👁️ <span>보기</span>';
@@ -2836,6 +3009,10 @@ ${lv.tutorRule}
       flipToHintBtn.onclick = async function (e) {
         e.stopPropagation();
         if (!currentFullText.trim()) return;
+        turnRef.usedHint = true;
+        if (currentTurnAssistState === turnRef) {
+          currentTurnAssistState.usedHint = true;
+        }
         setFlipCardState(flipScene, true);
 
         const reqKey = currentChatLevel + '::' + currentFullText;
@@ -2883,6 +3060,10 @@ Output ONLY the 5 tags below (no extra greeting, no quotes around sentences):
       return {
         updateText: function (newText) {
           currentFullText = newText;
+          turnRef.tutorQuestion = newText;
+          if (currentTurnAssistState === turnRef) {
+            currentTurnAssistState.tutorQuestion = newText;
+          }
           frontBody.innerText = newText;
           chatBox.scrollTop = chatBox.scrollHeight;
         }
@@ -3004,6 +3185,17 @@ Output ONLY the 5 tags below (no extra greeting, no quotes around sentences):
       const userText = inputEl.value.trim();
       if (!userText) return;
 
+      // 다음 튜터 스트림이 시작되기 전에 직전 질문에 대한 도움 사용 상태를 즉시 스냅샷
+      const turnSnapshot = {
+        tutorQuestion: currentTurnAssistState.tutorQuestion || '',
+        usedShowText: Boolean(currentTurnAssistState.usedShowText),
+        usedHint: Boolean(currentTurnAssistState.usedHint),
+        hintReplies: Array.isArray(currentTurnAssistState.hintReplies) ? currentTurnAssistState.hintReplies.slice() : [],
+        chatMode: currentChatMode,
+        chatLevel: currentChatLevel,
+        wordCount: countEnglishWords(userText)
+      };
+
       if (activeChatAbortCtrl) {
         activeChatAbortCtrl.abort();
       }
@@ -3040,19 +3232,25 @@ Output ONLY the 5 tags below (no extra greeting, no quotes around sentences):
 
       const lv = getLevelCfg();
 
-      const checkPrompt = `Student's English reply in scenario (${currentUserInput}): "${userText}"
+      // [백그라운드 비동기 교정 + 통계용 완성도 평가] 추가 API 호출 없이 1회로 처리, 대화창에는 점수를 띄우지 않음
+      const checkPrompt = `Scenario: "${currentUserInput}"
+Tutor asked: "${turnSnapshot.tutorQuestion}"
+Student's English reply: "${userText}"
 Target level: ${lv.shortName} (${lv.checkGuide})
-Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated praise. Output ONLY the 4 tags below (no quotes around English):
-[CHECK]: (If there is any grammar, word choice, or nuance issue, objectively state what needs fixing in 1 short Korean sentence without praising. Only if the sentence is already accurate and natural, write 자연스럽고 정확한 표현입니다.)
+Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated praise. Output ONLY the 6 tags below (no quotes around English):
+[CHECK]: (If there is any grammar, word choice, or context issue, objectively state what needs fixing in 1 short Korean sentence without praising. Only if the sentence is already accurate and natural, write 자연스럽고 정확한 표현입니다.)
 [BETTER_EN]: (Corrected or upgraded English expression matching the ${lv.shortName} target level)
 [BETTER_KO]: (Korean meaning of BETTER_EN)
-[TIP]: (1 concise Korean line explaining the correction or expression point)`;
+[TIP]: (1 concise Korean line explaining the correction or expression point)
+[BASE_SCORE]: (Integer 35 to 95 evaluating grammar accuracy, relevance to tutor's question, and naturalness for ${lv.shortName}: 88~95 accurate & natural, 76~87 clear meaning with minor errors, 58~75 noticeable grammar/order errors or overly brief fragment, 35~57 off-topic or non-English)
+[SCORE_REASON]: (1 objective Korean sentence explaining why BASE_SCORE was given based on grammar, vocabulary, and relevance)`;
 
-      fastGenerateText([{ parts: [{ text: checkPrompt }] }], 260, abortCtrl.signal)
+      fastGenerateText([{ parts: [{ text: checkPrompt }] }], 340, abortCtrl.signal)
         .then(function (feedbackRawText) {
           msgRefs.tipBox.innerHTML = buildFormattedFeedbackHtml(feedbackRawText);
           msgRefs.tipBtn.innerHTML = '💡 <span>표현 교정 팁</span>';
-          saveNoteToStorage(userText, feedbackRawText, currentUserInput);
+          const qualityData = evaluateTurnQuality(userText, feedbackRawText, turnSnapshot);
+          saveNoteToStorage(userText, feedbackRawText, currentUserInput, qualityData);
         })
         .catch(function (err) {
           if (err && err.name === 'AbortError') return;
@@ -3405,15 +3603,36 @@ Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated pra
       }
     }
 
-    function saveNoteToStorage(original, correction, topicName) {
+    // ============================================================
+    // 2. 회화 통계 · 점수 산출 근거(서술형) · AI 심층 코칭 리포트 · 교정 노트
+    // ============================================================
+    function saveNoteToStorage(original, correction, topicName, qualityData) {
       const today = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
       const allNotes = JSON.parse(localStorage.getItem(KEY_NOTES) || '{}');
       if (!allNotes[today]) allNotes[today] = [];
-      allNotes[today].unshift({
+
+      const record = {
         original: original,
         correction: correction,
         topic: (topicName || currentUserInput || '자유 스몰토크') + ' · ' + getLevelCfg().badgeText
-      });
+      };
+
+      if (qualityData && typeof qualityData.score === 'number') {
+        record.score = qualityData.score;
+        record.baseScore = qualityData.baseScore;
+        record.assistType = qualityData.assistType;
+        record.assistBadge = qualityData.assistBadge;
+        record.assistDelta = qualityData.assistDelta;
+        record.lengthDelta = qualityData.lengthDelta;
+        record.modeDelta = qualityData.modeDelta;
+        record.chatMode = qualityData.chatMode;
+        record.chatLevel = qualityData.chatLevel;
+        record.wordCount = qualityData.wordCount;
+        record.scoreReason = qualityData.scoreReason;
+        record.scoreNarrative = qualityData.scoreNarrative;
+      }
+
+      allNotes[today].unshift(record);
       localStorage.setItem(KEY_NOTES, JSON.stringify(allNotes));
     }
 
@@ -3449,15 +3668,71 @@ Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated pra
       return null;
     }
 
+    function getScoreGradeMeta(score) {
+      if (score == null || isNaN(score)) {
+        return { label: '집계 대기', badgeCls: 'bg-slate-100 text-slate-500 border-slate-200', textCls: 'text-slate-400' };
+      }
+      if (score >= 90) {
+        return { label: '탁월한 완성도', badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200', textCls: 'text-emerald-600' };
+      }
+      if (score >= 80) {
+        return { label: '안정적인 회화', badgeCls: 'bg-amber-50 text-amber-800 border-amber-200', textCls: 'text-amber-600' };
+      }
+      if (score >= 70) {
+        return { label: '의미 전달 양호', badgeCls: 'bg-sky-50 text-sky-700 border-sky-200', textCls: 'text-sky-600' };
+      }
+      return { label: '교정·복습 권장', badgeCls: 'bg-rose-50 text-rose-700 border-rose-200', textCls: 'text-rose-600' };
+    }
+
+    function getAssistBadgeMeta(assistType) {
+      if (assistType === 'listen') {
+        return { label: '👂 듣기 자력', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200/80' };
+      }
+      if (assistType === 'text') {
+        return { label: '👁️ 영문 확인', cls: 'bg-slate-100 text-slate-700 border-slate-200' };
+      }
+      if (assistType === 'hint_copy') {
+        return { label: '💬 힌트 그대로 활용', cls: 'bg-rose-50 text-rose-700 border-rose-200/80' };
+      }
+      if (assistType === 'hint') {
+        return { label: '💬 힌트 참고 응용', cls: 'bg-amber-50 text-amber-800 border-amber-200/80' };
+      }
+      return null;
+    }
+
+    function isNoteReviewRecommended(note) {
+      if (!note) return false;
+      if (typeof note.score === 'number' && note.score < 80) return true;
+      if (note.assistType === 'hint' || note.assistType === 'hint_copy') return true;
+      return false;
+    }
+
     function computeTalkStatistics() {
       const allNotes = JSON.parse(localStorage.getItem(KEY_NOTES) || '{}');
       const dailyCountMap = {};
+      const dailyScoreAcc = {};
       const topicMap = {};
 
       let totalTurns = 0;
       let totalWords = 0;
 
-      Object.keys(allNotes).forEach(function (koDateKey) {
+      let scoredTurns = 0;
+      let scoreSum = 0;
+      let baseScoreSum = 0;
+      let listenCount = 0;
+      let textCount = 0;
+      let hintCount = 0;
+      let listenScoreSum = 0;
+      let textScoreSum = 0;
+      let hintScoreSum = 0;
+      let freeModeScoredCount = 0;
+      let shortReplyCount = 0;
+      let reviewRecommendCount = 0;
+
+      const recentScoredItems = [];
+
+      const dateKeysDesc = Object.keys(allNotes).reverse();
+      dateKeysDesc.forEach(function (koDateKey) {
         const iso = parseKoDateStringToIso(koDateKey);
         const list = Array.isArray(allNotes[koDateKey]) ? allNotes[koDateKey] : [];
         if (iso && list.length > 0) {
@@ -3465,14 +3740,60 @@ Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated pra
         }
         list.forEach(function (item) {
           totalTurns += 1;
-          const w = countEnglishWords(item.original || '');
+          const w = typeof item.wordCount === 'number' ? item.wordCount : countEnglishWords(item.original || '');
           totalWords += w;
+
+          if (isNoteReviewRecommended(item)) {
+            reviewRecommendCount += 1;
+          }
+
           const rawTopic = String(item.topic || '자유 스몰토크').split(' · ')[0].trim();
           if (!topicMap[rawTopic]) {
-            topicMap[rawTopic] = { topic: rawTopic, count: 0, words: 0 };
+            topicMap[rawTopic] = { topic: rawTopic, count: 0, words: 0, scoredCount: 0, scoreSum: 0 };
           }
           topicMap[rawTopic].count += 1;
           topicMap[rawTopic].words += w;
+
+          if (typeof item.score === 'number' && !isNaN(item.score)) {
+            scoredTurns += 1;
+            scoreSum += item.score;
+            baseScoreSum += (typeof item.baseScore === 'number' ? item.baseScore : item.score);
+            topicMap[rawTopic].scoredCount += 1;
+            topicMap[rawTopic].scoreSum += item.score;
+
+            if (iso) {
+              if (!dailyScoreAcc[iso]) dailyScoreAcc[iso] = { sum: 0, cnt: 0 };
+              dailyScoreAcc[iso].sum += item.score;
+              dailyScoreAcc[iso].cnt += 1;
+            }
+
+            if (item.assistType === 'listen') {
+              listenCount += 1;
+              listenScoreSum += item.score;
+            } else if (item.assistType === 'text') {
+              textCount += 1;
+              textScoreSum += item.score;
+            } else {
+              hintCount += 1;
+              hintScoreSum += item.score;
+            }
+
+            if (item.chatMode === 'free') freeModeScoredCount += 1;
+            if (w <= 2) shortReplyCount += 1;
+
+            if (recentScoredItems.length < 15) {
+              recentScoredItems.push({
+                date: koDateKey,
+                topic: rawTopic,
+                original: item.original,
+                score: item.score,
+                baseScore: item.baseScore,
+                assistType: item.assistType,
+                scoreReason: item.scoreReason || '',
+                correction: item.correction || ''
+              });
+            }
+          }
         });
       });
 
@@ -3508,30 +3829,201 @@ Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated pra
         const d = new Date(todayDate);
         d.setDate(d.getDate() - offset);
         const iso = formatDateToIsoKey(d);
+        const scObj = dailyScoreAcc[iso];
         last7Days.push({
           shortDate: (d.getMonth() + 1) + '/' + d.getDate(),
           dayLabel: offset === 0 ? '오늘' : dayNames[d.getDay()],
           isToday: offset === 0,
-          count: dailyCountMap[iso] || 0
+          count: dailyCountMap[iso] || 0,
+          avgScore: scObj && scObj.cnt > 0 ? Math.round(scObj.sum / scObj.cnt) : null
         });
       }
 
-      const topicRankList = Object.values(topicMap).sort(function (a, b) {
+      const topicRankList = Object.values(topicMap).map(function (tp) {
+        tp.avgScore = tp.scoredCount > 0 ? Math.round(tp.scoreSum / tp.scoredCount) : null;
+        return tp;
+      }).sort(function (a, b) {
         return b.count - a.count;
       });
+
+      const avgScore = scoredTurns > 0 ? Math.round(scoreSum / scoredTurns) : null;
+      const avgBaseScore = scoredTurns > 0 ? Math.round(baseScoreSum / scoredTurns) : null;
+      const selfReliantRate = scoredTurns > 0 ? Math.round(((listenCount + textCount) / scoredTurns) * 100) : null;
+      const listenPct = scoredTurns > 0 ? Math.round((listenCount / scoredTurns) * 100) : 0;
+      const textPct = scoredTurns > 0 ? Math.round((textCount / scoredTurns) * 100) : 0;
+      const hintPct = scoredTurns > 0 ? Math.max(0, 100 - listenPct - textPct) : 0;
+
+      const todayScoreObj = dailyScoreAcc[todayIso];
+      const todayAvgScore = todayScoreObj && todayScoreObj.cnt > 0 ? Math.round(todayScoreObj.sum / todayScoreObj.cnt) : null;
 
       return {
         currentStreak: currentStreak,
         readToday: (dailyCountMap[todayIso] || 0) > 0,
         todayCount: dailyCountMap[todayIso] || 0,
+        todayAvgScore: todayAvgScore,
         totalStudyDays: totalStudyDays,
         totalTurns: totalTurns,
         totalWords: totalWords,
         avgWords: totalTurns > 0 ? (Math.round((totalWords / totalTurns) * 10) / 10) : 0,
         topicCount: topicRankList.length,
+        scoredTurns: scoredTurns,
+        avgScore: avgScore,
+        avgBaseScore: avgBaseScore,
+        selfReliantRate: selfReliantRate,
+        listenCount: listenCount,
+        textCount: textCount,
+        hintCount: hintCount,
+        listenPct: listenPct,
+        textPct: textPct,
+        hintPct: hintPct,
+        listenAvgScore: listenCount > 0 ? Math.round(listenScoreSum / listenCount) : null,
+        textAvgScore: textCount > 0 ? Math.round(textScoreSum / textCount) : null,
+        hintAvgScore: hintCount > 0 ? Math.round(hintScoreSum / hintCount) : null,
+        freeModeScoredCount: freeModeScoredCount,
+        shortReplyCount: shortReplyCount,
+        reviewRecommendCount: reviewRecommendCount,
+        recentScoredItems: recentScoredItems,
         last7Days: last7Days,
         topicRankList: topicRankList
       };
+    }
+
+    // 0초 즉시 생성되는 데이터 기반 서술형 점수 산출 근거 총평 빌더
+    function buildAutoQualityNarrative(st) {
+      if (!st || st.scoredTurns === 0) {
+        return '아직 완성도 점수가 집계된 대화 마디가 없습니다. 대화창에서는 점수 표시 없이 편안하게 영어로 대화해 보세요! 답변할 때마다 문장 정확도와 리스닝·힌트 활용 여부가 백그라운드에서 자동 분석되어 이곳에 서술형 리포트로 정리됩니다.';
+      }
+
+      const netDelta = st.avgScore - st.avgBaseScore;
+      const deltaPhrase = netDelta > 0
+        ? ('자력 리스닝과 문장 길이 보너스로 평균 +' + netDelta + '점이 가산되어')
+        : (netDelta < 0
+            ? ('힌트 열람 또는 짧은 단답 감점으로 평균 ' + netDelta + '점이 반영되어')
+            : '가감점이 균형을 이루어');
+
+      let line1 =
+        '평가된 총 ' + st.scoredTurns + '마디의 순수 문장 완성도(문법·어휘·맥락 적합성) 기본 평균은 ' +
+        st.avgBaseScore + '점이며, 여기에 대화 습관 요인이 반영되어(' + deltaPhrase + ') 최종 평균 ' +
+        st.avgScore + '점이 산출되었습니다.';
+
+      let line2 = '';
+      if (st.listenPct >= 60) {
+        line2 = '특히 영문 지문이나 힌트를 보지 않고 귀로만 듣고 스스로 대답한 비율이 ' + st.listenPct + '%로 높아 실전 리스닝 주도성이 점수를 탄탄하게 끌어올리고 있습니다.';
+      } else if (st.hintPct >= 45) {
+        line2 = '전체 답변 중 해석·추천 답변 힌트를 참고한 비율이 ' + st.hintPct + '%여서 힌트 감점이 평균 점수에 가장 큰 영향을 주었습니다. 먼저 👂 듣기나 👁️ 영문 보기로 스스로 한 문장을 말해 본 뒤 교정 팁을 확인하면 점수가 빠르게 올라갑니다.';
+      } else {
+        line2 = '힌트 없이 스스로 답한 비율(듣기 자력 ' + st.listenPct + '% · 영문 확인 ' + st.textPct + '%)이 ' + st.selfReliantRate + '%로 안정적인 흐름을 보이고 있습니다.';
+      }
+
+      let line3 = '';
+      const scoredTopics = st.topicRankList.filter(function (t) { return t.scoredCount > 0; });
+      if (scoredTopics.length >= 2) {
+        const sortedByScore = scoredTopics.slice().sort(function (a, b) { return b.avgScore - a.avgScore; });
+        const bestTp = sortedByScore[0];
+        const weakTp = sortedByScore[sortedByScore.length - 1];
+        if (bestTp.topic !== weakTp.topic && bestTp.avgScore - weakTp.avgScore >= 6) {
+          line3 = ' 주제별로는 「' + bestTp.topic + '」(평균 ' + bestTp.avgScore + '점)에서 가장 자연스러웠고, 상대적으로 점수가 낮았던 「' + weakTp.topic + '」(평균 ' + weakTp.avgScore + '점) 표현을 교정 노트에서 복습해 보시면 좋습니다.';
+        }
+      }
+      if (!line3 && st.shortReplyCount > Math.ceil(st.scoredTurns * 0.3)) {
+        line3 = ' 또한 1~2단어의 짧은 단답형 답변이 ' + st.shortReplyCount + '회 있었는데, 주어와 동사를 갖춘 완전한 문장으로 답하면 문장 호흡 보너스(+4점)를 챙길 수 있습니다.';
+      }
+
+      return line1 + ' ' + line2 + line3;
+    }
+
+    function setStatsChartMetric(metric) {
+      statsChartMetric = metric === 'score' ? 'score' : 'count';
+      renderTalkStatsTab();
+    }
+
+    async function requestAiDeepQualityReport() {
+      if (isGeneratingAiReport) return;
+      const st = computeTalkStatistics();
+      if (st.scoredTurns === 0) {
+        alert('먼저 AI 튜터와 1마디 이상 영어로 대화를 나누면 심층 분석을 받을 수 있어요!');
+        return;
+      }
+      if (!USER_API_KEY) {
+        alert('Google Gemini API 키를 확인해 주세요.');
+        return;
+      }
+
+      isGeneratingAiReport = true;
+      const btn = document.getElementById('btnGenerateAiReport');
+      const box = document.getElementById('aiDeepReportBox');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner" style="width:13px;height:13px;border-width:2px;"></span> <span>최근 대화 분석 중...</span>';
+      }
+      if (box) {
+        box.classList.remove('hidden');
+        box.innerHTML = '<div class="flex items-center gap-2 text-xs text-slate-500 py-2"><span class="spinner"></span><span>최근 대화 기록과 점수 산출 근거를 종합해 서술형 리포트를 작성하고 있어요...</span></div>';
+      }
+
+      const sampleLogs = st.recentScoredItems.map(function (it, idx) {
+        const parsed = parseCorrectionFeedback(it.correction);
+        const assistKo = it.assistType === 'listen' ? '듣기자력' : (it.assistType === 'text' ? '영문확인' : '힌트참고');
+        return (idx + 1) + '. [' + it.topic + '] 학생발화: "' + it.original + '" | 최종 ' + it.score + '점(기본 ' + (it.baseScore || it.score) + '점, ' + assistKo + ') | 체크: ' + (parsed.checkComment || it.scoreReason || '');
+      }).join('\n');
+
+      const lv = getLevelCfg();
+      const prompt = `다음은 영어 회화 학습자 '${STUDENT_NAME}'(현재 설정 난이도: ${lv.shortName})의 최근 블라블라 스몰토크 기록입니다.
+- 누적 평균 완성도: ${st.avgScore}점 (순수 문장 기본 평균 ${st.avgBaseScore}점)
+- 응답 방식 비율: 듣기만으로 자력 답변 ${st.listenPct}%, 영문 확인 후 답변 ${st.textPct}%, 해석·힌트 참고 ${st.hintPct}%
+- 답변당 평균 단어 수: ${st.avgWords}단어
+
+[최근 발화 및 채점 샘플]:
+${sampleLogs}
+
+과장된 칭찬이나 인사말 없이, 담백하고 명확한 한국어 서술형 코칭 리포트를 아래 3개 소제목 형식으로 작성해 주세요 (각 항목 2~3문장, 실제 학생이 말한 영어 표현을 1~2개 인용해 구체적으로 설명):
+[점수 원인 & 강점 분석]
+(왜 현재 평균 점수가 나왔는지 언어 정확도와 리스닝·힌트 습관 측면에서 분석)
+
+[자주 반복되는 교정 패턴]
+(시제, 어순, 전치사, 단답형 등 최근 발화에서 공통으로 보이는 보완 포인트)
+
+[다음 대화 점수 향상 액션]
+(다음 대화에서 바로 실천할 수 있는 구체적인 말하기 팁 1~2가지)`;
+
+      try {
+        let finalReport = '';
+        finalReport = await fastStreamText(
+          [{ parts: [{ text: prompt }] }],
+          620,
+          function (_, accumulated) {
+            const boxEl = document.getElementById('aiDeepReportBox');
+            if (boxEl) {
+              boxEl.innerHTML = formatAiDeepReportHtml(accumulated);
+            }
+          }
+        );
+
+        const savedPayload = {
+          updatedAt: new Date().toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+          turnCountAtGen: st.scoredTurns,
+          avgScoreAtGen: st.avgScore,
+          text: finalReport
+        };
+        localStorage.setItem(KEY_AI_REPORT, JSON.stringify(savedPayload));
+      } catch (err) {
+        const boxEl = document.getElementById('aiDeepReportBox');
+        if (boxEl) {
+          boxEl.innerHTML = '<div class="text-xs font-semibold text-rose-500">리포트 생성 중 오류가 발생했습니다: ' + escapeHtml(err.message || '다시 시도해 주세요.') + '</div>';
+        }
+      } finally {
+        isGeneratingAiReport = false;
+        renderTalkStatsTab();
+      }
+    }
+
+    function formatAiDeepReportHtml(rawText) {
+      const safe = escapeHtml(String(rawText || '').replace(/\*\*/g, '').trim());
+      const styled = safe
+        .replace(/\[(점수 원인 &amp; 강점 분석|자주 반복되는 교정 패턴|다음 대화 점수 향상 액션)\]/g, '<div class="text-xs font-extrabold text-amber-800 bg-amber-100/70 inline-block px-2 py-0.5 rounded-md mt-2.5 first:mt-0 mb-1">$1</div>')
+        .replace(/\n{2,}/g, '<br>')
+        .replace(/\n/g, '<br>');
+      return '<div class="text-xs sm:text-[13px] text-slate-700 leading-relaxed word-keep">' + styled + '</div>';
     }
 
     function renderTalkStatsTab() {
@@ -3539,24 +4031,55 @@ Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated pra
       if (!container) return;
 
       const st = computeTalkStatistics();
-      const max7Day = Math.max.apply(null, st.last7Days.map(function (d) { return d.count; }).concat([1]));
+      const gradeMeta = getScoreGradeMeta(st.avgScore);
+      const autoNarrative = buildAutoQualityNarrative(st);
+
+      let cachedReport = null;
+      try {
+        cachedReport = JSON.parse(localStorage.getItem(KEY_AI_REPORT) || 'null');
+      } catch (_) {}
+
+      const isScoreChart = statsChartMetric === 'score';
+      const max7DayCount = Math.max.apply(null, st.last7Days.map(function (d) { return d.count; }).concat([1]));
       const weekSum = st.last7Days.reduce(function (acc, d) { return acc + d.count; }, 0);
 
       const barsHtml = st.last7Days.map(function (d) {
-        const heightPct = d.count > 0 ? Math.max(10, Math.round((d.count / max7Day) * 100)) : 4;
+        let valText = '0';
+        let heightPct = 4;
+        let hasVal = false;
+        let tooltipTxt = '';
+
+        if (isScoreChart) {
+          if (d.avgScore !== null) {
+            hasVal = true;
+            valText = d.avgScore + '점';
+            heightPct = Math.max(14, d.avgScore);
+            tooltipTxt = d.shortDate + ': 평균 ' + d.avgScore + '점 (' + d.count + '마디)';
+          } else {
+            valText = '-';
+            heightPct = 4;
+            tooltipTxt = d.shortDate + ': 점수 기록 없음';
+          }
+        } else {
+          hasVal = d.count > 0;
+          valText = String(d.count);
+          heightPct = d.count > 0 ? Math.max(10, Math.round((d.count / max7DayCount) * 100)) : 4;
+          tooltipTxt = d.shortDate + ': ' + d.count + '마디' + (d.avgScore !== null ? ' (평균 ' + d.avgScore + '점)' : '');
+        }
+
         const barColorCls = d.isToday
-          ? (d.count > 0 ? 'bg-amber-400' : 'bg-amber-200')
-          : (d.count > 0 ? 'bg-slate-800 hover:bg-amber-400' : 'bg-slate-200');
+          ? (hasVal ? 'bg-amber-400' : 'bg-amber-200')
+          : (hasVal ? (isScoreChart ? 'bg-emerald-500 hover:bg-amber-400' : 'bg-slate-800 hover:bg-amber-400') : 'bg-slate-200');
         const countTextCls = d.isToday
           ? 'text-amber-600 font-extrabold'
-          : (d.count > 0 ? 'text-slate-700 font-bold' : 'text-slate-300 font-normal');
+          : (hasVal ? 'text-slate-700 font-bold' : 'text-slate-300 font-normal');
         const labelCls = d.isToday ? 'text-amber-700 font-bold' : 'text-slate-500 font-medium';
 
         return (
           '<div class="flex-1 flex flex-col items-center justify-end gap-1.5 min-w-0">' +
-            '<span class="text-xs ' + countTextCls + '">' + d.count + '</span>' +
+            '<span class="text-[11px] sm:text-xs ' + countTextCls + ' truncate">' + valText + '</span>' +
             '<div class="w-full max-w-[34px] h-32 sm:h-36 bg-slate-100 rounded-xl p-1 flex items-end justify-center">' +
-              '<div class="w-full rounded-lg bar-grow-anim transition-colors ' + barColorCls + '" style="height:' + heightPct + '%;" title="' + d.shortDate + ': ' + d.count + '회"></div>' +
+              '<div class="w-full rounded-lg bar-grow-anim transition-colors ' + barColorCls + '" style="height:' + heightPct + '%;" title="' + escapeHtml(tooltipTxt) + '"></div>' +
             '</div>' +
             '<div class="text-center leading-tight mt-0.5">' +
               '<div class="text-[11px] ' + labelCls + '">' + d.dayLabel + '</div>' +
@@ -3570,18 +4093,25 @@ Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated pra
       if (st.topicRankList.length === 0) {
         topicsHtml =
           '<div class="text-center py-12 text-xs text-slate-400">' +
-            '아직 대화 기록이 없습니다.<br>튜터와 영어로 대화를 나누면 상황별 연습량이 이곳에 집계됩니다.' +
+            '아직 대화 기록이 없습니다.<br>튜터와 영어로 대화를 나누면 상황별 연습량과 평균 완성도가 이곳에 집계됩니다.' +
           '</div>';
       } else {
         const maxCnt = Math.max(1, st.topicRankList[0].count);
         topicsHtml = '<div class="divide-y divide-slate-100">' +
           st.topicRankList.slice(0, 8).map(function (tp) {
             const widthPct = Math.max(5, Math.round((tp.count / maxCnt) * 100));
+            const tpGrade = getScoreGradeMeta(tp.avgScore);
+            const scoreBadgeHtml = tp.avgScore !== null
+              ? '<span class="px-2 py-0.5 rounded-md border text-[11px] font-extrabold ' + tpGrade.badgeCls + '">평균 ' + tp.avgScore + '점</span>'
+              : '';
             return (
               '<div class="py-3 first:pt-1 last:pb-1">' +
                 '<div class="flex items-center justify-between gap-2 mb-1.5">' +
                   '<span class="text-sm font-bold text-slate-900 truncate">' + escapeHtml(tp.topic) + '</span>' +
-                  '<span class="text-xs font-bold text-slate-700 shrink-0">' + tp.count + '마디 <span class="text-[11px] font-normal text-slate-400">(' + tp.words + '단어)</span></span>' +
+                  '<div class="flex items-center gap-2 shrink-0">' +
+                    scoreBadgeHtml +
+                    '<span class="text-xs font-bold text-slate-700">' + tp.count + '마디 <span class="text-[11px] font-normal text-slate-400">(' + tp.words + '단어)</span></span>' +
+                  '</div>' +
                 '</div>' +
                 '<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">' +
                   '<div class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width:' + widthPct + '%;"></div>' +
@@ -3593,8 +4123,53 @@ Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated pra
       }
 
       const subMsg = st.readToday
-        ? '오늘 ' + st.todayCount + '마디 영어 대화를 완료했어요.'
-        : (st.currentStreak > 0 ? '오늘 한 마디만 말해도 연속 회화 기록이 이어집니다.' : '오늘 첫 영어 스몰토크를 시작해 보세요.');
+        ? ('오늘 ' + st.todayCount + '마디 영어 대화를 완료했어요' + (st.todayAvgScore !== null ? ' (오늘 평균 완성도 ' + st.todayAvgScore + '점).' : '.'))
+        : (st.currentStreak > 0 ? '오늘 한 마디만 말해도 연속 회화 기록이 이어집니다.' : '대화창에서는 점수 부담 없이 편하게 말하고, 이곳에서 완성도 리포트를 확인해 보세요.');
+
+      // 대화 독립성(도움 단계) 3색 스택 바
+      let independenceBarHtml = '';
+      if (st.scoredTurns > 0) {
+        independenceBarHtml =
+          '<div class="pt-4 border-t border-slate-100 space-y-2.5">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2 text-xs">' +
+              '<span class="font-extrabold text-slate-800">대화 독립성 · 도움 활용 비율</span>' +
+              '<span class="text-[11px] text-slate-400">힌트 없이 스스로 말한 비율 <strong class="text-slate-700">' + st.selfReliantRate + '%</strong></span>' +
+            '</div>' +
+            '<div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex">' +
+              (st.listenPct > 0 ? '<div class="h-full bg-emerald-500 transition-all" style="width:' + st.listenPct + '%" title="듣기만으로 자력 답변 ' + st.listenPct + '%"></div>' : '') +
+              (st.textPct > 0 ? '<div class="h-full bg-sky-400 transition-all" style="width:' + st.textPct + '%" title="영문 지문 확인 후 답변 ' + st.textPct + '%"></div>' : '') +
+              (st.hintPct > 0 ? '<div class="h-full bg-amber-400 transition-all" style="width:' + st.hintPct + '%" title="해석·힌트 참고 후 답변 ' + st.hintPct + '%"></div>' : '') +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs pt-0.5">' +
+              '<div class="px-3 py-2 rounded-xl bg-emerald-50/60 border border-emerald-200/70 flex items-center justify-between">' +
+                '<span class="font-bold text-emerald-800">👂 듣기만 (+보너스)</span>' +
+                '<span class="font-extrabold text-emerald-700">' + st.listenPct + '% <span class="font-normal text-[11px] opacity-80">(' + st.listenCount + '회' + (st.listenAvgScore ? '·평균 ' + st.listenAvgScore + '점' : '') + ')</span></span>' +
+              '</div>' +
+              '<div class="px-3 py-2 rounded-xl bg-sky-50/60 border border-sky-200/70 flex items-center justify-between">' +
+                '<span class="font-bold text-sky-900">👁️ 영문 확인</span>' +
+                '<span class="font-extrabold text-sky-700">' + st.textPct + '% <span class="font-normal text-[11px] opacity-80">(' + st.textCount + '회' + (st.textAvgScore ? '·평균 ' + st.textAvgScore + '점' : '') + ')</span></span>' +
+              '</div>' +
+              '<div class="px-3 py-2 rounded-xl bg-amber-50/70 border border-amber-200/80 flex items-center justify-between">' +
+                '<span class="font-bold text-amber-950">💬 힌트 참고</span>' +
+                '<span class="font-extrabold text-amber-800">' + st.hintPct + '% <span class="font-normal text-[11px] opacity-80">(' + st.hintCount + '회' + (st.hintAvgScore ? '·평균 ' + st.hintAvgScore + '점' : '') + ')</span></span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      const aiReportBtnLabel = cachedReport
+        ? '🔄 최근 대화 기준으로 AI 심층 피드백 다시 받기'
+        : '✨ AI 선생님 심층 서술형 피드백 받기';
+
+      const aiCachedHtml = cachedReport && cachedReport.text
+        ? '<div id="aiDeepReportBox" class="mt-3 p-4 rounded-xl bg-amber-50/50 border border-amber-200/80 space-y-2">' +
+            '<div class="flex items-center justify-between gap-2 text-[11px] text-slate-400 pb-1.5 border-b border-amber-200/60">' +
+              '<span class="font-bold text-amber-900">✨ AI 선생님 맞춤 종합 코칭 리포트</span>' +
+              '<span>분석 시점: ' + escapeHtml(cachedReport.updatedAt || '') + ' (' + (cachedReport.turnCountAtGen || 0) + '마디 · 평균 ' + (cachedReport.avgScoreAtGen || '-') + '점 기준)</span>' +
+            '</div>' +
+            formatAiDeepReportHtml(cachedReport.text) +
+          '</div>'
+        : '<div id="aiDeepReportBox" class="hidden mt-3 p-4 rounded-xl bg-amber-50/50 border border-amber-200/80"></div>';
 
       container.innerHTML =
         '<div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 flex flex-wrap items-center justify-between gap-4">' +
@@ -3605,7 +4180,7 @@ Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated pra
                 ? '지금까지 총 ' + st.totalWords.toLocaleString() + '개의 영단어로 대화했어요'
                 : 'AI 영어 튜터와 첫 대화를 시작해 보세요') +
             '</h3>' +
-            '<p class="text-xs text-slate-500 mt-1">' + escapeHtml(subMsg) + '</p>' +
+            '<p class="text-xs text-slate-500 mt-1 word-keep">' + escapeHtml(subMsg) + '</p>' +
           '</div>' +
           '<button type="button" onclick="closeNoteSection()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-extrabold transition-colors shrink-0">' +
             '이어서 대화하기 →' +
@@ -3620,6 +4195,22 @@ Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated pra
           '</div>' +
 
           '<div class="bg-white rounded-2xl p-5 border border-slate-200">' +
+            '<div class="flex items-center justify-between gap-1 mb-2">' +
+              '<span class="text-xs font-semibold text-slate-400">평균 회화 완성도</span>' +
+              '<span class="px-2 py-0.5 rounded-md border text-[10px] font-extrabold ' + gradeMeta.badgeCls + '">' + gradeMeta.label + '</span>' +
+            '</div>' +
+            '<div class="en-dialogue-font text-2xl sm:text-3xl font-black ' + (st.avgScore !== null ? 'text-slate-900' : 'text-slate-300') + ' tracking-tight">' +
+              (st.avgScore !== null ? st.avgScore : '-') +
+              (st.avgScore !== null ? '<span class="text-sm font-semibold text-slate-400 ml-1">/ 100점</span>' : '') +
+            '</div>' +
+            '<div class="text-[11px] text-slate-400 mt-2">' +
+              (st.scoredTurns > 0
+                ? ('자력 발화율 <strong class="font-semibold text-emerald-700">' + st.selfReliantRate + '%</strong> · ' + st.scoredTurns + '마디 평가')
+                : '대화 후 자동 채점·분석') +
+            '</div>' +
+          '</div>' +
+
+          '<div class="bg-white rounded-2xl p-5 border border-slate-200">' +
             '<div class="text-xs font-semibold text-slate-400 mb-2">말한 총 영단어</div>' +
             '<div class="en-dialogue-font text-2xl sm:text-3xl font-black text-amber-500 tracking-tight">' + st.totalWords.toLocaleString() + '</div>' +
             '<div class="text-[11px] text-slate-400 mt-2">답변당 평균 <strong class="font-semibold text-slate-600">' + st.avgWords + '단어</strong></div>' +
@@ -3628,24 +4219,46 @@ Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated pra
           '<div class="bg-white rounded-2xl p-5 border border-slate-200">' +
             '<div class="text-xs font-semibold text-slate-400 mb-2">누적 대화 마디</div>' +
             '<div class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">' + st.totalTurns.toLocaleString() + '</div>' +
-            '<div class="text-[11px] text-slate-400 mt-2">교정 노트 자동 저장</div>' +
+            '<div class="text-[11px] text-slate-400 mt-2">주제 <strong class="font-semibold text-slate-600">' + st.topicCount + '개</strong> · 하트 <strong class="font-semibold text-slate-600">' + CURRENT_HEARTS + '/' + USER_PLAN + '</strong></div>' +
+          '</div>' +
+        '</div>' +
+
+        '<!-- 서술형 점수 산출 근거 & 대화 습관 리포트 카드 -->' +
+        '<div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 space-y-4">' +
+          '<div class="flex flex-wrap items-start justify-between gap-3">' +
+            '<div>' +
+              '<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-extrabold mb-1.5">📋 점수 산출 근거 &amp; 서술형 피드백</div>' +
+              '<h3 class="text-sm sm:text-base font-extrabold text-slate-900">왜 현재 완성도 점수가 나왔나요?</h3>' +
+            '</div>' +
+            '<div class="flex flex-wrap items-center gap-2">' +
+              (st.reviewRecommendCount > 0
+                ? '<button type="button" onclick="openReviewNotesDirectly()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold transition-colors">📌 복습 추천 문장 ' + st.reviewRecommendCount + '개 보기</button>'
+                : '') +
+              '<button type="button" id="btnGenerateAiReport" onclick="requestAiDeepQualityReport()" ' + (st.scoredTurns === 0 ? 'disabled' : '') + ' class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-amber-300 text-xs font-extrabold transition-colors inline-flex items-center gap-1.5">' +
+                aiReportBtnLabel +
+              '</button>' +
+            '</div>' +
           '</div>' +
 
-          '<div class="bg-white rounded-2xl p-5 border border-slate-200">' +
-            '<div class="text-xs font-semibold text-slate-400 mb-2">연습한 대화 주제</div>' +
-            '<div class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">' + st.topicCount + '<span class="text-sm font-semibold text-slate-400 ml-1">개</span></div>' +
-            '<div class="text-[11px] text-slate-400 mt-2">남은 하트 <strong class="font-semibold text-slate-600">' + CURRENT_HEARTS + '/' + USER_PLAN + '</strong></div>' +
+          '<div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-[13.5px] text-slate-700 leading-relaxed word-keep">' +
+            escapeHtml(autoNarrative) +
           '</div>' +
+
+          independenceBarHtml +
+          aiCachedHtml +
         '</div>' +
 
         '<div class="grid grid-cols-1 lg:grid-cols-12 gap-4">' +
           '<div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 flex flex-col justify-between">' +
-            '<div class="flex items-center justify-between gap-2 mb-5">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2 mb-5">' +
               '<div>' +
                 '<h3 class="text-sm sm:text-base font-extrabold text-slate-900">최근 7일 회화 추이</h3>' +
-                '<p class="text-[11px] text-slate-400 mt-0.5">일별 영어로 답변한 횟수</p>' +
+                '<p class="text-[11px] text-slate-400 mt-0.5">' + (isScoreChart ? '일별 평균 회화 완성도 점수(100점 만점)' : '일별 영어로 답변한 횟수 (7일간 ' + weekSum + '마디)') + '</p>' +
               '</div>' +
-              '<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 text-xs font-bold">7일간 ' + weekSum + '마디</span>' +
+              '<div class="inline-flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200/70">' +
+                '<button type="button" onclick="setStatsChartMetric(\'count\')" class="px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors ' + (!isScoreChart ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-500 hover:text-slate-800') + '">마디 수</button>' +
+                '<button type="button" onclick="setStatsChartMetric(\'score\')" class="px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors ' + (isScoreChart ? 'bg-white text-emerald-700 shadow-2xs' : 'text-slate-500 hover:text-slate-800') + '">평균 점수</button>' +
+              '</div>' +
             '</div>' +
             '<div class="flex items-end justify-between gap-1.5 sm:gap-2 pt-2">' +
               barsHtml +
@@ -3655,14 +4268,24 @@ Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated pra
           '<div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 flex flex-col">' +
             '<div class="flex items-center justify-between gap-2 mb-3">' +
               '<div>' +
-                '<h3 class="text-sm sm:text-base font-extrabold text-slate-900">주제별 대화 연습량</h3>' +
-                '<p class="text-[11px] text-slate-400 mt-0.5">어떤 상황을 가장 많이 연습했는지 확인해 보세요</p>' +
+                '<h3 class="text-sm sm:text-base font-extrabold text-slate-900">주제별 대화 연습량 &amp; 완성도</h3>' +
+                '<p class="text-[11px] text-slate-400 mt-0.5">상황별 연습 횟수와 평균 점수를 비교해 보세요</p>' +
               '</div>' +
-              '<button type="button" onclick="switchNoteSectionTab(\'notes\')" class="text-xs font-bold text-amber-600 hover:underline shrink-0">교정 노트 →</button>' +
+              '<button type="button" onclick="switchNoteSectionTab(\'notes\')" class="text-xs font-bold text-amber-600 hover:underline shrink-0">문장별 채점 노트 →</button>' +
             '</div>' +
             topicsHtml +
           '</div>' +
         '</div>';
+    }
+
+    function openReviewNotesDirectly() {
+      notesFilterMode = 'review';
+      switchNoteSectionTab('notes');
+    }
+
+    function setNotesFilterMode(mode) {
+      notesFilterMode = mode === 'review' ? 'review' : 'all';
+      renderDailyNotesTab();
     }
 
     function renderDailyNotesTab() {
@@ -3676,44 +4299,114 @@ Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated pra
       if (dates.length === 0) {
         noteList.innerHTML =
           '<div class="bg-white rounded-2xl border border-slate-200 text-center py-16 text-slate-400 text-sm">' +
-            '기록된 교정 노트가 없습니다.<br>튜터와 영어로 대화를 시작하면 날짜별로 자동 저장됩니다.' +
+            '기록된 교정 노트가 없습니다.<br>튜터와 영어로 대화를 시작하면 문장별 교정 팁과 점수 산출 근거가 날짜별로 자동 저장됩니다.' +
           '</div>';
         return;
       }
 
+      let totalNoteCnt = 0;
+      let reviewNoteCnt = 0;
+      dates.forEach(function (d) {
+        (allNotes[d] || []).forEach(function (n) {
+          totalNoteCnt += 1;
+          if (isNoteReviewRecommended(n)) reviewNoteCnt += 1;
+        });
+      });
+
+      const filterBar = document.createElement('div');
+      filterBar.className = 'bg-white rounded-2xl px-4 py-3 border border-slate-200 flex flex-wrap items-center justify-between gap-2';
+      filterBar.innerHTML =
+        '<div class="text-xs text-slate-500 word-keep">' +
+          '<strong class="font-extrabold text-slate-800">문장별 채점 &amp; 교정 기록</strong> · 각 문장이 왜 해당 점수를 받았는지 산출 근거를 확인할 수 있어요.' +
+        '</div>' +
+        '<div class="inline-flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200/70 shrink-0">' +
+          '<button type="button" onclick="setNotesFilterMode(\'all\')" class="px-3 py-1 rounded-lg text-xs font-bold transition-colors ' + (notesFilterMode === 'all' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-500 hover:text-slate-800') + '">전체 (' + totalNoteCnt + ')</button>' +
+          '<button type="button" onclick="setNotesFilterMode(\'review\')" class="px-3 py-1 rounded-lg text-xs font-bold transition-colors ' + (notesFilterMode === 'review' ? 'bg-white text-rose-600 shadow-2xs' : 'text-slate-500 hover:text-slate-800') + '">📌 복습 추천 (' + reviewNoteCnt + ')</button>' +
+        '</div>';
+      noteList.appendChild(filterBar);
+
+      let renderedAnyDate = false;
+
       dates.forEach(function (date, idx) {
+        const rawItems = allNotes[date] || [];
+        const indexedItems = rawItems.map(function (item, originalIdx) {
+          return { note: item, originalIdx: originalIdx };
+        }).filter(function (entry) {
+          return notesFilterMode === 'review' ? isNoteReviewRecommended(entry.note) : true;
+        });
+
+        if (indexedItems.length === 0) return;
+        renderedAnyDate = true;
+
+        const scoredInDate = indexedItems.filter(function (e) { return typeof e.note.score === 'number'; });
+        const dateAvgScore = scoredInDate.length > 0
+          ? Math.round(scoredInDate.reduce(function (acc, e) { return acc + e.note.score; }, 0) / scoredInDate.length)
+          : null;
+
         const wrapper = document.createElement('div');
         wrapper.className = 'bg-white rounded-2xl border border-slate-200 overflow-hidden';
 
         const header = document.createElement('button');
         header.type = 'button';
         header.className = 'w-full px-5 py-4 flex items-center justify-between text-left font-bold text-sm sm:text-base text-slate-900 bg-white hover:bg-slate-50/80 transition-colors';
-        const count = (allNotes[date] || []).length;
         header.innerHTML =
-          '<span>' + escapeHtml(date) + ' <span class="text-xs font-bold text-amber-600 ml-1.5">' + count + '개</span></span>' +
-          '<span class="arrow-icon text-xs text-slate-400 transition-transform ' + (idx === 0 ? 'rotate-180' : '') + '">▼</span>';
+          '<div class="flex flex-wrap items-center gap-2">' +
+            '<span>' + escapeHtml(date) + '</span>' +
+            '<span class="text-xs font-bold text-amber-600">' + indexedItems.length + '개</span>' +
+            (dateAvgScore !== null ? '<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-extrabold">평균 ' + dateAvgScore + '점</span>' : '') +
+          '</div>' +
+          '<span class="arrow-icon text-xs text-slate-400 transition-transform ' + (idx === 0 || notesFilterMode === 'review' ? 'rotate-180' : '') + '">▼</span>';
 
         const body = document.createElement('div');
-        body.className = (idx === 0 ? 'grid' : 'hidden') + ' grid-cols-1 md:grid-cols-2 gap-3 p-4 border-t border-slate-100 bg-slate-50/40';
+        body.className = (idx === 0 || notesFilterMode === 'review' ? 'grid' : 'hidden') + ' grid-cols-1 md:grid-cols-2 gap-3 p-4 border-t border-slate-100 bg-slate-50/40';
 
-        (allNotes[date] || []).forEach(function (note, noteIdx) {
+        indexedItems.forEach(function (entry) {
+          const note = entry.note;
+          const noteIdx = entry.originalIdx;
+          const hasScore = typeof note.score === 'number' && !isNaN(note.score);
+          const scMeta = getScoreGradeMeta(note.score);
+          const asMeta = getAssistBadgeMeta(note.assistType);
+
+          let scoreBadgesHtml = '';
+          if (hasScore) {
+            scoreBadgesHtml =
+              '<div class="flex flex-wrap items-center gap-1.5 pt-0.5">' +
+                '<span class="px-2 py-0.5 rounded-md border text-[11px] font-extrabold ' + scMeta.badgeCls + '">' + note.score + '점</span>' +
+                (asMeta ? '<span class="px-2 py-0.5 rounded-md border text-[11px] font-bold ' + asMeta.cls + '">' + escapeHtml(asMeta.label) + '</span>' : '') +
+                (note.chatMode === 'free' ? '<span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/80 text-[10.5px] font-bold">🚀 프리토킹</span>' : '') +
+              '</div>';
+          }
+
+          let narrativeBoxHtml = '';
+          if (note.scoreNarrative) {
+            narrativeBoxHtml =
+              '<div class="mt-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-[11.5px] sm:text-xs text-slate-600 leading-relaxed word-keep">' +
+                '<span class="font-extrabold text-slate-800 mr-1">점수 산출 근거 ·</span>' +
+                escapeHtml(note.scoreNarrative) +
+              '</div>';
+          }
+
           const card = document.createElement('div');
-          card.className = 'bg-white p-4 rounded-xl border border-slate-200 space-y-2.5';
+          card.className = 'bg-white p-4 rounded-xl border border-slate-200 space-y-2.5 flex flex-col justify-between';
           card.innerHTML =
-            '<div class="flex items-center justify-between gap-2">' +
-              '<span class="text-[11px] font-medium text-slate-400 truncate">' + escapeHtml(note.topic || '영어 스몰토크') + '</span>' +
-              '<div class="flex items-center gap-1.5 shrink-0">' +
-                '<button type="button" class="note-tts text-xs font-semibold text-slate-600 hover:text-amber-600">🔊 내 문장 듣기</button>' +
-                '<button type="button" class="note-del w-5 h-5 rounded text-[11px] text-slate-300 hover:text-rose-500 flex items-center justify-center transition-colors" title="삭제">✕</button>' +
+            '<div class="space-y-2.5">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="text-[11px] font-medium text-slate-400 truncate">' + escapeHtml(note.topic || '영어 스몰토크') + '</span>' +
+                '<div class="flex items-center gap-1.5 shrink-0">' +
+                  '<button type="button" class="note-tts text-xs font-semibold text-slate-600 hover:text-amber-600">🔊 내 문장 듣기</button>' +
+                  '<button type="button" class="note-del w-5 h-5 rounded text-[11px] text-slate-300 hover:text-rose-500 flex items-center justify-center transition-colors" title="삭제">✕</button>' +
+                '</div>' +
+              '</div>' +
+              scoreBadgesHtml +
+              '<div>' +
+                '<div class="text-[11px] font-extrabold text-slate-900 tracking-tight mb-0.5">내가 한 말</div>' +
+                '<div class="en-dialogue-font text-sm sm:text-base font-bold text-slate-800 leading-snug">“' + escapeHtml(note.original) + '”</div>' +
+              '</div>' +
+              '<div class="pt-2.5 border-t border-slate-100 word-keep">' +
+                buildFormattedFeedbackHtml(note.correction) +
               '</div>' +
             '</div>' +
-            '<div>' +
-              '<div class="text-[11px] font-extrabold text-slate-900 tracking-tight mb-0.5">내가 한 말</div>' +
-              '<div class="en-dialogue-font text-sm sm:text-base font-bold text-slate-800 leading-snug">“' + escapeHtml(note.original) + '”</div>' +
-            '</div>' +
-            '<div class="pt-2.5 border-t border-slate-100 word-keep">' +
-              buildFormattedFeedbackHtml(note.correction) +
-            '</div>';
+            narrativeBoxHtml;
 
           card.querySelector('.note-tts').onclick = function () {
             replayText(note.original);
@@ -3735,6 +4428,13 @@ Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated pra
         wrapper.appendChild(body);
         noteList.appendChild(wrapper);
       });
+
+      if (!renderedAnyDate) {
+        const emptyFilter = document.createElement('div');
+        emptyFilter.className = 'bg-white rounded-2xl border border-slate-200 text-center py-14 text-slate-400 text-xs sm:text-sm';
+        emptyFilter.innerHTML = '복습 추천 대상(80점 미만 또는 힌트 참고) 문장이 없습니다.<br>모든 대화를 훌륭하게 스스로 소화하셨어요!';
+        noteList.appendChild(emptyFilter);
+      }
     }
 
     function switchNoteSectionTab(tabName) {
@@ -3778,18 +4478,31 @@ Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated pra
         return;
       }
       const st = computeTalkStatistics();
-      let textToCopy = '💬 [' + STUDENT_NAME + '의 블라블라 영어 교정 노트]\n';
-      textToCopy += '• 연속 회화: ' + st.currentStreak + '일 / 누적 ' + st.totalTurns + '마디 (' + st.totalWords + '단어)\n\n';
+      let textToCopy = '💬 [' + STUDENT_NAME + '의 블라블라 영어 회화 리포트 & 교정 노트]\n';
+      textToCopy += '• 연속 회화: ' + st.currentStreak + '일 / 누적 ' + st.totalTurns + '마디 (' + st.totalWords + '단어)\n';
+      if (st.avgScore !== null) {
+        textToCopy += '• 평균 회화 완성도: ' + st.avgScore + '점 (자력 발화율 ' + st.selfReliantRate + '%)\n';
+        textToCopy += '• 종합 분석: ' + buildAutoQualityNarrative(st) + '\n';
+      }
+      textToCopy += '\n';
+
       dates.forEach(function (date) {
         textToCopy += '=== ' + date + ' ===\n';
         (allNotes[date] || []).forEach(function (note) {
           if (note.topic) textToCopy += '[상황]: ' + note.topic + '\n';
+          if (typeof note.score === 'number') {
+            textToCopy += '[완성도 점수]: ' + note.score + '점 (' + (note.assistBadge || '') + ')\n';
+          }
           textToCopy += '[내가 한 말]: "' + note.original + '"\n';
-          textToCopy += '[추천 표현]: ' + formatFeedbackForPlainCopy(note.correction) + '\n\n';
+          textToCopy += '[추천 표현]: ' + formatFeedbackForPlainCopy(note.correction) + '\n';
+          if (note.scoreNarrative) {
+            textToCopy += '[점수 산출 근거]: ' + note.scoreNarrative + '\n';
+          }
+          textToCopy += '\n';
         });
       });
       navigator.clipboard.writeText(textToCopy)
-        .then(function () { alert('클립보드에 복사되었습니다!'); })
+        .then(function () { alert('회화 통계 요약과 전체 교정 노트가 클립보드에 복사되었습니다!'); })
         .catch(function () { alert('복사에 실패했습니다.'); });
     }
 
