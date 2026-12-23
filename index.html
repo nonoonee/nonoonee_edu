@@ -2355,12 +2355,6 @@ button.innerText = "파란 마법 버튼";</pre>
         window.addEventListener('DOMContentLoaded', () => {
             hydrateAllBrandPngs();
 
-            let alreadySeen = false;
-            try { alreadySeen = sessionStorage.getItem('nonoonee_intro_seen') === '1'; } catch (e) {}
-            if (!alreadySeen) {
-                playIntroSplash(false);
-            }
-
             const sulBook = document.getElementById('sulsul-3d-book');
             if (sulBook && 'IntersectionObserver' in window) {
                 const obs = new IntersectionObserver((entries) => {
