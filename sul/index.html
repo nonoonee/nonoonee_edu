@@ -1079,10 +1079,14 @@
               <span id="mobileBookCountBadge" class="px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-600 text-[10px]">0</span>
             </button>
 
-            <a href="/" title="노느니에듀테크 홈" class="flex items-center gap-2.5 min-w-0 group">
-              <img src="/images/sulsulsul_icon.png" alt="로고" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./nonoonee_sulsulsul_book_1200x960.png';}else{this.style.display='none';}" class="w-8 h-8 sm:w-9 sm:h-9 app-icon border border-slate-200/80 object-contain shrink-0">
-              <h1 class="text-base sm:text-xl font-black text-slate-900 tracking-tight truncate">노느니 술술술 리딩</h1>
+            <a href="#" title="노느니에듀테크 홈" class="flex items-center min-w-0 shrink-0 group">
+              <img src="./logo_sul_text.png"
+                   alt="노느니 술술술 리딩"
+                   onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                   class="h-7 sm:h-[33px] w-auto max-w-[148px] sm:max-w-[205px] object-contain select-none" />
+              <h1 class="hidden text-base sm:text-xl font-black text-slate-900 tracking-tight truncate">노느니 술술술 리딩</h1>
             </a>
+
 
             <span id="headerStudentBadge" class="hidden md:inline-flex px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-medium"></span>
             <span id="heartStatus" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-semibold">
