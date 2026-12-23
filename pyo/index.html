@@ -755,18 +755,22 @@
         <!-- 좌측 사이드바 -->
         <aside id="sidebar" class="w-[21rem] bg-white border-r border-[#E5E8EB] flex flex-col z-20 flex-shrink-0 sidebar-transition">
             <div class="px-5 py-4 border-b border-[#F2F4F6] flex justify-between items-center">
-                <div class="flex items-center space-x-2.5 min-w-0">
-                    <a href="/" title="노느니에듀테크 홈" class="w-8 h-8 rounded-xl bg-[#E8F3FF] text-[#3182F6] flex items-center justify-center font-extrabold text-sm flex-shrink-0">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    </a>
+                <div class="flex items-center min-w-0">
                     <div class="min-w-0">
                         <div class="flex items-center gap-2">
-                            <span class="text-[15px] font-extrabold text-[#191F28] leading-tight">뾰로롱 코딩</span>
-                            <a href="/" class="text-[10px] font-semibold text-[#8B95A1] hover:text-[#3182F6] transition-colors">홈 →</a>
+                            <a href="/" title="노느니에듀테크 홈" class="inline-flex items-center shrink-0">
+                                <img src="./logo_pyo_text.png"
+                                     alt="노느니 뾰로롱 코딩"
+                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                     class="h-7 w-auto max-w-[155px] object-contain select-none" />
+                                <span class="hidden text-[15px] font-extrabold text-[#191F28] leading-tight">뾰로롱 코딩</span>
+                            </a>
+                            <a href="/" class="text-[10px] font-semibold text-[#8B95A1] hover:text-[#3182F6] transition-colors shrink-0">홈 →</a>
                         </div>
-                        <div id="sidebar-student-badge" class="text-[11px] font-semibold text-[#8B95A1] truncate">꼬마 마법사님 환영해요</div>
+                        <div id="sidebar-student-badge" class="text-[11px] font-semibold text-[#8B95A1] truncate mt-0.5">꼬마 마법사님 환영해요</div>
                     </div>
                 </div>
+
                 <button onclick="openSettingsDrawer()" class="toss-press relative w-9 h-9 rounded-xl bg-[#F2F4F6] hover:bg-[#E5E8EB] text-[#4E5968] flex items-center justify-center flex-shrink-0" title="환경 및 수준 설정">
                     <i class="fa-solid fa-gear text-sm"></i>
                     <span id="api-status-dot" class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 border-2 border-white"></span>
