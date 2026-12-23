@@ -1,0 +1,25 @@
+{
+  "name": "노느니 블라블라 토크",
+  "short_name": "블라블라토크",
+  "description": "비기너도 부담 없이 입을 여는 AI 영어 스몰토크 튜터",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2563EB",
+  "theme_color": "#f8fafc",
+  "icons": [
+    {
+      "src": "./ic_blah_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./ic_blah_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
