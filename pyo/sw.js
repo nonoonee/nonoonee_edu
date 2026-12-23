@@ -4,7 +4,8 @@ const urlsToCache = [
   './index.html',
   './manifest.json',
   './ic_pyo_192.png',
-  './ic_pyo_512.png'
+  './ic_pyo_512.png',
+  './logo_pyo_text.png'
 ];
 
 self.addEventListener('install', event => {
