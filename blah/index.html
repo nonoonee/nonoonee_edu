@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>노느니 블라블라 토크 - AI 영어 튜터</title>
 
-  <!-- PWA 마크업 및 iOS 지원 (언더바 통일 아이콘명 반영) -->
+  <!-- PWA 마크업 및 디바이스 설치용 아이콘 (ic_blah_192.png) -->
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#f8fafc">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -558,7 +558,7 @@
     }
 
     /* ============================================================ */
-    /* 2. 블라블라 토크 본 서비스 스타일 (app.html 100% 보존)         */
+    /* 2. 블라블라 토크 본 서비스 스타일 (기존 app.html 100% 보존)     */
     /* ============================================================ */
     .app-icon {
       border-radius: 22.5%;
@@ -857,7 +857,7 @@
         </div>
       </div>
 
-      <!-- [2] 큐브 버스트 후 블라블라 단독 등장 -->
+      <!-- [2] 큐브 버스트 후 블라블라 단독 등장 (기존 ./nonoonee_blah_bubble.png 사용) -->
       <div class="intro-blah-hero-layer">
         <div class="intro-blah-card" onclick="dismissIntroSplash(true)" title="클릭하면 블라블라 토크로 들어갑니다">
           <div class="intro-blah-inner">
@@ -878,13 +878,13 @@
   </div>
 
   <!-- ============================================================ -->
-  <!-- 환경 설정 슬라이드 드로어                                     -->
+  <!-- 환경 설정 슬라이드 드로어 (앱 내부 이미지는 기존 icon-192.png 유지) -->
   <!-- ============================================================ -->
   <div id="drawerOverlay" onclick="closeMenu()" class="fixed inset-0 bg-slate-900/25 backdrop-blur-[1px] z-50 hidden transition-opacity"></div>
   <aside id="drawerMenu" class="fixed top-0 left-0 -translate-x-full w-80 max-w-[85vw] h-full bg-white z-50 border-r border-slate-200 transition-transform duration-300 flex flex-col">
     <div class="px-6 py-5 border-b border-slate-200 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <img src="./ic_blah_192.png" alt="블라블라" onerror="this.style.display='none'" class="w-9 h-9 app-icon border border-slate-200 object-contain">
+        <img src="icon-192.png" alt="블라블라" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./nonoonee_blah_bubble.png';}else{this.style.display='none';}" class="w-9 h-9 app-icon border border-slate-200 object-contain">
         <div>
           <h2 class="text-base font-extrabold text-slate-900 tracking-tight leading-tight">환경 설정</h2>
           <a href="/" class="text-[11px] font-medium text-slate-400 hover:text-amber-600 transition-colors">노느니에듀테크 홈 →</a>
@@ -996,7 +996,7 @@
 
         <div class="text-center mb-7">
           <div class="w-16 h-16 mx-auto app-icon bg-amber-400/20 border border-amber-300/60 flex items-center justify-center mb-3.5 overflow-hidden">
-            <img src="./ic_blah_192.png" alt="블라블라 아이콘" onerror="this.outerHTML='<span class=\'text-2xl\'>💬</span>'" class="w-full h-full object-contain">
+            <img src="icon-192.png" alt="블라블라 아이콘" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./nonoonee_blah_bubble.png';}else{this.outerHTML='<span class=\'text-2xl\'>💬</span>';}" class="w-full h-full object-contain">
           </div>
           <h1 class="text-2xl font-black text-slate-900 tracking-tight">노느니 블라블라 토크</h1>
           <p class="text-xs sm:text-sm font-normal text-slate-500 mt-1.5 word-keep leading-relaxed">
@@ -1070,7 +1070,7 @@
           <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
             <a href="/" title="노느니에듀테크 홈" class="flex items-center gap-2.5 min-w-0 group">
               <div class="w-8 h-8 sm:w-9 sm:h-9 app-icon bg-amber-400/25 border border-amber-300/70 flex items-center justify-center shrink-0 overflow-hidden">
-                <img src="./ic_blah_192.png" alt="로고" onerror="this.outerHTML='<span class=\'text-base\'>💬</span>'" class="w-full h-full object-contain">
+                <img src="icon-192.png" alt="로고" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./nonoonee_blah_bubble.png';}else{this.outerHTML='<span class=\'text-base\'>💬</span>';}" class="w-full h-full object-contain">
               </div>
               <h1 class="text-base sm:text-xl font-black text-slate-900 tracking-tight truncate">노느니 블라블라 토크</h1>
             </a>
@@ -1466,7 +1466,8 @@
     function initIntroSplash() {
       const heroImg = document.getElementById('introBlahHeroImg');
       if (heroImg) {
-        const fallbackCandidates = ['../nonoonee_blah_bubble.png', './ic_blah_512.png'];
+        // 기존 3D 파일과 동일한 투명 클레이 말풍선 경로 우선 로드 (디바이스용 192/512 아이콘 제외)
+        const fallbackCandidates = ['../nonoonee_blah_bubble.png', './images/nonoonee_blah_bubble.png'];
         let fbIdx = 0;
         if (window.location.protocol === 'blob:') {
           heroImg.src = buildBlahClayBubbleDataUri();
@@ -1483,7 +1484,7 @@
         }
       }
 
-      // 말풍선이 등장해 안착하는 시점(5.25s * 0.92 ≈ 4.83s)에 캡션과 하단 설명·시작 버튼 표시
+      // 말풍선이 등장해 안착하는 시점(약 4.83s)에 캡션과 하단 설명·시작 버튼 표시
       introSettledTimer = setTimeout(function () {
         const orbit = document.getElementById('introCameraOrbit');
         if (orbit) orbit.classList.add('settled');
@@ -1516,7 +1517,6 @@
     const APP_VERSION = 'v9.5.0';
     const GEMINI_MODEL_NAME = 'gemini-3.8-flash';
 
-    // 기존 블라블라 토크 로컬스토리지 키 100% 유지
     const KEY_GEMINI = 'gemini_tutor_api_key';
     const KEY_OPENAI = 'gemini_tutor_openai_key';
     const KEY_NAME = 'gemini_tutor_student_name';
@@ -1528,7 +1528,6 @@
     const KEY_STT_MODE = 'gemini_tutor_stt_mode';
     const KEY_LEVEL = 'gemini_tutor_chat_level';
 
-    // 같은 도메인(nonoonee.com)의 술술술 리딩 키와 상호 호환
     const SUL_GEMINI = 'nonene_sul_gemini_key';
     const SUL_OPENAI = 'nonene_sul_openai_key';
     const SUL_NAME = 'nonene_sul_student_name';
@@ -2097,10 +2096,8 @@ ${lv.tutorRule}
     }
 
     window.onload = function () {
-      // 1) 3D 스플래시 로딩 화면 시작 (완료 시 하단 설명 + 버튼 표시, 클릭 시 진입)
       initIntroSplash();
 
-      // 2) 백그라운드에서 본 서비스 상태 준비 완료
       document.querySelectorAll('.app-version-label').forEach(function (el) {
         el.innerText = APP_VERSION;
       });
