@@ -963,8 +963,23 @@
         </div>
       </div>
 
+      <div class="border-b border-slate-100 pb-5 space-y-2">
+        <div class="text-[11px] font-semibold text-slate-400 mb-2">노느니 통합 멤버십 &amp; 이용권</div>
+        <div id="drawerMembershipCard" class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs space-y-1">
+          <div class="flex items-center justify-between">
+            <span id="drawerAuthProviderLabel" class="font-bold text-slate-700">단독 로컬 모드</span>
+            <span id="drawerPlanBadge" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-extrabold">로컬</span>
+          </div>
+          <div id="drawerPlanExpireText" class="text-[11px] text-slate-400">통합 로그인 시 모든 기기에 기록이 동기화됩니다.</div>
+        </div>
+        <button type="button" onclick="navigateToMembershipHub(false)" class="w-full py-2.5 px-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-extrabold text-xs flex items-center justify-between transition-colors">
+          <span>🎟️ 통합 로그인 · 올인원 패스 · 영수증</span>
+          <span>→</span>
+        </button>
+      </div>
+
       <div class="space-y-2">
-        <div class="text-[11px] font-semibold text-slate-400 mb-2">시스템 관리</div>
+        <div class="text-[11px] font-semibold text-slate-400 mb-2">개발자 / 로컬 설정</div>
         <button type="button" onclick="openApiSetupForEdit()" class="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium text-xs text-left transition-colors">
           API 키 및 이용권 변경
         </button>
@@ -979,8 +994,38 @@
     </div>
   </aside>
 
+  <!-- 하트 소진 / 올인원 패스 안내 모달 -->
+  <div id="hubUpgradeModal" onclick="if(event.target===this) closeHubUpgradeModal()" class="fixed inset-0 z-[70] hidden bg-slate-950/55 backdrop-blur-[2px] items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-7 space-y-4 animate-slide-down">
+      <div class="flex items-center justify-between">
+        <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold">🎟️ 노느니 올인원 패스</span>
+        <button type="button" onclick="closeHubUpgradeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold text-sm">✕</button>
+      </div>
+      <div>
+        <h3 id="hubUpgradeTitle" class="text-lg font-black text-slate-900 word-keep">오늘의 무료 대화 하트를 모두 사용했어요!</h3>
+        <p id="hubUpgradeDesc" class="text-xs text-slate-500 mt-1.5 leading-relaxed word-keep">
+          올인원 패스로 업그레이드하면 <strong>블라블라 · 술술술 · 뾰로롱 3개 앱 모두</strong> 매일 하트 100개 충전, OpenAI 정밀 마이크, 무광고 리포트가 즉시 적용됩니다.
+        </p>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1 text-slate-700">
+        <div class="flex justify-between"><span>올인원 패스 30일권</span><strong class="text-slate-900">₩9,900 (하루 330원)</strong></div>
+        <div class="flex justify-between"><span>올인원 패스 90일권 (16% 할인)</span><strong class="text-emerald-700">₩24,900 (인기 1위)</strong></div>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="closeHubUpgradeModal()" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">나중에</button>
+        <button type="button" onclick="navigateToMembershipHub(true)" class="flex-[1.6] py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-extrabold">멤버십 허브에서 충전하기 →</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 메인 앱 래퍼 -->
   <div class="h-[100dvh] w-full flex flex-col box-border">
+    <!-- 관리자 대시보드(admin_settings/global) 연동 상단 공지 배너 -->
+    <div id="blahGlobalNoticeBar" class="hidden bg-amber-300 text-slate-950 px-3 py-1.5 text-[11.5px] font-extrabold text-center shrink-0">
+      <a id="blahGlobalNoticeLink" href="#" onclick="handleGlobalNoticeClick(event)" class="hover:underline word-keep">
+        <span id="blahGlobalNoticeText"></span>
+      </a>
+    </div>
 
     <!-- ========================================================== -->
     <!-- STEP 0: 초기 API & 프로필 설정 (홈 이동 링크 완전 제거)       -->
@@ -1002,7 +1047,28 @@
           </p>
         </div>
 
-        <div class="space-y-4">
+        <!-- 통합 멤버십 로그인 허브 연결 카드 (권장 기본 동선) -->
+        <div class="mb-5 p-4 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50/60 border border-amber-300/80 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10.5px] font-black">통합 멤버십 연동</span>
+            <span class="text-[11px] font-bold text-amber-800">복잡한 API 키 입력 불필요!</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed word-keep">
+            카카오 또는 Google 계정으로 <strong>1초 로그인</strong>하면 무료 하트와 교정 노트가 아이패드·스마트폰에 자동 동기화됩니다.
+          </p>
+          <button type="button" onclick="navigateToMembershipHub(false)" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-extrabold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 shadow-2xs">
+            <span>🔐</span>
+            <span>카카오 · Google 1초 로그인으로 시작하기 →</span>
+          </button>
+        </div>
+
+        <details id="standaloneKeyDetails" class="group">
+          <summary class="cursor-pointer list-none flex items-center justify-center gap-1.5 text-[11.5px] font-bold text-slate-400 hover:text-slate-700 py-1 select-none">
+            <span>⚙️ 또는 개인 API 키로 단독 테스트하기 (개발/오프라인용)</span>
+            <span class="transition-transform group-open:rotate-180">▼</span>
+          </summary>
+
+        <div class="space-y-4 pt-3 mt-2 border-t border-slate-100">
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
             <div class="sm:col-span-7">
               <label class="block text-xs font-semibold text-slate-700 mb-1.5">학생 영어 이름</label>
@@ -1047,9 +1113,10 @@
           </div>
 
           <button type="button" onclick="saveApiKey()" class="w-full mt-2 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-sm transition-colors active:scale-[0.99]">
-            저장하고 시작하기
+            단독 API 키 저장하고 시작하기
           </button>
         </div>
+        </details>
       </div>
 
       <footer class="pt-4 text-center text-[11px] text-slate-400 shrink-0">
@@ -1074,7 +1141,13 @@
               <h1 class="hidden text-base sm:text-xl font-black text-slate-900 tracking-tight truncate">노느니 블라블라 토크</h1>
             </div>
 
-            <span id="headerStudentBadge" class="hidden md:inline-flex px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-medium shrink-0"></span>
+            <button
+              type="button"
+              id="headerStudentBadge"
+              onclick="navigateToMembershipHub(false)"
+              title="내 멤버십 · 이용권 허브 열기"
+              class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors shrink-0"
+            ></button>
             <button
               type="button"
               id="headerLevelBadge"
@@ -1084,9 +1157,15 @@
             >
               🌱 레벨 하
             </button>
-            <span id="headerHeartStatus" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-semibold shrink-0">
-              <span class="text-rose-500">♥</span> 20 / 20
-            </span>
+            <button
+              type="button"
+              id="headerHeartStatus"
+              onclick="onHeaderHeartPillClick()"
+              title="클릭하여 올인원 패스 충전 또는 멤버십 확인"
+              class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-rose-200 bg-rose-50/70 hover:bg-rose-100 text-slate-800 text-xs font-extrabold transition-colors shrink-0"
+            >
+              <span class="text-rose-500">♥</span> 5 / 5
+            </button>
           </div>
 
           <div class="flex items-center gap-2 shrink-0">
@@ -1511,7 +1590,7 @@
     // ============================================================
     // 1. 블라블라 토크 본 서비스 & 백그라운드 회화 품질 평가 로직
     // ============================================================
-    const APP_VERSION = 'v9.6.0';
+    const APP_VERSION = 'v9.7.0';
     const GEMINI_MODEL_NAME = 'gemini-3.8-flash';
 
     const KEY_GEMINI = 'gemini_tutor_api_key';
@@ -1530,6 +1609,281 @@
     const SUL_OPENAI = 'nonene_sul_openai_key';
     const SUL_NAME = 'nonene_sul_student_name';
     const SUL_HAND = 'nonene_sul_hand_mode';
+
+    // [노느니 통합 로그인 & 멤버십 허브(/auth/) 연동 키]
+    const LS_HUB_DEMO_SESSION = 'nonoonee_user_hub_demo_v1';
+    const LS_HUB_FB_CFG = 'nonoonee_user_fb_cfg_v1';
+    const LS_ADMIN_DEMO_V4 = 'nonoonee_admin_demo_state_v4';
+
+    let hubAuthMode = 'none'; // 'none' | 'hub_demo' | 'firebase_live'
+    let hubUserProfile = null; // { uid, displayName, email, provider, plan, planExpiresAt, hearts, maxHearts, status, settings }
+    let hubGlobalSettings = {
+      blockFreeTierAi: false,
+      blockFreeWhisperStt: true,
+      freeDailyHearts: 5,
+      paidDailyHearts: 100,
+      noticeEnabled: false,
+      noticeTheme: 'amber',
+      noticeText: '',
+      noticeLink: ''
+    };
+    let hubFbApp = null;
+    let hubFbAuth = null;
+    let hubFbDb = null;
+    let hubFbFn = null;
+    let hubFbMod = null;
+
+    function isHubPaidMember() {
+      return Boolean(hubUserProfile && hubUserProfile.plan && hubUserProfile.plan !== 'free');
+    }
+
+    function resolveMembershipHubUrl(goPricing) {
+      const hash = goPricing ? '#pricingSection' : '';
+      const returnParam = encodeURIComponent(window.location.href.split('#')[0]);
+      if (window.location.protocol === 'file:') {
+        return './노느니에듀테크-통합로그인-결제허브-v2.html?return=' + returnParam + hash;
+      }
+      if (window.location.pathname.endsWith('.html') && !window.location.pathname.includes('/blah/')) {
+        return './노느니에듀테크-통합로그인-결제허브-v2.html?return=' + returnParam + hash;
+      }
+      return '/auth/?return=' + returnParam + hash;
+    }
+
+    function navigateToMembershipHub(goPricing) {
+      window.location.href = resolveMembershipHubUrl(Boolean(goPricing));
+    }
+
+    function handleGlobalNoticeClick(e) {
+      e.preventDefault();
+      navigateToMembershipHub(true);
+    }
+
+    function openHubUpgradeModal(customTitle, customDesc) {
+      const tEl = document.getElementById('hubUpgradeTitle');
+      const dEl = document.getElementById('hubUpgradeDesc');
+      if (customTitle && tEl) tEl.innerText = customTitle;
+      if (customDesc && dEl) dEl.innerHTML = customDesc;
+      const m = document.getElementById('hubUpgradeModal');
+      if (m) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+    }
+
+    function closeHubUpgradeModal() {
+      const m = document.getElementById('hubUpgradeModal');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    function onHeaderHeartPillClick() {
+      if (CURRENT_HEARTS <= 0 || !isHubPaidMember()) {
+        openHubUpgradeModal(
+          CURRENT_HEARTS <= 0 ? '오늘의 대화 하트를 모두 사용했어요!' : '노느니 올인원 패스 멤버십 안내',
+          '올인원 패스로 업그레이드하면 <strong>블라블라 · 술술술 · 뾰로롱 3개 앱 모두</strong> 매일 하트 100개 충전, OpenAI 정밀 마이크, 무광고 리포트가 즉시 적용됩니다.'
+        );
+      } else {
+        navigateToMembershipHub(false);
+      }
+    }
+
+    function applyHubGlobalNoticeBar() {
+      const bar = document.getElementById('blahGlobalNoticeBar');
+      const txt = document.getElementById('blahGlobalNoticeText');
+      if (!bar || !txt) return;
+      if (!hubGlobalSettings.noticeEnabled || !hubGlobalSettings.noticeText) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      txt.innerText = hubGlobalSettings.noticeText;
+      if (hubGlobalSettings.noticeTheme === 'rose') {
+        bar.className = 'bg-rose-600 text-white px-3 py-1.5 text-[11.5px] font-extrabold text-center shrink-0';
+      } else if (hubGlobalSettings.noticeTheme === 'dark') {
+        bar.className = 'bg-slate-900 text-amber-300 px-3 py-1.5 text-[11.5px] font-extrabold text-center shrink-0';
+      } else {
+        bar.className = 'bg-amber-300 text-slate-950 px-3 py-1.5 text-[11.5px] font-extrabold text-center shrink-0';
+      }
+    }
+
+    function syncDrawerMembershipUI() {
+      const provEl = document.getElementById('drawerAuthProviderLabel');
+      const badgeEl = document.getElementById('drawerPlanBadge');
+      const expEl = document.getElementById('drawerPlanExpireText');
+      if (!provEl || !badgeEl || !expEl) return;
+
+      if (hubAuthMode === 'none' || !hubUserProfile) {
+        provEl.innerText = '단독 로컬 키 모드';
+        badgeEl.innerText = 'LOCAL';
+        badgeEl.className = 'px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-extrabold';
+        expEl.innerText = '통합 로그인 시 아이패드·스마트폰에 기록이 동기화됩니다.';
+        return;
+      }
+
+      const isKakao = String(hubUserProfile.provider || '').includes('kakao');
+      const paid = isHubPaidMember();
+      provEl.innerText = (isKakao ? '🟡 카카오 · ' : '🔵 Google · ') + (hubUserProfile.displayName || STUDENT_NAME);
+      if (paid) {
+        badgeEl.innerText = hubUserProfile.plan === 'pass_90d' ? '90일 PASS' : '30일 PASS';
+        badgeEl.className = 'px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-black';
+        expEl.innerText = '만료일: ' + (hubUserProfile.planExpiresAt || '-') + ' · 무광고 & 정밀 마이크 ON';
+      } else {
+        badgeEl.innerText = '무료 회원';
+        badgeEl.className = 'px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-extrabold';
+        expEl.innerText = '매일 무료 하트 ' + USER_PLAN + '개 제공 · 패스 업그레이드 가능';
+      }
+    }
+
+    function loadLocalHubAndAdminDemoState() {
+      // 1) 관리자 대시보드(admin-v4) 데모 설정 및 API 금고 키가 같은 브라우저에 있으면 자동 연동!
+      try {
+        const admRaw = localStorage.getItem(LS_ADMIN_DEMO_V4) || localStorage.getItem('nonoonee_admin_demo_state_v3');
+        if (admRaw) {
+          const adm = JSON.parse(admRaw);
+          if (adm && adm.settings) {
+            hubGlobalSettings = Object.assign({}, hubGlobalSettings, adm.settings);
+          }
+          // 실제 키(Demo가 아닌 키)가 관리자 금고에 들어있다면 로컬 테스트 시 자동 참조
+          if (adm && adm.apiVault) {
+            if (!USER_API_KEY && adm.apiVault.geminiPrimaryKey && !/Demo/i.test(adm.apiVault.geminiPrimaryKey)) {
+              USER_API_KEY = adm.apiVault.geminiPrimaryKey;
+            }
+            if (!OPENAI_API_KEY && adm.apiVault.openaiSttKey && !/Demo/i.test(adm.apiVault.openaiSttKey)) {
+              OPENAI_API_KEY = adm.apiVault.openaiSttKey;
+            }
+          }
+        }
+      } catch (_) {}
+
+      // 2) 통합 로그인 허브(데모 모드) 세션 확인
+      try {
+        const hubRaw = localStorage.getItem(LS_HUB_DEMO_SESSION);
+        if (hubRaw) {
+          const parsed = JSON.parse(hubRaw);
+          if (parsed && parsed.user && parsed.user.uid) {
+            hubAuthMode = 'hub_demo';
+            hubUserProfile = parsed.user;
+            if (hubUserProfile.displayName) {
+              STUDENT_NAME = hubUserProfile.displayName;
+            }
+            if (hubUserProfile.settings && CHAT_LEVEL_CONFIG[hubUserProfile.settings.level]) {
+              currentChatLevel = hubUserProfile.settings.level;
+            }
+            const paid = isHubPaidMember();
+            USER_PLAN = paid ? (hubGlobalSettings.paidDailyHearts || 100) : (hubGlobalSettings.freeDailyHearts || 5);
+            CURRENT_HEARTS = typeof hubUserProfile.hearts === 'number' ? hubUserProfile.hearts : USER_PLAN;
+          }
+        }
+      } catch (_) {}
+
+      applyHubGlobalNoticeBar();
+      syncDrawerMembershipUI();
+    }
+
+    function persistHubDemoHeartChange() {
+      if (hubAuthMode !== 'hub_demo' || !hubUserProfile) return;
+      try {
+        const hubRaw = localStorage.getItem(LS_HUB_DEMO_SESSION);
+        const parsed = hubRaw ? JSON.parse(hubRaw) : { user: hubUserProfile, receipts: [] };
+        if (parsed.user) {
+          parsed.user.hearts = CURRENT_HEARTS;
+          parsed.user.displayName = STUDENT_NAME;
+          parsed.user.settings = Object.assign({}, parsed.user.settings || {}, { level: currentChatLevel });
+        }
+        localStorage.setItem(LS_HUB_DEMO_SESSION, JSON.stringify(parsed));
+      } catch (_) {}
+    }
+
+    async function tryInitFirebaseLiveBridge() {
+      const rawCfg = localStorage.getItem(LS_HUB_FB_CFG);
+      if (!rawCfg) return false;
+      try {
+        const cfg = JSON.parse(rawCfg);
+        if (!cfg.apiKey || !cfg.projectId) return false;
+
+        const appMod = await import('https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js');
+        const authMod = await import('https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js');
+        const fsMod = await import('https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js');
+        const fnMod = await import('https://www.gstatic.com/firebasejs/11.0.0/firebase-functions.js');
+
+        hubFbMod = Object.assign({}, authMod, fsMod, fnMod);
+        hubFbApp = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(cfg);
+        hubFbAuth = authMod.getAuth(hubFbApp);
+        hubFbDb = fsMod.getFirestore(hubFbApp);
+        hubFbFn = fnMod.getFunctions(hubFbApp, 'asia-northeast3');
+
+        try {
+          const gSnap = await fsMod.getDoc(fsMod.doc(hubFbDb, 'admin_settings', 'global'));
+          if (gSnap.exists()) {
+            hubGlobalSettings = Object.assign({}, hubGlobalSettings, gSnap.data());
+            applyHubGlobalNoticeBar();
+          }
+        } catch (_) {}
+
+        authMod.onAuthStateChanged(hubFbAuth, function (fbUser) {
+          if (!fbUser) {
+            // 실서버 모드인데 비로그인이면 허브 로그인으로 유도 가능하도록 Step 0 노출
+            if (!USER_API_KEY) showTopView('step0');
+            return;
+          }
+          hubAuthMode = 'firebase_live';
+          fsMod.onSnapshot(fsMod.doc(hubFbDb, 'users', fbUser.uid), function (uSnap) {
+            if (!uSnap.exists()) return;
+            const d = uSnap.data();
+            hubUserProfile = Object.assign({ uid: fbUser.uid }, d);
+            if (d.status === 'suspended') {
+              alert('운영 정책에 의해 이용이 정지된 계정입니다.');
+              navigateToMembershipHub(false);
+              return;
+            }
+            if (d.displayName) STUDENT_NAME = d.displayName;
+            if (d.settings && CHAT_LEVEL_CONFIG[d.settings.level]) {
+              currentChatLevel = d.settings.level;
+              updateChatLevelUI();
+            }
+            const paid = isHubPaidMember();
+            USER_PLAN = paid ? (hubGlobalSettings.paidDailyHearts || 100) : (hubGlobalSettings.freeDailyHearts || 5);
+            CURRENT_HEARTS = typeof d.hearts === 'number' ? d.hearts : USER_PLAN;
+
+            updateHeaderStudentBadge();
+            refreshAllStudentAvatars();
+            updateHeartUI();
+            syncDrawerMembershipUI();
+            showTopView('workspaceSection');
+          });
+        });
+        return true;
+      } catch (err) {
+        console.warn('Firebase 브릿지 초기화 경고:', err);
+        return false;
+      }
+    }
+
+    function buildDemoSimulatedAiResponse(contentsArray) {
+      // 데모 로그인 모드에서 아직 개인 Gemini API 키가 없을 때도 하트 차감·대화·교정·채점·허브 복귀 흐름을 100% 끊김 없이 테스트할 수 있는 스마트 시뮬레이터
+      const flat = JSON.stringify(contentsArray || '');
+      if (flat.indexOf('[BASE_SCORE]') !== -1) {
+        return '[CHECK]: 자연스럽고 정확한 표현입니다.\n[BETTER_EN]: That sounds like a wonderful plan for today!\n[BETTER_KO]: 오늘 정말 멋진 계획처럼 들리네요!\n[TIP]: 감정을 나타내는 형용사를 덧붙이면 대화가 훨씬 풍부해집니다.\n[BASE_SCORE]: 89\n[SCORE_REASON]: 질문 의도에 맞게 주어와 동사를 자연스럽게 구사하여 기본 89점으로 평가되었습니다.';
+      }
+      if (flat.indexOf('[R1_EN]') !== -1) {
+        return '[KO]: 오늘 하루 어떻게 보내셨나요? 재미있는 일이 있었나요?\n[R1_EN]: I had a busy day, but it was really fun!\n[R1_KO]: 바쁜 하루였지만 정말 재미있었어요!\n[R2_EN]: Pretty good! I just relaxed at home.\n[R2_KO]: 꽤 좋았어요! 집에서 편하게 쉬었어요.';
+      }
+      if (flat.indexOf('스몰토크 대본입니다') !== -1) {
+        return '1. 첫인사\nTutor: <b>Hi ' + (STUDENT_NAME || 'Stella') + '! Welcome! What would you like to order today?</b>\nMe: <b>Hi! Can I get an iced latte, please?</b>\n\n2. 꼬리 질문\nTutor: <b>Sure! What size would you like?</b>\nMe: <b>Medium size, please.</b>\nTutor: <b>For here or to go?</b>\nMe: <b>To go, please!</b>\n\n3. 되묻기\nMe: <b>By the way, what is the most popular dessert here?</b>';
+      }
+      if (flat.indexOf('[점수 원인 & 강점 분석]') !== -1) {
+        return '[점수 원인 & 강점 분석]\n기본 문장 정확도가 안정적이며 힌트에 의존하지 않고 스스로 답변하려는 시도가 돋보입니다.\n\n[자주 반복되는 교정 패턴]\n짧은 단답형 표현 뒤에 이유(because~)를 한 마디만 덧붙이면 문장 완성도가 더욱 높아집니다.\n\n[다음 대화 점수 향상 액션]\n다음 대화에서는 영문 보기 버튼을 누르기 전에 🔊 듣기만 두 번 듣고 먼저 입으로 말해 보세요!';
+      }
+      const demoReplies = [
+        'That is awesome! Tell me a little more about why you like it.',
+        'Oh, really? How often do you usually do that during the week?',
+        'Sounds great! If you could try something new next time, what would it be?',
+        'I totally get that! What was your favorite part about it?'
+      ];
+      return demoReplies[Math.floor(Math.random() * demoReplies.length)];
+    }
 
     const CHAT_LEVEL_CONFIG = {
       low: {
@@ -1702,7 +2056,22 @@
       };
     }
 
-    async function fastGenerateText(contentsArray, maxTokens, signal) {
+    async function fastGenerateText(contentsArray, maxTokens, signal, skipProxyHeartDeduct) {
+      // [1] Firebase 실서버 Cloud Functions aiProxy 경유 (브라우저 API 키 노출 제로)
+      if (hubAuthMode === 'firebase_live' && hubFbFn && hubFbMod && !USER_API_KEY) {
+        const aiProxyFn = hubFbMod.httpsCallable(hubFbFn, 'aiProxy');
+        const res = await aiProxyFn({
+          contents: contentsArray,
+          generationConfig: { temperature: 0.7, maxOutputTokens: maxTokens || 350 },
+          skipHeartDeduct: Boolean(skipProxyHeartDeduct)
+        });
+        return extractGeminiText(res.data?.data || {}).trim();
+      }
+      // [2] 데모 허브 연동 테스트 중 개인 Gemini 키가 비어 있을 때 끊김 없는 시뮬레이션 응답 제공
+      if (!USER_API_KEY && hubAuthMode === 'hub_demo') {
+        await new Promise(function (r) { setTimeout(r, 240); });
+        return buildDemoSimulatedAiResponse(contentsArray);
+      }
       let bodyObj = buildFastRequestBody(contentsArray, maxTokens, true);
       let res = await fetch(getFastModelUrl(false), {
         method: 'POST',
@@ -1734,6 +2103,25 @@
     }
 
     async function fastStreamText(contentsArray, maxTokens, onDelta, signal) {
+      // [1] Firebase 실서버 Cloud Functions aiProxy 경유
+      if (hubAuthMode === 'firebase_live' && hubFbFn && hubFbMod && !USER_API_KEY) {
+        const txt = await fastGenerateText(contentsArray, maxTokens, signal, false);
+        if (onDelta) onDelta(txt, txt);
+        return txt;
+      }
+      // [2] 데모 허브 연동 시뮬레이션 스트리밍
+      if (!USER_API_KEY && hubAuthMode === 'hub_demo') {
+        const demoFull = buildDemoSimulatedAiResponse(contentsArray);
+        const words = demoFull.split(' ');
+        let acc = '';
+        for (let i = 0; i < words.length; i++) {
+          if (signal && signal.aborted) break;
+          acc += (i === 0 ? '' : ' ') + words[i];
+          if (onDelta) onDelta(words[i], acc);
+          await new Promise(function (r) { setTimeout(r, 32); });
+        }
+        return demoFull;
+      }
       let bodyObj = buildFastRequestBody(contentsArray, maxTokens, true);
       let res = await fetch(getFastModelUrl(true), {
         method: 'POST',
@@ -2296,12 +2684,24 @@ ${lv.tutorRule}
       document.getElementById('step0SttModeSelect').value = currentSttMode;
       document.getElementById('step0LevelSelect').value = currentChatLevel;
 
-      if (savedKey && savedName) {
-        checkAndResetHearts();
-        showTopView('workspaceSection');
-      } else {
-        showTopView('step0');
-      }
+      loadLocalHubAndAdminDemoState();
+      updateChatLevelUI();
+      updateHeaderStudentBadge();
+      refreshAllStudentAvatars();
+
+      tryInitFirebaseLiveBridge().then(function (liveStarted) {
+        if (hubAuthMode === 'hub_demo' && hubUserProfile) {
+          checkAndResetHearts();
+          showTopView('workspaceSection');
+        } else if (!liveStarted) {
+          if (USER_API_KEY && STUDENT_NAME) {
+            checkAndResetHearts();
+            showTopView('workspaceSection');
+          } else {
+            showTopView('step0');
+          }
+        }
+      });
 
       const micBtn = document.getElementById('micBtn');
       micBtn.addEventListener('click', toggleRecording);
@@ -2337,8 +2737,13 @@ ${lv.tutorRule}
 
     function updateHeaderStudentBadge() {
       const el = document.getElementById('headerStudentBadge');
-      if (el) {
-        el.innerText = STUDENT_NAME ? (STUDENT_NAME + ' 님') : '';
+      if (!el) return;
+      if (hubAuthMode !== 'none' && hubUserProfile) {
+        const dot = String(hubUserProfile.provider || '').includes('kakao') ? '🟡 ' : '🔵 ';
+        const tag = isHubPaidMember() ? ' · ✨PASS' : ' · 무료';
+        el.innerText = dot + (STUDENT_NAME || hubUserProfile.displayName || '학습자') + tag;
+      } else {
+        el.innerText = STUDENT_NAME ? ('👤 ' + STUDENT_NAME + ' 님') : '🔐 로그인';
       }
     }
 
@@ -2401,12 +2806,21 @@ ${lv.tutorRule}
     function selectSttMode(mode) {
       if (isRecording) stopRecording();
 
-      if (mode === 'whisper' && !OPENAI_API_KEY) {
-        const goSetup = confirm('고급(OpenAI 정밀) 마이크를 쓰려면 OpenAI API 키가 필요합니다.\n지금 API 키 입력 화면을 열까요?\n(취소를 누르면 일반 무료 마이크로 계속 대화할 수 있어요)');
-        if (goSetup) {
-          openApiSetupForEdit();
+      if (mode === 'whisper') {
+        // 통합 로그인 무료 회원이면서 관리자가 무료 Whisper 차단 정책을 켠 경우 → 올인원 패스 혜택 안내
+        if (hubAuthMode !== 'none' && !isHubPaidMember() && hubGlobalSettings.blockFreeWhisperStt && !OPENAI_API_KEY) {
+          openHubUpgradeModal(
+            '🎙️ OpenAI 정밀 AI 마이크는 올인원 패스 전용 혜택입니다',
+            '무료 회원은 대기 시간 0초인 <strong>일반(무료) 마이크</strong>를 제한 없이 쓸 수 있으며, 올인원 패스로 업그레이드하면 무음 자동 압축 기반 <strong>OpenAI 정밀 음성인식</strong>이 즉시 개방됩니다.'
+          );
+          mode = 'browser';
+        } else if (hubAuthMode === 'none' && !OPENAI_API_KEY) {
+          const goSetup = confirm('고급(OpenAI 정밀) 마이크는 올인원 패스 로그인 또는 개인 OpenAI API 키가 필요합니다.\n통합 멤버십 로그인 허브로 이동할까요?\n(취소를 누르면 일반 무료 마이크로 계속 대화합니다)');
+          if (goSetup) {
+            navigateToMembershipHub(true);
+          }
+          mode = 'browser';
         }
-        mode = 'browser';
       }
 
       currentSttMode = mode === 'whisper' ? 'whisper' : 'browser';
@@ -2520,6 +2934,11 @@ ${lv.tutorRule}
         localStorage.setItem(KEY_NAME, STUDENT_NAME);
         updateHeaderStudentBadge();
         refreshAllStudentAvatars();
+        persistHubDemoHeartChange();
+        syncDrawerMembershipUI();
+        if (hubAuthMode === 'firebase_live' && hubFbDb && hubFbMod && hubUserProfile) {
+          hubFbMod.updateDoc(hubFbMod.doc(hubFbDb, 'users', hubUserProfile.uid), { displayName: STUDENT_NAME }).catch(function(){});
+        }
       }
     }
 
@@ -2582,6 +3001,23 @@ ${lv.tutorRule}
     }
 
     function checkAndResetHearts() {
+      if (hubAuthMode === 'hub_demo' && hubUserProfile) {
+        const paid = isHubPaidMember();
+        USER_PLAN = paid ? (hubGlobalSettings.paidDailyHearts || 100) : (hubGlobalSettings.freeDailyHearts || 5);
+        const todayIso = formatDateToIsoKey(new Date());
+        if (hubUserProfile.heartsResetDate !== todayIso) {
+          hubUserProfile.hearts = USER_PLAN;
+          hubUserProfile.heartsResetDate = todayIso;
+        }
+        CURRENT_HEARTS = typeof hubUserProfile.hearts === 'number' ? hubUserProfile.hearts : USER_PLAN;
+        persistHubDemoHeartChange();
+        updateHeartUI();
+        return;
+      }
+      if (hubAuthMode === 'firebase_live' && hubUserProfile) {
+        updateHeartUI();
+        return;
+      }
       const savedPlan = localStorage.getItem(KEY_PLAN);
       if (savedPlan) USER_PLAN = parseInt(savedPlan, 10) || 20;
       const today = new Date().toDateString();
@@ -2600,7 +3036,14 @@ ${lv.tutorRule}
     function updateHeartUI() {
       const heartEl = document.getElementById('headerHeartStatus');
       if (heartEl) {
-        heartEl.innerHTML = '<span class="text-rose-500">♥</span> ' + CURRENT_HEARTS + ' / ' + USER_PLAN;
+        const passChip = isHubPaidMember()
+          ? '<span class="ml-0.5 px-1.5 py-0.2 rounded bg-emerald-600 text-white text-[10px] font-black">PASS</span>'
+          : (CURRENT_HEARTS <= 0 ? '<span class="ml-0.5 px-1.5 py-0.2 rounded bg-rose-600 text-white text-[10px] font-black">충전</span>' : '');
+        heartEl.innerHTML = '<span class="text-rose-500">♥</span> <span>' + CURRENT_HEARTS + ' / ' + USER_PLAN + '</span>' + passChip;
+      }
+      const drHeart = document.getElementById('drawerHeartStatus');
+      if (drHeart) {
+        drHeart.innerText = CURRENT_HEARTS + ' / ' + USER_PLAN;
       }
       const inputEl = document.getElementById('studentChatInput');
       const micBtn = document.getElementById('micBtn');
@@ -2615,7 +3058,7 @@ ${lv.tutorRule}
 
       if (CURRENT_HEARTS <= 0) {
         inputEl.disabled = true;
-        inputEl.placeholder = '오늘의 대화 하트를 모두 사용했어요. 내일 다시 충전됩니다.';
+        inputEl.placeholder = '오늘 무료 하트를 모두 사용했어요! 상단 [♥ 충전]을 눌러 올인원 패스를 시작해 보세요.';
         micBtn.disabled = true;
       } else {
         inputEl.disabled = false;
@@ -3177,7 +3620,18 @@ Output ONLY the 5 tags below (no extra greeting, no quotes around sentences):
     }
 
     async function sendChatMessage() {
-      if (CURRENT_HEARTS <= 0 || !hasActiveConversation) return;
+      if (!hasActiveConversation) return;
+      if (hubGlobalSettings.blockFreeTierAi && hubAuthMode !== 'none' && !isHubPaidMember()) {
+        openHubUpgradeModal(
+          '🚨 무료 트래픽 보호 모드가 작동 중입니다',
+          '현재 접속자가 급증하여 유료 올인원 패스 회원의 원활한 대화를 우선 보장하고 있습니다. 패스로 업그레이드하면 대기 없이 즉시 대화할 수 있습니다.'
+        );
+        return;
+      }
+      if (CURRENT_HEARTS <= 0) {
+        openHubUpgradeModal();
+        return;
+      }
       if (isRecording) stopRecording();
       if (activeFlippedScene) setFlipCardState(activeFlippedScene, false);
 
@@ -3202,9 +3656,16 @@ Output ONLY the 5 tags below (no extra greeting, no quotes around sentences):
       const abortCtrl = new AbortController();
       activeChatAbortCtrl = abortCtrl;
 
-      CURRENT_HEARTS--;
+      CURRENT_HEARTS = Math.max(0, CURRENT_HEARTS - 1);
       localStorage.setItem(KEY_HEARTS, String(CURRENT_HEARTS));
+      persistHubDemoHeartChange();
       updateHeartUI();
+      if (CURRENT_HEARTS === 0 && !isHubPaidMember()) {
+        // 이번 마지막 답변까지는 정상 진행하고 1.8초 뒤 부드럽게 충전 안내
+        setTimeout(function () {
+          openHubUpgradeModal();
+        }, 1800);
+      }
 
       const msgRefs = addStudentMessage(userText);
 
@@ -3583,6 +4044,24 @@ Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated pra
     async function sendToWhisper(audioBlob) {
       const inputEl = document.getElementById('studentChatInput');
       try {
+        if (hubAuthMode === 'firebase_live' && hubFbFn && hubFbMod && !OPENAI_API_KEY) {
+          const ab = await audioBlob.arrayBuffer();
+          let binary = '';
+          const bytes = new Uint8Array(ab);
+          for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
+          const base64Audio = btoa(binary);
+          const sttFn = hubFbMod.httpsCallable(hubFbFn, 'sttProxy');
+          const res = await sttFn({ audioBase64: base64Audio });
+          updateSttModeUI();
+          if (res.data && res.data.text) {
+            inputEl.value = res.data.text.trim();
+            autoResize(inputEl);
+            inputEl.placeholder = '텍스트를 확인하거나 ↑ 화살표를 눌러 전송하세요.';
+            inputEl.focus();
+            return;
+          }
+          throw new Error('음성 변환 응답이 비어 있습니다.');
+        }
         let data = await requestOpenAiTranscription(audioBlob, 'gpt-4o-mini-transcribe');
         if (!data.text && data.error) {
           data = await requestOpenAiTranscription(audioBlob, 'whisper-1');
@@ -3634,6 +4113,15 @@ Give matter-of-fact, concise feedback in Korean with NO empty or exaggerated pra
 
       allNotes[today].unshift(record);
       localStorage.setItem(KEY_NOTES, JSON.stringify(allNotes));
+
+      if (hubAuthMode === 'firebase_live' && hubFbDb && hubFbMod && hubUserProfile) {
+        try {
+          hubFbMod.addDoc(hubFbMod.collection(hubFbDb, 'users', hubUserProfile.uid, 'blah_notes'), Object.assign({}, record, {
+            dateLabel: today,
+            createdAt: hubFbMod.serverTimestamp()
+          }));
+        } catch (_) {}
+      }
     }
 
     function deleteSingleNoteItem(dateKey, idx) {
@@ -4275,7 +4763,16 @@ ${sampleLogs}
             '</div>' +
             topicsHtml +
           '</div>' +
-        '</div>';
+        '</div>' +
+        (isHubPaidMember()
+          ? ''
+          : '<div class="free-tier-ad bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl p-4 sm:px-6 border border-slate-700 text-white flex flex-wrap items-center justify-between gap-3">' +
+              '<div class="space-y-0.5">' +
+                '<span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 text-[10px] font-extrabold">노느니 올인원 패스 · 무료 회원 안내 배너</span>' +
+                '<div class="text-xs sm:text-sm font-extrabold word-keep">하트 제한 없는 회화 · OpenAI 정밀 마이크 · 무광고 리포트를 한 번에 열어보세요!</div>' +
+              '</div>' +
+              '<button type="button" onclick="navigateToMembershipHub(true)" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold shrink-0">올인원 패스 보기 →</button>' +
+            '</div>');
     }
 
     function openReviewNotesDirectly() {
