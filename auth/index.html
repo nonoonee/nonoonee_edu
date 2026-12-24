@@ -1,1 +1,1592 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>노느니 에듀테크 - 통합 로그인 &amp; 올인원 패스 멤버십 허브</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- 포트원 V2 브라우저 결제 SDK -->
+  <script src="https://cdn.portone.io/v2/browser-sdk.js" async></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .word-keep { word-break: keep-all; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-up { animation: fadeUp 0.2s ease-out forwards; }
+    .kakao-btn {
+      background-color: #FEE500;
+      color: rgba(0, 0, 0, 0.85);
+    }
+    .kakao-btn:hover {
+      background-color: #f5dc00;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-300 selection:text-slate-950 flex flex-col min-h-screen">
+
+  <!-- ============================================================ -->
+  <!-- 0. 전역 상단 공지 배너 (관리자 admin_settings/global 연동)    -->
+  <!-- ============================================================ -->
+  <div id="globalNoticeBanner" class="bg-amber-300 text-slate-950 px-4 py-2.5 text-xs font-extrabold text-center transition-colors">
+    <a id="globalNoticeLink" href="#pricingSection" class="inline-flex items-center justify-center gap-1.5 hover:underline word-keep">
+      <span id="globalNoticeText">🎉 노느니 올인원 패스 오픈! 블라블라·술술술·뾰로롱 3종을 하나의 계정으로 이용해 보세요.</span>
+    </a>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="userToast" class="fixed top-14 right-4 z-[90] hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 text-xs sm:text-sm font-bold items-center gap-2.5 anim-up">
+    <span id="userToastIcon">✅</span>
+    <span id="userToastText">완료되었습니다.</span>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 1. 상단 공통 네비게이션 헤더 (3대 앱 상단에 그대로 이식 가능)  -->
+  <!-- ============================================================ -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 font-black text-base flex items-center justify-center shadow-xs">
+          N
+        </div>
+        <div>
+          <div class="text-sm sm:text-base font-black tracking-tight text-slate-900">노느니 에듀테크</div>
+          <div class="text-[11px] text-slate-400 font-semibold hidden sm:block">통합 멤버십 · 3대 AI 학습 허브</div>
+        </div>
+      </a>
+
+      <!-- 우측 상태 바: 모드 배지 + 하트 + 로그인/프로필 -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="modeIndicatorBtn"
+          onclick="openDevSetupModal()"
+          class="px-2.5 py-1 rounded-full text-[11px] font-extrabold border bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100 transition-colors"
+          title="데모 시뮬레이션 / Firebase 실서버 연동 설정"
+        >
+          🧪 데모 모드 (설정)
+        </button>
+
+        <!-- 로그인 시 노출되는 하트 & 플랜 알약 -->
+        <button
+          type="button"
+          id="headerHeartPill"
+          onclick="scrollToPricing()"
+          class="hidden px-3 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-xs font-extrabold text-rose-700 items-center gap-1.5 hover:bg-rose-100 transition-colors"
+        >
+          <span>♥</span>
+          <span id="headerHeartCount">5</span>
+          <span id="headerPlanTag" class="ml-0.5 px-1.5 py-0.5 rounded bg-white text-[10px] text-slate-600 border border-slate-200">무료</span>
+        </button>
+
+        <!-- 비로그인 상태 버튼 -->
+        <button
+          type="button"
+          id="headerLoginBtn"
+          onclick="openAuthModal()"
+          class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold transition-colors"
+        >
+          1초 로그인
+        </button>
+
+        <!-- 로그인 완료 상태 프로필 버튼 -->
+        <button
+          type="button"
+          id="headerProfileBtn"
+          onclick="openMyPageModal()"
+          class="hidden px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold items-center gap-2 transition-colors"
+        >
+          <span id="headerProviderDot">🟡</span>
+          <span id="headerUserName" class="max-w-[96px] truncate">학습자</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================ -->
+  <!-- 2. 메인 본문: 통합 계정 상태 카드 + 3대 앱 허브 + 올인원 패스  -->
+  <!-- ============================================================ -->
+  <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-10">
+
+    <!-- 2-A. 히어로 & 로그인/멤버십 요약 배너 -->
+    <section class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-2xs">
+      <div id="heroLoggedOutView" class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">
+            ✨ 전화번호 입력 없는 1초 간편 가입
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-snug word-keep">
+            아이패드에서도, 스마트폰에서도<br />하나의 계정으로 이어서 학습하세요
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed word-keep">
+            카카오 또는 구글 계정으로 시작하면 매일 무료 체험 하트 5개가 자동 충전되며, 블라블라 회화 노트·술술술 완독 책장·뾰로롱 코딩 작품이 모든 기기에 실시간 동기화됩니다.
+          </p>
+        </div>
+
+        <!-- 즉시 로그인 박스 -->
+        <div class="w-full lg:w-80 bg-slate-50 rounded-2xl p-5 border border-slate-200/80 space-y-3 shrink-0">
+          <label class="flex items-start gap-2 text-[11px] text-slate-600 cursor-pointer leading-snug word-keep">
+            <input type="checkbox" id="heroAgeConsentChk" checked class="mt-0.5 w-4 h-4 accent-amber-500 shrink-0" />
+            <span><strong>[필수]</strong> 만 14세 이상이거나 법정대리인(학부모) 계정으로 이용약관에 동의합니다.</span>
+          </label>
+
+          <button
+            type="button"
+            onclick="handleSocialLogin('kakao', 'heroAgeConsentChk')"
+            class="kakao-btn w-full py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-2xs active:scale-[0.99]"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.477 3 2 6.463 2 10.735c0 2.752 1.855 5.166 4.646 6.535-.153.553-.983 3.562-1.016 3.797 0 0-.02.167.088.231.108.064.235.015.235.015.31-.043 3.593-2.353 4.162-2.755.608.087 1.238.133 1.885.133 5.523 0 10-3.463 10-7.956C22 6.463 17.523 3 12 3z"/></svg>
+            <span>카카오로 1초 만에 시작하기</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="handleSocialLogin('google', 'heroAgeConsentChk')"
+            class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.99]"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.275c0-.85-.075-1.675-.215-2.475H12v4.69h6.45c-.28 1.49-1.125 2.755-2.395 3.605v2.995h3.875c2.265-2.085 3.56-5.16 3.56-8.815z"/><path fill="#34A853" d="M12 24c3.24 0 5.955-1.075 7.94-2.91l-3.875-2.995c-1.075.72-2.45 1.15-4.065 1.15-3.125 0-5.77-2.11-6.715-4.945H1.28v3.09C3.255 21.31 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.285 14.3c-.24-.72-.38-1.49-.38-2.3s.14-1.58.38-2.3V6.61H1.28C.465 8.23 0 10.065 0 12s.465 3.77 1.28 5.39l4.005-3.09z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.605 4.585 1.795l3.435-3.435C17.95 1.185 15.235 0 12 0 7.31 0 3.255 2.69 1.28 6.61l4.005 3.09c.945-2.835 3.59-4.95 6.715-4.95z"/></svg>
+            <span>Google 계정으로 계속하기</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 로그인 완료 시 대시보드 요약 뷰 -->
+      <div id="heroLoggedInView" class="hidden space-y-5 anim-up">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div id="profileAvatarCircle" class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-900 font-black text-lg flex items-center justify-center border border-amber-200">
+              S
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="welcomeUserTitle" class="text-lg sm:text-xl font-black text-slate-900">반가워요, Stella 님!</h2>
+                <span id="welcomePlanBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-700">무료 체험 회원</span>
+              </div>
+              <p id="welcomeUserSub" class="text-xs text-slate-500 mt-0.5">카카오 로그인 · 학습 레벨: 🌱 왕초보 입문</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openOnboardingModal()" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700">
+              ✏️ 학습자 애칭·레벨 변경
+            </button>
+            <button type="button" onclick="openMyPageModal()" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700">
+              🧾 내 이용권 · 결제영수증
+            </button>
+            <button type="button" onclick="handleLogout()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-bold transition-colors">
+              로그아웃
+            </button>
+          </div>
+        </div>
+
+        <!-- 기존 브라우저 로컬 기록 마이그레이션 알림 배너 (감지 시에만 노출) -->
+        <div id="localMigrationBanner" class="hidden p-4 rounded-2xl bg-sky-50 border border-sky-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs text-sky-950 word-keep">
+            💡 <strong>기존 브라우저 학습 기록 발견!</strong> 로그인 전에 이 기기에 저장된 블라블라 교정 노트(<span id="localNoteCntText">0</span>건)를 내 클라우드 계정으로 안전하게 옮길까요?
+          </div>
+          <button type="button" onclick="migrateLocalNotesToAccount()" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shrink-0">
+            클라우드로 가져오기
+          </button>
+        </div>
+
+        <!-- 남은 하트 게이지 & 시뮬레이션 테스트 바 -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-1">
+          <div class="md:col-span-7 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-extrabold text-slate-700">오늘 남은 AI 학습 하트 (매일 자정 자동 리셋)</span>
+              <span class="font-black text-rose-600 text-sm">♥ <span id="gaugeHeartNow">5</span> / <span id="gaugeHeartMax">5</span></span>
+            </div>
+            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+              <div id="gaugeHeartBar" class="h-full bg-gradient-to-r from-rose-500 to-amber-400 rounded-full transition-all duration-300" style="width:100%"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 pt-0.5">
+              <span id="planExpireHintText">무료 회원은 매일 5마디/회 무료 제공 · 올인원 패스는 매일 100개 &amp; 무광고!</span>
+              <button type="button" onclick="simulateAiHeartUse()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold">
+                🧪 AI 1회 호출(하트 -1) 테스트
+              </button>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white flex items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="text-[11px] font-extrabold text-amber-300">3대 앱 통합 멤버십</div>
+              <div id="upsellCardTitle" class="text-sm font-black word-keep">하트 걱정 없이 무제한 회화·리딩·코딩!</div>
+              <div id="upsellCardSub" class="text-[11px] text-slate-300">하루 330원 꼴 · 광고 완전 제거</div>
+            </div>
+            <button type="button" onclick="scrollToPricing()" class="px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold shrink-0">
+              패스 보기 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-B. 노느니 3대 PWA 학습 앱 실행 허브 -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-slate-900 tracking-tight">🚀 노느니 3대 AI 학습 스튜디오</h2>
+          <p class="text-xs text-slate-500 mt-0.5">로그인 한 번으로 세 가지 앱의 이용권과 하트가 모두 연동됩니다.</p>
+        </div>
+        <button type="button" onclick="openEmbedGuideModal()" class="text-xs font-extrabold text-indigo-600 hover:underline">
+          👨‍💻 기존 3개 앱(/blah · /sul · /pyo)에 이 로그인 모듈 붙이는 코드 보기 →
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- 앱 1: 블라블라 토크 -->
+        <article class="bg-white rounded-3xl border border-slate-200 p-6 flex flex-col justify-between gap-5 hover:border-amber-400 hover:shadow-md transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-2xl bg-amber-100 text-2xl flex items-center justify-center">💬</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-extrabold">/blah/</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-black text-slate-900">블라블라 토크</h3>
+            <p class="text-xs text-slate-500 leading-relaxed word-keep">
+              점수 노출 없는 편안한 원어민 AI 롤플레이 회화! 대화가 끝나면 자력 발화율과 서술형 교정 노트가 자동으로 정리됩니다.
+            </p>
+          </div>
+          <button type="button" onclick="launchNonooneeApp('/blah/', '블라블라 토크')" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-extrabold transition-colors">
+            블라블라 토크 입장하기 →
+          </button>
+        </article>
+
+        <!-- 앱 2: 술술술 리딩 -->
+        <article class="bg-white rounded-3xl border border-slate-200 p-6 flex flex-col justify-between gap-5 hover:border-emerald-400 hover:shadow-md transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-2xl bg-emerald-100 text-2xl flex items-center justify-center">📖</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold">/sul/</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-black text-slate-900">술술술 리딩</h3>
+            <p class="text-xs text-slate-500 leading-relaxed word-keep">
+              영어 원서와 긴 문장을 원어민 호흡 단위의 의미 뭉터기(/)로 끊어 어순 그대로 이해하고 소리 내어 낭독합니다.
+            </p>
+          </div>
+          <button type="button" onclick="launchNonooneeApp('/sul/', '술술술 리딩')" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold transition-colors">
+            술술술 리딩 입장하기 →
+          </button>
+        </article>
+
+        <!-- 앱 3: 뾰로롱 코딩 -->
+        <article class="bg-white rounded-3xl border border-slate-200 p-6 flex flex-col justify-between gap-5 hover:border-violet-400 hover:shadow-md transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-2xl bg-violet-100 text-2xl flex items-center justify-center">✨</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-violet-50 text-violet-800 border border-violet-200 text-[11px] font-extrabold">/pyo/</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-black text-slate-900">뾰로롱 코딩</h3>
+            <p class="text-xs text-slate-500 leading-relaxed word-keep">
+              한글 주문만으로 나만의 게임과 웹앱을 뚝딱 만들고, 자동으로 그려지는 알고리즘 순서도로 코딩 논리를 깨우칩니다.
+            </p>
+          </div>
+          <button type="button" onclick="launchNonooneeApp('/pyo/', '뾰로롱 코딩')" class="w-full py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-extrabold transition-colors">
+            뾰로롱 코딩 입장하기 →
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2-C. 노느니 올인원 패스 요금제 & 포트원 V2 결제 섹션 -->
+    <section id="pricingSection" class="space-y-5 pt-2">
+      <div class="text-center space-y-1.5 max-w-xl mx-auto">
+        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">자동결제 해지 스트레스 없는 깔끔한 기간권</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">🎟️ 노느니 올인원 패스 요금제</h2>
+        <p class="text-xs sm:text-sm text-slate-500 word-keep">
+          이용권 하나로 <strong>블라블라 · 술술술 · 뾰로롱 3개 앱 모두</strong> 매일 넉넉한 하트 100개와 고급 AI 음성인식, 무광고 환경이 즉시 적용됩니다.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- 플랜 1: 무료 체험 -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-extrabold">가입 즉시 기본 제공</span>
+            <h3 class="text-lg font-black text-slate-900">무료 스타터</h3>
+            <div class="text-2xl font-black text-slate-900">₩0 <span class="text-xs font-semibold text-slate-400">/ 평생</span></div>
+            <ul class="space-y-2 text-xs text-slate-600 pt-2">
+              <li>• 3대 앱 통합 매일 <strong>무료 하트 5개</strong> 충전</li>
+              <li>• 브라우저 0초 실시간 무료 음성인식</li>
+              <li>• 블라블라 기본 채점 · 교정 노트 제공</li>
+              <li class="text-slate-400">• 통계 하단 비침해 배너 광고 노출</li>
+            </ul>
+          </div>
+          <button type="button" onclick="openAuthModal()" id="freePlanActionBtn" class="w-full py-3 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">
+            무료 로그인으로 시작
+          </button>
+        </div>
+
+        <!-- 플랜 2: 30일 올인원 패스 -->
+        <div class="bg-white rounded-3xl border-2 border-slate-900 p-6 flex flex-col justify-between space-y-6 shadow-sm">
+          <div class="space-y-3">
+            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">가볍게 한 달 집중</span>
+            <h3 class="text-lg font-black text-slate-900">올인원 패스 30일권</h3>
+            <div class="text-2xl sm:text-3xl font-black text-slate-900">₩9,900 <span class="text-xs font-semibold text-slate-400">/ 30일 (단건)</span></div>
+            <ul class="space-y-2 text-xs text-slate-700 pt-2">
+              <li>• <strong>블라·술술·뾰로롱 3종 모두 무제한급</strong></li>
+              <li>• 매일 <strong>하트 100개</strong> 충전 (하루 330원 꼴)</li>
+              <li>• <strong>OpenAI 정밀 AI 음성인식</strong> 마이크 개방</li>
+              <li>• AI 선생님 심층 리포트 &amp; <strong>광고 완전 OFF</strong></li>
+            </ul>
+          </div>
+          <button type="button" onclick="openCheckoutModal('pass_monthly')" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs sm:text-sm font-extrabold transition-colors">
+            30일권 시작하기
+          </button>
+        </div>
+
+        <!-- 플랜 3: 90일 올인원 패스 (베스트 할인) -->
+        <div class="bg-gradient-to-b from-amber-50/70 to-white rounded-3xl border-2 border-amber-400 p-6 flex flex-col justify-between space-y-6 shadow-md relative">
+          <div class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black shadow-xs">
+            🔥 16% 할인 · 학부모 인기 1위
+          </div>
+          <div class="space-y-3">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">한 학기 습관 완성</span>
+            <h3 class="text-lg font-black text-slate-900">올인원 패스 90일권</h3>
+            <div>
+              <span class="text-xs text-slate-400 line-through mr-1.5">₩29,700</span>
+              <span class="text-2xl sm:text-3xl font-black text-emerald-700">₩24,900</span>
+              <span class="text-xs font-semibold text-slate-500"> / 90일</span>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-700 pt-2">
+              <li>• <strong>30일권 모든 혜택 90일간 동일 제공</strong></li>
+              <li>• 월 환산 <strong>₩8,300</strong> (하루 약 276원 꼴)</li>
+              <li>• 방학·새학기 영어 회화 &amp; 원서 리딩 완주</li>
+              <li>• 자동 연장 결제 없음 (만료 후 기록 영구 보존)</li>
+            </ul>
+          </div>
+          <button type="button" onclick="openCheckoutModal('pass_90d')" class="w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-extrabold transition-colors shadow-xs">
+            90일권 할인가로 시작하기
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PG 심사 및 전자상거래법 대비 하단 푸터 템플릿 -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-8 px-4 sm:px-6 text-[11px] text-slate-400">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between gap-4">
+      <div class="space-y-1 leading-relaxed word-keep">
+        <div class="font-extrabold text-slate-700">노느니 에듀테크 (nonoonee.com)</div>
+        <div>상호명: 노느니 | 사업자등록번호: [PG 심사 시 입력] | 통신판매업신고: [신고번호 입력]</div>
+        <div>고객문의 및 환불접수: 카카오톡 상담 채널 또는 이메일 문의 (결제 후 7일 이내 미사용 시 전액 환불 가능)</div>
+      </div>
+      <div class="flex items-start gap-4 font-bold text-slate-500 shrink-0">
+        <a href="#terms" onclick="event.preventDefault(); showUserToast('정식 배포 시 이용약관 전문 모달/페이지로 연결됩니다.', '📄');" class="hover:text-slate-800">이용약관</a>
+        <a href="#privacy" onclick="event.preventDefault(); showUserToast('전화번호 미수집 경량 개인정보처리방침 페이지로 연결됩니다.', '🔒');" class="hover:text-slate-800">개인정보처리방침</a>
+        <a href="#refund" onclick="event.preventDefault(); showUserToast('결제 후 7일 이내 미사용 전액 환불 / 사용 시 일할 차감 규정 안내', '↩️');" class="hover:text-slate-800">환불규정</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- 3. 모달 1: 1초 소셜 로그인 모달 (카카오 OIDC / 구글 OAuth)     -->
+  <!-- ============================================================ -->
+  <div id="authModal" onclick="if(event.target===this) closeAuthModal()" class="fixed inset-0 z-50 hidden bg-slate-950/55 backdrop-blur-[2px] items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-7 space-y-5 anim-up">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-extrabold text-amber-600">통합 멤버십 로그인</span>
+          <h3 class="text-lg font-black text-slate-900">1초 만에 시작하고 기록 저장하기</h3>
+        </div>
+        <button type="button" onclick="closeAuthModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold text-sm">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-500 leading-relaxed word-keep">
+        휴대폰 번호나 복잡한 비밀번호 입력 없이 카카오·구글 계정으로 안전하게 시작합니다. 매일 무료 하트 5개가 충전됩니다.
+      </p>
+
+      <label class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
+        <input type="checkbox" id="modalAgeConsentChk" checked class="mt-0.5 w-4 h-4 accent-amber-500 shrink-0" />
+        <span class="leading-snug word-keep"><strong>[필수]</strong> 만 14세 이상 본인이거나 법정대리인(학부모) 계정으로 가입하며 이용약관에 동의합니다.</span>
+      </label>
+
+      <div class="space-y-2.5">
+        <button
+          type="button"
+          onclick="handleSocialLogin('kakao', 'modalAgeConsentChk')"
+          class="kakao-btn w-full py-3.5 px-4 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 transition-all shadow-2xs"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.477 3 2 6.463 2 10.735c0 2.752 1.855 5.166 4.646 6.535-.153.553-.983 3.562-1.016 3.797 0 0-.02.167.088.231.108.064.235.015.235.015.31-.043 3.593-2.353 4.162-2.755.608.087 1.238.133 1.885.133 5.523 0 10-3.463 10-7.956C22 6.463 17.523 3 12 3z"/></svg>
+          <span>카카오로 계속하기 (OIDC)</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="handleSocialLogin('google', 'modalAgeConsentChk')"
+          class="w-full py-3.5 px-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-extrabold text-sm flex items-center justify-center gap-2 transition-all"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.275c0-.85-.075-1.675-.215-2.475H12v4.69h6.45c-.28 1.49-1.125 2.755-2.395 3.605v2.995h3.875c2.265-2.085 3.56-5.16 3.56-8.815z"/><path fill="#34A853" d="M12 24c3.24 0 5.955-1.075 7.94-2.91l-3.875-2.995c-1.075.72-2.45 1.15-4.065 1.15-3.125 0-5.77-2.11-6.715-4.945H1.28v3.09C3.255 21.31 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.285 14.3c-.24-.72-.38-1.49-.38-2.3s.14-1.58.38-2.3V6.61H1.28C.465 8.23 0 10.065 0 12s.465 3.77 1.28 5.39l4.005-3.09z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.605 4.585 1.795l3.435-3.435C17.95 1.185 15.235 0 12 0 7.31 0 3.255 2.69 1.28 6.61l4.005 3.09c.945-2.835 3.59-4.95 6.715-4.95z"/></svg>
+          <span>Google 계정으로 계속하기</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 4. 모달 2: 최초 가입 1회 학습자 영어 애칭 & 레벨 설정 모달    -->
+  <!-- ============================================================ -->
+  <div id="onboardingModal" onclick="if(event.target===this) closeOnboardingModal()" class="fixed inset-0 z-50 hidden bg-slate-950/55 backdrop-blur-[2px] items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-7 space-y-5 anim-up">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-extrabold text-emerald-600">학습자 맞춤 프로필</span>
+          <h3 class="text-lg font-black text-slate-900">AI 튜터가 부를 애칭을 알려주세요</h3>
+        </div>
+        <button type="button" onclick="closeOnboardingModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold text-sm">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-500 word-keep">
+        학부모님 계정으로 로그인하셨더라도 실제 학습하는 자녀(또는 본인)의 영어 애칭과 시작 난이도를 설정해 두면 3개 앱에 자동 적용됩니다.
+      </p>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">학습자 영어 애칭 (또는 이름)</label>
+          <input type="text" id="inpLearnerNickname" placeholder="예: Stella, Jun, 민준" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold outline-none focus:border-amber-400" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1.5">기본 영어·리딩 난이도</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-lvl="low" onclick="selectOnboardingLevel('low')" class="lvl-choice-btn p-2.5 rounded-xl border text-center text-xs font-extrabold">
+              <div>🌱 하</div>
+              <div class="text-[10px] font-medium text-slate-500 mt-0.5">왕초보·초등</div>
+            </button>
+            <button type="button" data-lvl="mid" onclick="selectOnboardingLevel('mid')" class="lvl-choice-btn p-2.5 rounded-xl border text-center text-xs font-extrabold">
+              <div>🌿 중</div>
+              <div class="text-[10px] font-medium text-slate-500 mt-0.5">일상 스몰토크</div>
+            </button>
+            <button type="button" data-lvl="high" onclick="selectOnboardingLevel('high')" class="lvl-choice-btn p-2.5 rounded-xl border text-center text-xs font-extrabold">
+              <div>🌳 상</div>
+              <div class="text-[10px] font-medium text-slate-500 mt-0.5">자유 토론</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" onclick="saveOnboardingProfile()" class="w-full py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-sm transition-colors">
+        저장하고 학습 시작하기
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 5. 모달 3: 올인원 패스 결제 모달 (포트원 V2 + 데모 시뮬레이션) -->
+  <!-- ============================================================ -->
+  <div id="checkoutModal" onclick="if(event.target===this) closeCheckoutModal()" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-[2px] items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-7 space-y-5 anim-up">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-extrabold text-emerald-700">안전한 PG 단건 결제</span>
+          <h3 id="chkPlanTitle" class="text-lg font-black text-slate-900">노느니 올인원 패스 30일권</h3>
+        </div>
+        <button type="button" onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold text-sm">✕</button>
+      </div>
+
+      <!-- 주문 요약 박스 -->
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+        <div class="flex justify-between">
+          <span class="text-slate-500">적용 계정</span>
+          <strong id="chkAccountEmail" class="text-slate-900">-</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">이용 혜택</span>
+          <strong id="chkPlanBenefit" class="text-slate-800">3대 앱 무제한급 (일 100하트) · 무광고</strong>
+        </div>
+        <div class="flex justify-between pt-2 border-t border-slate-200 text-sm">
+          <span class="font-extrabold text-slate-800">최종 결제 금액 (VAT 포함)</span>
+          <strong id="chkPlanPrice" class="font-black text-emerald-700">₩9,900</strong>
+        </div>
+      </div>
+
+      <!-- 결제 수단 선택 (환불이 깔끔한 카드 & 간편결제 4종) -->
+      <div>
+        <label class="block text-xs font-extrabold text-slate-700 mb-2">결제 수단 선택</label>
+        <div class="grid grid-cols-2 gap-2" id="payMethodGrid">
+          <button type="button" data-pay="KAKAOPAY" onclick="selectPayMethod('KAKAOPAY')" class="pay-method-btn py-2.5 px-3 rounded-xl border text-xs font-extrabold flex items-center justify-center gap-1.5">
+            <span>🟡</span><span>카카오페이</span>
+          </button>
+          <button type="button" data-pay="TOSSPAY" onclick="selectPayMethod('TOSSPAY')" class="pay-method-btn py-2.5 px-3 rounded-xl border text-xs font-extrabold flex items-center justify-center gap-1.5">
+            <span>🔵</span><span>토스페이</span>
+          </button>
+          <button type="button" data-pay="NAVERPAY" onclick="selectPayMethod('NAVERPAY')" class="pay-method-btn py-2.5 px-3 rounded-xl border text-xs font-extrabold flex items-center justify-center gap-1.5">
+            <span>🟢</span><span>네이버페이</span>
+          </button>
+          <button type="button" data-pay="CARD" onclick="selectPayMethod('CARD')" class="pay-method-btn py-2.5 px-3 rounded-xl border text-xs font-extrabold flex items-center justify-center gap-1.5">
+            <span>💳</span><span>신용·체크카드</span>
+          </button>
+        </div>
+      </div>
+
+      <label class="flex items-start gap-2 text-[11px] text-slate-600 cursor-pointer leading-snug word-keep">
+        <input type="checkbox" id="chkRefundPolicyAgree" checked class="mt-0.5 w-4 h-4 accent-emerald-600 shrink-0" />
+        <span>디지털 학습권 특성 및 <strong>결제 후 7일 이내 미사용 시 전액 환불 가능</strong> 규정을 확인했으며 결제에 동의합니다.</span>
+      </label>
+
+      <button
+        type="button"
+        id="btnExecutePayment"
+        onclick="executePassPayment()"
+        class="w-full py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-extrabold text-sm transition-colors"
+      >
+        결제하고 즉시 이용권 열기
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 6. 모달 4: 내 이용권 & 결제 영수증 확인 (마이페이지)          -->
+  <!-- ============================================================ -->
+  <div id="myPageModal" onclick="if(event.target===this) closeMyPageModal()" class="fixed inset-0 z-50 hidden bg-slate-950/55 backdrop-blur-[2px] items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-7 space-y-5 max-h-[90vh] overflow-y-auto anim-up">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black text-slate-900">🧾 내 멤버십 &amp; 결제 내역</h3>
+        <button type="button" onclick="closeMyPageModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold text-sm">✕</button>
+      </div>
+
+      <div id="myPageAccountSummary" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs"></div>
+
+      <div>
+        <div class="text-xs font-extrabold text-slate-800 mb-2">최근 결제 영수증 (payments)</div>
+        <div id="myPageReceiptsList" class="space-y-2 text-xs"></div>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-950 leading-relaxed word-keep">
+        💬 환불이나 기기 연동 도움이 필요하시면 주문번호와 함께 노느니 카카오톡 상담 채널(또는 고객센터 이메일)로 남겨주세요. 관리자 확인 즉시 결제 취소 및 환불이 진행됩니다.
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 7. 모달 5: 기존 3대 앱(단일 HTML) 공통 인증·프록시 이식 스니펫 -->
+  <!-- ============================================================ -->
+  <div id="embedGuideModal" onclick="if(event.target===this) closeEmbedGuideModal()" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-[2px] items-center justify-center p-4">
+    <div class="w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col anim-up">
+      <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-extrabold text-indigo-600">기존 단일 HTML 앱 연동 스니펫</span>
+          <h3 class="text-base sm:text-lg font-black text-slate-900">👨‍💻 블라블라 · 술술술 · 뾰로롱 공통 인증 &amp; 프록시 연결 코드</h3>
+        </div>
+        <button type="button" onclick="closeEmbedGuideModal()" class="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-500 font-bold text-sm">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-xs">
+        <p class="text-slate-600 leading-relaxed word-keep">
+          이 페이지를 <code class="font-bold text-slate-900">/auth/index.html</code>(또는 메인 허브)로 두고, 기존 <code class="font-bold text-slate-900">/blah/index.html</code> 등 각 앱에 아래 모듈 스크립트를 추가하면 <strong>동일 도메인 로그인 세션 자동 공유 + 상단 하트 표시 + 브라우저 API 키 노출 없는 <code class="font-bold text-indigo-700">aiProxy</code> / <code class="font-bold text-indigo-700">sttProxy</code> 호출</strong>이 즉시 연결됩니다.
+        </p>
+        <div class="rounded-2xl border border-slate-200 overflow-hidden">
+          <div class="px-4 py-2.5 bg-slate-900 text-slate-200 flex items-center justify-between">
+            <span class="font-mono text-[11px]">3대 앱 공통 삽입용 &lt;script type="module"&gt;</span>
+            <button type="button" onclick="copyEmbedSnippet()" class="px-3 py-1 rounded-lg bg-amber-400 text-slate-950 font-extrabold text-[11px]">📋 코드 복사</button>
+          </div>
+          <pre id="embedSnippetPre" class="p-4 bg-slate-950 text-slate-200 font-mono text-[11.5px] overflow-x-auto leading-relaxed"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 8. 모달 6: Firebase & 포트원 V2 실서버 키 연결 설정 모달      -->
+  <!-- ============================================================ -->
+  <div id="devSetupModal" onclick="if(event.target===this) closeDevSetupModal()" class="fixed inset-0 z-[60] hidden bg-slate-950/60 backdrop-blur-[2px] items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 space-y-4 anim-up">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base sm:text-lg font-black text-slate-900">⚙️ 데모 모드 ↔ Firebase · 포트원 실서버 전환</h3>
+        <button type="button" onclick="closeDevSetupModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold text-sm">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 leading-relaxed word-keep">
+        비워두면 <strong>🧪 데모 시뮬레이션 모드</strong>로 즉시 모든 로그인·결제·하트 차감을 체험할 수 있으며, 아래에 Firebase 웹 앱 설정 JSON과 포트원 Store ID / Channel Key를 저장하면 <strong>🔥 실제 구글·카카오(OIDC) 로그인 및 Cloud Functions 결제 검증</strong>으로 자동 전환됩니다.
+      </p>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">1. firebaseConfig JSON (Firebase 콘솔 → 웹 앱 설정)</label>
+          <textarea id="inpUserFbConfig" rows="5" placeholder='{"apiKey":"AIza...","authDomain":"nonoonee.firebaseapp.com","projectId":"nonoonee","appId":"1:..."}' class="w-full p-3 rounded-xl border border-slate-200 font-mono text-xs outline-none focus:border-amber-400"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">2. 포트원 V2 Store ID (선택)</label>
+            <input type="text" id="inpUserPortoneStore" placeholder="store-..." class="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono text-xs outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">3. 포트원 Channel Key (선택)</label>
+            <input type="text" id="inpUserPortoneChannel" placeholder="channel-key-..." class="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono text-xs outline-none focus:border-amber-400" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <button type="button" onclick="resetToDemoMode()" class="px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold">🧪 데모 모드로 초기화</button>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeDevSetupModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">닫기</button>
+          <button type="button" onclick="saveLiveIntegrationConfig()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-extrabold">저장 및 적용</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 9. 통합 인증 · Firestore 동기화 · 포트원 V2 결제 스크립트     -->
+  <!-- ============================================================ -->
+  <script>
+    const LS_USER_DEMO = 'nonoonee_user_hub_demo_v1';
+    const LS_USER_FB_CFG = 'nonoonee_user_fb_cfg_v1';
+    const LS_USER_PG_STORE = 'nonoonee_user_pg_store_v1';
+    const LS_USER_PG_CHAN = 'nonoonee_user_pg_chan_v1';
+    const LS_BLAH_LEGACY_NOTES = 'gemini_tutor_daily_notes';
+
+    const PLAN_CATALOG = {
+      pass_monthly: {
+        key: 'pass_monthly',
+        title: '노느니 올인원 패스 (30일권)',
+        badge: '올인원 30일권',
+        days: 30,
+        amount: 9900,
+        dailyHearts: 100
+      },
+      pass_90d: {
+        key: 'pass_90d',
+        title: '노느니 올인원 패스 (90일권)',
+        badge: '올인원 90일권',
+        days: 90,
+        amount: 24900,
+        dailyHearts: 100
+      }
+    };
+
+    const LEVEL_LABELS = {
+      low: '🌱 하 (왕초보·초등 입문)',
+      mid: '🌿 중 (일상 스몰토크)',
+      high: '🌳 상 (자유 토론·심화)'
+    };
+
+    const PAY_METHOD_LABELS = {
+      KAKAOPAY: '카카오페이',
+      TOSSPAY: '토스페이',
+      NAVERPAY: '네이버페이',
+      CARD: '신용·체크카드'
+    };
+
+    let isLiveMode = false;
+    let fbApp = null;
+    let fbAuth = null;
+    let fbDb = null;
+    let fbFn = null;
+    let fbSdk = null;
+
+    let currentUser = null; // null 이면 비로그인
+    let userReceipts = [];
+    let selectedOnboardingLevel = 'low';
+    let selectedCheckoutPlanKey = 'pass_monthly';
+    let selectedPayMethod = 'KAKAOPAY';
+    let globalAdminSettings = {
+      blockFreeTierAi: false,
+      freeDailyHearts: 5,
+      paidDailyHearts: 100,
+      noticeEnabled: true,
+      noticeTheme: 'amber',
+      noticeText: '🎉 노느니 올인원 패스 오픈! 블라블라·술술술·뾰로롱 3종을 하나의 계정으로 이용해 보세요.',
+      noticeLink: '#pricingSection'
+    };
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function todayIsoStr() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function nowDateTimeStr() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function calcFutureIsoDate(baseIso, addDays) {
+      let start = new Date();
+      if (baseIso && /^\d{4}-\d{2}-\d{2}$/.test(baseIso)) {
+        const parsed = new Date(baseIso + 'T00:00:00');
+        if (!isNaN(parsed.getTime()) && parsed > start) start = parsed;
+      }
+      start.setDate(start.getDate() + addDays);
+      const pad = n => String(n).padStart(2, '0');
+      return `${start.getFullYear()}-${pad(start.getMonth() + 1)}-${pad(start.getDate())}`;
+    }
+
+    let toastTimer = null;
+    function showUserToast(msg, icon = '✅') {
+      const el = document.getElementById('userToast');
+      document.getElementById('userToastIcon').textContent = icon;
+      document.getElementById('userToastText').textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 2900);
+    }
+
+    function scrollToPricing() {
+      document.getElementById('pricingSection')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ============================================================
+    // 1. 초기 부팅: 데모 세션 또는 Firebase 실서버 세션 복원
+    // ============================================================
+    let pendingReturnUrl = null;
+
+    function detectReturnUrlParam() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const ret = params.get('return');
+        if (ret) pendingReturnUrl = ret;
+      } catch (_) {}
+    }
+
+    function returnToOriginAppIfRequested() {
+      if (!pendingReturnUrl || !currentUser || currentUser.hearts <= 0) return;
+      const target = pendingReturnUrl;
+      showUserToast(`로그인 및 하트 확인 완료! 원래 학습 화면으로 돌아갑니다...`, '🚀');
+      setTimeout(() => {
+        window.location.href = target;
+      }, 650);
+    }
+
+    async function bootstrapHub() {
+      detectReturnUrlParam();
+      renderEmbedGuideCode();
+      const savedFbJson = localStorage.getItem(LS_USER_FB_CFG);
+
+      // 관리자 대시보드(데모)가 같은 브라우저에서 변경한 공지 배너가 있으면 자동 연동!
+      try {
+        const adminDemoRaw = localStorage.getItem('nonoonee_admin_demo_state_v4') || localStorage.getItem('nonoonee_admin_demo_state_v3');
+        if (adminDemoRaw) {
+          const adminState = JSON.parse(adminDemoRaw);
+          if (adminState?.settings) {
+            globalAdminSettings = { ...globalAdminSettings, ...adminState.settings };
+          }
+        }
+      } catch (_) {}
+
+      if (savedFbJson) {
+        try {
+          const cfg = JSON.parse(savedFbJson);
+          await initLiveFirebase(cfg);
+          return;
+        } catch (e) {
+          console.warn('저장된 Firebase 설정 초기화 실패, 데모 모드로 전환:', e);
+        }
+      }
+
+      // 데모 모드 복원
+      isLiveMode = false;
+      loadDemoSession();
+      applyGlobalNoticeBannerUI();
+      updateModeBadgeUI();
+      renderUserAuthUI();
+    }
+
+    function loadDemoSession() {
+      try {
+        const raw = localStorage.getItem(LS_USER_DEMO);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          currentUser = parsed.user || null;
+          userReceipts = Array.isArray(parsed.receipts) ? parsed.receipts : [];
+          if (currentUser) checkDailyHeartReset(currentUser);
+        }
+      } catch (_) {}
+    }
+
+    function saveDemoSession() {
+      if (isLiveMode) return;
+      try {
+        localStorage.setItem(LS_USER_DEMO, JSON.stringify({
+          user: currentUser,
+          receipts: userReceipts
+        }));
+      } catch (_) {}
+    }
+
+    function checkDailyHeartReset(userObj) {
+      const today = todayIsoStr();
+      // 만료일 체크
+      if (userObj.plan !== 'free' && userObj.planExpiresAt && userObj.planExpiresAt !== '-' && userObj.planExpiresAt < today) {
+        userObj.plan = 'free';
+        userObj.planExpiresAt = '-';
+      }
+      const targetMax = userObj.plan && userObj.plan !== 'free'
+        ? (globalAdminSettings.paidDailyHearts || 100)
+        : (globalAdminSettings.freeDailyHearts || 5);
+      userObj.maxHearts = targetMax;
+
+      if (userObj.heartsResetDate !== today) {
+        userObj.hearts = targetMax;
+        userObj.heartsResetDate = today;
+      }
+    }
+
+    async function initLiveFirebase(config) {
+      const appMod = await import('https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js');
+      const authMod = await import('https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js');
+      const fsMod = await import('https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js');
+      const fnMod = await import('https://www.gstatic.com/firebasejs/11.0.0/firebase-functions.js');
+
+      fbSdk = { ...authMod, ...fsMod, ...fnMod };
+      fbApp = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(config);
+      fbAuth = authMod.getAuth(fbApp);
+      fbDb = fsMod.getFirestore(fbApp);
+      fbFn = fnMod.getFunctions(fbApp, 'asia-northeast3');
+      isLiveMode = true;
+      updateModeBadgeUI();
+
+      // 전역 공지 설정 로드 (admin_settings/global)
+      try {
+        const gSnap = await fsMod.getDoc(fsMod.doc(fbDb, 'admin_settings', 'global'));
+        if (gSnap.exists()) {
+          globalAdminSettings = { ...globalAdminSettings, ...gSnap.data() };
+        }
+      } catch (_) {}
+      applyGlobalNoticeBannerUI();
+
+      // 실시간 로그인 상태 감지
+      authMod.onAuthStateChanged(fbAuth, async (fbUser) => {
+        if (!fbUser) {
+          currentUser = null;
+          userReceipts = [];
+          renderUserAuthUI();
+          return;
+        }
+        await loadOrCreateFirestoreUser(fbUser);
+        renderUserAuthUI();
+      });
+    }
+
+    async function loadOrCreateFirestoreUser(fbUser) {
+      const uRef = fbSdk.doc(fbDb, 'users', fbUser.uid);
+      const snap = await fbSdk.getDoc(uRef);
+      const providerId = fbUser.providerData?.[0]?.providerId || 'google.com';
+      const today = todayIsoStr();
+
+      if (!snap.exists()) {
+        const freeH = globalAdminSettings.freeDailyHearts || 5;
+        const newDoc = {
+          displayName: fbUser.displayName || '노느니 학습자',
+          email: fbUser.email || '-',
+          provider: providerId,
+          plan: 'free',
+          planExpiresAt: '-',
+          hearts: freeH,
+          heartsResetDate: today,
+          status: 'active',
+          settings: { level: 'low', onboarded: false },
+          createdAt: fbSdk.serverTimestamp(),
+          lastActive: nowDateTimeStr()
+        };
+        await fbSdk.setDoc(uRef, newDoc);
+        currentUser = { uid: fbUser.uid, ...newDoc, maxHearts: freeH };
+        openOnboardingModal();
+      } else {
+        const data = snap.data();
+        const isPaid = data.plan && data.plan !== 'free';
+        const maxH = isPaid ? (globalAdminSettings.paidDailyHearts || 100) : (globalAdminSettings.freeDailyHearts || 5);
+        currentUser = {
+          uid: fbUser.uid,
+          displayName: data.displayName || fbUser.displayName || '학습자',
+          email: data.email || fbUser.email || '-',
+          provider: data.provider || providerId,
+          plan: data.plan || 'free',
+          planExpiresAt: data.planExpiresAt || '-',
+          hearts: typeof data.hearts === 'number' ? data.hearts : maxH,
+          maxHearts: maxH,
+          heartsResetDate: data.heartsResetDate || today,
+          status: data.status || 'active',
+          settings: data.settings || { level: 'low', onboarded: true }
+        };
+      }
+
+      // 본인 결제 영수증 조회
+      try {
+        const q = fbSdk.query(fbSdk.collection(fbDb, 'payments'), fbSdk.where('uid', '==', fbUser.uid));
+        const pSnap = await fbSdk.getDocs(q);
+        userReceipts = [];
+        pSnap.forEach(d => userReceipts.push({ orderId: d.id, ...d.data() }));
+      } catch (_) {}
+    }
+
+    function applyGlobalNoticeBannerUI() {
+      const bar = document.getElementById('globalNoticeBanner');
+      const txt = document.getElementById('globalNoticeText');
+      const lnk = document.getElementById('globalNoticeLink');
+      if (!globalAdminSettings.noticeEnabled) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      txt.textContent = globalAdminSettings.noticeText || '';
+      lnk.href = globalAdminSettings.noticeLink || '#pricingSection';
+      if (globalAdminSettings.noticeTheme === 'rose') {
+        bar.className = 'bg-rose-600 text-white px-4 py-2.5 text-xs font-extrabold text-center transition-colors';
+      } else if (globalAdminSettings.noticeTheme === 'dark') {
+        bar.className = 'bg-slate-900 text-amber-300 px-4 py-2.5 text-xs font-extrabold text-center transition-colors';
+      } else {
+        bar.className = 'bg-amber-300 text-slate-950 px-4 py-2.5 text-xs font-extrabold text-center transition-colors';
+      }
+    }
+
+    function updateModeBadgeUI() {
+      const btn = document.getElementById('modeIndicatorBtn');
+      if (isLiveMode) {
+        btn.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold border bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100 transition-colors';
+        btn.textContent = '🔥 Firebase LIVE 연동중';
+      } else {
+        btn.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold border bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100 transition-colors';
+        btn.textContent = '🧪 데모 모드 (설정)';
+      }
+    }
+
+    // ============================================================
+    // 2. 카카오(OIDC) & 구글 소셜 로그인 / 로그아웃
+    // ============================================================
+    function openAuthModal() {
+      if (currentUser) {
+        showUserToast(`이미 ${currentUser.displayName} 님으로 로그인되어 있습니다.`);
+        return;
+      }
+      const m = document.getElementById('authModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeAuthModal() {
+      const m = document.getElementById('authModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    async function handleSocialLogin(providerType, checkboxId) {
+      const consentEl = document.getElementById(checkboxId);
+      if (consentEl && !consentEl.checked) {
+        alert('만 14세 이상 본인 또는 법정대리인(학부모) 이용약관 동의에 체크해 주세요.');
+        return;
+      }
+
+      if (isLiveMode && fbAuth && fbSdk) {
+        try {
+          let provider = null;
+          if (providerType === 'kakao') {
+            // Firebase Identity Platform OIDC 카카오 프로바이더
+            provider = new fbSdk.OAuthProvider('oidc.kakao');
+          } else {
+            provider = new fbSdk.GoogleAuthProvider();
+          }
+          await fbSdk.signInWithPopup(fbAuth, provider);
+          closeAuthModal();
+          showUserToast(providerType === 'kakao' ? '카카오 계정으로 로그인되었습니다!' : 'Google 계정으로 로그인되었습니다!');
+        } catch (err) {
+          console.error(err);
+          alert('소셜 로그인 오류: ' + (err.message || err));
+        }
+        return;
+      }
+
+      // 데모 시뮬레이션 로그인 (즉시 체험)
+      const isKakao = providerType === 'kakao';
+      const freeH = globalAdminSettings.freeDailyHearts || 5;
+      currentUser = {
+        uid: isKakao ? 'uid_kakao_demo_77' : 'uid_google_demo_88',
+        displayName: isKakao ? 'Stella' : 'Leo',
+        email: isKakao ? 'parent.stella@kakao.com' : 'leo.learner@gmail.com',
+        provider: isKakao ? 'oidc.kakao' : 'google.com',
+        plan: 'free',
+        planExpiresAt: '-',
+        hearts: freeH,
+        maxHearts: freeH,
+        heartsResetDate: todayIsoStr(),
+        status: 'active',
+        settings: { level: 'low', onboarded: false }
+      };
+      saveDemoSession();
+      closeAuthModal();
+      renderUserAuthUI();
+      showUserToast(`${isKakao ? '🟡 카카오' : '🔵 Google'} 1초 로그인 완료! 무료 하트 ${freeH}개가 충전되었습니다.`);
+      openOnboardingModal();
+    }
+
+    async function handleLogout() {
+      if (isLiveMode && fbAuth && fbSdk) {
+        await fbSdk.signOut(fbAuth);
+      }
+      currentUser = null;
+      userReceipts = [];
+      localStorage.removeItem(LS_USER_DEMO);
+      renderUserAuthUI();
+      showUserToast('로그아웃되었습니다.', '👋');
+    }
+
+    // ============================================================
+    // 3. 로그인 상태 UI 렌더링 & 로컬 학습 기록 마이그레이션
+    // ============================================================
+    function renderUserAuthUI() {
+      const outHero = document.getElementById('heroLoggedOutView');
+      const inHero = document.getElementById('heroLoggedInView');
+      const loginBtn = document.getElementById('headerLoginBtn');
+      const profBtn = document.getElementById('headerProfileBtn');
+      const heartPill = document.getElementById('headerHeartPill');
+      const freeBtn = document.getElementById('freePlanActionBtn');
+
+      if (!currentUser) {
+        outHero.classList.remove('hidden');
+        inHero.classList.add('hidden');
+        loginBtn.classList.remove('hidden');
+        profBtn.classList.add('hidden');
+        profBtn.classList.remove('inline-flex');
+        heartPill.classList.add('hidden');
+        heartPill.classList.remove('inline-flex');
+        if (freeBtn) {
+          freeBtn.textContent = '무료 로그인으로 시작';
+          freeBtn.disabled = false;
+        }
+        return;
+      }
+
+      outHero.classList.add('hidden');
+      inHero.classList.remove('hidden');
+      loginBtn.classList.add('hidden');
+      profBtn.classList.remove('hidden');
+      profBtn.classList.add('inline-flex');
+      heartPill.classList.remove('hidden');
+      heartPill.classList.add('inline-flex');
+
+      const isKakao = String(currentUser.provider).includes('kakao');
+      const isPaid = currentUser.plan && currentUser.plan !== 'free';
+      const planText = currentUser.plan === 'pass_90d'
+        ? '✨ 올인원 90일권'
+        : (currentUser.plan === 'pass_monthly' ? '✨ 올인원 30일권' : '무료 체험 회원');
+
+      document.getElementById('headerProviderDot').textContent = isKakao ? '🟡' : '🔵';
+      document.getElementById('headerUserName').textContent = currentUser.displayName;
+      document.getElementById('headerHeartCount').textContent = currentUser.hearts;
+      document.getElementById('headerPlanTag').textContent = isPaid ? 'PASS' : '무료';
+      document.getElementById('headerPlanTag').className = isPaid
+        ? 'ml-0.5 px-1.5 py-0.5 rounded bg-emerald-600 text-[10px] text-white font-black'
+        : 'ml-0.5 px-1.5 py-0.5 rounded bg-white text-[10px] text-slate-600 border border-slate-200';
+
+      document.getElementById('profileAvatarCircle').textContent = (currentUser.displayName || 'N').slice(0, 1).toUpperCase();
+      document.getElementById('welcomeUserTitle').textContent = `반가워요, ${currentUser.displayName} 님!`;
+      const badgeEl = document.getElementById('welcomePlanBadge');
+      badgeEl.textContent = planText;
+      badgeEl.className = isPaid
+        ? 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200'
+        : 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-700';
+
+      const lvlCode = currentUser.settings?.level || 'low';
+      document.getElementById('welcomeUserSub').textContent = `${isKakao ? '카카오' : 'Google'} 계정 (${currentUser.email}) · 기본 난이도: ${LEVEL_LABELS[lvlCode] || LEVEL_LABELS.low}`;
+
+      // 하트 게이지
+      const maxH = Math.max(1, currentUser.maxHearts || (isPaid ? 100 : 5));
+      const pct = Math.min(100, Math.round((currentUser.hearts / maxH) * 100));
+      document.getElementById('gaugeHeartNow').textContent = currentUser.hearts;
+      document.getElementById('gaugeHeartMax').textContent = maxH;
+      document.getElementById('gaugeHeartBar').style.width = pct + '%';
+
+      document.getElementById('planExpireHintText').textContent = isPaid
+        ? `올인원 패스 이용 중 (만료일: ${currentUser.planExpiresAt}) · 3개 앱 무광고 & 정밀 AI 마이크 활성화됨`
+        : '무료 회원은 매일 5회 무료 제공 · 올인원 패스는 매일 100개 & 무광고!';
+
+      document.getElementById('upsellCardTitle').textContent = isPaid
+        ? '올인원 패스가 활성화되어 있습니다!'
+        : '하트 걱정 없이 무제한 회화·리딩·코딩!';
+      document.getElementById('upsellCardSub').textContent = isPaid
+        ? `만료일(${currentUser.planExpiresAt})까지 모든 혜택 적용 · 추가 연장 가능`
+        : '하루 330원 꼴 · 광고 완전 제거';
+
+      if (freeBtn) {
+        freeBtn.textContent = isPaid ? '올인원 패스 이용 중 ✓' : '현재 이용 중인 플랜 ✓';
+        freeBtn.disabled = true;
+      }
+
+      checkLegacyLocalNotes();
+    }
+
+    function checkLegacyLocalNotes() {
+      const banner = document.getElementById('localMigrationBanner');
+      try {
+        const raw = localStorage.getItem(LS_BLAH_LEGACY_NOTES);
+        if (!raw) {
+          banner.classList.add('hidden');
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        let cnt = 0;
+        if (Array.isArray(parsed)) cnt = parsed.length;
+        else if (parsed && typeof parsed === 'object') {
+          Object.values(parsed).forEach(arr => { if (Array.isArray(arr)) cnt += arr.length; });
+        }
+        if (cnt > 0 && !currentUser?.migratedLegacyNotes) {
+          document.getElementById('localNoteCntText').textContent = cnt;
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      } catch (_) {
+        banner.classList.add('hidden');
+      }
+    }
+
+    async function migrateLocalNotesToAccount() {
+      if (!currentUser) return;
+      if (isLiveMode && fbDb && fbSdk) {
+        try {
+          const raw = JSON.parse(localStorage.getItem(LS_BLAH_LEGACY_NOTES) || '{}');
+          await fbSdk.setDoc(fbSdk.doc(fbDb, 'users', currentUser.uid, 'blah_notes', 'legacy_backup'), {
+            importedAt: fbSdk.serverTimestamp(),
+            payload: raw
+          });
+        } catch (e) { console.warn(e); }
+      }
+      currentUser.migratedLegacyNotes = true;
+      saveDemoSession();
+      document.getElementById('localMigrationBanner').classList.add('hidden');
+      showUserToast('이 기기의 블라블라 교정 노트가 내 계정에 안전하게 동기화되었습니다!', '☁️');
+    }
+
+    // ============================================================
+    // 4. 학습자 애칭 · 기본 난이도 온보딩 모달
+    // ============================================================
+    function openOnboardingModal() {
+      if (!currentUser) return openAuthModal();
+      document.getElementById('inpLearnerNickname').value = currentUser.displayName || '';
+      selectOnboardingLevel(currentUser.settings?.level || 'low');
+      const m = document.getElementById('onboardingModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeOnboardingModal() {
+      const m = document.getElementById('onboardingModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function selectOnboardingLevel(lvl) {
+      selectedOnboardingLevel = ['low', 'mid', 'high'].includes(lvl) ? lvl : 'low';
+      document.querySelectorAll('.lvl-choice-btn').forEach(btn => {
+        const active = btn.dataset.lvl === selectedOnboardingLevel;
+        btn.className = active
+          ? 'lvl-choice-btn p-2.5 rounded-xl border-2 border-amber-400 bg-amber-50 text-center text-xs font-extrabold text-slate-950'
+          : 'lvl-choice-btn p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-center text-xs font-extrabold text-slate-700';
+      });
+    }
+
+    async function saveOnboardingProfile() {
+      if (!currentUser) return;
+      const nick = document.getElementById('inpLearnerNickname').value.trim() || currentUser.displayName;
+      currentUser.displayName = nick;
+      currentUser.settings = {
+        ...(currentUser.settings || {}),
+        level: selectedOnboardingLevel,
+        onboarded: true
+      };
+
+      // Firestore 보안 규칙 준수: displayName과 settings만 업데이트 (plan, hearts 건드리지 않음!)
+      if (isLiveMode && fbDb && fbSdk) {
+        try {
+          await fbSdk.updateDoc(fbSdk.doc(fbDb, 'users', currentUser.uid), {
+            displayName: currentUser.displayName,
+            settings: currentUser.settings
+          });
+        } catch (e) {
+          console.warn('프로필 저장 경고:', e);
+        }
+      } else {
+        saveDemoSession();
+      }
+
+      closeOnboardingModal();
+      renderUserAuthUI();
+      showUserToast(`학습자 프로필(${nick} · ${LEVEL_LABELS[selectedOnboardingLevel].slice(0, 4)})이 저장되었습니다!`);
+      returnToOriginAppIfRequested();
+    }
+
+    // ============================================================
+    // 5. 하트 차감 시뮬레이션 & 3대 앱 입장 게이트
+    // ============================================================
+    function simulateAiHeartUse() {
+      if (!currentUser) return openAuthModal();
+      if (globalAdminSettings.blockFreeTierAi && currentUser.plan === 'free') {
+        alert('🚨 현재 무료 체험 트래픽 보호 모드가 작동 중입니다. 올인원 패스 회원만 즉시 이용 가능합니다.');
+        openCheckoutModal('pass_monthly');
+        return;
+      }
+      if (currentUser.hearts <= 0) {
+        showUserToast('오늘 무료 하트를 모두 사용했어요! 올인원 패스로 업그레이드해 보세요.', '❤️');
+        openCheckoutModal('pass_monthly');
+        return;
+      }
+      currentUser.hearts = Math.max(0, currentUser.hearts - 1);
+      saveDemoSession();
+      renderUserAuthUI();
+      if (currentUser.hearts === 0) {
+        showUserToast('마지막 하트를 사용했습니다! 다음 호출 시 패스 안내창이 열립니다.', '⚡');
+      } else {
+        showUserToast(`AI 튜터 호출 완료! (남은 하트: ♥ ${currentUser.hearts})`, '💬');
+      }
+    }
+
+    function launchNonooneeApp(targetPath, appName) {
+      if (!currentUser) {
+        showUserToast(`${appName} 학습 기록 저장을 위해 먼저 1초 로그인을 진행해 주세요!`, '🔐');
+        openAuthModal();
+        return;
+      }
+      if (currentUser.status === 'suspended') {
+        alert('운영 정책 위반으로 이용이 일시 정지된 계정입니다. 고객센터로 문의해 주세요.');
+        return;
+      }
+      if (currentUser.hearts <= 0) {
+        showUserToast('남은 하트가 없습니다. 올인원 패스를 충전하면 바로 입장할 수 있어요!', '🎟️');
+        openCheckoutModal('pass_monthly');
+        return;
+      }
+
+      if (window.location.protocol === 'file:') {
+        if (targetPath === '/blah/') {
+          window.location.href = './노느니-블라블라토크-연동판.html';
+          return;
+        }
+        showUserToast(`[로컬 데모 안내] 실서버 배포 시 ${currentUser.displayName} 님 세션(♥${currentUser.hearts}) 그대로 '${targetPath}' 앱으로 이동합니다!`, '🚀');
+        return;
+      }
+      // 로컬 파이썬 서버(localhost) 등에서 같은 폴더에 두었을 때도 유연하게 이동
+      if (targetPath === '/blah/' && window.location.pathname.endsWith('.html') && !window.location.pathname.includes('/auth/')) {
+        window.location.href = './노느니-블라블라토크-연동판.html';
+        return;
+      }
+      window.location.href = targetPath;
+    }
+
+    // ============================================================
+    // 6. 올인원 패스 결제 (포트원 V2 실결제 + 데모 시뮬레이션 겸용)
+    // ============================================================
+    function openCheckoutModal(planKey) {
+      if (!currentUser) {
+        showUserToast('이용권을 적용할 계정으로 먼저 1초 로그인해 주세요!', '🔐');
+        openAuthModal();
+        return;
+      }
+      const plan = PLAN_CATALOG[planKey] || PLAN_CATALOG.pass_monthly;
+      selectedCheckoutPlanKey = plan.key;
+
+      document.getElementById('chkPlanTitle').textContent = plan.title;
+      document.getElementById('chkAccountEmail').textContent = `${currentUser.displayName} (${currentUser.email})`;
+      document.getElementById('chkPlanBenefit').textContent = `${plan.days}일간 매일 하트 ${plan.dailyHearts}개 · 정밀 AI 마이크 · 무광고`;
+      document.getElementById('chkPlanPrice').textContent = `₩${plan.amount.toLocaleString()}`;
+      selectPayMethod(selectedPayMethod);
+
+      const m = document.getElementById('checkoutModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const m = document.getElementById('checkoutModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function selectPayMethod(methodCode) {
+      selectedPayMethod = PAY_METHOD_LABELS[methodCode] ? methodCode : 'KAKAOPAY';
+      document.querySelectorAll('.pay-method-btn').forEach(btn => {
+        const active = btn.dataset.pay === selectedPayMethod;
+        btn.className = active
+          ? 'pay-method-btn py-2.5 px-3 rounded-xl border-2 border-slate-900 bg-slate-900 text-amber-300 text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-2xs'
+          : 'pay-method-btn py-2.5 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-extrabold flex items-center justify-center gap-1.5';
+      });
+    }
+
+    async function executePassPayment() {
+      if (!currentUser) return;
+      if (!document.getElementById('chkRefundPolicyAgree').checked) {
+        alert('결제 및 환불 규정 확인에 체크해 주세요.');
+        return;
+      }
+
+      const plan = PLAN_CATALOG[selectedCheckoutPlanKey] || PLAN_CATALOG.pass_monthly;
+      const orderId = `ORD-${todayIsoStr().replace(/-/g, '')}-${Math.floor(1000 + Math.random() * 9000)}`;
+      const storeId = localStorage.getItem(LS_USER_PG_STORE) || '';
+      const channelKey = localStorage.getItem(LS_USER_PG_CHAN) || '';
+
+      const btn = document.getElementById('btnExecutePayment');
+      btn.disabled = true;
+      btn.textContent = '결제 승인 확인 중...';
+
+      try {
+        // [실서버 모드] 포트원 Store ID & Channel Key가 모두 설정되어 있고 PortOne SDK가 로드된 경우
+        if (isLiveMode && storeId && channelKey && window.PortOne) {
+          const payReq = {
+            storeId,
+            channelKey,
+            paymentId: orderId,
+            orderName: plan.title,
+            totalAmount: plan.amount,
+            currency: 'CURRENCY_KRW',
+            payMethod: selectedPayMethod === 'CARD' ? 'CARD' : 'EASY_PAY',
+            customer: {
+              fullName: currentUser.displayName,
+              email: currentUser.email
+            }
+          };
+          if (selectedPayMethod !== 'CARD') {
+            payReq.easyPay = { easyPayProvider: selectedPayMethod };
+          }
+
+          const response = await window.PortOne.requestPayment(payReq);
+          if (response.code != null) {
+            alert('결제가 취소되었거나 실패했습니다: ' + (response.message || response.code));
+            return;
+          }
+
+          // Cloud Functions verifyPayment 호출 (1원 단위 정가 대조 후 서버가 plan & 하트 부여)
+          const verifyFn = fbSdk.httpsCallable(fbFn, 'verifyPayment');
+          const res = await verifyFn({
+            paymentId: orderId,
+            expectedAmount: plan.amount,
+            planDays: plan.days
+          });
+
+          currentUser.plan = plan.key;
+          currentUser.planExpiresAt = res.data?.planExpiresAt || calcFutureIsoDate(currentUser.planExpiresAt, plan.days);
+          currentUser.maxHearts = plan.dailyHearts;
+          currentUser.hearts = plan.dailyHearts;
+        } else {
+          // [데모 시뮬레이션 모드] 포트원 승인 + verifyPayment 정가 검증 시뮬레이션
+          await new Promise(r => setTimeout(r, 420));
+          const newExpire = calcFutureIsoDate(currentUser.planExpiresAt, plan.days);
+          currentUser.plan = plan.key;
+          currentUser.planExpiresAt = newExpire;
+          currentUser.maxHearts = plan.dailyHearts;
+          currentUser.hearts = plan.dailyHearts;
+
+          const receipt = {
+            orderId,
+            uid: currentUser.uid,
+            userName: currentUser.displayName,
+            userEmail: currentUser.email,
+            itemName: plan.title,
+            planKey: plan.key,
+            planDays: plan.days,
+            method: PAY_METHOD_LABELS[selectedPayMethod],
+            amount: plan.amount,
+            status: 'paid',
+            paidAt: nowDateTimeStr()
+          };
+          userReceipts.unshift(receipt);
+          saveDemoSession();
+        }
+
+        closeCheckoutModal();
+        renderUserAuthUI();
+        showUserToast(`🎉 ${plan.badge} 결제 완료! 하트 100개 충전 및 무광고 모드가 즉시 적용되었습니다.`);
+        returnToOriginAppIfRequested();
+      } catch (err) {
+        console.error(err);
+        alert('결제 검증 중 오류가 발생했습니다: ' + (err.message || err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '결제하고 즉시 이용권 열기';
+      }
+    }
+
+    // ============================================================
+    // 7. 마이페이지 (내 이용권 & 영수증 조회)
+    // ============================================================
+    function openMyPageModal() {
+      if (!currentUser) return openAuthModal();
+      const isPaid = currentUser.plan && currentUser.plan !== 'free';
+      document.getElementById('myPageAccountSummary').innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-500">로그인 계정</span><strong class="text-slate-900">${escapeHtml(currentUser.email)}</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">학습자 애칭</span><strong class="text-slate-900">${escapeHtml(currentUser.displayName)}</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">현재 이용권</span><strong class="${isPaid ? 'text-emerald-700' : 'text-slate-700'}">${isPaid ? (currentUser.plan === 'pass_90d' ? '올인원 패스 90일권' : '올인원 패스 30일권') : '무료 스타터'}</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">이용권 만료일</span><strong class="text-slate-900">${escapeHtml(currentUser.planExpiresAt || '-')}</strong></div>
+      `;
+
+      const listEl = document.getElementById('myPageReceiptsList');
+      if (userReceipts.length === 0) {
+        listEl.innerHTML = `<div class="p-6 rounded-2xl border border-dashed border-slate-200 text-center text-slate-400">결제 내역이 없습니다.</div>`;
+      } else {
+        listEl.innerHTML = userReceipts.map(r => `
+          <div class="p-3.5 rounded-2xl border border-slate-200 flex items-center justify-between gap-2">
+            <div class="space-y-1">
+              <div class="font-extrabold text-slate-900">${escapeHtml(r.itemName)}</div>
+              <div class="text-[11px] text-slate-400 font-mono flex flex-wrap items-center gap-1.5">
+                <span>${escapeHtml(r.orderId)}</span>
+                <button type="button" onclick="navigator.clipboard.writeText('${escapeHtml(r.orderId)}').then(()=>showUserToast('주문번호가 복사되었습니다!','📋'))" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 font-sans font-bold text-[10px]">번호복사</button>
+                <span>· ${escapeHtml(r.method)} · ${escapeHtml(r.paidAt)}</span>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-black text-slate-900">₩${Number(r.amount || 0).toLocaleString()}</div>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">${r.status === 'refunded' ? '환불완료' : '결제완료'}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const m = document.getElementById('myPageModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeMyPageModal() {
+      const m = document.getElementById('myPageModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // ============================================================
+    // 8. 기존 3대 앱(/blah, /sul, /pyo) 이식용 코드 가이드 & 실서버 설정
+    // ============================================================
+    const APP_EMBED_SNIPPET = `<!-- /blah/index.html, /sul/index.html, /pyo/index.html 공통 삽입 모듈 -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+  import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+  import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-functions.js";
+
+  const firebaseConfig = { /* Firebase 콘솔 웹 앱 설정 붙여넣기 */ };
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const functions = getFunctions(app, "asia-northeast3");
+
+  // 1) 로그인 세션 & 남은 하트 실시간 구독
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      // 비로그인 시 통합 로그인·결제 허브로 이동
+      window.location.href = "/auth/";
+      return;
+    }
+    onSnapshot(doc(db, "users", user.uid), (snap) => {
+      const profile = snap.data() || {};
+      window.NONOONEE_USER = { uid: user.uid, ...profile };
+      // 유료 패스 회원이면 하단 배너 광고 자동 숨김
+      document.querySelectorAll(".free-tier-ad").forEach(el => {
+        el.style.display = profile.plan && profile.plan !== "free" ? "none" : "";
+      });
+    });
+  });
+
+  // 2) 브라우저 API 키 노출 없이 비공개 금고(admin_secrets) 기반 AI 호출
+  window.callNonooneeAi = async (contents, generationConfig = {}) => {
+    const aiProxy = httpsCallable(functions, "aiProxy");
+    try {
+      const res = await aiProxy({ contents, generationConfig });
+      return res.data;
+    } catch (err) {
+      if (err.code === "functions/resource-exhausted") {
+        // 하트 소진 시 올인원 패스 결제 섹션으로 안내
+        if (confirm("오늘 하트를 모두 사용했어요! 올인원 패스 페이지로 이동할까요?")) {
+          window.location.href = "/auth/#pricingSection";
+        }
+      }
+      throw err;
+    }
+  };
+<\/script>`;
+
+    function renderEmbedGuideCode() {
+      const pre = document.getElementById('embedSnippetPre');
+      if (pre) pre.textContent = APP_EMBED_SNIPPET;
+    }
+
+    function openEmbedGuideModal() {
+      const m = document.getElementById('embedGuideModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeEmbedGuideModal() {
+      const m = document.getElementById('embedGuideModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function copyEmbedSnippet() {
+      navigator.clipboard.writeText(APP_EMBED_SNIPPET)
+        .then(() => showUserToast('3대 앱 공통 연동 스니펫이 복사되었습니다!', '📋'))
+        .catch(() => alert('복사에 실패했습니다.'));
+    }
+
+    function openDevSetupModal() {
+      document.getElementById('inpUserFbConfig').value = localStorage.getItem(LS_USER_FB_CFG) || '';
+      document.getElementById('inpUserPortoneStore').value = localStorage.getItem(LS_USER_PG_STORE) || '';
+      document.getElementById('inpUserPortoneChannel').value = localStorage.getItem(LS_USER_PG_CHAN) || '';
+      const m = document.getElementById('devSetupModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeDevSetupModal() {
+      const m = document.getElementById('devSetupModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    async function saveLiveIntegrationConfig() {
+      const fbRaw = document.getElementById('inpUserFbConfig').value.trim();
+      const pgStore = document.getElementById('inpUserPortoneStore').value.trim();
+      const pgChan = document.getElementById('inpUserPortoneChannel').value.trim();
+
+      if (fbRaw) {
+        try {
+          const parsed = JSON.parse(fbRaw);
+          if (!parsed.apiKey || !parsed.projectId) {
+            alert('firebaseConfig JSON에 apiKey와 projectId가 필요합니다.');
+            return;
+          }
+          localStorage.setItem(LS_USER_FB_CFG, fbRaw);
+          if (pgStore) localStorage.setItem(LS_USER_PG_STORE, pgStore);
+          if (pgChan) localStorage.setItem(LS_USER_PG_CHAN, pgChan);
+          closeDevSetupModal();
+          await initLiveFirebase(parsed);
+          showUserToast('Firebase 실서버 연동 모드로 전환되었습니다!', '🔥');
+          return;
+        } catch (e) {
+          alert('올바른 JSON 형식이 아닙니다: ' + e.message);
+          return;
+        }
+      }
+      closeDevSetupModal();
+    }
+
+    function resetToDemoMode() {
+      localStorage.removeItem(LS_USER_FB_CFG);
+      localStorage.removeItem(LS_USER_PG_STORE);
+      localStorage.removeItem(LS_USER_PG_CHAN);
+      isLiveMode = false;
+      closeDevSetupModal();
+      updateModeBadgeUI();
+      loadDemoSession();
+      renderUserAuthUI();
+      showUserToast('데모 시뮬레이션 모드로 전환되었습니다.', '🧪');
+    }
+
+    window.addEventListener('DOMContentLoaded', bootstrapHub);
+  </script>
+</body>
+</html>
 
