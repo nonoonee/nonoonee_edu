@@ -1055,12 +1055,6 @@
          0-2. 상단 고정 글래스모피즘 네비게이션 바
          ========================================================= -->
     <header id="main-header" class="glass-nav-light fixed top-0 w-full z-50 border-b border-black/5 transition-colors duration-300">
-        <!-- 관리자 대시보드(admin_settings/global) 연동 상단 공지 배너 -->
-        <div id="home-global-notice" class="hidden bg-amber-300 text-slate-950 px-4 py-1.5 text-xs font-extrabold text-center transition-colors">
-            <a id="home-global-notice-link" href="#" onclick="openMembershipHubFromHome(event, true)" class="inline-flex items-center justify-center gap-1.5 hover:underline">
-                <span id="home-global-notice-text"></span>
-            </a>
-        </div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16 md:h-20">
                 <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
@@ -1073,34 +1067,20 @@
                     </div>
                 </a>
 
-                <nav id="nav-links" class="hidden md:flex items-center space-x-7 text-[15px] font-bold text-gray-700">
+                <nav id="nav-links" class="hidden md:flex items-center space-x-8 text-[15px] font-bold text-gray-700">
                     <a href="#about" class="hover:text-brand-blah transition-colors">회사소개</a>
                     <a href="#programs" class="hover:text-brand-blah transition-colors">주요 프로그램</a>
                     <a href="#sub-tools" class="hover:text-brand-poro transition-colors">기초 학습 도구</a>
-                    <button type="button" onclick="openMembershipHubFromHome(event, true)" class="hover:text-amber-600 transition-colors inline-flex items-center gap-1">
-                        <span>🎟️ 올인원 패스</span>
-                    </button>
                 </nav>
 
                 <div class="flex items-center gap-2 sm:gap-2.5">
-                    <button type="button" onclick="playIntroSplash(true)" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-extrabold bg-blue-50 text-brand-blah hover:bg-blue-100 border border-blue-200/70 transition-all">
+                    <button type="button" onclick="playIntroSplash(true)" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-extrabold bg-blue-50 text-brand-blah hover:bg-blue-100 border border-blue-200/70 transition-all">
                         <span>🧊 3D 오프닝</span>
                     </button>
 
-                    <button id="theme-toggle-btn" type="button" onclick="toggleHeroTheme()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold bg-gray-900 text-white hover:bg-gray-800 transition-all shadow-sm" aria-label="히어로 배너 라이트 다크 테마 전환">
-                        <span id="theme-toggle-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                        <span id="theme-toggle-label">다크 배너</span>
-                    </button>
-
-                    <!-- 통합 로그인 / 내 멤버십 상태 스마트 버튼 -->
-                    <button
-                        type="button"
-                        id="home-nav-auth-btn"
-                        onclick="openMembershipHubFromHome(event, false)"
-                        class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-[13px] font-extrabold bg-amber-400 hover:bg-amber-500 text-slate-950 transition-all shadow-sm"
-                    >
-                        <span id="home-nav-auth-icon">🔐</span>
-                        <span id="home-nav-auth-label">1초 로그인</span>
+                    <button id="theme-toggle-btn" type="button" onclick="toggleHeroTheme()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-bold bg-gray-900 text-white hover:bg-gray-800 transition-all shadow-sm" aria-label="히어로 배너 라이트 다크 테마 전환">
+                        <span id="theme-toggle-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                        <span id="theme-toggle-label">다크 배너 보기</span>
                     </button>
 
                     <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-gray-600 hover:bg-black/5 focus:outline-none" aria-label="모바일 메뉴 열기">
@@ -1113,18 +1093,10 @@
         </div>
 
         <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-xl border-b border-gray-200 px-6 py-5 space-y-3 text-[15px] font-bold text-gray-800">
-            <button type="button" onclick="toggleMobileMenu(); openMembershipHubFromHome(event, false);" class="w-full py-2.5 px-4 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center justify-between">
-                <span id="mobile-nav-auth-label">🔐 1초 로그인 · 내 멤버십 허브</span>
-                <span>→</span>
-            </button>
             <a href="#about" onclick="toggleMobileMenu()" class="block py-2 hover:text-brand-blah">회사소개</a>
             <a href="#programs" onclick="toggleMobileMenu()" class="block py-2 hover:text-brand-blah">주요 교육 프로그램 (미니 체험)</a>
             <a href="#sub-tools" onclick="toggleMobileMenu()" class="block py-2 hover:text-brand-poro">기초 역량 학습 도구</a>
-            <button type="button" onclick="toggleMobileMenu(); openMembershipHubFromHome(event, true);" class="w-full text-left py-2 text-amber-700 font-extrabold">🎟️ 노느니 올인원 패스 요금제</button>
-            <div class="flex items-center gap-3 pt-1 border-t border-gray-100">
-                <button type="button" onclick="toggleMobileMenu(); playIntroSplash(true);" class="py-1.5 text-xs text-brand-blah font-extrabold">🧊 3D 오프닝 재생</button>
-                <button type="button" onclick="toggleMobileMenu(); toggleHeroTheme();" class="py-1.5 text-xs text-gray-600 font-extrabold">🌓 다크/라이트 전환</button>
-            </div>
+            <button type="button" onclick="toggleMobileMenu(); playIntroSplash(true);" class="w-full text-left py-2 text-brand-blah font-extrabold">🧊 3D 큐브 오프닝 재생</button>
         </div>
     </header>
 
@@ -1158,12 +1130,9 @@
                         주요 프로그램 체험하기
                         <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                     </a>
-                    <button type="button" onclick="launchBlahAppFromHome()" id="hero-secondary-btn" class="inline-flex items-center justify-center px-7 py-3.5 rounded-2xl bg-white border border-gray-200 hover:border-brand-blah text-brand-dark font-extrabold text-[15px] sm:text-[16px] shadow-sm transition-all hover:-translate-y-0.5">
-                        <span>💬 블라블라 토크 바로 시작</span>
-                        <span class="ml-2 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold">무료체험 ON</span>
-                    </button>
-                    <button type="button" onclick="openMembershipHubFromHome(event, false)" class="inline-flex items-center justify-center px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-[15px] sm:text-[16px] shadow-sm transition-all hover:-translate-y-0.5">
-                        <span id="hero-hub-cta-label">🎟️ 통합 로그인 · 올인원 패스</span>
+                    <button type="button" onclick="openComingSoonModal('blah')" id="hero-secondary-btn" class="inline-flex items-center justify-center px-7 py-3.5 rounded-2xl bg-white border border-gray-200 hover:border-brand-blah text-brand-dark font-extrabold text-[15px] sm:text-[16px] shadow-sm transition-all hover:-translate-y-0.5">
+                        <span>블라블라 토크 바로가기</span>
+                        <span class="ml-2 px-2 py-0.5 rounded-full bg-blue-50 text-brand-blah text-[11px] font-extrabold">오픈준비중</span>
                     </button>
                 </div>
             </div>
@@ -1309,14 +1278,10 @@
                         <p class="text-lg sm:text-2xl text-gray-300 font-medium mb-6">
                             영어 말하기가 처음인 비기너도 부담 없이 입을 여는 AI 원어민 화상 영어
                         </p>
-                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-                            <button type="button" onclick="launchBlahAppFromHome()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-blah hover:bg-blue-500 text-white font-extrabold text-sm transition-colors shadow-lg shadow-blue-600/25">
-                                <span>💬 블라블라 토크 바로 시작하기 →</span>
-                            </button>
-                            <button type="button" onclick="openMembershipHubFromHome(event, true)" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-amber-300 font-bold text-xs sm:text-sm transition-colors">
-                                <span>🎟️ 올인원 패스 혜택 보기</span>
-                            </button>
-                        </div>
+                        <button type="button" onclick="openComingSoonModal('blah')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-blah hover:bg-blue-500 text-white font-bold text-sm transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>블라블라 토크 서비스 (오픈 준비 중)</span>
+                        </button>
                     </div>
                 </div>
 
@@ -1891,14 +1856,9 @@ button.innerText = "파란 마법 버튼";</pre>
                 곧 정식 서비스로 찾아뵙겠습니다. 감사합니다!
             </p>
 
-            <div class="space-y-2">
-                <button type="button" onclick="closeComingSoonModal(); openMembershipHubFromHome(event, false);" class="w-full py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-sm font-extrabold transition">
-                    🔐 통합 계정 먼저 만들고 블라블라 무료 체험하기 →
-                </button>
-                <button id="coming-soon-confirm" type="button" onclick="closeComingSoonModal()" class="w-full py-3 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-extrabold transition">
-                    닫기
-                </button>
-            </div>
+            <button id="coming-soon-confirm" type="button" onclick="closeComingSoonModal()" class="w-full py-3.5 rounded-2xl bg-brand-blah hover:bg-blue-700 text-white text-sm font-extrabold shadow-lg shadow-blue-600/20 transition">
+                확인
+            </button>
         </div>
     </div>
 
@@ -2458,8 +2418,8 @@ button.innerText = "파란 마법 버튼";</pre>
                 heroCardTitles.forEach(t => t.classList.replace('text-gray-900', 'text-white'));
                 heroCardDescs.forEach(d => d.classList.replace('text-gray-500', 'text-gray-400'));
                 secondaryBtn.className = 'inline-flex items-center justify-center px-7 py-3.5 rounded-2xl bg-white/10 border border-white/20 hover:border-blue-400 text-white font-extrabold text-[15px] sm:text-[16px] transition-all hover:-translate-y-0.5';
-                toggleBtn.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold bg-white text-gray-900 hover:bg-gray-100 transition-all shadow-sm';
-                toggleLabel.textContent = '라이트 배너';
+                toggleBtn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-bold bg-white text-gray-900 hover:bg-gray-100 transition-all shadow-sm';
+                toggleLabel.textContent = '라이트 배너 보기';
                 toggleDot.className = 'w-2.5 h-2.5 rounded-full bg-brand-blah';
             } else {
                 hero.classList.remove('bg-brand-dark', 'text-white');
@@ -2482,8 +2442,8 @@ button.innerText = "파란 마법 버튼";</pre>
                 heroCardTitles.forEach(t => t.classList.replace('text-white', 'text-gray-900'));
                 heroCardDescs.forEach(d => d.classList.replace('text-gray-400', 'text-gray-500'));
                 secondaryBtn.className = 'inline-flex items-center justify-center px-7 py-3.5 rounded-2xl bg-white border border-gray-200 hover:border-brand-blah text-brand-dark font-extrabold text-[15px] sm:text-[16px] shadow-sm transition-all hover:-translate-y-0.5';
-                toggleBtn.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold bg-gray-900 text-white hover:bg-gray-800 transition-all shadow-sm';
-                toggleLabel.textContent = '다크 배너';
+                toggleBtn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-bold bg-gray-900 text-white hover:bg-gray-800 transition-all shadow-sm';
+                toggleLabel.textContent = '다크 배너 보기';
                 toggleDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
             }
         }
@@ -2653,157 +2613,6 @@ button.innerText = "파란 마법 버튼";</pre>
                 }
             }
         });
-
-        // =========================================================
-        // 노느니 통합 멤버십 허브(/auth/) & 블라블라(/blah/) 경량 연동 브릿지
-        // (홈페이지 로딩 속도·SEO에 영향 없도록 결제 SDK 없이 세션·배너만 동기화)
-        // =========================================================
-        const HOME_LS_HUB_DEMO = 'nonoonee_user_hub_demo_v1';
-        const HOME_LS_FB_CFG = 'nonoonee_user_fb_cfg_v1';
-        const HOME_LS_ADMIN_V4 = 'nonoonee_admin_demo_state_v4';
-
-        function getHomeHubUrl(goPricing) {
-            const hash = goPricing ? '#pricingSection' : '';
-            if (window.location.protocol === 'file:' || (window.location.pathname.endsWith('.html') && !window.location.pathname.endsWith('/index.html'))) {
-                return './노느니에듀테크-통합로그인-결제허브-v2.html' + hash;
-            }
-            return '/auth/' + hash;
-        }
-
-        function getHomeBlahUrl() {
-            if (window.location.protocol === 'file:' || (window.location.pathname.endsWith('.html') && !window.location.pathname.endsWith('/index.html'))) {
-                return './노느니-블라블라토크-연동판.html';
-            }
-            return '/blah/';
-        }
-
-        function openMembershipHubFromHome(e, goPricing) {
-            if (e && e.preventDefault) e.preventDefault();
-            window.location.href = getHomeHubUrl(Boolean(goPricing));
-        }
-
-        function launchBlahAppFromHome() {
-            window.location.href = getHomeBlahUrl();
-        }
-
-        function applyHomeAuthBadge(userObj) {
-            const iconEl = document.getElementById('home-nav-auth-icon');
-            const lblEl = document.getElementById('home-nav-auth-label');
-            const btnEl = document.getElementById('home-nav-auth-btn');
-            const mobLbl = document.getElementById('mobile-nav-auth-label');
-            const heroHubLbl = document.getElementById('hero-hub-cta-label');
-
-            if (!userObj || !userObj.uid) {
-                if (iconEl) iconEl.textContent = '🔐';
-                if (lblEl) lblEl.textContent = '1초 로그인';
-                if (mobLbl) mobLbl.textContent = '🔐 1초 로그인 · 내 멤버십 허브';
-                if (heroHubLbl) heroHubLbl.textContent = '🎟️ 통합 로그인 · 올인원 패스';
-                return;
-            }
-
-            const isKakao = String(userObj.provider || '').includes('kakao');
-            const isPaid = Boolean(userObj.plan && userObj.plan !== 'free');
-            const name = userObj.displayName || '학습자';
-            const hearts = typeof userObj.hearts === 'number' ? userObj.hearts : (isPaid ? 100 : 5);
-
-            if (iconEl) iconEl.textContent = isKakao ? '🟡' : '🔵';
-            if (lblEl) {
-                lblEl.innerHTML = `${name} <span class="text-rose-600 ml-0.5">♥${hearts}</span>` +
-                    (isPaid ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-black">PASS</span>' : '');
-            }
-            if (btnEl) {
-                btnEl.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-extrabold bg-white hover:bg-amber-50 text-slate-900 border border-amber-300 transition-all shadow-sm';
-            }
-            if (mobLbl) {
-                mobLbl.textContent = `${isKakao ? '🟡' : '🔵'} ${name} 님 (♥${hearts}${isPaid ? ' · PASS' : ''}) · 내 멤버십`;
-            }
-            if (heroHubLbl) {
-                heroHubLbl.textContent = isPaid ? `✨ ${name} 님 내 멤버십 · 영수증 보기` : `🎟️ ${name} 님 올인원 패스 업그레이드`;
-            }
-        }
-
-        function applyHomeGlobalNotice(settingsObj) {
-            const bar = document.getElementById('home-global-notice');
-            const txt = document.getElementById('home-global-notice-text');
-            const hero = document.getElementById('hero');
-            if (!bar || !txt || !settingsObj) return;
-
-            if (!settingsObj.noticeEnabled || !settingsObj.noticeText) {
-                bar.classList.add('hidden');
-                return;
-            }
-            bar.classList.remove('hidden');
-            txt.textContent = settingsObj.noticeText;
-
-            if (settingsObj.noticeTheme === 'rose') {
-                bar.className = 'bg-rose-600 text-white px-4 py-1.5 text-xs font-extrabold text-center transition-colors';
-            } else if (settingsObj.noticeTheme === 'dark') {
-                bar.className = 'bg-slate-900 text-amber-300 px-4 py-1.5 text-xs font-extrabold text-center transition-colors';
-            } else {
-                bar.className = 'bg-amber-300 text-slate-950 px-4 py-1.5 text-xs font-extrabold text-center transition-colors';
-            }
-            // 상단 고정 헤더 높이가 한 줄 늘어났을 때 히어로 상단 여백 자연스럽게 보정
-            if (hero) {
-                hero.classList.add('pt-36', 'md:pt-44');
-            }
-        }
-
-        async function initHomeLightweightBridge() {
-            // 1) 로컬 데모 관리자 공지 배너 동기화
-            try {
-                const admRaw = localStorage.getItem(HOME_LS_ADMIN_V4);
-                if (admRaw) {
-                    const adm = JSON.parse(admRaw);
-                    if (adm && adm.settings) applyHomeGlobalNotice(adm.settings);
-                }
-            } catch (_) {}
-
-            // 2) 로컬 데모 허브 로그인 상태 동기화
-            try {
-                const demoRaw = localStorage.getItem(HOME_LS_HUB_DEMO);
-                if (demoRaw) {
-                    const parsed = JSON.parse(demoRaw);
-                    if (parsed && parsed.user) applyHomeAuthBadge(parsed.user);
-                }
-            } catch (_) {}
-
-            // 3) Firebase 실서버 설정이 등록된 경우 백그라운드 비차단(non-blocking) 세션·공지 확인
-            const fbRaw = localStorage.getItem(HOME_LS_FB_CFG);
-            if (!fbRaw) return;
-            try {
-                const cfg = JSON.parse(fbRaw);
-                if (!cfg.apiKey || !cfg.projectId) return;
-                const appMod = await import('https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js');
-                const authMod = await import('https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js');
-                const fsMod = await import('https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js');
-
-                const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(cfg);
-                const auth = authMod.getAuth(app);
-                const db = fsMod.getFirestore(app);
-
-                fsMod.getDoc(fsMod.doc(db, 'admin_settings', 'global')).then(gSnap => {
-                    if (gSnap.exists()) applyHomeGlobalNotice(gSnap.data());
-                }).catch(() => {});
-
-                authMod.onAuthStateChanged(auth, async (fbUser) => {
-                    if (!fbUser) {
-                        applyHomeAuthBadge(null);
-                        return;
-                    }
-                    try {
-                        const uSnap = await fsMod.getDoc(fsMod.doc(db, 'users', fbUser.uid));
-                        if (uSnap.exists()) {
-                            applyHomeAuthBadge({ uid: fbUser.uid, ...uSnap.data() });
-                        } else {
-                            applyHomeAuthBadge({ uid: fbUser.uid, displayName: fbUser.displayName || '학습자', hearts: 5, plan: 'free' });
-                        }
-                    } catch (_) {}
-                });
-            } catch (_) {}
-        }
-
-        window.addEventListener('DOMContentLoaded', initHomeLightweightBridge);
-
     </script>
 </body>
 </html>
